@@ -100,7 +100,7 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
       }
       drawRtlText(ctx, 'یک دستگاه آسانسور با مشخصات فوق:', 710, 1230, { font: 'bold 26px Vazirmatn, Tahoma' });
       drawRtlText(ctx, formatToman(result.summary.grandTotal), 710, 1280, { font: 'bold 34px Vazirmatn, Tahoma', color: '#000000' });
-      let noteY = 1350;
+      let noteY = 1425;
       if (inputs.newStandardItems === 'اضافه شود') {
         drawRtlText(ctx, '* استاندارد سازی شامل خرید و نصب حفاظ‌ها، نصب صفحات زیر درب‌ها، نصب دال', 980, noteY, { font: '19px Vazirmatn, Tahoma', color: '#1f2937', maxWidth: 740 });
         noteY += 28;
