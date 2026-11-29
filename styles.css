@@ -278,9 +278,13 @@ html, body {
 }
 
 .btn-outline {
-  background: transparent;
-  border: 1px solid var(--camac-gray-600);
+  background: var(--camac-yellow);
+  border: 1px solid var(--camac-yellow);
   color: var(--camac-black);
+}
+
+.btn-outline:hover {
+  background: var(--camac-yellow-dark);
 }
 
 table {
