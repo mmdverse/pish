@@ -1,4 +1,4 @@
-// تولید PDF چندصفحه‌ای کاماک بر اساس قالب‌های تمیزشده PSD
+
 
 function loadImage(src) {
   return new Promise((resolve, reject) => {
@@ -76,7 +76,7 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
       console.warn('Template load failed:', p.src, e);
     }
 
-    // Overlay dynamic data per page
+    
     if (p.key === '0') {
       drawRtlText(ctx, inputs.customerName || 'کارفرمای محترم', 600, 1140, { font: 'bold 34px Vazirmatn, Tahoma' });
       drawRtlText(ctx, inputs.location || '-', 600, 1205, { font: 'bold 34px Vazirmatn, Tahoma' });
@@ -140,6 +140,6 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
 
   const customer = (inputs.customerName || 'مشتری').trim();
   const project = (inputs.location || 'پروژه').trim();
-  const dateStr = `${inputs.month || ''} ${inputs.year || ''}`.trim() || new Date(invoice.createdAt).toLocaleDateString('fa-IR').replace(/\//g, '-');
+  const dateStr = `${inputs.month || ''} ${inputs.year || ''}`.trim() || new Date(invoice.createdAt).toLocaleDateString('fa-IR').replace(/\
   pdf.save(`پیش‌فاکتور-${customer}-${project}-${dateStr}.pdf`);
 }

@@ -26,7 +26,7 @@ html, body {
   flex-direction: column;
 }
 
-/* پس‌زمینه ثابت لوگوی کاماک و انیمیشن لیزری */
+
 .bg-camac-fixed {
   position: fixed;
   inset: 0;
@@ -143,13 +143,13 @@ html, body {
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 14px;
   padding: 1.5rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   margin-bottom: 1.25rem;
   color: #f3f4f6;
 }
@@ -187,11 +187,11 @@ html, body {
 .form-group input,
 .form-group select {
   padding: 0.55rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.9rem;
-  background: rgba(17, 24, 39, 0.65);
+  background: rgba(17, 24, 39, 0.42);
   color: #f9fafb;
 }
 
@@ -319,7 +319,7 @@ th {
   display: none !important;
 }
 
-/* فوتر خاکستری با موج المان خطی زرد */
+
 .camac-footer {
   background-color: #374151;
   color: #f3f4f6;
@@ -398,7 +398,7 @@ th {
   stroke-linejoin: round;
 }
 
-/* بهینه‌سازی ریسپانسیو برای تبلت و موبایل */
+
 @media (max-width: 1024px) {
   .summary-box {
     position: static;

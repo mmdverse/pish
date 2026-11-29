@@ -7,19 +7,19 @@ const ref = JSON.parse(fs.readFileSync('./tests/excel_reference_case.json', 'utf
 
 console.log('Running CAMAC Calculation Engine Tests...');
 
-// Test 1: Reference Case from Excel
+
 const res = calculateInvoice(ref.inputs, DEFAULT_SETTINGS);
 assert.strictEqual(res.meta.railLength, ref.expected.railLength, 'railLength must match Excel');
 assert.ok(res.summary.grandTotal > 1000000000, 'grandTotal should be realistic');
 assert.strictEqual(res.summary.grandTotal % 100000, 0, 'grandTotal must be rounded to 100,000');
 console.log('✓ Test 1 passed: Reference case railLength =', res.meta.railLength, 'grandTotal =', res.summary.grandTotal.toLocaleString());
 
-// Test 2: Changing stops increases grandTotal
+
 const resMoreStops = calculateInvoice({ ...ref.inputs, stops: 8 }, DEFAULT_SETTINGS);
 assert.ok(resMoreStops.summary.grandTotal > res.summary.grandTotal, 'More stops must increase price');
 console.log('✓ Test 2 passed: 8 stops grandTotal =', resMoreStops.summary.grandTotal.toLocaleString());
 
-// Test 3: Changing price in settings affects new calculation only
+
 const customSettings = structuredClone(DEFAULT_SETTINGS);
 customSettings.motors["بهران بدون انکودر"].price = 400000000;
 const resCustom = calculateInvoice(ref.inputs, customSettings);
