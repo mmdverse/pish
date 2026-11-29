@@ -335,21 +335,17 @@ th {
   display: block;
 }
 
-.footer-wave-path {
-  transform-origin: center;
-  animation: waveFlow 4s ease-in-out infinite alternate;
+.footer-wave-track {
+  animation: waveSlideRTL 6s linear infinite;
   filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
 }
 
-@keyframes waveFlow {
+@keyframes waveSlideRTL {
   0% {
-    transform: translateY(-2px) scaleY(0.85);
-  }
-  50% {
-    transform: translateY(2px) scaleY(1.15);
+    transform: translateX(0);
   }
   100% {
-    transform: translateY(-2px) scaleY(0.9);
+    transform: translateX(-1440px);
   }
 }
 
