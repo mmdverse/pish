@@ -335,6 +335,24 @@ th {
   display: block;
 }
 
+.footer-wave-path {
+  transform-origin: center;
+  animation: waveFlow 4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
+}
+
+@keyframes waveFlow {
+  0% {
+    transform: translateY(-2px) scaleY(0.85);
+  }
+  50% {
+    transform: translateY(2px) scaleY(1.15);
+  }
+  100% {
+    transform: translateY(-2px) scaleY(0.9);
+  }
+}
+
 .footer-content {
   max-width: 1360px;
   margin: 0 auto;
