@@ -142,13 +142,13 @@ function renderForm() {
       <div class="card-title">۵. بارگذاری تصاویر و نقشه اختصاصی پروژه</div>
       <div class="form-grid">
         <div class="upload-box">
-          <label style="font-weight:700;display:block;margin-bottom:0.5rem;">تصویر مدل کابین</label>
-          <input type="file" accept="image/jpeg,image/png,image/webp" data-upload="cabinImage" />
+          <label style="font-weight:700;display:block;margin-bottom:0.5rem;">تصویر مدل کابین (تصویر یا PDF)</label>
+          <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="cabinImage" />
           <img id="preview-cabinImage" class="upload-preview hidden" />
         </div>
         <div class="upload-box">
-          <label style="font-weight:700;display:block;margin-bottom:0.5rem;">تصویر شستی / پنل</label>
-          <input type="file" accept="image/jpeg,image/png,image/webp" data-upload="panelImage" />
+          <label style="font-weight:700;display:block;margin-bottom:0.5rem;">تصویر شستی / پنل (تصویر یا PDF)</label>
+          <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="panelImage" />
           <img id="preview-panelImage" class="upload-preview hidden" />
         </div>
         <div class="upload-box">
