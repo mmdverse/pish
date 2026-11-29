@@ -394,6 +394,16 @@ document.getElementById('btn-save-settings').onclick = () => {
   alert('تنظیمات جدید ذخیره شد و روی محاسبات جدید اعمال گردید.');
 };
 
+document.getElementById('btn-json-help').onclick = () => {
+  document.getElementById('json-help-modal').classList.remove('hidden');
+};
+document.getElementById('btn-close-json-help').onclick = () => {
+  document.getElementById('json-help-modal').classList.add('hidden');
+};
+document.getElementById('json-help-modal').onclick = (e) => {
+  if (e.target.id === 'json-help-modal') e.target.classList.add('hidden');
+};
+
 document.getElementById('btn-export-settings').onclick = () => {
   const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
