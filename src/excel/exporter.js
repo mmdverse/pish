@@ -1,4 +1,4 @@
-
+// تولید فایل Excel پیش‌فاکتور با مقادیر ثابت (Static Values) با استفاده از SheetJS
 
 export function exportInvoiceToExcel(invoice) {
   if (typeof XLSX === 'undefined') {
@@ -9,7 +9,7 @@ export function exportInvoiceToExcel(invoice) {
   const { inputs, result, createdAt, id } = invoice;
   const wb = XLSX.utils.book_new();
 
-  
+  // Sheet 1: خلاصه پروژه و مالی
   const summaryRows = [
     ['پیش‌فاکتور آسانسور کاماک (CAMAC)', '', 'شماره:', id],
     ['نام مشتری:', inputs.customerName || '-', 'تاریخ صدور:', new Date(createdAt).toLocaleDateString('fa-IR')],
@@ -31,7 +31,7 @@ export function exportInvoiceToExcel(invoice) {
   const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
   XLSX.utils.book_append_sheet(wb, wsSummary, 'خلاصه پیش‌فاکتور');
 
-  
+  // Sheet 2: ریز اقلام و محاسبات (Static Values)
   const itemRows = [
     ['ردیف', 'دسته‌بندی', 'شرح کالا / خدمات', 'تعداد', 'واحد', 'قیمت واحد (تومان)', 'قیمت کل (تومان)']
   ];
@@ -44,6 +44,6 @@ export function exportInvoiceToExcel(invoice) {
 
   const customer = (inputs.customerName || 'مشتری').trim();
   const project = (inputs.location || 'پروژه').trim();
-  const dateStr = `${inputs.month || ''} ${inputs.year || ''}`.trim() || new Date(createdAt).toLocaleDateString('fa-IR').replace(/\
+  const dateStr = `${inputs.month || ''} ${inputs.year || ''}`.trim() || new Date(createdAt).toLocaleDateString('fa-IR').replace(/\//g, '-');
   XLSX.writeFile(wb, `پیش‌فاکتور-${customer}-${project}-${dateStr}.xlsx`);
 }

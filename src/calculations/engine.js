@@ -1,5 +1,5 @@
-
-
+// موتور محاسباتی پیش‌فاکتور آسانسور کاماک (CAMAC)
+// مستقل از رابط کاربری - معادل دقیق منطق Invoice.xlsx
 
 export function ceilTo(value, step) {
   if (!step || step <= 0) return value;
@@ -22,7 +22,7 @@ export function calculateInvoice(inputs, settings) {
   const cabinDoorsCount = Number(inputs.cabinDoorsCount) || 1;
   const locMult = p.locationMultipliers[inputs.location] ?? 1.0;
 
-  
+  // 1. طول مسیر و ریل (E11, F11)
   const railLength = (floorToFloor * (stops - 1)) + 4.2 + 1.6 + tallRoofDiff;
   const effectiveRailLength = inputs.railInstalledByClient === "بله" ? 0 : Math.ceil((railLength + 0.9) * 2) / 2;
 
@@ -33,7 +33,7 @@ export function calculateInvoice(inputs, settings) {
     return total;
   };
 
-  
+  // --- ریل و متعلقات ---
   const railPrices = settings.rails[inputs.railBrand] || settings.rails["چیلیک"];
   const railSpec = inputs.railSpec || "T5T9";
   const t5Qty = railSpec === "T9T16" ? 0 : (effectiveRailLength * 2) / 5;
@@ -61,13 +61,13 @@ export function calculateInvoice(inputs, settings) {
   addItem("ریل و متعلقات", "پلاستیک کاور", Math.ceil(effectiveRailLength), "متر", c.plasticCover);
   addItem("ریل و متعلقات", "چسب", Math.ceil((effectiveRailLength / 5) * 2), "عدد", c.glue);
 
-  
+  // --- درب‌ها ---
   const landingDoorPrice = (settings.landingDoors[inputs.landingDoorBrand]?.price) ?? 47550000;
   const cabinDoorPrice = (settings.cabinDoors[inputs.cabinDoorType]?.price) ?? 76450000;
   addItem("درب", `درب طبقه (${inputs.landingDoorBrand})`, stops, "عدد", landingDoorPrice);
   addItem("درب", `درب کابین (${inputs.cabinDoorType})`, cabinDoorsCount, "عدد", cabinDoorPrice);
 
-  
+  // --- مکانیک ---
   const motorInfo = settings.motors[inputs.motorBrand] || settings.motors["بهران بدون انکودر"];
   addItem("مکانیک", `موتور (${inputs.motorBrand})`, 1, "عدد", motorInfo.price);
   addItem("مکانیک", "لاستیک زیر موتور", 4, "عدد", c.motorRubber);
@@ -89,20 +89,20 @@ export function calculateInvoice(inputs, settings) {
   addItem("مکانیک", `سیم بکسل ${ropeDiameter}`, ropeLen, "متر", ropeDiameter === 8 ? 375000 : 250000);
   addItem("مکانیک", `قلاب سربکسل و کرپی ${ropeDiameter}`, grooves * 2, "ست", ropeDiameter === 8 ? 950000 : 880000);
 
-  
+  // گاورنر
   const govPrice = speed >= 1.6 ? 16700000 : (inputs.elevatorType === "روملس" ? 19300000 : 13700000);
   addItem("مکانیک", `گاورنر (${speed} m/s)`, 1, "عدد", govPrice);
 
-  
+  // فلکه هرزگرد
   const sheavePrice = inputs.elevatorType === "گیربکس" ? 8700000 : (capacity < 9 ? 17000000 : 24000000);
   addItem("مکانیک", "فلکه هرزگرد", 1, "عدد", sheavePrice);
 
-  
+  // وزنه‌های تعادل (تقریبی بر اساس ظرفیت)
   const cabinWeight = capacity <= 4 ? 600 : capacity <= 6 ? 700 : capacity <= 8 ? 850 : 1000;
   const counterWeightKg = Math.round(cabinWeight + (capacity * 75 * 0.5));
   addItem("مکانیک", "وزنه گالوانیزه", counterWeightKg, "کیلوگرم", c.galvanizedWeightPerKg);
 
-  
+  // --- الکتریکال ---
   const ctrlPrice = (settings.controllers[inputs.controllerBrand]?.price) ?? 139000000;
   addItem("الکتریکال", `تابلو فرمان (${inputs.controllerBrand})`, 1, "عدد", ctrlPrice);
 
@@ -129,13 +129,13 @@ export function calculateInvoice(inputs, settings) {
   addItem("الکتریکال", `بافر (${inputs.bufferType})`, 2, "عدد",
     inputs.bufferType === "هیدرولیک" ? c.bufferHydraulic : c.bufferPU);
 
-  
+  // --- حفاظ‌ها (استاندارد جدید) ---
   if (inputs.newStandardItems === "اضافه شود") {
     addItem("حفاظ‌ها", "حفاظ موتور، هرزگرد و گاورنر", 1, "ست", 5550000);
     addItem("حفاظ‌ها", "حفاظ قاب وزنه", 1, "عدد", 10200000);
   }
 
-  
+  // --- کارگاهی ---
   if (inputs.workshopMode === "دارد") {
     addItem("کارگاهی", "تجهیزات کارگاهی (کابین کارگاهی، فلاشر، باکس)", 1, "ست", 20400000);
   }
@@ -143,7 +143,7 @@ export function calculateInvoice(inputs, settings) {
   const partsSubtotal = items.reduce((sum, it) => sum + it.total, 0);
   const partsProfit = Math.round(partsSubtotal * p.partsProfitRate);
 
-  
+  // --- اجرت‌ها ---
   const installItems = [];
   const addInstall = (name, qty, unit, unitPrice) => {
     const total = Math.round(qty * unitPrice);
@@ -162,7 +162,7 @@ export function calculateInvoice(inputs, settings) {
   const installSubtotal = installItems.reduce((sum, it) => sum + it.total, 0);
   const installProfit = Math.round(installSubtotal * p.installProfitRate);
 
-  
+  // --- حمل و استاندارد ---
   const transportCost = Math.round(locMult * p.transportBase);
   const stdCost = Math.round((inputs.location === "شهرستان" ? 2 : 1) * p.standardAndInsurance);
 

@@ -1,4 +1,4 @@
-
+// انیمیشن ذرات شعله‌وار و هرمی بالای خط فوتر (زرد و خاکستری)
 export function initFooterFlame() {
   const canvas = document.getElementById('footer-flame-canvas');
   if (!canvas) return;
@@ -12,11 +12,11 @@ export function initFooterFlame() {
   window.addEventListener('resize', resize);
 
   const colors = [
-    'rgba(250, 204, 21, 0.95)',  
-    'rgba(253, 224, 71, 0.9)',   
-    'rgba(234, 179, 8, 0.85)',   
-    'rgba(156, 163, 175, 0.8)',  
-    'rgba(209, 213, 219, 0.75)'  
+    'rgba(250, 204, 21, 0.95)',  // زرد کاماک
+    'rgba(253, 224, 71, 0.9)',   // زرد روشن
+    'rgba(234, 179, 8, 0.85)',   // طلایی
+    'rgba(156, 163, 175, 0.8)',  // خاکستری
+    'rgba(209, 213, 219, 0.75)'  // خاکستری روشن
   ];
 
   const particles = [];
@@ -31,8 +31,8 @@ export function initFooterFlame() {
     return {
       x,
       y: h - 4,
-      vx: (centerX - x) * 0.018 + (Math.random() - 0.5) * 0.9, 
-      vy: -(2.2 + Math.random() * 2.4), 
+      vx: (centerX - x) * 0.018 + (Math.random() - 0.5) * 0.9, // همگرایی هرمی به سمت مرکز
+      vy: -(2.2 + Math.random() * 2.4), // سرعت نسبتاً زیاد به سمت بالا
       size: 1.8 + Math.random() * 3.2,
       alpha: 0.9 + Math.random() * 0.1,
       decay: 0.016 + Math.random() * 0.014,
@@ -53,7 +53,7 @@ export function initFooterFlame() {
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.wobble += 0.18;
-      p.x += p.vx + Math.sin(p.wobble) * 0.55; 
+      p.x += p.vx + Math.sin(p.wobble) * 0.55; // حرکت شعله‌ای
       p.y += p.vy;
       p.alpha -= p.decay;
       p.size *= 0.985;

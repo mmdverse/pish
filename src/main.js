@@ -160,7 +160,7 @@ function renderForm() {
     </div>
   `;
 
-  
+  // Sync select values & bind events
   container.querySelectorAll('[data-field]').forEach(el => {
     const field = el.dataset.field;
     if (el.tagName === 'SELECT') el.value = currentInputs[field];
@@ -206,7 +206,7 @@ function updateCalculation() {
     </div>
   `;
 
-  
+  // Update BOM table
   const tbody = document.querySelector('#bom-table tbody');
   const allRows = [...lastResult.items, ...lastResult.installItems];
   tbody.innerHTML = allRows.map((it, idx) => `
@@ -297,7 +297,7 @@ function renderArchive() {
   });
 }
 
-
+// Tab navigation (header + footer icon buttons)
 function switchTab(tabId) {
   document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === tabId);
@@ -311,7 +311,7 @@ document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
-
+// Actions
 document.getElementById('btn-save-invoice').onclick = () => {
   const id = 'CMC-' + Date.now().toString().slice(-6);
   const record = {
@@ -372,7 +372,7 @@ document.getElementById('btn-reset-settings').onclick = () => {
   alert('تنظیمات به حالت پیش‌فرض کارخانه بازگشت.');
 };
 
-
+// Init
 renderForm();
 renderSettings();
 updateCalculation();

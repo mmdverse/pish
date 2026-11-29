@@ -1,4 +1,4 @@
-
+// انیمیشن لیزری لوگوی کاماک در پس‌زمینه ثابت (برگرفته از LogoWithSweep مخزن finalcamac)
 const ease = (value) => value * value * (3 - 2 * value);
 const LETTERS_OFFSET_MS = 650;
 const PATH_GAP_MS = 180;

@@ -1,4 +1,4 @@
-
+// تنظیمات پیش‌فرض و کاتالوگ قیمت‌های کاماک (CAMAC)
 export const DEFAULT_SETTINGS = {
   company: {
     name: "شرکت آسانسور پارا اعتماد اوج آسانبر (کاماک)",
@@ -8,14 +8,14 @@ export const DEFAULT_SETTINGS = {
     insuranceMonths: 12
   },
   parameters: {
-    partsProfitRate: 0.15,      
-    installProfitRate: 0.15,    
-    roundingStep: 100000,       
-    performanceTaxRate: 0.0,    
-    vatRate: 0.0,               
-    insuranceRate: 0.0,         
-    transportBase: 12000000,    
-    standardAndInsurance: 50000000, 
+    partsProfitRate: 0.15,      // سود شرکت از قطعات (E149)
+    installProfitRate: 0.15,    // سود شرکت از نصب (E164)
+    roundingStep: 100000,       // رند به بالا (CEILING)
+    performanceTaxRate: 0.0,    // مالیات بر عملکرد (H173)
+    vatRate: 0.0,               // ارزش افزوده (H175)
+    insuranceRate: 0.0,         // بیمه تامین اجتماعی (H177)
+    transportBase: 12000000,    // حمل و نقل پایه (F166)
+    standardAndInsurance: 50000000, // استاندارد و بیمه مسئولیت (F167)
     locationMultipliers: {
       "قم": 1.0,
       "حومه": 1.5,
