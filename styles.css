@@ -143,13 +143,15 @@ html, body {
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.90);
-  backdrop-filter: blur(2px);
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 14px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  border: 1px solid var(--camac-gray-200);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   margin-bottom: 1.25rem;
+  color: #f3f4f6;
 }
 
 .card-title {
@@ -158,6 +160,7 @@ html, body {
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--camac-yellow);
+  color: #ffffff;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -178,17 +181,23 @@ html, body {
 .form-group label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--camac-gray-900);
+  color: #e5e7eb;
 }
 
 .form-group input,
 .form-group select {
   padding: 0.55rem 0.75rem;
-  border: 1px solid var(--camac-gray-200);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
   font-family: inherit;
   font-size: 0.9rem;
-  background: var(--camac-white);
+  background: rgba(17, 24, 39, 0.65);
+  color: #f9fafb;
+}
+
+.form-group select option {
+  background: #111827;
+  color: #f9fafb;
 }
 
 .form-group input:focus,
