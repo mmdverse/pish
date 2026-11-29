@@ -49,7 +49,8 @@ let currentInputs = {
   bracketType: 'براکت معمولی',
   compChain: 'ندارد',
   newStandardItems: 'اضافه نشود',
-  workshopMode: 'ندارد'
+  workshopMode: 'ندارد',
+  extraNotePage1: ''
 };
 
 function fmt(n) {
@@ -135,6 +136,7 @@ function renderForm() {
         <div class="form-group"><label>UPS با باتری</label><select data-field="ups"><option value="ندارد">ندارد</option><option value="دارد">دارد</option></select></div>
         <div class="form-group"><label>موارد استاندارد جدید</label><select data-field="newStandardItems"><option value="اضافه نشود">اضافه نشود</option><option value="اضافه شود">اضافه شود</option></select></div>
         <div class="form-group"><label>تجهیزات کارگاهی</label><select data-field="workshopMode"><option value="ندارد">ندارد</option><option value="دارد">دارد</option></select></div>
+        <div class="form-group" style="grid-column:1 / -1;"><label>توضیحات تکمیلی صفحه ۱ PDF (اختیاری - متن ستاره‌دار)</label><input data-field="extraNotePage1" placeholder="مثلاً: آسانسور با مشخصات فوق ۱۶ توقف ۱۴ نفره مبلغ ... تومان خواهد شد." value="${currentInputs.extraNotePage1 || ''}"></div>
       </div>
     </div>
 

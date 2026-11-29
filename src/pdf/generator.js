@@ -100,6 +100,16 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
       }
       drawRtlText(ctx, 'یک دستگاه آسانسور با مشخصات فوق:', 710, 1230, { font: 'bold 26px Vazirmatn, Tahoma' });
       drawRtlText(ctx, formatToman(result.summary.grandTotal), 710, 1280, { font: 'bold 34px Vazirmatn, Tahoma', color: '#000000' });
+      let noteY = 1350;
+      if (inputs.newStandardItems === 'اضافه شود') {
+        drawRtlText(ctx, '* استاندارد سازی شامل خرید و نصب حفاظ‌ها، نصب صفحات زیر درب‌ها، نصب دال', 980, noteY, { font: '19px Vazirmatn, Tahoma', color: '#1f2937', maxWidth: 740 });
+        noteY += 28;
+        drawRtlText(ctx, '  و نصب سکو کف چاه و نرده روی کابین در نظر گرفته شده است.', 980, noteY, { font: '19px Vazirmatn, Tahoma', color: '#1f2937', maxWidth: 740 });
+        noteY += 36;
+      }
+      if (inputs.extraNotePage1 && inputs.extraNotePage1.trim()) {
+        drawRtlText(ctx, '* ' + inputs.extraNotePage1.trim(), 980, noteY, { font: '19px Vazirmatn, Tahoma', color: '#1f2937', maxWidth: 740 });
+      }
     } else if (p.key === '2') {
       drawRtlText(ctx, `${inputs.motorBrand} (${result.meta.motorPower})`, 460, 520, { font: '22px Vazirmatn, Tahoma', align: 'left' });
       drawRtlText(ctx, `${inputs.railBrand} (${inputs.railSpec})`, 460, 585, { font: '22px Vazirmatn, Tahoma', align: 'left' });
