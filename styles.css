@@ -296,7 +296,8 @@ th, td {
 }
 
 th {
-  background: var(--camac-gray-100);
+  background: rgba(17, 24, 39, 0.75);
+  color: var(--camac-yellow);
   font-weight: 700;
 }
 

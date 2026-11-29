@@ -349,6 +349,7 @@ document.getElementById('btn-export-pdf').onclick = async () => {
 };
 
 document.getElementById('btn-save-settings').onclick = () => {
+  if (!confirm('آیا از ذخیره تنظیمات و قیمت‌های جدید مطمئن هستید؟')) return;
   settings.parameters.partsProfitRate = Number(document.getElementById('set-partsProfit').value);
   settings.parameters.installProfitRate = Number(document.getElementById('set-installProfit').value);
   settings.parameters.standardAndInsurance = Number(document.getElementById('set-stdCost').value);
@@ -365,6 +366,7 @@ document.getElementById('btn-save-settings').onclick = () => {
 };
 
 document.getElementById('btn-reset-settings').onclick = () => {
+  if (!confirm('آیا از بازگشت تمام قیمت‌ها و پارامترها به حالت پیش‌فرض کارخانه مطمئن هستید؟')) return;
   settings = resetSettings();
   renderSettings();
   renderForm();
