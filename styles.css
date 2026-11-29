@@ -1,0 +1,447 @@
+:root {
+  --camac-yellow: #facc15;
+  --camac-yellow-dark: #eab308;
+  --camac-black: #111827;
+  --camac-gray-900: #1f2937;
+  --camac-gray-600: #4b5563;
+  --camac-gray-200: #e5e7eb;
+  --camac-gray-100: #f3f4f6;
+  --camac-white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+  background-color: #0b0f19 !important;
+  color: var(--camac-black);
+  direction: rtl;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* پس‌زمینه ثابت لوگوی کاماک و انیمیشن لیزری */
+.bg-camac-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bg-logo-wrapper {
+  position: relative;
+  width: min(560px, 75vw);
+  height: min(560px, 75vw);
+  opacity: 0.38;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-logo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#bg-laser-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.topbar, .container, .camac-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  flex: 1;
+  width: 100%;
+}
+
+.topbar {
+  background: var(--camac-black);
+  color: var(--camac-white);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid var(--camac-yellow);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-badge {
+  background: var(--camac-yellow);
+  color: var(--camac-black);
+  font-weight: 800;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 1.1rem;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--camac-gray-200);
+  border: 1px solid var(--camac-gray-600);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.nav-btn.active, .nav-btn:hover {
+  background: var(--camac-yellow);
+  color: var(--camac-black);
+  border-color: var(--camac-yellow);
+  font-weight: 700;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(2px);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border: 1px solid var(--camac-gray-200);
+  margin-bottom: 1.25rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--camac-yellow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--camac-gray-900);
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--camac-gray-200);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: var(--camac-white);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--camac-yellow-dark);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
+}
+
+.summary-box {
+  position: sticky;
+  top: 5.5rem;
+  background: var(--camac-black);
+  color: var(--camac-white);
+  border-radius: 10px;
+  padding: 1.5rem;
+  border-top: 5px solid var(--camac-yellow);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #374151;
+  font-size: 0.9rem;
+}
+
+.summary-total {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--camac-yellow);
+  color: var(--camac-black);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.summary-total .amount {
+  font-size: 1.45rem;
+  font-weight: 800;
+  display: block;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--camac-yellow);
+  color: var(--camac-black);
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.btn-primary:hover {
+  background: var(--camac-yellow-dark);
+}
+
+.btn-secondary {
+  background: #374151;
+  color: var(--camac-white);
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.btn-secondary:hover {
+  background: #4b5563;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--camac-gray-600);
+  color: var(--camac-black);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th, td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--camac-gray-200);
+  text-align: right;
+}
+
+th {
+  background: var(--camac-gray-100);
+  font-weight: 700;
+}
+
+.upload-box {
+  border: 2px dashed var(--camac-gray-200);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.upload-preview {
+  max-width: 100%;
+  max-height: 160px;
+  margin-top: 0.5rem;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* فوتر خاکستری با موج المان خطی زرد */
+.camac-footer {
+  background-color: #374151;
+  color: #f3f4f6;
+  margin-top: 3rem;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #4b5563;
+}
+
+.footer-wave {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.footer-content {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-brand {
+  font-size: 0.85rem;
+  color: #d1d5db;
+  font-weight: 600;
+}
+
+.footer-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  min-width: 56px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 10px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.footer-icon-btn .icon-label {
+  font-size: 0.65rem;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.footer-icon-btn:hover,
+.footer-icon-btn.active {
+  background: var(--camac-yellow);
+  color: var(--camac-black);
+  border-color: var(--camac-yellow);
+  transform: translateY(-2px);
+}
+
+.footer-icon-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* بهینه‌سازی ریسپانسیو برای تبلت و موبایل */
+@media (max-width: 1024px) {
+  .summary-box {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0.65rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .nav-tabs {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  .footer-icon-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 0.35rem 0.25rem;
+  }
+
+  .container {
+    padding: 0 0.75rem;
+    margin: 1rem auto;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-total .amount {
+    font-size: 1.2rem;
+  }
+
+  th, td {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}

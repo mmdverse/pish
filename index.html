@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه هوشمند صدور پیش‌فاکتور آسانسور کاماک (CAMAC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- پس‌زمینه ثابت لوگوی کاماک و انیمیشن لیزری -->
+  <div class="bg-camac-fixed" aria-hidden="true">
+    <div class="bg-logo-wrapper">
+      <img id="bg-logo-img" src="./assets/brand/logo-mark.webp" alt="" />
+      <canvas id="bg-laser-canvas"></canvas>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div style="font-weight:800;font-size:1.15rem;color:#facc15;">صدور پیش‌فاکتور</div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn footer-icon-btn active" data-tab="tab-invoice" title="صدور پیش‌فاکتور" aria-label="صدور پیش‌فاکتور">
+        <i class="ri-file-text-line" style="font-size:1.15rem;"></i>
+        <span class="icon-label">پیش‌فاکتور</span>
+      </button>
+      <button class="nav-btn footer-icon-btn" data-tab="tab-bom" title="ریز محاسبات و قطعات" aria-label="ریز محاسبات و قطعات">
+        <i class="ri-calculator-line" style="font-size:1.15rem;"></i>
+        <span class="icon-label">محاسبات</span>
+      </button>
+      <button class="nav-btn footer-icon-btn" data-tab="tab-settings" title="تنظیمات و قیمت‌ها" aria-label="تنظیمات و قیمت‌ها">
+        <i class="ri-settings-3-line" style="font-size:1.15rem;"></i>
+        <span class="icon-label">تنظیمات</span>
+      </button>
+      <button class="nav-btn footer-icon-btn" data-tab="tab-archive" title="بایگانی پیش‌فاکتورها" aria-label="بایگانی پیش‌فاکتورها">
+        <i class="ri-archive-line" style="font-size:1.15rem;"></i>
+        <span class="icon-label">بایگانی</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- تب ۱: فرم صدور پیش‌فاکتور -->
+    <section id="tab-invoice" class="tab-panel">
+      <div class="grid-layout">
+        <div id="invoice-form-container"></div>
+        <aside class="summary-box">
+          <h3 style="margin-bottom:1rem;color:var(--camac-yellow);">خلاصه محاسبات پروژه</h3>
+          <div id="live-summary"></div>
+          <button id="btn-save-invoice" class="btn btn-primary">ذخیره پیش‌فاکتور در بایگانی</button>
+          <button id="btn-export-pdf" class="btn btn-secondary">دانلود PDF چندصفحه‌ای کاماک</button>
+          <button id="btn-export-excel" class="btn btn-secondary">دانلود فایل Excel (Static)</button>
+          <div id="pdf-progress" style="font-size:0.8rem;color:#facc15;margin-top:0.5rem;text-align:center;"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- تب ۲: ریز محاسبات و قطعات -->
+    <section id="tab-bom" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">ریز قطعات، تجهیزات و اجرت‌های محاسبه‌شده</div>
+        <div style="overflow-x:auto;">
+          <table id="bom-table">
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>دسته</th>
+                <th>شرح</th>
+                <th>تعداد</th>
+                <th>واحد</th>
+                <th>قیمت واحد (تومان)</th>
+                <th>قیمت کل (تومان)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- تب ۳: تنظیمات و مدیریت قیمت‌ها -->
+    <section id="tab-settings" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>مدیریت قیمت تجهیزات و پارامترهای محاسباتی</span>
+          <div style="display:flex;gap:0.5rem;">
+            <button id="btn-save-settings" class="btn" style="background:var(--camac-yellow);">ذخیره تنظیمات</button>
+            <button id="btn-reset-settings" class="btn btn-outline">بازگشت به پیش‌فرض</button>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--camac-gray-600);margin-bottom:1rem;">
+          تغییر قیمت‌ها فقط بر روی پیش‌فاکتورهای جدید اعمال می‌شود و پیش‌فاکتورهای ذخیره‌شده قبلی ثابت می‌مانند.
+        </p>
+        <div id="settings-container"></div>
+      </div>
+    </section>
+
+    <!-- تب ۴: بایگانی پیش‌فاکتورها -->
+    <section id="tab-archive" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">پیش‌فاکتورهای صادرشده (با Snapshot قیمت زمان صدور)</div>
+        <div id="archive-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div style="position:relative;width:100%;height:110px;pointer-events:none;z-index:1;margin-bottom:-10px;overflow:hidden;">
+    <canvas id="footer-flame-canvas" style="width:100%;height:100%;display:block;"></canvas>
+  </div>
+
+  <footer class="camac-footer" style="margin-top:0;">
+    <svg class="footer-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,28 C240,4 480,46 720,24 C960,2 1200,42 1440,18" fill="none" stroke="#facc15" stroke-width="3" />
+    </svg>
+    <div class="footer-content" style="justify-content:center;flex-direction:column;padding:0.75rem 1.5rem 1.25rem;">
+      <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
+        <img id="footer-logo-img" src="./assets/brand/logo.png" alt="لوگوی کاماک" style="height:56px;width:auto;object-fit:contain;" />
+        <canvas id="footer-laser-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
