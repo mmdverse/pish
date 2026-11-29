@@ -78,22 +78,22 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
 
     // Overlay dynamic data per page
     if (p.key === '0') {
-      drawRtlText(ctx, inputs.customerName || 'کارفرمای محترم', 600, 1140, { font: 'bold 34px Vazirmatn, Tahoma' });
-      drawRtlText(ctx, inputs.location || '-', 600, 1205, { font: 'bold 34px Vazirmatn, Tahoma' });
-      drawRtlText(ctx, `${inputs.month || ''} ${toFaDigits(inputs.year || '1405')}`, 600, 1270, { font: 'bold 34px Vazirmatn, Tahoma' });
+      drawRtlText(ctx, inputs.customerName || 'کارفرمای محترم', 600, 1155, { font: 'bold 34px Vazirmatn, Tahoma' });
+      drawRtlText(ctx, inputs.location || '-', 600, 1220, { font: 'bold 34px Vazirmatn, Tahoma' });
+      drawRtlText(ctx, `${inputs.month || ''} ${toFaDigits(inputs.year || '1405')}`, 600, 1285, { font: 'bold 34px Vazirmatn, Tahoma' });
     } else if (p.key === '1') {
       const specs = [
-        [525, inputs.usageType || 'مسکونی'],
-        [585, `${toFaDigits(1)} دستگاه`],
-        [645, 'طبق ابعاد صفحه ۸'],
-        [705, `${toFaDigits(inputs.stops)} توقف`],
-        [765, inputs.elevatorType],
-        [825, `${toFaDigits(inputs.capacity)} نفر`],
-        [885, inputs.cabinDoorLayout || 'تک درب'],
-        [945, `${toFaDigits(result.meta.railLength)} متر`],
-        [1005, `${toFaDigits(inputs.speed)} متر بر ثانیه`],
-        [1065, inputs.counterweightPos || 'پشت'],
-        [1125, inputs.cabinStyle || 'Advance']
+        [543, inputs.usageType || 'مسکونی'],
+        [603, `${toFaDigits(1)} دستگاه`],
+        [663, 'طبق ابعاد صفحه ۸'],
+        [723, `${toFaDigits(inputs.stops)} توقف`],
+        [783, inputs.elevatorType],
+        [843, `${toFaDigits(inputs.capacity)} نفر`],
+        [903, inputs.cabinDoorLayout || 'تک درب'],
+        [963, `${toFaDigits(result.meta.railLength)} متر`],
+        [1023, `${toFaDigits(inputs.speed)} متر بر ثانیه`],
+        [1083, inputs.counterweightPos || 'پشت'],
+        [1143, inputs.cabinStyle || 'Advance']
       ];
       for (const [y, val] of specs) {
         drawRtlText(ctx, val, 420, y, { font: '24px Vazirmatn, Tahoma', align: 'left' });
@@ -111,17 +111,17 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
         drawRtlText(ctx, '* ' + inputs.extraNotePage1.trim(), 980, noteY, { font: '19px Vazirmatn, Tahoma', color: '#1f2937', maxWidth: 740 });
       }
     } else if (p.key === '2') {
-      drawRtlText(ctx, `${inputs.motorBrand} (${result.meta.motorPower})`, 460, 520, { font: '22px Vazirmatn, Tahoma', align: 'left' });
-      drawRtlText(ctx, `${inputs.railBrand} (${inputs.railSpec})`, 460, 585, { font: '22px Vazirmatn, Tahoma', align: 'left' });
-      drawRtlText(ctx, `قطر ${toFaDigits(result.meta.ropeDiameter)} میلی‌متر`, 460, 860, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, `${inputs.motorBrand} (${result.meta.motorPower})`, 460, 545, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, `${inputs.railBrand} (${inputs.railSpec})`, 460, 608, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, `قطر ${toFaDigits(result.meta.ropeDiameter)} میلی‌متر`, 460, 890, { font: '22px Vazirmatn, Tahoma', align: 'left' });
     } else if (p.key === '3') {
-      drawRtlText(ctx, inputs.controllerBrand, 460, 520, { font: '22px Vazirmatn, Tahoma', align: 'left' });
-      drawRtlText(ctx, inputs.travelCableBrand || 'گلشنی', 460, 825, { font: '22px Vazirmatn, Tahoma', align: 'left' });
-      drawRtlText(ctx, `${inputs.landingDoorBrand} - ${inputs.landingDoorFinish}`, 460, 1105, { font: '22px Vazirmatn, Tahoma', align: 'left' });
-      drawRtlText(ctx, `${inputs.cabinDoorType} - ${inputs.cabinDoorFinish}`, 460, 1170, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, inputs.controllerBrand, 460, 545, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, inputs.travelCableBrand || 'گلشنی', 460, 865, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, `${inputs.landingDoorBrand} - ${inputs.landingDoorFinish}`, 460, 1130, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, `${inputs.cabinDoorType} - ${inputs.cabinDoorFinish}`, 460, 1190, { font: '22px Vazirmatn, Tahoma', align: 'left' });
     } else if (p.key === '4') {
-      drawRtlText(ctx, inputs.photocellType, 460, 680, { font: '22px Vazirmatn, Tahoma', align: 'left' });
-      drawRtlText(ctx, inputs.bufferType, 460, 810, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, inputs.photocellType, 460, 705, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, inputs.bufferType, 460, 835, { font: '22px Vazirmatn, Tahoma', align: 'left' });
     } else if (p.key === '5') {
       if (files.panelImage) {
         try {
