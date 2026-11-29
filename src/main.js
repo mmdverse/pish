@@ -152,8 +152,8 @@ function renderForm() {
           <img id="preview-panelImage" class="upload-preview hidden" />
         </div>
         <div class="upload-box">
-          <label style="font-weight:700;display:block;margin-bottom:0.5rem;">نقشه فنی آسانسور (تصویر)</label>
-          <input type="file" accept="image/jpeg,image/png,image/webp" data-upload="planImage" />
+          <label style="font-weight:700;display:block;margin-bottom:0.5rem;">نقشه فنی آسانسور (تصویر یا PDF)</label>
+          <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="planImage" />
           <img id="preview-planImage" class="upload-preview hidden" />
         </div>
       </div>
@@ -171,14 +171,43 @@ function renderForm() {
   });
 
   container.querySelectorAll('[data-upload]').forEach(el => {
-    el.addEventListener('change', (e) => {
+    el.addEventListener('change', async (e) => {
       const key = el.dataset.upload;
       const file = e.target.files[0];
       if (!file) return;
+      const img = document.getElementById(`preview-${key}`);
+      if (file.type === 'application/pdf') {
+        try {
+          if (!window.pdfjsLib) {
+            await new Promise((res, rej) => {
+              const s = document.createElement('script');
+              s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+              s.onload = res;
+              s.onerror = rej;
+              document.head.appendChild(s);
+            });
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+          }
+          const buf = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          const page = await pdf.getPage(1);
+          const vp = page.getViewport({ scale: 2.0 });
+          const canvas = document.createElement('canvas');
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+          uploadedFiles[key] = dataUrl;
+          img.src = dataUrl;
+          img.classList.remove('hidden');
+        } catch (err) {
+          alert('خطا در پردازش فایل PDF: ' + err.message);
+        }
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         uploadedFiles[key] = reader.result;
-        const img = document.getElementById(`preview-${key}`);
         img.src = reader.result;
         img.classList.remove('hidden');
       };
@@ -363,6 +392,30 @@ document.getElementById('btn-save-settings').onclick = () => {
   saveSettings(settings);
   updateCalculation();
   alert('تنظیمات جدید ذخیره شد و روی محاسبات جدید اعمال گردید.');
+};
+
+document.getElementById('btn-export-settings').onclick = () => {
+  const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'camac_settings.json';
+  a.click();
+};
+
+document.getElementById('btn-import-settings').onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    settings = { ...settings, ...parsed };
+    saveSettings(settings);
+    renderSettings();
+    renderForm();
+    updateCalculation();
+    alert('تنظیمات با موفقیت از فایل وارد و ذخیره شد.');
+  } catch {
+    alert('فایل تنظیمات نامعتبر است.');
+  }
 };
 
 document.getElementById('btn-reset-settings').onclick = () => {

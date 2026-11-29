@@ -89,8 +89,10 @@
       <div class="card">
         <div class="card-title">
           <span>مدیریت قیمت تجهیزات و پارامترهای محاسباتی</span>
-          <div style="display:flex;gap:0.5rem;">
-            <button id="btn-save-settings" class="btn" style="background:var(--camac-yellow);">ذخیره تنظیمات</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button id="btn-save-settings" class="btn" style="background:var(--camac-yellow);color:var(--camac-black);">ذخیره تنظیمات</button>
+            <button id="btn-export-settings" class="btn" style="background:#374151;color:#fff;">خروجی JSON</button>
+            <label class="btn" style="background:#374151;color:#fff;cursor:pointer;">وارد کردن JSON<input type="file" id="btn-import-settings" accept="application/json" style="display:none;" /></label>
             <button id="btn-reset-settings" class="btn btn-outline">بازگشت به پیش‌فرض</button>
           </div>
         </div>
