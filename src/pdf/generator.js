@@ -138,6 +138,8 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
     pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
   }
 
-  const safeName = (inputs.customerName || 'CAMAC').replace(/[^\w\u0600-\u06FF]+/g, '_');
-  pdf.save(`CAMAC_PishFactor_${safeName}_${invoice.id}.pdf`);
+  const customer = (inputs.customerName || 'مشتری').trim();
+  const project = (inputs.location || 'پروژه').trim();
+  const dateStr = `${inputs.month || ''} ${inputs.year || ''}`.trim() || new Date(invoice.createdAt).toLocaleDateString('fa-IR').replace(/\//g, '-');
+  pdf.save(`پیش‌فاکتور-${customer}-${project}-${dateStr}.pdf`);
 }
