@@ -264,6 +264,8 @@ function renderLayoutBar() {
       currentLayout = btn.dataset.layout;
       if (currentLayout === 'open') activeSection = null;
       document.getElementById('invoice-form-container').dataset.layout = currentLayout;
+      settings.defaults.layout = currentLayout;
+      saveSettings(settings);
       renderLayoutBar();
       renderForm();
       updateCalculation();
