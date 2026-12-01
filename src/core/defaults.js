@@ -95,7 +95,7 @@ export const DEFAULT_SETTINGS = {
     compChain: "ندارد",
     newStandardItems: "اضافه نشود",
     workshopMode: "ندارد",
-    layout: "grid3"
+    layout: "auto"
   },
   travelCablePrices: {
     "گلشنی": 1200000,

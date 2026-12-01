@@ -96,8 +96,8 @@ export const DEFAULT_OPTIONS = {
 };
 
 export const LAYOUTS = [
-  { id: "grid3", label: "۳ ستون × ۳ ردیف", icon: "ri-grid-fill" },
+  { id: "grid3", label: "۳ ستون", icon: "ri-grid-fill" },
   { id: "grid2", label: "۲ ستون", icon: "ri-layout-grid-line" },
   { id: "list", label: "تک‌ستونی", icon: "ri-list-check-3" },
-  { id: "open", label: "همه باز", icon: "ri-expand-diagonal-line" }
+  { id: "auto", label: "چیدمان خودکار", icon: "ri-expand-diagonal-line" }
 ];

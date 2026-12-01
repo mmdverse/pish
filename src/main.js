@@ -9,7 +9,6 @@ import { PRICE_LABELS, FORM_OPTION_GROUPS } from './core/defaults.js';
 
 let settings = loadSettings();
 let lastResult = null;
-let activeSection = null;
 let currentLayout = settings.defaults?.layout || 'grid3';
 let warehouseTab = 'invoice';
 
@@ -262,7 +261,6 @@ function renderLayoutBar() {
   bar.querySelectorAll('[data-layout]').forEach((btn) => {
     btn.onclick = () => {
       currentLayout = btn.dataset.layout;
-      if (currentLayout === 'open') activeSection = null;
       document.getElementById('invoice-form-container').dataset.layout = currentLayout;
       settings.defaults.layout = currentLayout;
       saveSettings(settings);
@@ -277,35 +275,20 @@ function renderForm() {
   const container = document.getElementById('invoice-form-container');
   container.dataset.layout = currentLayout;
   container.innerHTML = `
-    <div class="sections-grid">
-      ${SECTIONS.map((section) => {
-        const isOpen = currentLayout === 'open' || activeSection === section.id;
-        return `
-          <section class="section-cell ${isOpen ? 'is-open' : ''}" data-section="${section.id}">
-            <header class="section-head" data-toggle="${section.id}">
+    <div class="sections-grid" data-layout="${currentLayout}">
+      ${SECTIONS.map((section) => `
+          <section class="section-cell" data-section="${section.id}">
+            <header class="section-head">
               <span class="section-title"><i class="${section.icon} section-icon"></i>${section.title}</span>
               <span class="section-sum" data-sum="${section.id}">${section.summary()}</span>
-              <i class="ri-arrow-down-s-line section-chevron"></i>
             </header>
             <div class="section-body">
               <div class="cell-grid">${section.body()}</div>
             </div>
-          </section>`;
-      }).join('')}
+          </section>`).join('')}
     </div>
 
   `;
-
-  container.querySelectorAll('[data-toggle]').forEach((head) => {
-    head.onclick = () => {
-      const id = head.dataset.toggle;
-      if (currentLayout === 'open') return;
-      activeSection = activeSection === id ? null : id;
-      container.querySelectorAll('.section-cell').forEach((cell) => {
-        cell.classList.toggle('is-open', cell.dataset.section === activeSection);
-      });
-    };
-  });
 
   container.querySelectorAll('[data-field]').forEach((el) => {
     const field = el.dataset.field;
