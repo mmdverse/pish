@@ -51,6 +51,7 @@
   <main class="container">
     <!-- تب ۱: فرم صدور پیش‌فاکتور -->
     <section id="tab-invoice" class="tab-panel">
+      <div class="layout-bar" id="layout-bar"></div>
       <div class="grid-layout">
         <div id="invoice-form-container"></div>
         <aside class="summary-box">
@@ -61,6 +62,26 @@
           <button id="btn-export-excel" class="btn btn-secondary">دانلود اکسل پیش‌فاکتور</button>
           <div id="pdf-progress" style="font-size:0.8rem;color:#facc15;margin-top:0.5rem;text-align:center;"></div>
         </aside>
+      </div>
+      <div class="card upload-card">
+        <div class="card-title">بارگذاری تصاویر و نقشه اختصاصی پروژه</div>
+        <div class="form-grid upload-grid">
+          <div class="upload-box">
+            <label>تصویر مدل کابین (تصویر یا PDF)</label>
+            <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="cabinImage" />
+            <img id="preview-cabinImage" class="upload-preview hidden" />
+          </div>
+          <div class="upload-box">
+            <label>تصویر شستی / پنل (تصویر یا PDF)</label>
+            <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="panelImage" />
+            <img id="preview-panelImage" class="upload-preview hidden" />
+          </div>
+          <div class="upload-box">
+            <label>نقشه فنی آسانسور (تصویر یا PDF)</label>
+            <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="planImage" />
+            <img id="preview-planImage" class="upload-preview hidden" />
+          </div>
+        </div>
       </div>
     </section>
 

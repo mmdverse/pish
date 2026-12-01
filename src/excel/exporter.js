@@ -43,7 +43,7 @@ export function exportInvoiceToExcel(invoice) {
   XLSX.utils.book_append_sheet(wb, wsItems, 'ریز قطعات و اجرت‌ها');
 
   const customer = (inputs.customerName || 'مشتری').trim();
-  const project = (inputs.location || 'پروژه').trim();
+  const project = (inputs.projectName || inputs.location || 'پروژه').trim();
   const dateStr = `${inputs.month || ''} ${inputs.year || ''}`.trim() || new Date(createdAt).toLocaleDateString('fa-IR').replace(/\//g, '-');
   XLSX.writeFile(wb, `پیش‌فاکتور-${customer}-${project}-${dateStr}.xlsx`);
 }

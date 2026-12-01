@@ -79,7 +79,10 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
     // Overlay dynamic data per page
     if (p.key === '0') {
       drawRtlText(ctx, inputs.customerName || 'کارفرمای محترم', 600, 1147, { font: 'bold 34px Vazirmatn, Tahoma' });
-      drawRtlText(ctx, inputs.location || '-', 600, 1212, { font: 'bold 34px Vazirmatn, Tahoma' });
+      const projectLine = inputs.projectName
+        ? `${inputs.projectName} - ${inputs.location || ''}`.trim()
+        : (inputs.location || '-');
+      drawRtlText(ctx, projectLine, 600, 1212, { font: 'bold 34px Vazirmatn, Tahoma', maxWidth: 520 });
       drawRtlText(ctx, `${inputs.month || ''} ${toFaDigits(inputs.year || '1405')}`, 600, 1277, { font: 'bold 34px Vazirmatn, Tahoma' });
     } else if (p.key === '1') {
       const specs = [
@@ -149,7 +152,7 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
   }
 
   const customer = (inputs.customerName || 'مشتری').trim();
-  const project = (inputs.location || 'پروژه').trim();
+  const project = (inputs.projectName || inputs.location || 'پروژه').trim();
   const dateStr = `${inputs.month || ''} ${inputs.year || ''}`.trim() || new Date(invoice.createdAt).toLocaleDateString('fa-IR').replace(/\//g, '-');
   pdf.save(`پیش‌فاکتور-${customer}-${project}-${dateStr}.pdf`);
 }

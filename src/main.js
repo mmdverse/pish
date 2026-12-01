@@ -1,180 +1,342 @@
-import { calculateInvoice } from './calculations/engine.js';
+import { calculateInvoice, DEFAULT_INPUTS } from './calculations/engine.js';
 import { loadSettings, saveSettings, resetSettings, loadInvoices, saveInvoice, deleteInvoice } from './storage/invoiceStore.js';
 import { exportInvoiceToExcel } from './excel/exporter.js';
 import { generateInvoicePDF } from './pdf/generator.js';
 import { initBackgroundLogoSweep } from './components/bgLogoSweep.js';
 import { initFooterFlame } from './components/footerFlame.js';
+import { LAYOUTS, MONTHS } from './core/options.js';
+import { PRICE_LABELS, FORM_OPTION_GROUPS } from './core/defaults.js';
 
 let settings = loadSettings();
+let lastResult = null;
+let activeSection = null;
+let currentLayout = settings.defaults?.layout || 'grid3';
+let warehouseTab = 'invoice';
+
 let uploadedFiles = {
   cabinImage: null,
   panelImage: null,
   planImage: null
 };
 
-let currentInputs = {
-  customerName: 'حیدری',
-  location: 'قم',
-  year: 1405,
-  month: 'آبان',
-  usageType: 'مسکونی',
-  floorToFloor: 3.6,
-  tallRoofDiff: 0,
-  stops: 4,
-  railInstalledByClient: 'خیر',
-  capacity: 6,
-  elevatorType: 'گیربکس',
-  motorBrand: Object.keys(settings.motors)[0],
-  speed: 1,
-  counterweightPos: 'پشت',
-  cabinStyle: Object.keys(settings.cabins)[1] || 'Advance',
-  cabinHeight: 'ارتفاع استاندارد',
-  cabinSteelColor: 'استیل نقره ای',
-  cabinLightLine: 'بدون لاین',
-  landingDoorBrand: Object.keys(settings.landingDoors)[0],
-  landingDoorFinish: 'رنگ کوره',
-  cabinDoorType: Object.keys(settings.cabinDoors)[0],
-  cabinDoorFinish: 'رنگ کوره',
-  cabinDoorsCount: 1,
-  cabinDoorLayout: 'تک درب',
-  cabinPanelModel: Object.keys(settings.cabinPanels)[0],
-  landingPanelType: Object.keys(settings.landingPanels)[0],
-  photocellType: 'پرده ای',
-  bufferType: 'پلی اورتان',
-  travelCableBrand: 'گلشنی',
-  controllerBrand: Object.keys(settings.controllers)[0],
-  ups: 'ندارد',
-  railBrand: Object.keys(settings.rails)[0],
-  railSpec: 'T5T9',
-  bracketType: 'براکت معمولی',
-  compChain: 'ندارد',
-  newStandardItems: 'اضافه نشود',
-  workshopMode: 'ندارد',
-  extraNotePage1: ''
-};
+function buildInitialInputs() {
+  const base = { ...DEFAULT_INPUTS, ...(settings.defaults || {}) };
+  Object.keys(settings.defaults || {}).forEach((k) => {
+    if (k in DEFAULT_INPUTS) base[k] = settings.defaults[k];
+  });
+  base.priceMode = { ...DEFAULT_INPUTS.priceMode };
+  return base;
+}
+
+let currentInputs = buildInitialInputs();
 
 function fmt(n) {
   return Number(n || 0).toLocaleString('fa-IR');
 }
 
+function toFa(str) {
+  return String(str ?? '').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+function optionsOf(key) {
+  const list = (settings.options && settings.options[key]) || DEFAULT_INPUTS[key] || [];
+  return Array.isArray(list) ? list : [];
+}
+
+function fieldOptions(key) {
+  const list = optionsOf(key);
+  const current = currentInputs[key];
+  const normalized = list.map(String);
+  if (current !== undefined && current !== null && current !== '' && !normalized.includes(String(current))) {
+    return [String(current), ...normalized];
+  }
+  return normalized;
+}
+
+function selectField(key, label, source = key, extraClass = '') {
+  const value = currentInputs[key];
+  const options = fieldOptions(source)
+    .map((opt) => `<option value="${opt}" ${String(opt) === String(value) ? 'selected' : ''}>${opt}</option>`)
+    .join('');
+  return `
+    <div class="cell ${extraClass}">
+      <span class="cell-label">${label}</span>
+      <select class="cell-input" data-field="${key}" data-type="select">${options}</select>
+    </div>`;
+}
+
+function textField(key, label, placeholder = '', extraClass = '') {
+  return `
+    <div class="cell ${extraClass}">
+      <span class="cell-label">${label}</span>
+      <input class="cell-input" data-field="${key}" data-type="text" placeholder="${placeholder}" value="${currentInputs[key] ?? ''}">
+    </div>`;
+}
+
+function numberField(key, label, step = '1', extraClass = '') {
+  const value = currentInputs[key] === null || currentInputs[key] === undefined ? '' : currentInputs[key];
+  return `
+    <div class="cell ${extraClass}">
+      <span class="cell-label">${label}</span>
+      <input class="cell-input" data-field="${key}" data-type="number" inputmode="decimal" step="${step}" value="${value}">
+    </div>`;
+}
+
+function readonlyField(id, label, extraClass = '') {
+  return `
+    <div class="cell cell-readonly ${extraClass}">
+      <span class="cell-label">${label}</span>
+      <span class="cell-value" id="${id}">—</span>
+    </div>`;
+}
+
+function priceField(key, label, cell, extraClass = '') {
+  const mode = currentInputs.priceMode?.[key] || 'manual';
+  return `
+    <div class="cell cell-price ${extraClass}">
+      <span class="cell-label">${label}</span>
+      <input class="cell-input" data-field="${key}Price" data-type="price" inputmode="numeric" value="${currentInputs[`${key}Price`] ?? ''}" data-price-cell="${cell}">
+      <button type="button" class="cell-chip ${mode === 'auto' ? 'active' : ''}" data-price-mode="${key}" title="محاسبه خودکار از جدول مرجع">خودکار</button>
+    </div>`;
+}
+
+function fixedPriceField(key, label, cell, extraClass = '') {
+  return `
+    <div class="cell cell-price ${extraClass}">
+      <span class="cell-label">${label}</span>
+      <input class="cell-input" data-field="${key}Price" data-type="price" inputmode="numeric" value="${currentInputs[`${key}Price`] ?? ''}" data-price-cell="${cell}">
+    </div>`;
+}
+
+function noteField(key, label, placeholder, extraClass = 'span-2') {
+  return `
+    <div class="cell ${extraClass}">
+      <span class="cell-label">${label}</span>
+      <input class="cell-input" data-field="${key}" data-type="text" placeholder="${placeholder}" value="${currentInputs[key] ?? ''}">
+    </div>`;
+}
+
+const SECTIONS = [
+  {
+    id: 's1',
+    icon: 'ri-user-3-line',
+    title: '۱. مشخصات مشتری و پروژه',
+    summary: () => `${currentInputs.customerName || 'بدون نام'} • ${currentInputs.location}`,
+    body: () => `
+      ${textField('customerName', 'نام مشتری', 'مثلاً حیدری')}
+      ${textField('projectName', 'پروژه', 'نام یا آدرس پروژه')}
+      ${selectField('location', 'موقعیت', 'location')}
+      ${numberField('year', 'سال')}
+      ${selectField('month', 'ماه', 'month')}
+      ${selectField('usageType', 'نوع کاربری', 'usageType')}`
+  },
+  {
+    id: 's2',
+    icon: 'ri-ruler-2-line',
+    title: '۲. مشخصات پروژه',
+    summary: () => `${toFa(currentInputs.capacity)} نفر • ${toFa(currentInputs.stops)} توقف`,
+    body: () => `
+      ${selectField('capacity', 'ظرفیت (نفر)', 'capacity')}
+      ${numberField('stops', 'تعداد توقف')}
+      ${numberField('floorToFloor', 'کف تا کف (متر)', '0.1')}
+      ${numberField('tallRoofDiff', 'تفاوت سقف بلندتر (متر)', '0.1')}
+      ${readonlyField('ro-railLength', 'طول مسیر (متر)')}`
+  },
+  {
+    id: 's3',
+    icon: 'ri-route-line',
+    title: '۳. آهنکشی و ریل',
+    summary: () => `${currentInputs.railSpec} • ${currentInputs.railBrand}`,
+    body: () => `
+      ${selectField('railInstalledByClient', 'نصب ریل توسط کارفرما انجام شده', 'yesNo')}
+      ${selectField('anchorType', 'آهنکشی', 'anchorType')}
+      ${readonlyField('ro-effectiveRail', 'طول محاسبه ریل (متر)')}
+      ${selectField('railSpec', 'نوع ریل', 'railSpec')}
+      ${selectField('railBrand', 'برند ریل', 'railBrand')}
+      ${selectField('bracketType', 'نوع براکت', 'bracketType')}`
+  },
+  {
+    id: 's4',
+    icon: 'ri-door-open-line',
+    title: '۴. درب',
+    summary: () => `${currentInputs.landingDoorBrand} • ${currentInputs.doorType} ${toFa(currentInputs.doorWidth)}`,
+    body: () => `
+      ${priceField('landingDoor', 'قیمت درب طبقه (تومان)', 'E20')}
+      ${priceField('cabinDoor', 'قیمت درب کابین (تومان)', 'E21')}
+      ${selectField('landingDoorBrand', 'برند درب', 'landingDoorBrand')}
+      ${selectField('doorType', 'نوع درب', 'doorType')}
+      ${selectField('doorWidth', 'عرض درب (cm)', 'doorWidth')}
+      ${selectField('doorHeight', 'ارتفاع درب (cm)', 'doorHeight')}
+      ${selectField('doorLeaves', 'تعداد لته', 'doorLeaves')}
+      ${selectField('landingDoorSteel', 'استیل درب طبقه', 'steelFinish')}
+      ${selectField('cabinDoorSteel', 'استیل درب کابین', 'steelFinish')}
+      ${selectField('doorStatus', 'وضعیت درب‌ها', 'doorStatus')}
+      ${selectField('doorColorType', 'نوع رنگ درب', 'doorColorType')}
+      ${selectField('cabinDoorsCount', 'تعداد درب کابین', 'cabinDoorsCount')}
+      ${selectField('cabinDoorPosition', 'موقعیت درب کابین', 'cabinDoorPosition')}`
+  },
+  {
+    id: 's5',
+    icon: 'ri-layout-top-2-line',
+    title: '۵. کابین و کادروزنه',
+    summary: () => `${currentInputs.cabinStyle} • ${currentInputs.cabinHeight}`,
+    body: () => `
+      ${priceField('cabin', 'قیمت کابین (تومان)', 'E19')}
+      ${selectField('cabinSteelColor', 'تزئینات کابین', 'cabinSteelColor')}
+      ${selectField('cabinHeight', 'ارتفاع کابین', 'cabinHeight')}
+      ${selectField('cabinStyle', 'نوع کابین', 'cabinStyle')}
+      ${selectField('cabinBody', 'جنس بدنه', 'cabinBody')}
+      ${selectField('cabinLightLine', 'لاین', 'cabinLightLine')}
+      ${selectField('photocellType', 'فتوسل', 'photocellType')}
+      ${selectField('counterweightPos', 'جانمایی کادروزنه', 'counterweightPos')}
+      ${selectField('counterweightOpening', 'دهنه ریل وزنه', 'counterweightOpening')}
+      ${readonlyField('ro-counterweightDims', 'ابعاد وزنه')}`
+  },
+  {
+    id: 's6',
+    icon: 'ri-layout-masonry-line',
+    title: '۶. شاسی',
+    summary: () => currentInputs.landingPanelStatus,
+    body: () => `
+      ${fixedPriceField('cabinPanel', 'قیمت شاسی کابین (تومان)', 'E23')}
+      ${fixedPriceField('landingPanel', 'قیمت شاسی طبقه (تومان)', 'E24')}
+      ${selectField('cabinPanelModel', 'مدل شاسی کابین', 'cabinPanelModel')}
+      ${selectField('landingPanelStatus', 'وضعیت شاسی طبقه', 'landingPanelStatus')}`
+  },
+  {
+    id: 's7',
+    icon: 'ri-settings-5-line',
+    title: '۷. موتور',
+    summary: () => `${currentInputs.motorBrand} • ${toFa(currentInputs.speed)} m/s`,
+    body: () => `
+      ${selectField('elevatorType', 'نوع آسانسور', 'elevatorType')}
+      ${selectField('motorBrand', 'نام موتور', 'motorBrand')}
+      ${priceField('motor', 'قیمت موتور (تومان)', 'E14')}
+      ${selectField('speed', 'سرعت موتور (m/s)', 'speed')}
+      ${readonlyField('ro-grooves', 'تعداد شیار فلکه')}
+      ${readonlyField('ro-rope', 'قطر سیم بکسل')}
+      ${readonlyField('ro-motorSpec', 'توان و آمپر موتور', 'span-2')}`
+  },
+  {
+    id: 's8',
+    icon: 'ri-cpu-line',
+    title: '۸. تابلو فرمان',
+    summary: () => `${currentInputs.drive} • ${currentInputs.panelPower}`,
+    body: () => `
+      ${selectField('controllerBrand', 'برند تابلو', 'controllerBrand')}
+      ${priceField('controller', 'قیمت تابلو (تومان)', 'E27')}
+      ${selectField('drive', 'درایو', 'drive')}
+      ${selectField('panelPower', 'توان', 'panelPower')}
+      ${selectField('ups', 'UPS با باتری', 'ups')}`
+  },
+  {
+    id: 's9',
+    icon: 'ri-list-check-2',
+    title: '۹. سایر موارد',
+    summary: () => `${currentInputs.travelCableBrand} • ${currentInputs.bufferType}`,
+    body: () => `
+      ${selectField('travelCableBrand', 'تراول کابل', 'travelCableBrand')}
+      ${selectField('bufferType', 'بافر', 'bufferType')}
+      ${selectField('compChain', 'زنجیر جبران', 'compChain')}
+      ${selectField('newStandardItems', 'موارد استاندارد جدید', 'newStandardItems')}
+      ${selectField('workshopMode', 'کارگاهی', 'workshopMode')}
+      <div class="cell span-2 std-note ${currentInputs.newStandardItems === 'اضافه شود' ? '' : 'hidden'}" data-std-note>
+        <span class="cell-label">توضیحات استانداردسازی</span>
+        <input class="cell-input" data-field="standardNote" data-type="text" placeholder="شرح موارد استاندارد در نظر گرفته‌شده" value="${currentInputs.standardNote ?? ''}">
+      </div>
+      <div class="cell span-2 std-note ${currentInputs.newStandardItems === 'اضافه شود' ? '' : 'hidden'}" data-std-note>
+        <span class="cell-label">توضیحات تکمیلی</span>
+        <input class="cell-input" data-field="extraNote" data-type="text" placeholder="توضیح تکمیلی که در صفحه اول پیش‌فاکتور چاپ می‌شود" value="${currentInputs.extraNote ?? ''}">
+      </div>`
+  }
+];
+
+function renderLayoutBar() {
+  const bar = document.getElementById('layout-bar');
+  if (!bar) return;
+  bar.innerHTML = LAYOUTS.map((l) => `
+    <button type="button" class="layout-btn ${currentLayout === l.id ? 'active' : ''}" data-layout="${l.id}" title="${l.label}">
+      <i class="${l.icon}"></i><span>${l.label}</span>
+    </button>
+  `).join('');
+  bar.querySelectorAll('[data-layout]').forEach((btn) => {
+    btn.onclick = () => {
+      currentLayout = btn.dataset.layout;
+      if (currentLayout === 'open') activeSection = null;
+      document.getElementById('invoice-form-container').dataset.layout = currentLayout;
+      renderLayoutBar();
+      renderForm();
+      updateCalculation();
+    };
+  });
+}
+
 function renderForm() {
   const container = document.getElementById('invoice-form-container');
-  const selectOpts = (obj) => Object.keys(obj).map(k => `<option value="${k}">${k}</option>`).join('');
-
+  container.dataset.layout = currentLayout;
   container.innerHTML = `
-    <div class="card">
-      <div class="card-title">۱. مشخصات مشتری و پروژه</div>
-      <div class="form-grid">
-        <div class="form-group"><label>نام مشتری</label><input data-field="customerName" value="${currentInputs.customerName}"></div>
-        <div class="form-group"><label>پروژه / موقعیت</label><input data-field="location" value="${currentInputs.location}"></div>
-        <div class="form-group"><label>نوع کاربری</label>
-          <select data-field="usageType"><option value="مسکونی">مسکونی</option><option value="تجاری">تجاری</option><option value="اداری">اداری</option></select>
-        </div>
-        <div class="form-group"><label>سال</label><input type="number" data-field="year" value="${currentInputs.year}"></div>
-        <div class="form-group"><label>ماه</label><input data-field="month" value="${currentInputs.month}"></div>
-      </div>
+    <div class="sections-grid">
+      ${SECTIONS.map((section) => {
+        const isOpen = currentLayout === 'open' || activeSection === section.id;
+        return `
+          <section class="section-cell ${isOpen ? 'is-open' : ''}" data-section="${section.id}">
+            <header class="section-head" data-toggle="${section.id}">
+              <span class="section-title"><i class="${section.icon} section-icon"></i>${section.title}</span>
+              <span class="section-sum" data-sum="${section.id}">${section.summary()}</span>
+              <i class="ri-arrow-down-s-line section-chevron"></i>
+            </header>
+            <div class="section-body">
+              <div class="cell-grid">${section.body()}</div>
+            </div>
+          </section>`;
+      }).join('')}
     </div>
 
-    <div class="card">
-      <div class="card-title">۲. مشخصات فنی چاه، ظرفیت و توقف</div>
-      <div class="form-grid">
-        <div class="form-group"><label>نوع آسانسور</label>
-          <select data-field="elevatorType"><option value="گیربکس">گیربکس</option><option value="گیرلس">گیرلس</option><option value="گیرلس 1:1">گیرلس 1:1</option><option value="روملس">روملس</option></select>
-        </div>
-        <div class="form-group"><label>ظرفیت (نفر)</label>
-          <select data-field="capacity"><option value="4">4 نفر</option><option value="6" selected>6 نفر</option><option value="8">8 نفر</option><option value="10">10 نفر</option><option value="13">13 نفر</option></select>
-        </div>
-        <div class="form-group"><label>تعداد توقف</label><input type="number" min="2" max="25" data-field="stops" value="${currentInputs.stops}"></div>
-        <div class="form-group"><label>کف تا کف (متر)</label><input type="number" step="0.1" data-field="floorToFloor" value="${currentInputs.floorToFloor}"></div>
-        <div class="form-group"><label>تفاوت سقف بلند (متر)</label><input type="number" step="0.1" data-field="tallRoofDiff" value="${currentInputs.tallRoofDiff}"></div>
-        <div class="form-group"><label>سرعت نامی (m/s)</label>
-          <select data-field="speed"><option value="1">1 m/s</option><option value="1.6">1.6 m/s</option></select>
-        </div>
-        <div class="form-group"><label>جانمایی کادر وزنه</label>
-          <select data-field="counterweightPos"><option value="پشت">پشت</option><option value="بغل">بغل</option></select>
-        </div>
-        <div class="form-group"><label>نصب ریل توسط کارفرما؟</label>
-          <select data-field="railInstalledByClient"><option value="خیر">خیر</option><option value="بله">بله</option></select>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">۳. موتور، تابلو فرمان، ریل و کابین</div>
-      <div class="form-grid">
-        <div class="form-group"><label>برند موتور</label><select data-field="motorBrand">${selectOpts(settings.motors)}</select></div>
-        <div class="form-group"><label>تابلو فرمان</label><select data-field="controllerBrand">${selectOpts(settings.controllers)}</select></div>
-        <div class="form-group"><label>سبک کابین</label><select data-field="cabinStyle">${selectOpts(settings.cabins)}</select></div>
-        <div class="form-group"><label>رنگ استیل کابین</label>
-          <select data-field="cabinSteelColor"><option value="استیل نقره ای">استیل نقره‌ای</option><option value="طلایی">طلایی</option><option value="دودی">دودی</option><option value="مسی">مسی</option></select>
-        </div>
-        <div class="form-group"><label>لاین نوری کابین</label>
-          <select data-field="cabinLightLine"><option value="بدون لاین">بدون لاین</option><option value="با لاین نوری">با لاین نوری</option></select>
-        </div>
-        <div class="form-group"><label>برند ریل</label><select data-field="railBrand">${selectOpts(settings.rails)}</select></div>
-        <div class="form-group"><label>مشخصات ریل</label>
-          <select data-field="railSpec"><option value="T5T9">T5T9</option><option value="T5T16">T5T16</option><option value="T9T16">T9T16</option></select>
-        </div>
-        <div class="form-group"><label>نوع براکت</label>
-          <select data-field="bracketType"><option value="براکت معمولی">براکت معمولی</option><option value="براکت خاص">براکت خاص</option></select>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">۴. درب‌ها، شستی و تجهیزات جانبی</div>
-      <div class="form-grid">
-        <div class="form-group"><label>درب طبقه</label><select data-field="landingDoorBrand">${selectOpts(settings.landingDoors)}</select></div>
-        <div class="form-group"><label>درب کابین</label><select data-field="cabinDoorType">${selectOpts(settings.cabinDoors)}</select></div>
-        <div class="form-group"><label>تعداد درب کابین</label><input type="number" min="1" max="3" data-field="cabinDoorsCount" value="${currentInputs.cabinDoorsCount}"></div>
-        <div class="form-group"><label>شاسی کابین</label><select data-field="cabinPanelModel">${selectOpts(settings.cabinPanels)}</select></div>
-        <div class="form-group"><label>شاسی طبقه</label><select data-field="landingPanelType">${selectOpts(settings.landingPanels)}</select></div>
-        <div class="form-group"><label>فتوسل</label><select data-field="photocellType"><option value="پرده ای">پرده ای</option><option value="نقطه ای">نقطه ای</option></select></div>
-        <div class="form-group"><label>بافر</label><select data-field="bufferType"><option value="پلی اورتان">پلی اورتان</option><option value="هیدرولیک">هیدرولیک</option></select></div>
-        <div class="form-group"><label>UPS با باتری</label><select data-field="ups"><option value="ندارد">ندارد</option><option value="دارد">دارد</option></select></div>
-        <div class="form-group"><label>موارد استاندارد جدید</label><select data-field="newStandardItems"><option value="اضافه نشود">اضافه نشود</option><option value="اضافه شود">اضافه شود</option></select></div>
-        <div class="form-group"><label>تجهیزات کارگاهی</label><select data-field="workshopMode"><option value="ندارد">ندارد</option><option value="دارد">دارد</option></select></div>
-        <div id="extra-note-group" class="form-group ${currentInputs.newStandardItems === 'اضافه شود' ? '' : 'hidden'}" style="grid-column:1 / -1;"><label>توضیحات تکمیلی استاندارد جدید / صفحه ۱ PDF (اختیاری)</label><input data-field="extraNotePage1" placeholder="مثلاً: آسانسور با مشخصات فوق ۱۶ توقف ۱۴ نفره مبلغ ... تومان خواهد شد." value="${currentInputs.extraNotePage1 || ''}"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">۵. بارگذاری تصاویر و نقشه اختصاصی پروژه</div>
-      <div class="form-grid">
-        <div class="upload-box">
-          <label style="font-weight:700;display:block;margin-bottom:0.5rem;">تصویر مدل کابین (تصویر یا PDF)</label>
-          <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="cabinImage" />
-          <img id="preview-cabinImage" class="upload-preview hidden" />
-        </div>
-        <div class="upload-box">
-          <label style="font-weight:700;display:block;margin-bottom:0.5rem;">تصویر شستی / پنل (تصویر یا PDF)</label>
-          <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="panelImage" />
-          <img id="preview-panelImage" class="upload-preview hidden" />
-        </div>
-        <div class="upload-box">
-          <label style="font-weight:700;display:block;margin-bottom:0.5rem;">نقشه فنی آسانسور (تصویر یا PDF)</label>
-          <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="planImage" />
-          <img id="preview-planImage" class="upload-preview hidden" />
-        </div>
-      </div>
-    </div>
   `;
 
-  // Sync select values & bind events
-  container.querySelectorAll('[data-field]').forEach(el => {
+  container.querySelectorAll('[data-toggle]').forEach((head) => {
+    head.onclick = () => {
+      const id = head.dataset.toggle;
+      if (currentLayout === 'open') return;
+      activeSection = activeSection === id ? null : id;
+      container.querySelectorAll('.section-cell').forEach((cell) => {
+        cell.classList.toggle('is-open', cell.dataset.section === activeSection);
+      });
+    };
+  });
+
+  container.querySelectorAll('[data-field]').forEach((el) => {
     const field = el.dataset.field;
-    if (el.tagName === 'SELECT') el.value = currentInputs[field];
+    const type = el.dataset.type;
+    if (el.tagName === 'SELECT') el.value = currentInputs[field] ?? '';
     el.addEventListener('input', () => {
-      currentInputs[field] = el.type === 'number' ? Number(el.value) : el.value;
+      if (type === 'number' || type === 'price') {
+        currentInputs[field] = el.value === '' ? null : Number(el.value);
+      } else if (el.tagName === 'SELECT' && optionsOf(field).some((o) => typeof o === 'number')) {
+        currentInputs[field] = el.value === '' ? null : Number(el.value);
+      } else {
+        currentInputs[field] = el.value;
+      }
       if (field === 'newStandardItems') {
-        const noteGrp = document.getElementById('extra-note-group');
-        if (noteGrp) noteGrp.classList.toggle('hidden', el.value !== 'اضافه شود');
+        container.querySelectorAll('[data-std-note]').forEach((n) => n.classList.toggle('hidden', el.value !== 'اضافه شود'));
       }
       updateCalculation();
     });
   });
 
-  container.querySelectorAll('[data-upload]').forEach(el => {
+  container.querySelectorAll('[data-price-mode]').forEach((btn) => {
+    btn.onclick = () => {
+      const key = btn.dataset.priceMode;
+      const isAuto = currentInputs.priceMode[key] === 'auto';
+      currentInputs.priceMode[key] = isAuto ? 'manual' : 'auto';
+      btn.classList.toggle('active', !isAuto);
+      updateCalculation();
+    };
+  });
+}
+
+function bindUploads(container) {
+  container.querySelectorAll('[data-upload]').forEach((el) => {
     el.addEventListener('change', async (e) => {
       const key = el.dataset.upload;
       const file = e.target.files[0];
@@ -220,69 +382,195 @@ function renderForm() {
   });
 }
 
-let lastResult = null;
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+
+function updateSectionSummaries() {
+  SECTIONS.forEach((section) => {
+    const el = document.querySelector(`[data-sum="${section.id}"]`);
+    if (el) el.textContent = section.summary();
+  });
+}
+
+function applyPriceFields() {
+  if (!lastResult) return;
+  Object.entries(lastResult.priceInfo).forEach(([key, info]) => {
+    const input = document.querySelector(`[data-field="${key}Price"]`);
+    if (!input) return;
+    if (info.mode === 'auto') {
+      input.readOnly = true;
+      input.value = info.suggestion > 0 ? info.suggestion : '';
+      input.classList.add('is-auto');
+      if (info.suggestionText) input.placeholder = info.suggestionText;
+      currentInputs[`${key}Price`] = info.suggestion > 0 ? info.suggestion : null;
+    } else {
+      input.readOnly = false;
+      input.classList.remove('is-auto');
+      if (!input.value && info.value) input.value = info.value;
+    }
+  });
+}
 
 function updateCalculation() {
   lastResult = calculateInvoice(currentInputs, settings);
   const s = lastResult.summary;
+  const m = lastResult.meta;
 
-  document.getElementById('live-summary').innerHTML = `
-    <div class="summary-row"><span>طول مسیر / ریل:</span><span>${lastResult.meta.railLength} متر</span></div>
-    <div class="summary-row"><span>جمع کل قطعات:</span><span>${fmt(s.partsSubtotal)} تومان</span></div>
-    <div class="summary-row"><span>سود قطعات (${Math.round(settings.parameters.partsProfitRate * 100)}%):</span><span>${fmt(s.partsProfit)} تومان</span></div>
-    <div class="summary-row"><span>جمع اجرت نصب:</span><span>${fmt(s.installSubtotal)} تومان</span></div>
-    <div class="summary-row"><span>سود نصب (${Math.round(settings.parameters.installProfitRate * 100)}%):</span><span>${fmt(s.installProfit)} تومان</span></div>
-    <div class="summary-row"><span>حمل و استاندارد:</span><span>${fmt(s.transportCost + s.stdCost)} تومان</span></div>
-    <div class="summary-total">
-      <span style="font-size:0.85rem;font-weight:700;">قیمت پیشنهادی نهایی کاماک</span>
-      <span class="amount">${fmt(s.grandTotal)} تومان</span>
-    </div>
-  `;
+  setText('ro-railLength', `${toFa(m.railLength)} متر`);
+  setText('ro-effectiveRail', `${toFa(m.effectiveRailLength)} متر`);
+  setText('ro-counterweightDims', `${toFa(m.counterweightDims)} (${m.counterweightStatus || '—'})`);
+  setText('ro-grooves', toFa(m.motorGrooves ?? '—'));
+  setText('ro-rope', `${toFa(m.ropeDiameter)} میلی‌متر`);
+  setText('ro-motorSpec', m.motorSummary || '—');
 
-  // Update BOM table
+  applyPriceFields();
+
+  const summaryEl = document.getElementById('live-summary');
+  if (summaryEl) {
+    summaryEl.innerHTML = `
+      <div class="summary-row"><span>طول مسیر / ریل:</span><span>${toFa(m.railLength)} متر</span></div>
+      <div class="summary-row"><span>جمع کل قطعات:</span><span>${fmt(s.partsSubtotal)} تومان</span></div>
+      <div class="summary-row"><span>سود قطعات (${Math.round((settings.rates?.partsProfit ?? 0.15) * 100)}%):</span><span>${fmt(s.partsProfit)} تومان</span></div>
+      <div class="summary-row"><span>جمع اجرت نصب:</span><span>${fmt(s.installSubtotal)} تومان</span></div>
+      <div class="summary-row"><span>سود نصب (${Math.round((settings.rates?.installProfit ?? 0.15) * 100)}%):</span><span>${fmt(s.installProfit)} تومان</span></div>
+      <div class="summary-row"><span>حمل و استاندارد:</span><span>${fmt(s.transportCost + s.stdCost)} تومان</span></div>
+      <div class="summary-total">
+        <span style="font-size:0.85rem;font-weight:700;">قیمت پیشنهادی نهایی کاماک</span>
+        <span class="amount">${fmt(s.grandTotal)} تومان</span>
+      </div>
+    `;
+  }
+
   const tbody = document.querySelector('#bom-table tbody');
-  const allRows = [...lastResult.items, ...lastResult.installItems];
-  tbody.innerHTML = allRows.map((it, idx) => `
-    <tr>
-      <td>${idx + 1}</td>
-      <td>${it.category}</td>
-      <td>${it.name}</td>
-      <td>${it.qty}</td>
-      <td>${it.unit}</td>
-      <td>${fmt(it.unitPrice)}</td>
-      <td style="font-weight:700;">${fmt(it.total)}</td>
-    </tr>
-  `).join('');
+  if (tbody) {
+    const allRows = [...lastResult.items, ...lastResult.installItems];
+    tbody.innerHTML = allRows.map((it, idx) => `
+      <tr>
+        <td>${toFa(idx + 1)}</td>
+        <td>${it.category}</td>
+        <td>${it.name}</td>
+        <td>${toFa(it.qty)}</td>
+        <td>${it.unit}</td>
+        <td>${fmt(it.unitPrice)}</td>
+        <td style="font-weight:700;">${fmt(it.total)}</td>
+      </tr>
+    `).join('');
+  }
+
+  updateSectionSummaries();
 }
 
 function renderSettings() {
   const container = document.getElementById('settings-container');
+  if (!container) return;
+
+  const rateRows = `
+    <div class="cell-grid">
+      <div class="cell"><span class="cell-label">ضریب سود قطعات</span><input class="cell-input" type="number" step="0.01" id="set-partsProfit" value="${settings.rates.partsProfit}"></div>
+      <div class="cell"><span class="cell-label">ضریب سود نصب</span><input class="cell-input" type="number" step="0.01" id="set-installProfit" value="${settings.rates.installProfit}"></div>
+      <div class="cell"><span class="cell-label">مالیات بر عملکرد</span><input class="cell-input" type="number" step="0.01" id="set-performanceTax" value="${settings.rates.performanceTax}"></div>
+      <div class="cell"><span class="cell-label">مالیات بر ارزش افزوده</span><input class="cell-input" type="number" step="0.01" id="set-vat" value="${settings.rates.vat}"></div>
+      <div class="cell"><span class="cell-label">بیمه تامین اجتماعی</span><input class="cell-input" type="number" step="0.01" id="set-socialInsurance" value="${settings.rates.socialInsurance}"></div>
+      <div class="cell"><span class="cell-label">نسبت پیش‌پرداخت</span><input class="cell-input" type="number" step="0.05" id="set-advance" value="${settings.parameters.advancePaymentRatio}"></div>
+    </div>`;
+
+  const mainPrices = [
+    { cell: 'E14', label: 'قیمت موتور' },
+    { cell: 'E19', label: 'قیمت کابین' },
+    { cell: 'E20', label: 'قیمت درب طبقه' },
+    { cell: 'E21', label: 'قیمت درب کابین' },
+    { cell: 'E23', label: 'قیمت شاسی کابین' },
+    { cell: 'E24', label: 'قیمت شاسی طبقه' },
+    { cell: 'E27', label: 'قیمت تابلو فرمان' }
+  ].map((item) => `
+      <div class="cell">
+        <span class="cell-label">${item.label}</span>
+        <input class="cell-input" type="number" data-price-setting="${item.cell}" value="${settings.unitPrices[item.cell] ?? 0}">
+      </div>`).join('');
+
+  const travelPrices = Object.entries(settings.travelCablePrices || {}).map(([brand, price]) => `
+      <div class="cell">
+        <span class="cell-label">${brand}</span>
+        <input class="cell-input" type="number" data-travel-price="${brand}" value="${price}">
+      </div>`).join('');
+
+  const categories = [...new Set(PRICE_LABELS.map((p) => p.category))];
+  const priceTables = categories.map((cat) => {
+    const rows = PRICE_LABELS.filter((p) => p.category === cat).map((p) => `
+      <div class="cell">
+        <span class="cell-label">${p.name}${p.unit ? ` (${p.unit})` : ''}</span>
+        <input class="cell-input" type="number" data-price-setting="${p.cell}" value="${settings.unitPrices[p.cell] ?? 0}">
+      </div>`).join('');
+    return `
+      <details class="settings-group">
+        <summary>${cat || 'سایر'} <span class="muted">${PRICE_LABELS.filter((p) => p.category === cat).length} قلم</span></summary>
+        <div class="cell-grid">${rows}</div>
+      </details>`;
+  }).join('');
+
+  const optionGroups = FORM_OPTION_GROUPS.map((group) => {
+    const list = optionsOf(group.key);
+    return `
+      <details class="settings-group">
+        <summary>${group.label}</summary>
+        <textarea class="option-textarea" data-option-key="${group.key}" rows="3">${list.join('\n')}</textarea>
+      </details>`;
+  }).join('');
+
   container.innerHTML = `
-    <h4 style="margin:1rem 0 0.5rem;">پارامترهای مالی و ضرایب</h4>
-    <div class="form-grid">
-      <div class="form-group"><label>ضریب سود قطعات (مثلاً 0.15)</label><input type="number" step="0.01" id="set-partsProfit" value="${settings.parameters.partsProfitRate}"></div>
-      <div class="form-group"><label>ضریب سود نصب (مثلاً 0.15)</label><input type="number" step="0.01" id="set-installProfit" value="${settings.parameters.installProfitRate}"></div>
-      <div class="form-group"><label>هزینه استاندارد و بیمه (تومان)</label><input type="number" id="set-stdCost" value="${settings.parameters.standardAndInsurance}"></div>
-      <div class="form-group"><label>هزینه حمل پایه (تومان)</label><input type="number" id="set-transport" value="${settings.parameters.transportBase}"></div>
-    </div>
-    <h4 style="margin:1.5rem 0 0.5rem;">قیمت موتورها (تومان)</h4>
-    <div class="form-grid">
-      ${Object.entries(settings.motors).map(([k, v]) => `
-        <div class="form-group"><label>${k}</label><input type="number" data-motor-price="${k}" value="${v.price}"></div>
-      `).join('')}
-    </div>
-    <h4 style="margin:1.5rem 0 0.5rem;">قیمت پایه کابین‌ها (تومان)</h4>
-    <div class="form-grid">
-      ${Object.entries(settings.cabins).map(([k, v]) => `
-        <div class="form-group"><label>${v.label}</label><input type="number" data-cabin-price="${k}" value="${v.basePrice}"></div>
-      `).join('')}
-    </div>
+    <h4>نرخ‌ها و ضرایب مالی</h4>
+    ${rateRows}
+
+    <h4>قیمت‌های پیش‌فرض تجهیزات اصلی</h4>
+    <div class="cell-grid">${mainPrices}</div>
+
+    <h4>قیمت تراول کابل بر اساس برند</h4>
+    <div class="cell-grid">${travelPrices}</div>
+
+    <h4>لیست کامل قیمت اقلام (بر اساس فایل مرجع)</h4>
+    ${priceTables}
+
+    <h4>گزینه‌های فرم</h4>
+    <p class="settings-note" style="font-size:0.85rem;">هر گزینه را در یک خط جداگانه بنویسید. این فهرست‌ها به‌صورت خودکار در فرم صدور پیش‌فاکتور نمایش داده می‌شوند.</p>
+    ${optionGroups}
   `;
+}
+
+function collectSettings() {
+  const next = structuredClone(settings);
+  const numOf = (id, fallback) => {
+    const el = document.getElementById(id);
+    return el && el.value !== '' ? Number(el.value) : fallback;
+  };
+  next.rates.partsProfit = numOf('set-partsProfit', next.rates.partsProfit);
+  next.rates.installProfit = numOf('set-installProfit', next.rates.installProfit);
+  next.rates.performanceTax = numOf('set-performanceTax', next.rates.performanceTax);
+  next.rates.vat = numOf('set-vat', next.rates.vat);
+  next.rates.socialInsurance = numOf('set-socialInsurance', next.rates.socialInsurance);
+  next.parameters.advancePaymentRatio = numOf('set-advance', next.parameters.advancePaymentRatio);
+
+  document.querySelectorAll('[data-price-setting]').forEach((el) => {
+    next.unitPrices[el.dataset.priceSetting] = el.value === '' ? 0 : Number(el.value);
+  });
+  document.querySelectorAll('[data-travel-price]').forEach((el) => {
+    next.travelCablePrices[el.dataset.travelPrice] = el.value === '' ? 0 : Number(el.value);
+  });
+  document.querySelectorAll('[data-option-key]').forEach((el) => {
+    const key = el.dataset.optionKey;
+    const isNumeric = optionsOf(key).length > 0 && typeof optionsOf(key)[0] === 'number';
+    const items = el.value.split('\n').map((s) => s.trim()).filter(Boolean);
+    next.options[key] = isNumeric ? items.map(Number).filter((n) => Number.isFinite(n)) : items;
+  });
+  next.defaults.layout = currentLayout;
+  return next;
 }
 
 function renderArchive() {
   const list = loadInvoices();
   const container = document.getElementById('archive-list');
+  if (!container) return;
   if (!list.length) {
     container.innerHTML = '<p style="color:#6b7280;">هنوز پیش‌فاکتوری ذخیره نشده است.</p>';
     return;
@@ -291,12 +579,12 @@ function renderArchive() {
     <table>
       <thead><tr><th>شماره</th><th>مشتری</th><th>پروژه</th><th>توقف / ظرفیت</th><th>مبلغ کل (تومان)</th><th>تاریخ</th><th>عملیات</th></tr></thead>
       <tbody>
-        ${list.map(inv => `
+        ${list.map((inv) => `
           <tr>
             <td>${inv.id}</td>
-            <td>${inv.inputs.customerName}</td>
-            <td>${inv.inputs.location}</td>
-            <td>${inv.inputs.stops} توقف / ${inv.inputs.capacity} نفر</td>
+            <td>${inv.inputs.customerName || '-'}</td>
+            <td>${inv.inputs.projectName || inv.inputs.location}</td>
+            <td>${toFa(inv.inputs.stops)} توقف / ${toFa(inv.inputs.capacity)} نفر</td>
             <td style="font-weight:700;">${fmt(inv.result.summary.grandTotal)}</td>
             <td>${new Date(inv.createdAt).toLocaleDateString('fa-IR')}</td>
             <td style="display:flex;gap:0.4rem;">
@@ -310,19 +598,19 @@ function renderArchive() {
     </table>
   `;
 
-  container.querySelectorAll('[data-pdf-id]').forEach(btn => {
+  container.querySelectorAll('[data-pdf-id]').forEach((btn) => {
     btn.onclick = () => {
-      const inv = loadInvoices().find(x => x.id === btn.dataset.pdfId);
+      const inv = loadInvoices().find((x) => x.id === btn.dataset.pdfId);
       if (inv) generateInvoicePDF(inv);
     };
   });
-  container.querySelectorAll('[data-xls-id]').forEach(btn => {
+  container.querySelectorAll('[data-xls-id]').forEach((btn) => {
     btn.onclick = () => {
-      const inv = loadInvoices().find(x => x.id === btn.dataset.xlsId);
+      const inv = loadInvoices().find((x) => x.id === btn.dataset.xlsId);
       if (inv) exportInvoiceToExcel(inv);
     };
   });
-  container.querySelectorAll('[data-del-id]').forEach(btn => {
+  container.querySelectorAll('[data-del-id]').forEach((btn) => {
     btn.onclick = () => {
       deleteInvoice(btn.dataset.delId);
       renderArchive();
@@ -330,21 +618,31 @@ function renderArchive() {
   });
 }
 
-// Tab navigation (header + footer icon buttons)
+function buildPdfInputs() {
+  return {
+    ...currentInputs,
+    landingDoorFinish: currentInputs.landingDoorSteel,
+    cabinDoorFinish: currentInputs.cabinDoorSteel,
+    cabinDoorLayout: currentInputs.cabinDoorPosition,
+    landingPanelType: currentInputs.landingPanelStatus,
+    extraNotePage1: currentInputs.extraNote,
+    projectName: currentInputs.projectName
+  };
+}
+
 function switchTab(tabId) {
-  document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach(b => {
+  document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.tab === tabId);
   });
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
   document.getElementById(tabId).classList.remove('hidden');
   if (tabId === 'tab-archive') renderArchive();
 }
 
-document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach(btn => {
+document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
-// Actions
 document.getElementById('btn-save-invoice').onclick = () => {
   const id = 'CMC-' + Date.now().toString().slice(-6);
   const record = {
@@ -363,7 +661,7 @@ document.getElementById('btn-export-excel').onclick = () => {
   exportInvoiceToExcel({
     id: 'LIVE',
     createdAt: new Date().toISOString(),
-    inputs: currentInputs,
+    inputs: buildPdfInputs(),
     result: lastResult
   });
 };
@@ -374,7 +672,7 @@ document.getElementById('btn-export-pdf').onclick = async () => {
   await generateInvoicePDF({
     id: 'LIVE',
     createdAt: new Date().toISOString(),
-    inputs: currentInputs,
+    inputs: buildPdfInputs(),
     result: lastResult,
     files: uploadedFiles
   }, (pct) => { prog.textContent = `در حال رندر صفحات: ${pct}%`; });
@@ -383,17 +681,9 @@ document.getElementById('btn-export-pdf').onclick = async () => {
 
 document.getElementById('btn-save-settings').onclick = () => {
   if (!confirm('آیا از ذخیره تنظیمات و قیمت‌های جدید مطمئن هستید؟')) return;
-  settings.parameters.partsProfitRate = Number(document.getElementById('set-partsProfit').value);
-  settings.parameters.installProfitRate = Number(document.getElementById('set-installProfit').value);
-  settings.parameters.standardAndInsurance = Number(document.getElementById('set-stdCost').value);
-  settings.parameters.transportBase = Number(document.getElementById('set-transport').value);
-  document.querySelectorAll('[data-motor-price]').forEach(el => {
-    settings.motors[el.dataset.motorPrice].price = Number(el.value);
-  });
-  document.querySelectorAll('[data-cabin-price]').forEach(el => {
-    settings.cabins[el.dataset.cabinPrice].basePrice = Number(el.value);
-  });
+  settings = collectSettings();
   saveSettings(settings);
+  renderForm();
   updateCalculation();
   alert('تنظیمات جدید ذخیره شد و روی محاسبات جدید اعمال گردید.');
 };
@@ -421,7 +711,16 @@ document.getElementById('btn-import-settings').onchange = async (e) => {
   if (!file) return;
   try {
     const parsed = JSON.parse(await file.text());
-    settings = { ...settings, ...parsed };
+    settings = {
+      ...settings,
+      ...parsed,
+      rates: { ...settings.rates, ...(parsed.rates || {}) },
+      parameters: { ...settings.parameters, ...(parsed.parameters || {}) },
+      unitPrices: { ...settings.unitPrices, ...(parsed.unitPrices || {}) },
+      options: { ...settings.options, ...(parsed.options || {}) },
+      defaults: { ...settings.defaults, ...(parsed.defaults || {}) },
+      travelCablePrices: { ...settings.travelCablePrices, ...(parsed.travelCablePrices || {}) }
+    };
     saveSettings(settings);
     renderSettings();
     renderForm();
@@ -435,13 +734,17 @@ document.getElementById('btn-import-settings').onchange = async (e) => {
 document.getElementById('btn-reset-settings').onclick = () => {
   if (!confirm('آیا از بازگشت تمام قیمت‌ها و پارامترها به حالت پیش‌فرض کارخانه مطمئن هستید؟')) return;
   settings = resetSettings();
+  currentInputs = buildInitialInputs();
+  currentLayout = settings.defaults?.layout || 'grid3';
   renderSettings();
+  renderLayoutBar();
   renderForm();
   updateCalculation();
   alert('تنظیمات به حالت پیش‌فرض کارخانه بازگشت.');
 };
 
-// Init
+bindUploads(document);
+renderLayoutBar();
 renderForm();
 renderSettings();
 updateCalculation();

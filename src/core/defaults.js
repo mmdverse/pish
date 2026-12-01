@@ -1,5 +1,30 @@
-// تنظیمات پیش‌فرض و کاتالوگ قیمت‌های کاماک (CAMAC)
+import priceCatalog from './priceCatalog.js';
+import { DEFAULT_OPTIONS } from './options.js';
+
+const unitPrices = {};
+priceCatalog.forEach((entry) => {
+  unitPrices[entry.cell] = entry.value;
+});
+
+const mainPriceDefaults = {
+  E14: 305000000,
+  E19: 350000000,
+  E20: 47550000,
+  E21: 76450000,
+  E23: 45000000,
+  E24: 4500000,
+  E27: 139000000
+};
+Object.entries(mainPriceDefaults).forEach(([cell, value]) => {
+  unitPrices[cell] = value;
+});
+
+const IGNORED_CATEGORIES = ["محاسبات پیشرفته استعلام قیمت آسانسور / شرکت آسانسور کاماک", "کارگاهی توضیحات"];
+
+export const PRICE_LABELS = priceCatalog.filter((entry) => !IGNORED_CATEGORIES.includes(entry.category));
+
 export const DEFAULT_SETTINGS = {
+  version: 2,
   company: {
     name: "شرکت آسانسور پارا اعتماد اوج آسانبر (کاماک)",
     website: "www.camaclift.ir",
@@ -8,90 +33,112 @@ export const DEFAULT_SETTINGS = {
     insuranceMonths: 12
   },
   parameters: {
-    partsProfitRate: 0.15,      // سود شرکت از قطعات (E149)
-    installProfitRate: 0.15,    // سود شرکت از نصب (E164)
-    roundingStep: 100000,       // رند به بالا (CEILING)
-    performanceTaxRate: 0.0,    // مالیات بر عملکرد (H173)
-    vatRate: 0.0,               // ارزش افزوده (H175)
-    insuranceRate: 0.0,         // بیمه تامین اجتماعی (H177)
-    transportBase: 12000000,    // حمل و نقل پایه (F166)
-    standardAndInsurance: 50000000, // استاندارد و بیمه مسئولیت (F167)
-    locationMultipliers: {
-      "قم": 1.0,
-      "حومه": 1.5,
-      "شهرستان": 2.0
-    }
+    advancePaymentRatio: 0.5
   },
-  motors: {
-    "بهران بدون انکودر": { price: 305000000, power: "7.5 KW", grooves: 4, ropeDiameter: 10 },
-    "بهران با انکودر": { price: 325000000, power: "7.5 KW", grooves: 4, ropeDiameter: 10 },
-    "الکو (ELCO)": { price: 360000000, power: "7.5 KW", grooves: 5, ropeDiameter: 10 },
-    "ایتالیایی (Montanari / Alberto Sassi)": { price: 520000000, power: "7.5 KW", grooves: 5, ropeDiameter: 10 },
-    "گیرلس 1:1": { price: 480000000, power: "6.7 KW", grooves: 6, ropeDiameter: 8 },
-    "روملس (MRL)": { price: 495000000, power: "6.7 KW", grooves: 6, ropeDiameter: 8 }
+  rates: {
+    partsProfit: 0.15,
+    installProfit: 0.15,
+    performanceTax: 0,
+    vat: 0,
+    socialInsurance: 0
   },
-  cabins: {
-    "Economy": { basePrice: 310000000, label: "اکونومی (Economy)" },
-    "Advance": { basePrice: 350000000, label: "ادونس (Advance)" },
-    "Luxury": { basePrice: 410000000, label: "لاکچری (Luxury)" },
-    "Super Luxury": { basePrice: 480000000, label: "سوپر لاکچری (Super Luxury)" }
+  unitPrices,
+  options: structuredClone(DEFAULT_OPTIONS),
+  defaults: {
+    customerName: "",
+    projectName: "",
+    location: "قم",
+    year: 1405,
+    month: "آبان",
+    usageType: "مسکونی",
+    capacity: 6,
+    stops: 4,
+    floorToFloor: 3.6,
+    tallRoofDiff: 0,
+    railInstalledByClient: "خیر",
+    anchorType: "آهنکشی با دور باز",
+    railSpec: "T5T9",
+    railBrand: "چیلیک",
+    bracketType: "براکت معمولی",
+    landingDoorBrand: "یاران",
+    doorType: "تلسکوپی",
+    doorWidth: 80,
+    doorHeight: 200,
+    doorLeaves: 2,
+    landingDoorSteel: "رنگ کوره",
+    cabinDoorSteel: "رنگ کوره",
+    doorStatus: "همه درب ها رنگ کوره",
+    doorColorType: "کرم کوره",
+    cabinDoorsCount: 1,
+    cabinDoorPosition: "تونلی",
+    cabinSteelColor: "استیل نقره ای",
+    cabinHeight: "ارتفاع استاندارد",
+    cabinStyle: "Economy",
+    cabinBody: "گالوانیزه",
+    cabinLightLine: "بدون لاین",
+    photocellType: "پرده ای",
+    counterweightPos: "پشت",
+    counterweightOpening: 144,
+    cabinPanelModel: "پرستیژ روکار",
+    landingPanelStatus: "شاسی پیلوت معمولی",
+    elevatorType: "گیربکس",
+    motorBrand: "بهران بدون انکودر",
+    speed: 1,
+    grooves: 4,
+    ropeDiameter: 10,
+    controllerBrand: "HPmont",
+    drive: "HPmont",
+    panelPower: "7.5 KW",
+    ups: "ندارد",
+    travelCableBrand: "گلشنی",
+    bufferType: "پلی اورتان",
+    compChain: "ندارد",
+    newStandardItems: "اضافه نشود",
+    workshopMode: "ندارد",
+    layout: "grid3"
   },
-  landingDoors: {
-    "یاران": { price: 47550000 },
-    "تکنو": { price: 52000000 },
-    "سمعک": { price: 58000000 },
-    "سلکوم (Selcom)": { price: 75000000 }
-  },
-  cabinDoors: {
-    "تلسکوپی": { price: 76450000 },
-    "سانترال": { price: 82000000 }
-  },
-  controllers: {
-    "HPmont": { price: 139000000 },
-    "آریان": { price: 125000000 },
-    "داتیس": { price: 132000000 },
-    "آرمان فراز": { price: 145000000 }
-  },
-  rails: {
-    "چیلیک": { T5: 8200000, T9: 16000000, T16: 33500000 },
-    "M.F": { T5: 13700000, T9: 27300000, T16: 50300000 },
-    "سوپرساورا چین": { T5: 13700000, T9: 27300000, T16: 50300000 }
-  },
-  cabinPanels: {
-    "پرستیژ روکار": { price: 45000000 },
-    "رستا توکار": { price: 52000000 },
-    "تاچ (لمسی)": { price: 68000000 }
-  },
-  landingPanels: {
-    "شاسی پیلوت معمولی": { price: 4500000 },
-    "شاسی ارتفاع بلند": { price: 16000000 }
-  },
-  consumables: {
-    bolt8: 15000,
-    bolt10: 18500,
-    bolt12: 22000,
-    bracketT5Normal: 70000,
-    bracketT9Normal: 90000,
-    bracketT16Normal: 200000,
-    bracketT5Special: 350000,
-    bracketT9Special: 600000,
-    bracketT16Special: 600000,
-    clipT5: 13000,
-    clipT9: 15000,
-    clipT16: 25000,
-    plasticCover: 100000,
-    glue: 40000,
-    motorRubber: 75000,
-    motorBolt: 80000,
-    upsPrice: 45000000,
-    travelCableGolshani: 1200000,
-    threePhasePanel: 9500000,
-    photocellPoint: 5000000,
-    photocellCurtain: 17500000,
-    overloadDigital: 5500000,
-    bufferPU: 1750000,
-    bufferHydraulic: 17000000,
-    castIronWeightPerKg: 77000,
-    galvanizedWeightPerKg: 19500
+  travelCablePrices: {
+    "گلشنی": 1200000,
+    "MKS": 1100000,
+    "ردکاوی": 950000,
+    "دت وایلر": 1300000,
+    "زر کابل": 1200000
   }
 };
+
+export const FORM_OPTION_GROUPS = [
+  { key: "location", label: "موقعیت پروژه (ضریب اجرت)" },
+  { key: "usageType", label: "نوع کاربری" },
+  { key: "capacity", label: "ظرفیت‌ها (نفر)" },
+  { key: "elevatorType", label: "نوع آسانسور" },
+  { key: "anchorType", label: "انواع آهنکشی" },
+  { key: "railSpec", label: "مشخصات ریل" },
+  { key: "railBrand", label: "برند ریل" },
+  { key: "bracketType", label: "نوع براکت" },
+  { key: "landingDoorBrand", label: "برند درب" },
+  { key: "doorType", label: "نوع درب" },
+  { key: "doorWidth", label: "عرض درب (cm)" },
+  { key: "doorHeight", label: "ارتفاع درب (cm)" },
+  { key: "doorLeaves", label: "تعداد لته" },
+  { key: "steelFinish", label: "پوشش استیل درب" },
+  { key: "doorStatus", label: "وضعیت درب‌ها" },
+  { key: "doorColorType", label: "نوع رنگ درب" },
+  { key: "cabinDoorsCount", label: "تعداد درب کابین" },
+  { key: "cabinDoorPosition", label: "موقعیت درب کابین" },
+  { key: "cabinStyle", label: "نوع کابین" },
+  { key: "cabinHeight", label: "ارتفاع کابین" },
+  { key: "cabinBody", label: "جنس بدنه کابین" },
+  { key: "cabinLightLine", label: "لاین کابین" },
+  { key: "cabinSteelColor", label: "تزئینات کابین" },
+  { key: "photocellType", label: "فتوسل" },
+  { key: "counterweightPos", label: "جانمایی کادروزنه" },
+  { key: "counterweightOpening", label: "دهنه ریل وزنه" },
+  { key: "cabinPanelModel", label: "مدل شاسی کابین" },
+  { key: "landingPanelStatus", label: "وضعیت شاسی طبقه" },
+  { key: "motorBrand", label: "نام موتور" },
+  { key: "drive", label: "درایو تابلو فرمان" },
+  { key: "panelPower", label: "توان تابلو" },
+  { key: "controllerBrand", label: "برند تابلو فرمان" },
+  { key: "travelCableBrand", label: "تراول کابل" },
+  { key: "bufferType", label: "بافر" }
+];

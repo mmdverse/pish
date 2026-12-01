@@ -1,188 +1,373 @@
-// موتور محاسباتی پیش‌فاکتور آسانسور کاماک (CAMAC)
-// مستقل از رابط کاربری - معادل دقیق منطق Invoice.xlsx
+import { SheetModel } from './formulaEngine.js';
+import sheetGraph from './sheetGraph.js';
+import sheetLiterals from './sheetLiterals.js';
+import itemMeta from './itemMeta.js';
 
-export function ceilTo(value, step) {
-  if (!step || step <= 0) return value;
-  return Math.ceil(value / step) * step;
+export const DEFAULT_INPUTS = {
+  customerName: "",
+  projectName: "",
+  location: "قم",
+  year: 1405,
+  month: "آبان",
+  usageType: "مسکونی",
+  capacity: 6,
+  stops: 4,
+  floorToFloor: 3.6,
+  tallRoofDiff: 0,
+  railInstalledByClient: "خیر",
+  anchorType: "آهنکشی با دور باز",
+  railSpec: "T5T9",
+  railBrand: "چیلیک",
+  bracketType: "براکت معمولی",
+  landingDoorBrand: "یاران",
+  doorType: "تلسکوپی",
+  doorWidth: 80,
+  doorHeight: 200,
+  doorLeaves: 2,
+  landingDoorSteel: "رنگ کوره",
+  cabinDoorSteel: "رنگ کوره",
+  doorStatus: "همه درب ها رنگ کوره",
+  doorColorType: "کرم کوره",
+  cabinDoorsCount: 1,
+  cabinDoorPosition: "تونلی",
+  cabinPrice: null,
+  cabinSteelColor: "استیل نقره ای",
+  cabinHeight: "ارتفاع استاندارد",
+  cabinStyle: "Economy",
+  cabinBody: "گالوانیزه",
+  cabinLightLine: "بدون لاین",
+  photocellType: "پرده ای",
+  counterweightPos: "پشت",
+  counterweightOpening: 144,
+  cabinPanelPrice: null,
+  cabinPanelModel: "پرستیژ روکار",
+  landingPanelPrice: null,
+  landingPanelStatus: "شاسی پیلوت معمولی",
+  elevatorType: "گیربکس",
+  motorBrand: "بهران بدون انکودر",
+  motorPrice: null,
+  speed: 1,
+  grooves: 4,
+  ropeDiameter: 10,
+  controllerBrand: "HPmont",
+  controllerPrice: null,
+  drive: "HPmont",
+  panelPower: "7.5 KW",
+  ups: "ندارد",
+  travelCableBrand: "گلشنی",
+  bufferType: "پلی اورتان",
+  compChain: "ندارد",
+  newStandardItems: "اضافه نشود",
+  standardNote: "",
+  extraNote: "",
+  workshopMode: "ندارد",
+  landingDoorPrice: null,
+  cabinDoorPrice: null,
+  priceMode: {
+    motor: "manual",
+    cabin: "manual",
+    landingDoor: "manual",
+    cabinDoor: "manual",
+    controller: "manual"
+  }
+};
+
+const INPUT_CELLS = {
+  customerName: "E4",
+  location: "E5",
+  year: "E6",
+  month: "F6",
+  floorToFloor: "E7",
+  tallRoofDiff: "E8",
+  stops: "E9",
+  anchorType: "E10",
+  railInstalledByClient: "F10",
+  capacity: "E12",
+  elevatorType: "E13",
+  motorBrand: "F14",
+  speed: "E15",
+  counterweightPos: "E18",
+  cabinStyle: "D18",
+  cabinHeight: "D19",
+  cabinLightLine: "B19",
+  landingDoorHeight: "B20",
+  landingDoorBrand: "D20",
+  landingDoorSteel: "F20",
+  doorLeaves: "C21",
+  cabinDoorType: "D21",
+  cabinDoorSteel: "F21",
+  doorColorType: "B22",
+  doorStatus: "D22",
+  cabinDoorsCount: "E22",
+  cabinDoorPosition: "F22",
+  cabinPanelModel: "F23",
+  landingPanelStatus: "B24",
+  photocellType: "E25",
+  bufferType: "E26",
+  travelCableBrand: "F26",
+  panelPower: "B27",
+  drive: "D27",
+  ups: "E28",
+  railBrand: "E29",
+  railSpec: "F29",
+  bracketType: "B29",
+  counterweightOpening: "E30",
+  compChain: "E31",
+  newStandardItems: "E32",
+  workshopMode: "E33",
+  cabinSteelColor: "F19",
+  cabinBody: "B18",
+  landingDoorWidth: "C20",
+  doorWidth: "C20",
+  doorType: "D21"
+};
+
+const DEFAULT_TRAVEL_PRICES = {
+  "گلشنی": 1200000,
+  "MKS": 1100000,
+  "ردکاوی": 950000,
+  "دت وایلر": 1300000,
+  "زر کابل": 1200000
+};
+
+const PRICE_FIELDS = [
+  { key: "motor", cell: "E14", label: "قیمت موتور", suggestion: "R29" },
+  { key: "cabin", cell: "E19", label: "قیمت کابین", suggestion: "N7" },
+  { key: "landingDoor", cell: "E20", label: "قیمت درب طبقه", suggestion: "N12" },
+  { key: "cabinDoor", cell: "E21", label: "قیمت درب کابین", suggestion: "Q12" },
+  { key: "controller", cell: "E27", label: "قیمت تابلو فرمان", suggestion: "S12" }
+];
+
+const FIXED_PRICE_FIELDS = [
+  { key: "cabinPanel", cell: "E23", label: "قیمت شاسی کابین" },
+  { key: "landingPanel", cell: "E24", label: "قیمت شاسی طبقه" }
+];
+
+const CATEGORY_ROWS = {
+  "ریل و متعلقات": [37, 48],
+  "درب": [52, 55],
+  "مکانیک": [57, 80],
+  "الکتریکال": [82, 132],
+  "حفاظ‌ها": [134, 136],
+  "کارگاهی": [138, 143],
+  "اجناس اضافی": [145, 147]
+};
+
+export const INSTALL_ROWS = [
+  { row: 151, name: "نصب آهنکشی و ریل" },
+  { row: 152, name: "کادر وزنه L یا U" },
+  { row: 153, name: "نصب درب" },
+  { row: 154, name: "نصب مکانیکال" },
+  { row: 155, name: "نصب الکتریکال" },
+  { row: 157, name: "اجرت نصب کارگاهی" },
+  { row: 159, name: "نصب دال بتنی" },
+  { row: 160, name: "نصب سکوی کف چاه" },
+  { row: 161, name: "حفاظ قاب وزنه و نرده روی کابین" },
+  { row: 162, name: "صفحات زیر درب" },
+  { row: 169, name: "اجرت اضافی ۱" },
+  { row: 170, name: "اجرت اضافی ۲" },
+  { row: 171, name: "اجرت اضافی ۳" }
+];
+
+function num(value, fallback = 0) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
 }
 
-export function evenUp(value) {
-  const c = Math.ceil(value);
-  return c % 2 === 0 ? c : c + 1;
+function buildLiterals(settings) {
+  const literals = { ...sheetLiterals };
+  const unitPrices = (settings && settings.unitPrices) || {};
+  Object.keys(unitPrices).forEach((cell) => {
+    const v = unitPrices[cell];
+    if (v !== null && v !== undefined && v !== "") literals[cell] = num(v);
+  });
+  const rates = (settings && settings.rates) || {};
+  if (rates.partsProfit !== undefined) literals.H149 = num(rates.partsProfit);
+  if (rates.installProfit !== undefined) literals.H164 = num(rates.installProfit);
+  if (rates.performanceTax !== undefined) literals.H173 = num(rates.performanceTax);
+  if (rates.vat !== undefined) literals.H175 = num(rates.vat);
+  if (rates.socialInsurance !== undefined) literals.H177 = num(rates.socialInsurance);
+  const params = (settings && settings.parameters) || {};
+  if (params.advancePaymentRatio !== undefined) literals.B4 = num(params.advancePaymentRatio);
+  return literals;
 }
 
-export function calculateInvoice(inputs, settings) {
-  const p = settings.parameters;
-  const c = settings.consumables;
-  const stops = Number(inputs.stops) || 4;
-  const floorToFloor = Number(inputs.floorToFloor) || 3.6;
-  const tallRoofDiff = Number(inputs.tallRoofDiff) || 0;
-  const capacity = Number(inputs.capacity) || 6;
-  const speed = Number(inputs.speed) || 1;
-  const cabinDoorsCount = Number(inputs.cabinDoorsCount) || 1;
-  const locMult = p.locationMultipliers[inputs.location] ?? 1.0;
+function buildInputOverrides(inputs) {
+  const overrides = {};
+  Object.entries(INPUT_CELLS).forEach(([key, cell]) => {
+    const v = inputs[key];
+    if (v === undefined || v === null || v === "") return;
+    overrides[cell] = v;
+  });
+  if (inputs.capacity !== undefined) overrides.E12 = num(inputs.capacity);
+  if (inputs.stops !== undefined) overrides.E9 = num(inputs.stops);
+  if (inputs.speed !== undefined) overrides.E15 = inputs.speed === 1.6 || inputs.speed === "1.6" ? 1.6 : 1;
+  return overrides;
+}
 
-  // 1. طول مسیر و ریل (E11, F11)
-  const railLength = (floorToFloor * (stops - 1)) + 4.2 + 1.6 + tallRoofDiff;
-  const effectiveRailLength = inputs.railInstalledByClient === "بله" ? 0 : Math.ceil((railLength + 0.9) * 2) / 2;
+function suggestionValue(model, cell) {
+  let value;
+  try {
+    value = model.getCell(cell);
+  } catch (err) {
+    return { value: 0, text: "استعلام" };
+  }
+  if (typeof value === "number" && Number.isFinite(value) && value > 0) {
+    return { value, text: null };
+  }
+  if (typeof value === "string") {
+    return { value: 0, text: value };
+  }
+  return { value: 0, text: "استعلام" };
+}
 
-  const items = [];
-  const addItem = (category, name, qty, unit, unitPrice, note = "") => {
-    const total = Math.round(qty * unitPrice);
-    items.push({ category, name, qty, unit, unitPrice, total, note });
-    return total;
+export function calculateInvoice(rawInputs, settings = {}) {
+  const inputs = { ...DEFAULT_INPUTS, ...rawInputs };
+  const priceMode = { ...DEFAULT_INPUTS.priceMode, ...(rawInputs.priceMode || {}) };
+  const literals = buildLiterals(settings);
+  const baseOverrides = buildInputOverrides(inputs);
+
+  const probe = new SheetModel({ formulas: sheetGraph, literals, overrides: { ...baseOverrides } });
+
+  const priceInfo = {};
+  const priceOverrides = {};
+  PRICE_FIELDS.forEach((field) => {
+    const manual = num(inputs[`${field.key}Price`], 0);
+    const mode = priceMode[field.key] || "auto";
+    const suggestion = suggestionValue(probe, field.suggestion);
+    let value = 0;
+    let source = "manual";
+    if (mode === "auto" && suggestion.value > 0) {
+      value = suggestion.value;
+      source = "auto";
+    } else if (manual > 0) {
+      value = manual;
+      source = "manual";
+    } else {
+      value = num(literals[field.cell], 0);
+      source = "default";
+    }
+    priceOverrides[field.cell] = value;
+    priceInfo[field.key] = {
+      cell: field.cell,
+      label: field.label,
+      value,
+      source,
+      suggestion: suggestion.value,
+      suggestionText: suggestion.text,
+      mode
+    };
+  });
+
+  FIXED_PRICE_FIELDS.forEach((field) => {
+    const manual = num(inputs[`${field.key}Price`], 0);
+    const value = manual > 0 ? manual : num(literals[field.cell], 0);
+    priceOverrides[field.cell] = value;
+    priceInfo[field.key] = {
+      cell: field.cell,
+      label: field.label,
+      value,
+      source: manual > 0 ? "manual" : "default",
+      suggestion: 0,
+      suggestionText: null,
+      mode: "manual"
+    };
+  });
+
+  const overrides = { ...baseOverrides, ...priceOverrides };
+  const travelPrices = { ...DEFAULT_TRAVEL_PRICES, ...((settings && settings.travelCablePrices) || {}) };
+  if (inputs.travelCableBrand && travelPrices[inputs.travelCableBrand] !== undefined) {
+    overrides.F87 = num(travelPrices[inputs.travelCableBrand]);
+  }
+  const model = new SheetModel({ formulas: sheetGraph, literals, overrides });
+  const get = (ref) => {
+    try {
+      const v = model.getCell(ref);
+      return v;
+    } catch (err) {
+      return null;
+    }
   };
 
-  // --- ریل و متعلقات ---
-  const railPrices = settings.rails[inputs.railBrand] || settings.rails["چیلیک"];
-  const railSpec = inputs.railSpec || "T5T9";
-  const t5Qty = railSpec === "T9T16" ? 0 : (effectiveRailLength * 2) / 5;
-  const t9Qty = railSpec === "T5T16" ? 0 : (effectiveRailLength * 2) / 5;
-  const t16Qty = railSpec === "T5T9" ? 0 : (effectiveRailLength * 2) / 5;
+  const items = itemMeta
+    .filter((meta) => meta.row <= 147)
+    .map((meta) => {
+      const qty = num(get(`H${meta.row}`), 0);
+      const unitPrice = num(get(`F${meta.row}`), 0);
+      const total = num(get(`E${meta.row}`), 0);
+      return {
+        row: meta.row,
+        category: meta.category,
+        name: meta.name,
+        qty: Math.round(qty * 1000) / 1000,
+        unit: meta.unit,
+        unitPrice,
+        total
+      };
+    });
 
-  addItem("ریل و متعلقات", "ریل T5", t5Qty, "عدد", railPrices.T5);
-  addItem("ریل و متعلقات", "ریل T9", t9Qty, "عدد", railPrices.T9);
-  addItem("ریل و متعلقات", "ریل T16", t16Qty, "عدد", railPrices.T16);
+  const installItems = INSTALL_ROWS.map((row) => ({
+    row: row.row,
+    category: "اجرت‌ها",
+    name: row.name,
+    qty: Math.round(num(get(`H${row.row}`), 0) * 1000) / 1000,
+    unit: get(`G${row.row}`) || "عدد",
+    unitPrice: num(get(`F${row.row}`), 0),
+    total: num(get(`E${row.row}`), 0)
+  }));
 
-  const isNormalBracket = inputs.bracketType === "براکت معمولی";
-  const brT5Qty = effectiveRailLength === 0 ? 0 : Math.floor(t5Qty * 2);
-  const brT9Qty = effectiveRailLength === 0 ? 0 : Math.floor(t9Qty * 2);
-  const brT16Qty = effectiveRailLength === 0 ? 0 : Math.floor(t16Qty * 2);
+  const partsSubtotal = num(get("F149"), 0);
+  const partsProfit = num(get("E149"), 0);
+  const installSubtotal = num(get("F164"), 0);
+  const installProfit = num(get("E164"), 0);
+  const transportCost = num(get("E166"), 0);
+  const stdCost = num(get("E167"), 0);
+  const grandTotal = num(get("B179"), 0);
 
-  addItem("ریل و متعلقات", "براکت T5", brT5Qty, "عدد", isNormalBracket ? c.bracketT5Normal : c.bracketT5Special);
-  addItem("ریل و متعلقات", "براکت T9", brT9Qty, "عدد", isNormalBracket ? c.bracketT9Normal : c.bracketT9Special);
-  addItem("ریل و متعلقات", "براکت T16", brT16Qty, "عدد", isNormalBracket ? c.bracketT16Normal : c.bracketT16Special);
+  const paymentPlan = [
+    { key: "advance", label: "پیش‌پرداخت (نقد)", value: num(get("AH5"), 0) },
+    { key: "panel", label: "هنگام تحویل تابلو فرمان", value: num(get("AH6"), 0) },
+    { key: "step3", label: "قسط سوم", value: num(get("AH7"), 0) },
+    { key: "step4", label: "قسط چهارم", value: num(get("AH8"), 0) },
+    { key: "step5", label: "قسط پنجم", value: num(get("AH9"), 0) },
+    { key: "step6", label: "تسویه نهایی", value: num(get("AH10"), 0) }
+  ];
 
-  addItem("ریل و متعلقات", "لقمه T5", brT5Qty * 2, "عدد", c.clipT5);
-  addItem("ریل و متعلقات", "لقمه T9", brT9Qty * 2, "عدد", c.clipT9);
-  addItem("ریل و متعلقات", "لقمه T16", brT16Qty * 2, "عدد", c.clipT16);
-
-  addItem("ریل و متعلقات", "پیچ و مهره 8 و 10 و 12", Math.max(24, (brT5Qty + brT9Qty) * 4), "عدد", c.bolt10);
-  addItem("ریل و متعلقات", "پلاستیک کاور", Math.ceil(effectiveRailLength), "متر", c.plasticCover);
-  addItem("ریل و متعلقات", "چسب", Math.ceil((effectiveRailLength / 5) * 2), "عدد", c.glue);
-
-  // --- درب‌ها ---
-  const landingDoorPrice = (settings.landingDoors[inputs.landingDoorBrand]?.price) ?? 47550000;
-  const cabinDoorPrice = (settings.cabinDoors[inputs.cabinDoorType]?.price) ?? 76450000;
-  addItem("درب", `درب طبقه (${inputs.landingDoorBrand})`, stops, "عدد", landingDoorPrice);
-  addItem("درب", `درب کابین (${inputs.cabinDoorType})`, cabinDoorsCount, "عدد", cabinDoorPrice);
-
-  // --- مکانیک ---
-  const motorInfo = settings.motors[inputs.motorBrand] || settings.motors["بهران بدون انکودر"];
-  addItem("مکانیک", `موتور (${inputs.motorBrand})`, 1, "عدد", motorInfo.price);
-  addItem("مکانیک", "لاستیک زیر موتور", 4, "عدد", c.motorRubber);
-  addItem("مکانیک", "پیچ و مهره موتور", 4, "عدد", c.motorBolt);
-
-  const cabinInfo = settings.cabins[inputs.cabinStyle] || settings.cabins["Advance"];
-  addItem("مکانیک", `کابین (${inputs.cabinStyle})`, 1, "عدد", cabinInfo.basePrice);
-
-  if (inputs.elevatorType === "روملس") {
-    addItem("مکانیک", "پارک پلیت", 1, "عدد", 6000000);
-  }
-  if (inputs.compChain === "دارد") {
-    addItem("مکانیک", "زنجیر جبران", Math.ceil(railLength - 2.3), "متر", 1700000);
-  }
-
-  const ropeDiameter = motorInfo.ropeDiameter || 10;
-  const grooves = motorInfo.grooves || 4;
-  const ropeLen = Math.ceil((railLength + 4) * grooves);
-  addItem("مکانیک", `سیم بکسل ${ropeDiameter}`, ropeLen, "متر", ropeDiameter === 8 ? 375000 : 250000);
-  addItem("مکانیک", `قلاب سربکسل و کرپی ${ropeDiameter}`, grooves * 2, "ست", ropeDiameter === 8 ? 950000 : 880000);
-
-  // گاورنر
-  const govPrice = speed >= 1.6 ? 16700000 : (inputs.elevatorType === "روملس" ? 19300000 : 13700000);
-  addItem("مکانیک", `گاورنر (${speed} m/s)`, 1, "عدد", govPrice);
-
-  // فلکه هرزگرد
-  const sheavePrice = inputs.elevatorType === "گیربکس" ? 8700000 : (capacity < 9 ? 17000000 : 24000000);
-  addItem("مکانیک", "فلکه هرزگرد", 1, "عدد", sheavePrice);
-
-  // وزنه‌های تعادل (تقریبی بر اساس ظرفیت)
-  const cabinWeight = capacity <= 4 ? 600 : capacity <= 6 ? 700 : capacity <= 8 ? 850 : 1000;
-  const counterWeightKg = Math.round(cabinWeight + (capacity * 75 * 0.5));
-  addItem("مکانیک", "وزنه گالوانیزه", counterWeightKg, "کیلوگرم", c.galvanizedWeightPerKg);
-
-  // --- الکتریکال ---
-  const ctrlPrice = (settings.controllers[inputs.controllerBrand]?.price) ?? 139000000;
-  addItem("الکتریکال", `تابلو فرمان (${inputs.controllerBrand})`, 1, "عدد", ctrlPrice);
-
-  if (inputs.ups === "دارد") {
-    addItem("الکتریکال", "UPS با باتری", 1, "عدد", c.upsPrice);
-  }
-
-  const cabPanelPrice = (settings.cabinPanels[inputs.cabinPanelModel]?.price) ?? 45000000;
-  const landPanelPrice = (settings.landingPanels[inputs.landingPanelType]?.price) ?? 4500000;
-  addItem("الکتریکال", `شاسی کابین (${inputs.cabinPanelModel})`, 1, "عدد", cabPanelPrice);
-  addItem("الکتریکال", `شاسی طبقه (${inputs.landingPanelType})`, stops, "عدد", landPanelPrice);
-
-  const travelCableLen = Math.ceil(railLength + 8);
-  addItem("الکتریکال", "تراول کابل 24 رشته", travelCableLen, "متر", c.travelCableGolshani);
-
-  if (inputs.elevatorType !== "روملس") {
-    addItem("الکتریکال", "تابلو برق سه فاز", 1, "عدد", c.threePhasePanel);
-  }
-
-  addItem("الکتریکال", "سیم‌کشی، داکت، چراغ تونلی و متعلقات", 1, "ست", 28500000);
-  addItem("الکتریکال", `فتوسل (${inputs.photocellType})`, cabinDoorsCount, "بسته",
-    inputs.photocellType === "پرده ای" ? c.photocellCurtain : c.photocellPoint);
-  addItem("الکتریکال", "اوورلود دیجیتال", 1, "بسته", c.overloadDigital);
-  addItem("الکتریکال", `بافر (${inputs.bufferType})`, 2, "عدد",
-    inputs.bufferType === "هیدرولیک" ? c.bufferHydraulic : c.bufferPU);
-
-  // --- حفاظ‌ها (استاندارد جدید) ---
-  if (inputs.newStandardItems === "اضافه شود") {
-    addItem("حفاظ‌ها", "حفاظ موتور، هرزگرد و گاورنر", 1, "ست", 5550000);
-    addItem("حفاظ‌ها", "حفاظ قاب وزنه", 1, "عدد", 10200000);
-  }
-
-  // --- کارگاهی ---
-  if (inputs.workshopMode === "دارد") {
-    addItem("کارگاهی", "تجهیزات کارگاهی (کابین کارگاهی، فلاشر، باکس)", 1, "ست", 20400000);
-  }
-
-  const partsSubtotal = items.reduce((sum, it) => sum + it.total, 0);
-  const partsProfit = Math.round(partsSubtotal * p.partsProfitRate);
-
-  // --- اجرت‌ها ---
-  const installItems = [];
-  const addInstall = (name, qty, unit, unitPrice) => {
-    const total = Math.round(qty * unitPrice);
-    installItems.push({ category: "اجرت‌ها", name, qty, unit, unitPrice, total });
-  };
-
-  addInstall("نصب آهنکشی و ریل", locMult, "دستگاه", railSpec === "T5T9" ? 6500000 * stops : 8000000 * stops);
-  addInstall("نصب درب", stops, "توقف", 2500000);
-  addInstall("نصب مکانیکال", locMult, "دستگاه", (inputs.elevatorType === "گیربکس" ? 2500000 : 3500000) * stops);
-  addInstall("نصب الکتریکال", locMult, "دستگاه", (inputs.elevatorType === "روملس" ? 10000000 : 9000000) * stops);
-
-  if (inputs.workshopMode === "دارد") {
-    addInstall("اجرت نصب کارگاهی", 1, "دستگاه", 40000000);
-  }
-
-  const installSubtotal = installItems.reduce((sum, it) => sum + it.total, 0);
-  const installProfit = Math.round(installSubtotal * p.installProfitRate);
-
-  // --- حمل و استاندارد ---
-  const transportCost = Math.round(locMult * p.transportBase);
-  const stdCost = Math.round((inputs.location === "شهرستان" ? 2 : 1) * p.standardAndInsurance);
-
-  const rawTotal = partsSubtotal + partsProfit + installSubtotal + installProfit + transportCost + stdCost;
-  const performanceTax = Math.round(rawTotal * p.performanceTaxRate);
-  const vat = Math.round(partsSubtotal * p.vatRate);
-  const insurance = Math.round(installSubtotal * p.insuranceRate);
-
-  const grandTotal = ceilTo(rawTotal + performanceTax + vat + insurance, p.roundingStep);
-
+  const warnings = [];
+  const railWarning = get("B32");
+  if (typeof railWarning === "string" && railWarning !== "-") warnings.push(`نوع ریل: ${railWarning}`);
+  const chainWarning = get("B31");
+  if (typeof chainWarning === "string" && chainWarning !== "-") warnings.push(`زنجیر جبران: ${chainWarning}`);
+  const bufferWarning = get("B26");
+  if (typeof bufferWarning === "string" && bufferWarning !== "-") warnings.push(`بافر: ${bufferWarning}`);
+  const motorWarning = get("B16");
+  if (typeof motorWarning === "string" && motorWarning !== "-") warnings.push(`موتور: ${motorWarning}`);
+  const cardWarning = get("B25");
+  if (typeof cardWarning === "string" && cardWarning !== "-") warnings.push(`تابلو فرمان: ${cardWarning}`);
+  const panelWarning = get("B28");
+  if (typeof panelWarning === "string" && panelWarning !== "-") warnings.push(`شاسی: ${panelWarning}`);
   return {
     meta: {
-      railLength: Number(railLength.toFixed(2)),
-      effectiveRailLength: Number(effectiveRailLength.toFixed(2)),
-      motorPower: motorInfo.power,
-      ropeDiameter,
-      grooves
+      railLength: num(get("E11"), 0),
+      effectiveRailLength: num(get("F11"), 0),
+      motorTypeSuggestion: get("R24"),
+      motorPower: typeof get("T26") === "number" ? `${get("T26")} KW` : get("T26"),
+      ropeDiameter: num(get("U28"), 0),
+      motorAmps: get("S26"),
+      motorGrooves: get("R26"),
+      motorRope: get("U28"),
+      motorEncoder: get("R28"),
+      counterweightDims: num(get("F30"), 0),
+      counterweightStatus: get("B30"),
+      motorSummary: get("B14"),
+      panelSummary: get("U11"),
+      driveSuggestion: get("S12")
     },
     items,
     installItems,
+    priceInfo,
+    paymentPlan,
+    warnings,
     summary: {
       partsSubtotal,
       partsProfit,
@@ -190,10 +375,20 @@ export function calculateInvoice(inputs, settings) {
       installProfit,
       transportCost,
       stdCost,
-      performanceTax,
-      vat,
-      insurance,
-      grandTotal
+      grandTotal,
+      installCostProject: num(get("B184"), 0),
+      installCostWithStandard: num(get("B187"), 0),
+      perStop: num(get("B183"), 0),
+      perStopWithStandard: num(get("B186"), 0),
+      performanceTax: num(get("E173"), 0),
+      vat: num(get("E175"), 0),
+      socialInsurance: num(get("E177"), 0)
     }
   };
 }
+
+export function getCategories() {
+  return CATEGORY_ROWS;
+}
+
+export { sheetGraph, sheetLiterals, itemMeta };

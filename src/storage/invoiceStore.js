@@ -4,12 +4,23 @@ const SETTINGS_KEY = 'camac_settings_v1';
 const INVOICES_KEY = 'camac_invoices_v1';
 
 export function loadSettings() {
+  const base = structuredClone(DEFAULT_SETTINGS);
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (!raw) return structuredClone(DEFAULT_SETTINGS);
-    return { ...structuredClone(DEFAULT_SETTINGS), ...JSON.parse(raw) };
+    if (!raw) return base;
+    const parsed = JSON.parse(raw);
+    return {
+      ...base,
+      ...parsed,
+      rates: { ...base.rates, ...(parsed.rates || {}) },
+      parameters: { ...base.parameters, ...(parsed.parameters || {}) },
+      unitPrices: { ...base.unitPrices, ...(parsed.unitPrices || {}) },
+      options: { ...base.options, ...(parsed.options || {}) },
+      defaults: { ...base.defaults, ...(parsed.defaults || {}) },
+      travelCablePrices: { ...base.travelCablePrices, ...(parsed.travelCablePrices || {}) }
+    };
   } catch {
-    return structuredClone(DEFAULT_SETTINGS);
+    return base;
   }
 }
 
