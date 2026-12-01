@@ -589,3 +589,202 @@ body.light-mode th {
   background: #f3f4f6;
   color: #2f3338;
 }
+
+/* ===== Field & section clarity improvements ===== */
+.card {
+  padding: 1.6rem 1.5rem 1.75rem;
+  margin-bottom: 1.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.card-title {
+  position: relative;
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  padding: 0.15rem 0.75rem 0.85rem 0;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 4px solid var(--camac-yellow);
+  border-radius: 0 3px 0 0;
+}
+
+.form-grid {
+  gap: 1.15rem 1rem;
+}
+
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.62rem 0.72rem 0.72rem;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-group:hover {
+  border-color: rgba(255, 194, 14, 0.5);
+}
+
+.form-group:focus-within {
+  border-color: var(--camac-yellow);
+  background: rgba(255, 194, 14, 0.07);
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #d6dae0;
+}
+
+.form-group label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--camac-yellow);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.62rem 0.72rem;
+  background: #383e44;
+  color: #ffffff;
+  border: 1.5px solid #6f767e;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a4abb3;
+  font-size: 0.85rem;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: #9aa2ab;
+  background: #3f454c;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--camac-yellow);
+  background: #43494f;
+  box-shadow: 0 0 0 3px rgba(255, 194, 14, 0.22), inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Light mode: field & section clarity ===== */
+body.light-mode .card {
+  background: #ffffff;
+  border: 1px solid #dde1e6;
+  box-shadow: 0 10px 28px rgba(47, 51, 56, 0.09);
+}
+
+body.light-mode .card-title {
+  color: #2f3338;
+  border-bottom: 1px solid #e2e6ea;
+  border-right: 4px solid #ffc20e;
+}
+
+body.light-mode .form-group {
+  background: #f2f4f6;
+  border: 1px solid #d6dbe1;
+}
+
+body.light-mode .form-group:hover {
+  border-color: #c9a53a;
+}
+
+body.light-mode .form-group:focus-within {
+  background: #fffdf2;
+  border-color: #ffc20e;
+  box-shadow: 0 0 0 3px rgba(255, 194, 14, 0.22);
+}
+
+body.light-mode .form-group label {
+  color: #343a40;
+}
+
+body.light-mode .form-group input,
+body.light-mode .form-group select,
+body.light-mode .form-group textarea {
+  background: #ffffff;
+  color: #23272b;
+  border: 1.5px solid #a9b1ba;
+  box-shadow: inset 0 1px 2px rgba(47, 51, 56, 0.1);
+}
+
+body.light-mode .form-group input:hover,
+body.light-mode .form-group select:hover {
+  border-color: #7f8891;
+}
+
+body.light-mode .form-group input:focus,
+body.light-mode .form-group select:focus,
+body.light-mode .form-group textarea:focus {
+  border-color: #e0a800;
+  background: #fffef9;
+  box-shadow: 0 0 0 3px rgba(255, 194, 14, 0.3), inset 0 1px 2px rgba(47, 51, 56, 0.06);
+}
+
+body.light-mode .form-group input::placeholder,
+body.light-mode .form-group textarea::placeholder {
+  color: #929aa3;
+}
+
+body.light-mode .upload-box {
+  border: 2px dashed #b8bfc7;
+  background: #fafbfc;
+  border-radius: 11px;
+}
+
+body.light-mode .upload-box:hover {
+  border-color: #ffc20e;
+  background: #fffdf2;
+}
+
+body.light-mode .upload-box label {
+  color: #343a40;
+}
+
+body.dark-mode .upload-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 11px;
+}
+
+.upload-box {
+  border-radius: 11px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.upload-box input[type="file"] {
+  width: 100%;
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+body.light-mode .upload-box input[type="file"] {
+  border: 1px solid #cbd2d9;
+  background: #ffffff;
+}
