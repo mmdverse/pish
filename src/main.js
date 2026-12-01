@@ -65,10 +65,8 @@ function renderForm() {
     <div class="card">
       <div class="card-title">۱. مشخصات مشتری و پروژه</div>
       <div class="form-grid">
-        <div class="form-group"><label>نام مشتری (آقای/خانم)</label><input data-field="customerName" value="${currentInputs.customerName}"></div>
-        <div class="form-group"><label>پروژه / موقعیت</label>
-          <select data-field="location"><option value="قم">قم</option><option value="حومه">حومه</option><option value="شهرستان">شهرستان</option></select>
-        </div>
+        <div class="form-group"><label>نام مشتری</label><input data-field="customerName" value="${currentInputs.customerName}"></div>
+        <div class="form-group"><label>پروژه / موقعیت</label><input data-field="location" value="${currentInputs.location}"></div>
         <div class="form-group"><label>نوع کاربری</label>
           <select data-field="usageType"><option value="مسکونی">مسکونی</option><option value="تجاری">تجاری</option><option value="اداری">اداری</option></select>
         </div>
