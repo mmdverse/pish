@@ -447,3 +447,22 @@ renderSettings();
 updateCalculation();
 initBackgroundLogoSweep();
 initFooterFlame();
+
+const themeBtn = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+function applyTheme(isLight) {
+  document.documentElement.classList.toggle('light-mode', isLight);
+  document.body.classList.toggle('light-mode', isLight);
+  if (themeIcon) themeIcon.className = isLight ? 'ri-moon-line' : 'ri-sun-line';
+}
+applyTheme(localStorage.getItem('camac_theme') === 'light');
+if (themeBtn) {
+  themeBtn.onclick = () => {
+    const nextLight = !document.body.classList.contains('light-mode');
+    localStorage.setItem('camac_theme', nextLight ? 'light' : 'dark');
+    themeBtn.classList.remove('spin');
+    void themeBtn.offsetWidth;
+    themeBtn.classList.add('spin');
+    applyTheme(nextLight);
+  };
+}

@@ -473,3 +473,64 @@ th {
     font-size: 0.8rem;
   }
 }
+
+.theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffc20e;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: transform 0.4s ease, background 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 194, 14, 0.22);
+  transform: rotate(25deg) scale(1.08);
+}
+
+.theme-toggle-btn.spin i {
+  animation: themeSpin 0.45s ease;
+}
+
+@keyframes themeSpin {
+  0% { transform: rotate(0deg) scale(0.7); opacity: 0.4; }
+  100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+html.light-mode,
+body.light-mode {
+  background-color: #f5f6f7 !important;
+  color: #2f3338;
+}
+
+body.light-mode .card {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(47, 51, 56, 0.12);
+  color: #2f3338;
+}
+
+body.light-mode .card-title {
+  color: #2f3338;
+}
+
+body.light-mode .form-group label {
+  color: #2f3338;
+}
+
+body.light-mode .form-group input,
+body.light-mode .form-group select {
+  background: rgba(255, 255, 255, 0.9);
+  color: #2f3338;
+  border-color: #d1d5db;
+}
+
+body.light-mode .form-group select option {
+  background: #ffffff;
+  color: #2f3338;
+}
