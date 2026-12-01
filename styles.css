@@ -1,8 +1,8 @@
 :root {
-  --camac-yellow: #facc15;
-  --camac-yellow-dark: #eab308;
-  --camac-black: #161616;
-  --camac-gray-900: #1e1e1e;
+  --camac-yellow: #ffc20e;
+  --camac-yellow-dark: #a67c00;
+  --camac-black: #2f3338;
+  --camac-gray-900: #2f3338;
   --camac-gray-600: #4b5563;
   --camac-gray-200: #e5e7eb;
   --camac-gray-100: #f3f4f6;
@@ -17,7 +17,7 @@
 
 html, body {
   font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-  background-color: #161616 !important;
+  background-color: #2f3338 !important;
   color: var(--camac-black);
   direction: rtl;
   line-height: 1.6;
@@ -191,12 +191,12 @@ html, body {
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.9rem;
-  background: #262626;
+  background: #4b5158;
   color: #f9fafb;
 }
 
 .form-group select option {
-  background: #161616;
+  background: #2f3338;
   color: #f9fafb;
 }
 
@@ -221,7 +221,7 @@ html, body {
   display: flex;
   justify-content: space-between;
   padding: 0.45rem 0;
-  border-bottom: 1px solid #262626;
+  border-bottom: 1px solid #4b5158;
   font-size: 0.9rem;
 }
 
@@ -267,7 +267,7 @@ html, body {
 }
 
 .btn-secondary {
-  background: #262626;
+  background: #4b5158;
   color: var(--camac-white);
   width: 100%;
   margin-top: 0.5rem;
@@ -326,7 +326,7 @@ th {
 
 
 .camac-footer {
-  background-color: #262626;
+  background-color: #4b5158;
   color: #f3f4f6;
   margin-top: 3rem;
   position: relative;
