@@ -455,7 +455,7 @@ function applyTheme(isLight) {
   document.body.classList.toggle('light-mode', isLight);
   if (themeIcon) themeIcon.className = isLight ? 'ri-moon-line' : 'ri-sun-line';
 }
-applyTheme(localStorage.getItem('camac_theme') === 'light');
+applyTheme(localStorage.getItem('camac_theme') !== 'dark');
 if (themeBtn) {
   themeBtn.onclick = () => {
     const nextLight = !document.body.classList.contains('light-mode');
