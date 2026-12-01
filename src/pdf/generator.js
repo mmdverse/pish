@@ -140,7 +140,7 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
       }
       drawRtlText(ctx, inputs.cabinStyle, 460, 1290, { font: '22px Vazirmatn, Tahoma', align: 'left' });
       drawRtlText(ctx, `${inputs.cabinSteelColor} - ${inputs.cabinLightLine}`, 460, 1355, { font: '22px Vazirmatn, Tahoma', align: 'left' });
-      drawRtlText(ctx, inputs.cabinHeight, 460, 1620, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, inputs.cabinHeight, 460, 1650, { font: '22px Vazirmatn, Tahoma', align: 'left' });
     }
 
     const imgData = canvas.toDataURL('image/jpeg', 0.9);
