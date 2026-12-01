@@ -1,8 +1,8 @@
 :root {
   --camac-yellow: #facc15;
   --camac-yellow-dark: #eab308;
-  --camac-black: #111827;
-  --camac-gray-900: #1f2937;
+  --camac-black: #18181b;
+  --camac-gray-900: #27272a;
   --camac-gray-600: #4b5563;
   --camac-gray-200: #e5e7eb;
   --camac-gray-100: #f3f4f6;
@@ -191,12 +191,12 @@ html, body {
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.9rem;
-  background: rgba(17, 24, 39, 0.42);
+  background: rgba(24, 24, 27, 0.42);
   color: #f9fafb;
 }
 
 .form-group select option {
-  background: #111827;
+  background: #18181b;
   color: #f9fafb;
 }
 
@@ -221,7 +221,7 @@ html, body {
   display: flex;
   justify-content: space-between;
   padding: 0.45rem 0;
-  border-bottom: 1px solid #374151;
+  border-bottom: 1px solid #3f3f46;
   font-size: 0.9rem;
 }
 
@@ -267,7 +267,7 @@ html, body {
 }
 
 .btn-secondary {
-  background: #374151;
+  background: #3f3f46;
   color: var(--camac-white);
   width: 100%;
   margin-top: 0.5rem;
@@ -300,7 +300,7 @@ th, td {
 }
 
 th {
-  background: rgba(17, 24, 39, 0.75);
+  background: rgba(24, 24, 27, 0.75);
   color: var(--camac-yellow);
   font-weight: 700;
 }
@@ -326,7 +326,7 @@ th {
 
 
 .camac-footer {
-  background-color: #374151;
+  background-color: #3f3f46;
   color: #f3f4f6;
   margin-top: 3rem;
   position: relative;
