@@ -20,19 +20,19 @@ export function initFooterFlame() {
   ];
 
   const particles = [];
-  const MAX_PARTICLES = 55;
+  const MAX_PARTICLES = 85;
 
   function spawnParticle() {
     const w = canvas.width;
     const h = canvas.height;
     const centerX = w / 2;
-    const baseSpread = Math.min(130, w * 0.45);
+    const baseSpread = Math.max(180, w * 0.34);
     const x = centerX + (Math.random() - 0.5) * baseSpread;
     return {
       x,
       y: h - 4,
-      vx: (centerX - x) * 0.018 + (Math.random() - 0.5) * 0.9, // همگرایی هرمی به سمت مرکز
-      vy: -(2.2 + Math.random() * 2.4), // سرعت نسبتاً زیاد به سمت بالا
+      vx: (centerX - x) * 0.028 + (Math.random() - 0.5) * 0.7,
+      vy: -(2.2 + Math.random() * 2.4),
       size: 1.8 + Math.random() * 3.2,
       alpha: 0.9 + Math.random() * 0.1,
       decay: 0.016 + Math.random() * 0.014,

@@ -341,7 +341,7 @@ th {
 }
 
 .footer-wave-track {
-  animation: waveSlideRTL 6s linear infinite;
+  animation: waveSlideRTL 12s linear infinite;
   filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.55));
 }
 
