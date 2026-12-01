@@ -79,7 +79,6 @@ export const DEFAULT_SETTINGS = {
     photocellType: "پرده ای",
     counterweightPos: "پشت",
     counterweightOpening: 144,
-    cabinPanelModel: "پرستیژ روکار",
     landingPanelStatus: "شاسی پیلوت معمولی",
     elevatorType: "گیربکس",
     motorBrand: "بهران بدون انکودر",
@@ -105,40 +104,3 @@ export const DEFAULT_SETTINGS = {
     "زر کابل": 1200000
   }
 };
-
-export const FORM_OPTION_GROUPS = [
-  { key: "location", label: "موقعیت پروژه (ضریب اجرت)" },
-  { key: "usageType", label: "نوع کاربری" },
-  { key: "capacity", label: "ظرفیت‌ها (نفر)" },
-  { key: "elevatorType", label: "نوع آسانسور" },
-  { key: "anchorType", label: "انواع آهنکشی" },
-  { key: "railSpec", label: "مشخصات ریل" },
-  { key: "railBrand", label: "برند ریل" },
-  { key: "bracketType", label: "نوع براکت" },
-  { key: "landingDoorBrand", label: "برند درب" },
-  { key: "doorType", label: "نوع درب" },
-  { key: "doorWidth", label: "عرض درب (cm)" },
-  { key: "doorHeight", label: "ارتفاع درب (cm)" },
-  { key: "doorLeaves", label: "تعداد لته" },
-  { key: "steelFinish", label: "پوشش استیل درب" },
-  { key: "doorStatus", label: "وضعیت درب‌ها" },
-  { key: "doorColorType", label: "نوع رنگ درب" },
-  { key: "cabinDoorsCount", label: "تعداد درب کابین" },
-  { key: "cabinDoorPosition", label: "موقعیت درب کابین" },
-  { key: "cabinStyle", label: "نوع کابین" },
-  { key: "cabinHeight", label: "ارتفاع کابین" },
-  { key: "cabinBody", label: "جنس بدنه کابین" },
-  { key: "cabinLightLine", label: "لاین کابین" },
-  { key: "cabinSteelColor", label: "تزئینات کابین" },
-  { key: "photocellType", label: "فتوسل" },
-  { key: "counterweightPos", label: "جانمایی کادروزنه" },
-  { key: "counterweightOpening", label: "دهنه ریل وزنه" },
-  { key: "cabinPanelModel", label: "مدل شاسی کابین" },
-  { key: "landingPanelStatus", label: "وضعیت شاسی طبقه" },
-  { key: "motorBrand", label: "نام موتور" },
-  { key: "drive", label: "درایو تابلو فرمان" },
-  { key: "panelPower", label: "توان تابلو" },
-  { key: "controllerBrand", label: "برند تابلو فرمان" },
-  { key: "travelCableBrand", label: "تراول کابل" },
-  { key: "bufferType", label: "بافر" }
-];

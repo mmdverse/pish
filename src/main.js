@@ -5,7 +5,7 @@ import { generateInvoicePDF } from './pdf/generator.js';
 import { initBackgroundLogoSweep } from './components/bgLogoSweep.js';
 import { initFooterFlame } from './components/footerFlame.js';
 import { LAYOUTS, MONTHS } from './core/options.js';
-import { PRICE_LABELS, FORM_OPTION_GROUPS } from './core/defaults.js';
+import { PRICE_LABELS } from './core/defaults.js';
 
 let settings = loadSettings();
 let lastResult = null;
@@ -122,8 +122,8 @@ const SECTIONS = [
     title: '۱. مشخصات مشتری و پروژه',
     summary: () => `${currentInputs.customerName || 'بدون نام'} • ${currentInputs.location}`,
     body: () => `
-      ${textField('customerName', 'نام مشتری', 'مثلاً حیدری')}
-      ${textField('projectName', 'پروژه', 'نام یا آدرس پروژه')}
+      ${textField('customerName', 'نام مشتری')}
+      ${textField('projectName', 'پروژه')}
       ${selectField('location', 'موقعیت', 'location')}
       ${numberField('year', 'سال')}
       ${selectField('month', 'ماه', 'month')}
@@ -135,7 +135,7 @@ const SECTIONS = [
     title: '۲. مشخصات پروژه',
     summary: () => `${toFa(currentInputs.capacity)} نفر • ${toFa(currentInputs.stops)} توقف`,
     body: () => `
-      ${selectField('capacity', 'ظرفیت (نفر)', 'capacity')}
+      ${numberField('capacity', 'ظرفیت (نفر)')}
       ${numberField('stops', 'تعداد توقف')}
       ${numberField('floorToFloor', 'کف تا کف (متر)', '0.1')}
       ${numberField('tallRoofDiff', 'تفاوت سقف بلندتر (متر)', '0.1')}
@@ -199,7 +199,6 @@ const SECTIONS = [
     body: () => `
       ${fixedPriceField('cabinPanel', 'قیمت شاسی کابین (تومان)', 'E23')}
       ${fixedPriceField('landingPanel', 'قیمت شاسی طبقه (تومان)', 'E24')}
-      ${selectField('cabinPanelModel', 'مدل شاسی کابین', 'cabinPanelModel')}
       ${selectField('landingPanelStatus', 'وضعیت شاسی طبقه', 'landingPanelStatus')}`
   },
   {
@@ -495,15 +494,6 @@ function renderSettings() {
       </details>`;
   }).join('');
 
-  const optionGroups = FORM_OPTION_GROUPS.map((group) => {
-    const list = optionsOf(group.key);
-    return `
-      <details class="settings-group">
-        <summary>${group.label}</summary>
-        <textarea class="option-textarea" data-option-key="${group.key}" rows="3">${list.join('\n')}</textarea>
-      </details>`;
-  }).join('');
-
   container.innerHTML = `
     <h4>نرخ‌ها و ضرایب مالی</h4>
     ${rateRows}
@@ -517,9 +507,6 @@ function renderSettings() {
     <h4>لیست کامل قیمت اقلام (بر اساس فایل مرجع)</h4>
     ${priceTables}
 
-    <h4>گزینه‌های فرم</h4>
-    <p class="settings-note" style="font-size:0.85rem;">هر گزینه را در یک خط جداگانه بنویسید. این فهرست‌ها به‌صورت خودکار در فرم صدور پیش‌فاکتور نمایش داده می‌شوند.</p>
-    ${optionGroups}
   `;
 }
 
@@ -541,12 +528,6 @@ function collectSettings() {
   });
   document.querySelectorAll('[data-travel-price]').forEach((el) => {
     next.travelCablePrices[el.dataset.travelPrice] = el.value === '' ? 0 : Number(el.value);
-  });
-  document.querySelectorAll('[data-option-key]').forEach((el) => {
-    const key = el.dataset.optionKey;
-    const isNumeric = optionsOf(key).length > 0 && typeof optionsOf(key)[0] === 'number';
-    const items = el.value.split('\n').map((s) => s.trim()).filter(Boolean);
-    next.options[key] = isNumeric ? items.map(Number).filter((n) => Number.isFinite(n)) : items;
   });
   next.defaults.layout = currentLayout;
   return next;

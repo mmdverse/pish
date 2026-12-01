@@ -133,7 +133,7 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
         } catch {}
       }
       drawRtlText(ctx, inputs.landingPanelType, 460, 1345, { font: '22px Vazirmatn, Tahoma', align: 'left' });
-      drawRtlText(ctx, inputs.cabinPanelModel, 460, 1445, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, inputs.cabinPanelModel || '-', 460, 1445, { font: '22px Vazirmatn, Tahoma', align: 'left' });
     } else if (p.key === '6') {
       if (files.cabinImage) {
         try {
