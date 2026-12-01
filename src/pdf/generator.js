@@ -78,9 +78,9 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
 
     // Overlay dynamic data per page
     if (p.key === '0') {
-      drawRtlText(ctx, inputs.customerName || 'کارفرمای محترم', 600, 1155, { font: 'bold 34px Vazirmatn, Tahoma' });
-      drawRtlText(ctx, inputs.location || '-', 600, 1220, { font: 'bold 34px Vazirmatn, Tahoma' });
-      drawRtlText(ctx, `${inputs.month || ''} ${toFaDigits(inputs.year || '1405')}`, 600, 1285, { font: 'bold 34px Vazirmatn, Tahoma' });
+      drawRtlText(ctx, inputs.customerName || 'کارفرمای محترم', 600, 1147, { font: 'bold 34px Vazirmatn, Tahoma' });
+      drawRtlText(ctx, inputs.location || '-', 600, 1212, { font: 'bold 34px Vazirmatn, Tahoma' });
+      drawRtlText(ctx, `${inputs.month || ''} ${toFaDigits(inputs.year || '1405')}`, 600, 1277, { font: 'bold 34px Vazirmatn, Tahoma' });
     } else if (p.key === '1') {
       const specs = [
         [543, inputs.usageType || 'مسکونی'],
