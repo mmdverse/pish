@@ -910,3 +910,27 @@ body.light-mode .summary-total {
   background: #ffc20e;
   color: #2f3338;
 }
+
+tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body.light-mode tbody tr:nth-child(even) {
+  background: #f3f5f7;
+}
+
+body.light-mode tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+body.light-mode td + td {
+  border-right: 1px solid #edf0f2;
+}
+
+th + th {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.light-mode th + th {
+  border-right: 1px solid #dfe4e8;
+}
