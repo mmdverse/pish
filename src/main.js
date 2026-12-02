@@ -287,7 +287,7 @@ function renderForm() {
       ${SECTIONS.map((section) => `
           <section class="section-cell" data-section="${section.id}">
             <header class="section-head">
-              <span class="section-title"><i class="${section.icon} section-icon"></i>${section.title}</span>
+              <span class="section-title">${section.title}</span>
               <span class="section-sum" data-sum="${section.id}">${section.summary()}</span>
             </header>
             <div class="section-body">
