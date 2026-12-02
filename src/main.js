@@ -392,70 +392,24 @@ function layoutSections() {
     cell.remove();
   });
 
-  const order = new Map(cells.map((cell, index) => [cell, index]));
+  const heights = cells.map((cell) => measured.get(cell) || 0);
+  const totalHeight = heights.reduce((sum, h) => sum + h, 0) + gap * cells.length;
+  const targetHeight = totalHeight / cols;
   const totals = new Array(cols).fill(0);
-  const tallestFirst = cells
-    .slice()
-    .sort((a, b) => (measured.get(b) || 0) - (measured.get(a) || 0));
+  let activeCol = 0;
 
-  tallestFirst.forEach((cell) => {
-    let target = 0;
-    for (let k = 1; k < cols; k += 1) {
-      if (totals[k] < totals[target] - 0.5) target = k;
+  cells.forEach((cell, index) => {
+    const blockHeight = heights[index] + gap;
+    const remaining = cells.length - index;
+    const columnsLeft = cols - activeCol - 1;
+    const canBreak = remaining - 1 >= columnsLeft;
+    const reachedTarget = totals[activeCol] + blockHeight / 2 > targetHeight;
+    if (activeCol < cols - 1 && totals[activeCol] > 0 && canBreak && reachedTarget) {
+      activeCol += 1;
     }
-    columnEls[target].appendChild(cell);
-    totals[target] += (measured.get(cell) || 0) + gap;
+    columnEls[activeCol].appendChild(cell);
+    totals[activeCol] += blockHeight;
   });
-
-  const sortColumn = (col) => {
-    Array.from(col.children)
-      .sort((a, b) => order.get(a) - order.get(b))
-      .forEach((item) => col.appendChild(item));
-  };
-
-  const insertOrdered = (col, cell) => {
-    const next = Array.from(col.children).find((child) => order.get(child) > order.get(cell));
-    col.insertBefore(cell, next || null);
-  };
-
-  const spans = () => columnEls.map((col) => col.getBoundingClientRect().height);
-
-  columnEls.forEach(sortColumn);
-
-  for (let pass = 0; pass < 4; pass += 1) {
-    const heightsNow = spans();
-    let tallest = 0;
-    let shortest = 0;
-    heightsNow.forEach((value, index) => {
-      if (value > heightsNow[tallest]) tallest = index;
-      if (value < heightsNow[shortest]) shortest = index;
-    });
-    if (tallest === shortest) break;
-    const bestSpan = heightsNow[tallest] - heightsNow[shortest];
-    if (bestSpan < 48) break;
-
-    const candidates = Array.from(columnEls[tallest].children);
-    if (candidates.length < 2) break;
-
-    let winner = null;
-    let winnerSpan = bestSpan;
-    candidates.forEach((cell) => {
-      cell.remove();
-      insertOrdered(columnEls[shortest], cell);
-      const now = spans();
-      const span = Math.max(...now) - Math.min(...now);
-      cell.remove();
-      insertOrdered(columnEls[tallest], cell);
-      if (span < winnerSpan - 1) {
-        winnerSpan = span;
-        winner = cell;
-      }
-    });
-
-    if (!winner) break;
-    winner.remove();
-    insertOrdered(columnEls[shortest], winner);
-  }
 }
 
 let masonryResizeTimer = null;

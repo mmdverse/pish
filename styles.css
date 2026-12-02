@@ -1635,8 +1635,8 @@ body.light-mode .cell.cell-price.is-manual {
 }
 
 .sections-grid[data-cols="1"] .cell {
-  min-height: 30px;
-  padding: 0.16rem 0.4rem;
+  min-height: 26px;
+  padding: 0.08rem 0.34rem;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
   grid-template-areas: "label input";
   align-items: center;
@@ -1644,8 +1644,8 @@ body.light-mode .cell.cell-price.is-manual {
 }
 
 .sections-grid[data-cols="1"] .cell-input {
-  font-size: 0.7rem;
-  padding: 0.12rem 0.24rem;
+  font-size: 0.68rem;
+  padding: 0.08rem 0.22rem;
 }
 
 .sections-grid[data-cols="1"] .cell-label {
@@ -1713,7 +1713,23 @@ body.light-mode .cell.cell-price.is-manual {
 }
 
 .sections-grid:not(.is-masonry) {
-  gap: 0.4rem;
+  gap: 0.28rem;
+}
+
+.sections-grid[data-cols="1"] .section-body {
+  padding: 0.18rem;
+}
+
+.sections-grid[data-cols="1"] .section-head {
+  padding: 0.2rem 0.36rem 0.18rem;
+}
+
+.sections-grid[data-cols="1"] .section-title {
+  font-size: 0.66rem;
+}
+
+.sections-grid[data-cols="1"] .section-sum {
+  font-size: 0.6rem;
 }
 
 /* ===== Very narrow screens: keep 3 columns but shrink everything ===== */
