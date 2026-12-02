@@ -350,7 +350,7 @@ function markFillerCells() {
   const grid = document.querySelector('.sections-grid');
   if (!grid) return;
   grid.querySelectorAll('.cell.span-fill').forEach((el) => el.classList.remove('span-fill'));
-  if (grid.dataset.cols !== '3') return;
+  if (!grid.classList.contains('is-table')) return;
   grid.querySelectorAll('.section-cell .cell-grid').forEach((cellGrid) => {
     const visible = Array.from(cellGrid.children).filter((el) => getComputedStyle(el).display !== 'none');
     if (!visible.length || visible.length % 2 === 0) return;
@@ -373,7 +373,10 @@ function layoutSections() {
   grid.dataset.cols = String(cols);
   lastGridWidth = grid.clientWidth;
 
-  if (cols <= 1 || currentLayout === 'grid3') {
+  const isTable = currentLayout === 'grid3' || currentLayout === 'grid2';
+  grid.classList.toggle('is-table', isTable);
+
+  if (cols <= 1 || isTable) {
     grid.classList.remove('is-masonry');
     cells.forEach((cell) => grid.appendChild(cell));
     markFillerCells();
