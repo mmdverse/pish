@@ -2003,17 +2003,18 @@ body.light-mode .tab-gate-notice {
 
 .camac-toast {
   position: fixed;
-  bottom: 1.4rem;
+  top: 50%;
   left: 50%;
   z-index: 9999;
-  transform: translate(-50%, 1rem);
-  padding: 0.6rem 1.2rem;
-  border-radius: 12px;
+  transform: translate(-50%, -50%) scale(0.94);
+  padding: 0.85rem 1.6rem;
+  border-radius: 14px;
   background: var(--camac-yellow);
   color: #2b2200;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 700;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.18s ease, transform 0.18s ease;
@@ -2021,5 +2022,5 @@ body.light-mode .tab-gate-notice {
 
 .camac-toast.show {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(-50%, -50%) scale(1);
 }
