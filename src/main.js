@@ -267,6 +267,7 @@ function renderLayoutBar() {
   `).join('');
   bar.querySelectorAll('[data-layout]').forEach((btn) => {
     btn.onclick = () => {
+      const anchorY = window.scrollY;
       currentLayout = btn.dataset.layout;
       document.getElementById('invoice-form-container').dataset.layout = currentLayout;
       settings.defaults.layout = currentLayout;
@@ -274,6 +275,7 @@ function renderLayoutBar() {
       renderLayoutBar();
       renderForm();
       updateCalculation();
+      window.scrollTo(0, anchorY);
     };
   });
 }
@@ -334,15 +336,10 @@ const MASONRY_MIN_COL = 320;
 
 function masonryColumnCount(layout, width) {
   if (layout === 'list') return 1;
-  const minCol = 170;
-  const maxByWidth = Math.max(1, Math.floor((width + 9) / (minCol + 9)));
-  let wanted = 3;
-  if (layout === 'grid2') wanted = 2;
-  else if (layout === 'auto') {
-    const fit = Math.floor((width + 9) / (MASONRY_MIN_COL + 9));
-    wanted = Math.max(1, Math.min(4, fit || 1));
-  }
-  return Math.max(1, Math.min(wanted, maxByWidth));
+  if (layout === 'grid3') return 3;
+  if (layout === 'grid2') return 2;
+  const fit = Math.floor((width + 9) / (MASONRY_MIN_COL + 9));
+  return Math.max(1, Math.min(4, fit || 1));
 }
 
 function masonryGap(grid) {
@@ -363,6 +360,7 @@ function layoutSections() {
   const cols = masonryColumnCount(currentLayout, grid.clientWidth || window.innerWidth);
 
   grid.dataset.cols = String(cols);
+  lastGridWidth = grid.clientWidth;
 
   if (cols <= 1) {
     grid.classList.remove('is-masonry');
@@ -461,14 +459,20 @@ function layoutSections() {
 }
 
 let masonryResizeTimer = null;
+let lastGridWidth = 0;
+
 window.addEventListener('resize', () => {
   clearTimeout(masonryResizeTimer);
   masonryResizeTimer = setTimeout(() => {
     const grid = document.querySelector('.sections-grid');
     if (!grid) return;
+    const width = grid.clientWidth;
+    if (Math.abs(width - lastGridWidth) < 8) return;
     if (grid.contains(document.activeElement)) return;
+    const anchorY = window.scrollY;
     layoutSections();
-  }, 160);
+    window.scrollTo(0, anchorY);
+  }, 200);
 });
 
 function bindUploads(container) {

@@ -1661,3 +1661,104 @@ body.light-mode .cell.cell-price.is-manual {
 .sections-grid[data-cols="1"] .cell-label {
   font-size: 0.6rem;
 }
+
+/* ===== Scroll stability: masonry moves must not drag the page ===== */
+.sections-grid,
+.masonry-col {
+  overflow-anchor: none;
+}
+
+/* ===== Narrow screens: keep the chosen columns but shrink cells ===== */
+@media (max-width: 1100px) {
+  .sections-grid[data-cols="3"] .cell {
+    flex: 1 1 96px;
+  }
+
+  .sections-grid[data-cols="3"] .cell-label {
+    font-size: 0.54rem;
+  }
+
+  .sections-grid[data-cols="3"] .cell-input {
+    font-size: 0.66rem;
+    padding: 0.12rem 0.22rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .sections-grid[data-cols="3"] .cell {
+    flex: 1 1 84px;
+    padding: 0.16rem 0.24rem;
+  }
+
+  .sections-grid[data-cols="3"] .cell-label {
+    font-size: 0.5rem;
+  }
+
+  .sections-grid[data-cols="3"] .cell-input {
+    font-size: 0.62rem;
+  }
+
+  .sections-grid[data-cols="3"] .section-title {
+    font-size: 0.6rem;
+  }
+
+  /* very narrow: single-column cells go back to label-above-input */
+  .sections-grid[data-cols="1"] .cell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "input";
+    align-items: stretch;
+    min-height: 36px;
+    padding: 0.2rem 0.3rem 0.24rem;
+  }
+}
+
+.sections-grid:not(.is-masonry) {
+  gap: 0.4rem;
+}
+
+/* ===== Very narrow screens: keep 3 columns but shrink everything ===== */
+@media (max-width: 520px) {
+  .sections-grid[data-cols="3"] .cell {
+    flex: 1 1 62px;
+    padding: 0.12rem 0.18rem;
+    min-height: 30px;
+  }
+
+  .sections-grid[data-cols="3"] .cell-label {
+    font-size: 0.46rem;
+    line-height: 1.18;
+  }
+
+  .sections-grid[data-cols="3"] .cell-input {
+    font-size: 0.58rem;
+    padding: 0.1rem 0.16rem;
+  }
+
+  .sections-grid[data-cols="3"] .cell-value {
+    font-size: 0.56rem;
+    padding: 0.1rem 0;
+  }
+
+  .sections-grid[data-cols="3"] .section-title {
+    font-size: 0.55rem;
+    line-height: 1.25;
+  }
+
+  .sections-grid[data-cols="3"] .section-sum {
+    font-size: 0.5rem;
+  }
+
+  .sections-grid[data-cols="3"] .section-icon {
+    width: 15px;
+    height: 15px;
+    font-size: 0.6rem;
+  }
+
+  .sections-grid[data-cols="3"] .section-body {
+    padding: 0.18rem;
+  }
+
+  .sections-grid[data-cols="3"] .section-head {
+    padding: 0.24rem 0.28rem;
+  }
+}
