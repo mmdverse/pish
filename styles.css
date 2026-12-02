@@ -1979,3 +1979,45 @@ body.light-mode .cell.cell-price.is-manual {
 .sections-grid.is-table .cell-grid.is-sparse {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* ===== Temporarily disabled calculations tab ===== */
+.bom-notice {
+  margin-top: 0.9rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 194, 14, 0.55);
+  background: rgba(255, 194, 14, 0.08);
+  color: var(--camac-yellow);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+body.light-mode .bom-notice {
+  border-color: rgba(166, 124, 0, 0.45);
+  background: rgba(255, 194, 14, 0.14);
+  color: #7a5c00;
+}
+
+.camac-toast {
+  position: fixed;
+  bottom: 1.4rem;
+  left: 50%;
+  z-index: 9999;
+  transform: translate(-50%, 1rem);
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  background: var(--camac-yellow);
+  color: #2b2200;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.camac-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

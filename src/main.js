@@ -706,7 +706,39 @@ function buildPdfInputs() {
   };
 }
 
+const BOM_TAB_ENABLED = false;
+const BOM_DISABLED_MESSAGE = 'مشتبا نمی‌خوای قطش کنی؟!';
+
+function showToast(message) {
+  let toast = document.getElementById('camac-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'camac-toast';
+    toast.className = 'camac-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove('show'), 3200);
+}
+
+function applyFeatureFlags() {
+  const bomBtn = document.querySelector('[data-tab="tab-bom"]');
+  const notice = document.getElementById('bom-notice');
+  if (!BOM_TAB_ENABLED && bomBtn) {
+    bomBtn.title = BOM_DISABLED_MESSAGE;
+  }
+  if (notice) {
+    notice.textContent = BOM_DISABLED_MESSAGE;
+  }
+}
+
 function switchTab(tabId) {
+  if (tabId === 'tab-bom' && !BOM_TAB_ENABLED) {
+    showToast(BOM_DISABLED_MESSAGE);
+    return;
+  }
   document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.tab === tabId);
   });
@@ -718,6 +750,8 @@ function switchTab(tabId) {
 document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
+
+applyFeatureFlags();
 
 document.getElementById('btn-save-invoice').onclick = () => {
   const id = 'CMC-' + Date.now().toString().slice(-6);
