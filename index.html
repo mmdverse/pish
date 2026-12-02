@@ -52,29 +52,30 @@
     <!-- تب ۱: فرم صدور پیش‌فاکتور -->
     <section id="tab-invoice" class="tab-panel">
       <div class="layout-bar" id="layout-bar"></div>
-      <div class="card upload-card">
-        <div class="card-title">بارگذاری تصاویر و نقشه اختصاصی پروژه</div>
-        <div class="form-grid upload-grid">
-          <div class="upload-box">
-            <label>تصویر مدل کابین (تصویر یا PDF)</label>
-            <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="cabinImage" />
-            <img id="preview-cabinImage" class="upload-preview hidden" />
-          </div>
-          <div class="upload-box">
-            <label>تصویر شستی / پنل (تصویر یا PDF)</label>
-            <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="panelImage" />
-            <img id="preview-panelImage" class="upload-preview hidden" />
-          </div>
-          <div class="upload-box">
-            <label>نقشه فنی آسانسور (تصویر یا PDF)</label>
-            <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="planImage" />
-            <img id="preview-planImage" class="upload-preview hidden" />
+      <div class="grid-layout">
+        <div class="form-col">
+          <div id="invoice-form-container"></div>
+          <div class="card upload-card">
+            <div class="card-title">بارگذاری تصاویر و نقشه اختصاصی پروژه</div>
+            <div class="form-grid upload-grid">
+              <div class="upload-box">
+                <label>تصویر مدل کابین (تصویر یا PDF)</label>
+                <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="cabinImage" />
+                <img id="preview-cabinImage" class="upload-preview hidden" />
+              </div>
+              <div class="upload-box">
+                <label>تصویر شستی / پنل (تصویر یا PDF)</label>
+                <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="panelImage" />
+                <img id="preview-panelImage" class="upload-preview hidden" />
+              </div>
+              <div class="upload-box">
+                <label>نقشه فنی آسانسور (تصویر یا PDF)</label>
+                <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="planImage" />
+                <img id="preview-planImage" class="upload-preview hidden" />
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div class="grid-layout">
-        <div id="invoice-form-container"></div>
         <aside class="summary-box">
           <h3 style="margin-bottom:1rem;color:var(--camac-yellow);">خلاصه محاسبات پروژه</h3>
           <div id="live-summary"></div>

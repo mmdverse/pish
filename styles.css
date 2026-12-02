@@ -1463,8 +1463,19 @@ body.light-mode .cell.cell-price.is-manual {
   align-items: start;
 }
 
+.form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.form-col .sections-grid {
+  margin-bottom: 0;
+}
+
 .upload-card {
-  margin-bottom: 1rem;
+  margin-bottom: 0;
 }
 
 .upload-card .upload-grid {
@@ -1481,7 +1492,7 @@ body.light-mode .cell.cell-price.is-manual {
     gap: 0.35rem;
   }
 
-  .upload-card {
-    margin-bottom: 0.65rem;
+  .form-col {
+    gap: 0.6rem;
   }
 }
