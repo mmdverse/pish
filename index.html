@@ -52,17 +52,6 @@
     <!-- تب ۱: فرم صدور پیش‌فاکتور -->
     <section id="tab-invoice" class="tab-panel">
       <div class="layout-bar" id="layout-bar"></div>
-      <div class="grid-layout">
-        <div id="invoice-form-container"></div>
-        <aside class="summary-box">
-          <h3 style="margin-bottom:1rem;color:var(--camac-yellow);">خلاصه محاسبات پروژه</h3>
-          <div id="live-summary"></div>
-          <button id="btn-save-invoice" class="btn btn-primary">ذخیره پیش‌فاکتور در بایگانی</button>
-          <button id="btn-export-pdf" class="btn btn-secondary">دانلود PDF پیش‌فاکتور</button>
-          <button id="btn-export-excel" class="btn btn-secondary">دانلود اکسل پیش‌فاکتور</button>
-          <div id="pdf-progress" style="font-size:0.8rem;color:#facc15;margin-top:0.5rem;text-align:center;"></div>
-        </aside>
-      </div>
       <div class="card upload-card">
         <div class="card-title">بارگذاری تصاویر و نقشه اختصاصی پروژه</div>
         <div class="form-grid upload-grid">
@@ -82,6 +71,18 @@
             <img id="preview-planImage" class="upload-preview hidden" />
           </div>
         </div>
+      </div>
+
+      <div class="grid-layout">
+        <div id="invoice-form-container"></div>
+        <aside class="summary-box">
+          <h3 style="margin-bottom:1rem;color:var(--camac-yellow);">خلاصه محاسبات پروژه</h3>
+          <div id="live-summary"></div>
+          <button id="btn-save-invoice" class="btn btn-primary">ذخیره پیش‌فاکتور در بایگانی</button>
+          <button id="btn-export-pdf" class="btn btn-secondary">دانلود PDF پیش‌فاکتور</button>
+          <button id="btn-export-excel" class="btn btn-secondary">دانلود اکسل پیش‌فاکتور</button>
+          <div id="pdf-progress" style="font-size:0.8rem;color:#facc15;margin-top:0.5rem;text-align:center;"></div>
+        </aside>
       </div>
     </section>
 

@@ -11,6 +11,7 @@ let settings = loadSettings();
 let lastResult = null;
 let currentLayout = settings.defaults?.layout || 'grid3';
 let warehouseTab = 'invoice';
+let sectionNodes = [];
 
 let uploadedFiles = {
   cabinImage: null,
@@ -297,6 +298,8 @@ function renderForm() {
 
   `;
 
+  sectionNodes = Array.from(container.querySelectorAll('.section-cell'));
+
   container.querySelectorAll('[data-field]').forEach((el) => {
     const field = el.dataset.field;
     const type = el.dataset.type;
@@ -325,7 +328,147 @@ function renderForm() {
     });
   });
 
+  layoutSections();
 }
+
+const MASONRY_MIN_COL = 320;
+
+function masonryColumnCount(layout, width) {
+  if (layout === 'list') return 1;
+  const minCol = 170;
+  const maxByWidth = Math.max(1, Math.floor((width + 9) / (minCol + 9)));
+  let wanted = 3;
+  if (layout === 'grid2') wanted = 2;
+  else if (layout === 'auto') {
+    const fit = Math.floor((width + 9) / (MASONRY_MIN_COL + 9));
+    wanted = Math.max(1, Math.min(4, fit || 1));
+  }
+  return Math.max(1, Math.min(wanted, maxByWidth));
+}
+
+function masonryGap(grid) {
+  const gap = parseFloat(getComputedStyle(grid).columnGap);
+  return Number.isFinite(gap) ? gap : 9;
+}
+
+function layoutSections() {
+  const grid = document.querySelector('.sections-grid');
+  if (!grid || !sectionNodes.length) return;
+
+  const cells = sectionNodes.filter((el) => el && el.isConnected !== false);
+  if (!cells.length) return;
+
+  grid.querySelectorAll('.masonry-probe').forEach((el) => el.remove());
+  grid.querySelectorAll('.masonry-col').forEach((el) => el.remove());
+
+  const cols = masonryColumnCount(currentLayout, grid.clientWidth || window.innerWidth);
+
+  if (cols <= 1) {
+    grid.classList.remove('is-masonry');
+    cells.forEach((cell) => grid.appendChild(cell));
+    return;
+  }
+
+  grid.classList.add('is-masonry');
+
+  const columnEls = [];
+  for (let i = 0; i < cols; i += 1) {
+    const col = document.createElement('div');
+    col.className = 'masonry-col';
+    grid.appendChild(col);
+    columnEls.push(col);
+  }
+
+  cells.forEach((cell, index) => {
+    columnEls[index % cols].appendChild(cell);
+  });
+
+  const gap = masonryGap(grid);
+  const measured = new Map();
+  cells.forEach((cell) => {
+    measured.set(cell, cell.getBoundingClientRect().height);
+  });
+
+  cells.forEach((cell) => {
+    cell.remove();
+  });
+
+  const order = new Map(cells.map((cell, index) => [cell, index]));
+  const totals = new Array(cols).fill(0);
+  const tallestFirst = cells
+    .slice()
+    .sort((a, b) => (measured.get(b) || 0) - (measured.get(a) || 0));
+
+  tallestFirst.forEach((cell) => {
+    let target = 0;
+    for (let k = 1; k < cols; k += 1) {
+      if (totals[k] < totals[target] - 0.5) target = k;
+    }
+    columnEls[target].appendChild(cell);
+    totals[target] += (measured.get(cell) || 0) + gap;
+  });
+
+  const sortColumn = (col) => {
+    Array.from(col.children)
+      .sort((a, b) => order.get(a) - order.get(b))
+      .forEach((item) => col.appendChild(item));
+  };
+
+  const insertOrdered = (col, cell) => {
+    const next = Array.from(col.children).find((child) => order.get(child) > order.get(cell));
+    col.insertBefore(cell, next || null);
+  };
+
+  const spans = () => columnEls.map((col) => col.getBoundingClientRect().height);
+
+  columnEls.forEach(sortColumn);
+
+  for (let pass = 0; pass < 4; pass += 1) {
+    const heightsNow = spans();
+    let tallest = 0;
+    let shortest = 0;
+    heightsNow.forEach((value, index) => {
+      if (value > heightsNow[tallest]) tallest = index;
+      if (value < heightsNow[shortest]) shortest = index;
+    });
+    if (tallest === shortest) break;
+    const bestSpan = heightsNow[tallest] - heightsNow[shortest];
+    if (bestSpan < 48) break;
+
+    const candidates = Array.from(columnEls[tallest].children);
+    if (candidates.length < 2) break;
+
+    let winner = null;
+    let winnerSpan = bestSpan;
+    candidates.forEach((cell) => {
+      cell.remove();
+      insertOrdered(columnEls[shortest], cell);
+      const now = spans();
+      const span = Math.max(...now) - Math.min(...now);
+      cell.remove();
+      insertOrdered(columnEls[tallest], cell);
+      if (span < winnerSpan - 1) {
+        winnerSpan = span;
+        winner = cell;
+      }
+    });
+
+    if (!winner) break;
+    winner.remove();
+    insertOrdered(columnEls[shortest], winner);
+  }
+}
+
+let masonryResizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(masonryResizeTimer);
+  masonryResizeTimer = setTimeout(() => {
+    const grid = document.querySelector('.sections-grid');
+    if (!grid) return;
+    if (grid.contains(document.activeElement)) return;
+    layoutSections();
+  }, 160);
+});
 
 function bindUploads(container) {
   container.querySelectorAll('[data-upload]').forEach((el) => {
