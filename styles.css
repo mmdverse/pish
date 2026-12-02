@@ -1980,8 +1980,9 @@ body.light-mode .cell.cell-price.is-manual {
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* ===== Temporarily disabled calculations tab ===== */
-.bom-notice {
+/* ===== Temporarily gated tabs (calculations, settings) ===== */
+.bom-notice,
+.tab-gate-notice {
   margin-top: 0.9rem;
   padding: 0.7rem 1rem;
   border-radius: 12px;
@@ -1993,7 +1994,8 @@ body.light-mode .cell.cell-price.is-manual {
   text-align: center;
 }
 
-body.light-mode .bom-notice {
+body.light-mode .bom-notice,
+body.light-mode .tab-gate-notice {
   border-color: rgba(166, 124, 0, 0.45);
   background: rgba(255, 194, 14, 0.14);
   color: #7a5c00;

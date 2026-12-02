@@ -706,8 +706,15 @@ function buildPdfInputs() {
   };
 }
 
-const BOM_TAB_ENABLED = false;
-const BOM_DISABLED_MESSAGE = 'مشتبا نمی‌خوای قطش کنی؟!';
+const TAB_GATES = {
+  'tab-bom': { enabled: false, message: 'مشتبا نمی‌خوای قطش کنی؟!' },
+  'tab-settings': { enabled: false, message: 'هنوزم نه؟!!!' }
+};
+
+function tabGate(tabId) {
+  const gate = TAB_GATES[tabId];
+  return gate && !gate.enabled ? gate : null;
+}
 
 function showToast(message) {
   let toast = document.getElementById('camac-toast');
@@ -724,19 +731,19 @@ function showToast(message) {
 }
 
 function applyFeatureFlags() {
-  const bomBtn = document.querySelector('[data-tab="tab-bom"]');
-  const notice = document.getElementById('bom-notice');
-  if (!BOM_TAB_ENABLED && bomBtn) {
-    bomBtn.title = BOM_DISABLED_MESSAGE;
-  }
-  if (notice) {
-    notice.textContent = BOM_DISABLED_MESSAGE;
-  }
+  Object.keys(TAB_GATES).forEach((tabId) => {
+    const gate = TAB_GATES[tabId];
+    const btn = document.querySelector(`[data-tab="${tabId}"]`);
+    if (btn && !gate.enabled) btn.title = gate.message;
+    const notice = document.getElementById(tabId.replace('tab-', '') + '-notice');
+    if (notice) notice.textContent = gate.message;
+  });
 }
 
 function switchTab(tabId) {
-  if (tabId === 'tab-bom' && !BOM_TAB_ENABLED) {
-    showToast(BOM_DISABLED_MESSAGE);
+  const gate = tabGate(tabId);
+  if (gate) {
+    showToast(gate.message);
     return;
   }
   document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((b) => {
