@@ -79,9 +79,7 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
     // Overlay dynamic data per page
     if (p.key === '0') {
       drawRtlText(ctx, inputs.customerName || 'کارفرمای محترم', 600, 1147, { font: 'bold 34px Vazirmatn, Tahoma' });
-      const projectLine = inputs.projectName
-        ? `${inputs.projectName} - ${inputs.location || ''}`.trim()
-        : (inputs.location || '-');
+      const projectLine = (inputs.projectName || '').trim() || '-';
       drawRtlText(ctx, projectLine, 600, 1212, { font: 'bold 34px Vazirmatn, Tahoma', maxWidth: 520 });
       drawRtlText(ctx, `${inputs.month || ''} ${toFaDigits(inputs.year || '1405')}`, 600, 1277, { font: 'bold 34px Vazirmatn, Tahoma' });
     } else if (p.key === '1') {
