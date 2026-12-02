@@ -1864,32 +1864,52 @@ body.light-mode .cell.cell-price.is-manual {
   word-break: break-word;
 }
 
-/* ===== 3-column: second row (sections 4-6) 10% tighter ===== */
-.sections-grid[data-layout="grid3"] [data-section="s4"] .cell,
-.sections-grid[data-layout="grid3"] [data-section="s5"] .cell,
-.sections-grid[data-layout="grid3"] [data-section="s6"] .cell {
-  padding-top: 0.13rem;
-  padding-bottom: 0.13rem;
-  min-height: 30px;
+/* ===== 3-column: compact cells, always two per row ===== */
+.sections-grid[data-layout="grid3"] .cell-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.sections-grid[data-layout="grid3"] [data-section="s4"] .cell-input,
-.sections-grid[data-layout="grid3"] [data-section="s5"] .cell-input,
-.sections-grid[data-layout="grid3"] [data-section="s6"] .cell-input {
-  min-height: 28px;
-  padding-top: 0.11rem;
-  padding-bottom: 0.11rem;
+.sections-grid[data-layout="grid3"] .cell {
+  padding: 0.1rem 0.28rem;
+  min-height: 26px;
+  gap: 0.04rem;
 }
 
-.sections-grid[data-layout="grid3"] [data-section="s4"] .cell-value,
-.sections-grid[data-layout="grid3"] [data-section="s5"] .cell-value,
-.sections-grid[data-layout="grid3"] [data-section="s6"] .cell-value {
-  padding: 0.1rem 0;
+.sections-grid[data-layout="grid3"] .cell-label {
+  font-size: 0.54rem;
+  line-height: 1.18;
+}
+
+.sections-grid[data-layout="grid3"] .cell-input {
+  min-height: 22px;
+  font-size: 0.66rem;
+  padding: 0.06rem 0.24rem;
+}
+
+.sections-grid[data-layout="grid3"] .cell-value {
+  font-size: 0.62rem;
+  padding: 0.06rem 0;
+  line-height: 1.2;
+}
+
+.sections-grid[data-layout="grid3"] .section-body {
+  padding: 0.2rem;
+}
+
+.sections-grid[data-layout="grid3"] .section-head {
+  padding: 0.12rem 0.34rem 0.1rem;
 }
 
 /* Very narrow screens: table layouts put one cell per row inside a section */
 @media (max-width: 520px) {
-  .sections-grid.is-table .cell-grid {
+  .sections-grid[data-layout="grid2"] .cell-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: two cells per row would clip digits, fall back to one */
+@media (max-width: 560px) {
+  .sections-grid[data-layout="grid3"] .cell-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
