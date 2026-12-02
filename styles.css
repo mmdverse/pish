@@ -1515,3 +1515,149 @@ body.light-mode .cell.cell-price.is-manual {
 #settings-container h4:first-child {
   margin-top: 0;
 }
+
+/* ===== Compact chrome: shorter header and layout bar ===== */
+.topbar {
+  padding: 0.32rem 1.35rem;
+  border-bottom-width: 3px;
+}
+
+.topbar .brand > div {
+  font-size: 1rem !important;
+}
+
+.nav-btn.footer-icon-btn {
+  padding: 0.26rem 0.68rem;
+  font-size: 0.75rem;
+}
+
+.nav-btn.footer-icon-btn i {
+  font-size: 1rem !important;
+}
+
+.container {
+  margin: 0.85rem auto;
+}
+
+.layout-bar {
+  margin-bottom: 0.6rem;
+  padding: 0.3rem 0.45rem;
+}
+
+.layout-btn {
+  padding: 0.28rem 0.6rem;
+  font-size: 0.74rem;
+}
+
+/* ===== No hidden text in labels: wrap instead of clamping ===== */
+.cell-label {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* ===== 3-column mode: everything shrinks to keep text readable and visible ===== */
+.sections-grid[data-cols="3"] .cell-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sections-grid[data-cols="3"] .cell {
+  flex: 1 1 108px;
+  min-width: 0;
+}
+
+.sections-grid[data-cols="3"] .cell.span-2 {
+  flex-basis: 100%;
+}
+
+.sections-grid[data-cols="3"] .section-body {
+  padding: 0.26rem;
+}
+
+.sections-grid[data-cols="3"] .cell {
+  padding: 0.2rem 0.32rem 0.22rem;
+  min-height: 34px;
+  gap: 0.08rem;
+}
+
+.sections-grid[data-cols="3"] .cell-label {
+  font-size: 0.56rem;
+  line-height: 1.22;
+}
+
+.sections-grid[data-cols="3"] .cell-input {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.26rem;
+}
+
+.sections-grid[data-cols="3"] .cell-value {
+  font-size: 0.68rem;
+  padding: 0.14rem 0;
+}
+
+.sections-grid[data-cols="3"] .section-head {
+  padding: 0.28rem 0.36rem 0.26rem;
+  gap: 0.2rem;
+}
+
+.sections-grid[data-cols="3"] .section-title {
+  font-size: 0.66rem;
+  gap: 0.22rem;
+}
+
+.sections-grid[data-cols="3"] .section-icon {
+  width: 17px;
+  height: 17px;
+  font-size: 0.68rem;
+}
+
+.sections-grid[data-cols="3"] .section-sum {
+  font-size: 0.58rem;
+}
+
+/* ===== Single-column mode: same look, wider packed rows ===== */
+.sections-grid[data-cols="1"] .cell-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sections-grid[data-cols="1"] .cell {
+  flex: 1 1 148px;
+  min-width: 0;
+}
+
+.sections-grid[data-cols="1"] .cell.span-2 {
+  flex-basis: 100%;
+}
+
+.sections-grid[data-cols="1"] .cell {
+  min-height: 30px;
+  padding: 0.16rem 0.4rem;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  grid-template-areas: "label input";
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.sections-grid[data-cols="1"] .cell-input {
+  font-size: 0.7rem;
+  padding: 0.12rem 0.24rem;
+}
+
+.sections-grid[data-cols="1"] .cell-label {
+  font-size: 0.6rem;
+  line-height: 1.2;
+}
+
+.sections-grid[data-cols="1"] .cell-value {
+  font-size: 0.68rem;
+  padding: 0;
+}
+
+.sections-grid[data-cols="1"] .cell-label {
+  font-size: 0.6rem;
+}

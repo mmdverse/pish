@@ -362,6 +362,8 @@ function layoutSections() {
 
   const cols = masonryColumnCount(currentLayout, grid.clientWidth || window.innerWidth);
 
+  grid.dataset.cols = String(cols);
+
   if (cols <= 1) {
     grid.classList.remove('is-masonry');
     cells.forEach((cell) => grid.appendChild(cell));
