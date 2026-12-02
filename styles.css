@@ -1972,3 +1972,8 @@ body.light-mode .cell.cell-price.is-manual {
     padding: 0.16rem;
   }
 }
+
+/* Sections with very few fields: one full-width field per row so the card looks balanced */
+.sections-grid.is-table .cell-grid.is-sparse {
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -350,10 +350,13 @@ function markFillerCells() {
   const grid = document.querySelector('.sections-grid');
   if (!grid) return;
   grid.querySelectorAll('.cell.span-fill').forEach((el) => el.classList.remove('span-fill'));
+  grid.querySelectorAll('.cell-grid.is-sparse').forEach((el) => el.classList.remove('is-sparse'));
   if (!grid.classList.contains('is-table')) return;
   grid.querySelectorAll('.section-cell .cell-grid').forEach((cellGrid) => {
     const visible = Array.from(cellGrid.children).filter((el) => getComputedStyle(el).display !== 'none');
-    if (!visible.length || visible.length % 2 === 0) return;
+    if (!visible.length) return;
+    if (visible.length <= 3) cellGrid.classList.add('is-sparse');
+    if (visible.length % 2 === 0) return;
     visible[visible.length - 1].classList.add('span-fill');
   });
 }
