@@ -2,7 +2,6 @@ import { calculateInvoice, DEFAULT_INPUTS } from './calculations/engine.js';
 import { loadSettings, saveSettings, resetSettings, loadInvoices, saveInvoice, deleteInvoice } from './storage/invoiceStore.js';
 import { exportInvoiceToExcel } from './excel/exporter.js';
 import { generateInvoicePDF } from './pdf/generator.js';
-import { initBackgroundLogoSweep } from './components/bgLogoSweep.js';
 import { initFooterFlame } from './components/footerFlame.js';
 import { LAYOUTS, MONTHS } from './core/options.js';
 
@@ -347,6 +346,18 @@ function masonryGap(grid) {
   return Number.isFinite(gap) ? gap : 9;
 }
 
+function markFillerCells() {
+  const grid = document.querySelector('.sections-grid');
+  if (!grid) return;
+  grid.querySelectorAll('.cell.span-fill').forEach((el) => el.classList.remove('span-fill'));
+  if (grid.dataset.cols !== '3') return;
+  grid.querySelectorAll('.section-cell .cell-grid').forEach((cellGrid) => {
+    const visible = Array.from(cellGrid.children).filter((el) => getComputedStyle(el).display !== 'none');
+    if (!visible.length || visible.length % 2 === 0) return;
+    visible[visible.length - 1].classList.add('span-fill');
+  });
+}
+
 function layoutSections() {
   const grid = document.querySelector('.sections-grid');
   if (!grid || !sectionNodes.length) return;
@@ -362,9 +373,10 @@ function layoutSections() {
   grid.dataset.cols = String(cols);
   lastGridWidth = grid.clientWidth;
 
-  if (cols <= 1) {
+  if (cols <= 1 || currentLayout === 'grid3') {
     grid.classList.remove('is-masonry');
     cells.forEach((cell) => grid.appendChild(cell));
+    markFillerCells();
     return;
   }
 
@@ -410,6 +422,8 @@ function layoutSections() {
     columnEls[activeCol].appendChild(cell);
     totals[activeCol] += blockHeight;
   });
+
+  markFillerCells();
 }
 
 let masonryResizeTimer = null;
@@ -550,6 +564,7 @@ function updateCalculation() {
   }
 
   updateSectionSummaries();
+  markFillerCells();
 }
 
 function renderSettings() {
@@ -808,7 +823,6 @@ renderLayoutBar();
 renderForm();
 renderSettings();
 updateCalculation();
-initBackgroundLogoSweep();
 initFooterFlame();
 
 const themeBtn = document.getElementById('theme-toggle');
