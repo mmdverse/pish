@@ -1039,8 +1039,9 @@ body.light-mode .layout-btn.active {
   align-items: center;
   gap: 0.35rem;
   padding: 0.45rem 0.5rem 0.4rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 194, 14, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.16);
+  background: var(--camac-yellow);
+  color: #2b2200;
 }
 
 .section-icon {
@@ -1063,14 +1064,14 @@ body.light-mode .layout-btn.active {
   gap: 0.3rem;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #e8eaed;
+  color: #2b2200;
   line-height: 1.3;
 }
 
 .section-sum {
   grid-area: sum;
   font-size: 0.66rem;
-  color: #a7aeb6;
+  color: rgba(43, 34, 0, 0.72);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1204,8 +1205,9 @@ body.light-mode .section-cell {
 }
 
 body.light-mode .section-head {
-  background: #fff8e6;
-  border-bottom: 1px solid #f0e3bd;
+  background: #e5e7eb;
+  border-bottom: 1px solid #d2d7dd;
+  color: #2f3338;
 }
 
 body.light-mode .section-title {
@@ -1217,7 +1219,7 @@ body.light-mode .section-sum {
 }
 
 body.light-mode .section-icon {
-  background: #fff6dd;
+  background: #ffe9b3;
   color: #a67c00;
 }
 
