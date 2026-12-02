@@ -4,3 +4,6 @@ Invoice.xlsx
 Pish Factor.zip
 assets/previews/
 node_modules/
+.env
+.env.*
+*.pem
