@@ -77,15 +77,29 @@ test('قیمت درب و کابین از فرم/تنظیمات قابل تغیی
   assert.ok(custom.summary.grandTotal > 1891800000);
 });
 
-test('حالت خودکار قیمت درب را از جدول مرجع محاسبه می‌کند', () => {
-  const auto = calculateInvoice(
-    { ...DEFAULT_INPUTS, priceMode: { motor: 'auto', cabin: 'auto', landingDoor: 'auto', cabinDoor: 'auto', controller: 'auto' } },
-    DEFAULT_SETTINGS
-  );
-  assert.equal(auto.priceInfo.landingDoor.value, 35300000);
-  assert.equal(auto.priceInfo.landingDoor.source, 'auto');
-  assert.equal(auto.priceInfo.cabin.value, 90000000);
-  assert.equal(auto.priceInfo.motor.value, 112200000);
+test('قیمت هر تجهیز از کاتالوگ تنظیمات خوانده می‌شود', () => {
+  const custom = structuredClone(DEFAULT_SETTINGS);
+  custom.motorPrices['بهران بدون انکودر'] = 320000000;
+  custom.cabinPrices['Economy'] = 360000000;
+  custom.landingDoorPrices['یاران'] = 50000000;
+  custom.cabinDoorPrices['تلسکوپی'] = 80000000;
+  const result = calculateInvoice({ ...DEFAULT_INPUTS }, custom);
+  assert.equal(result.priceInfo.motor.value, 320000000);
+  assert.equal(result.priceInfo.cabin.value, 360000000);
+  assert.equal(result.priceInfo.landingDoor.value, 50000000);
+  assert.equal(result.priceInfo.cabinDoor.value, 80000000);
+  assert.equal(result.items.find((i) => i.name === 'موتور').unitPrice, 320000000);
+});
+
+test('قیمت واردشده در فرم فقط برای همان فاکتور اعمال می‌شود', () => {
+  const custom = structuredClone(DEFAULT_SETTINGS);
+  custom.motorPrices['بهران بدون انکودر'] = 320000000;
+  const formValue = calculateInvoice({ ...DEFAULT_INPUTS, motorPrice: 300000000 }, custom);
+  assert.equal(formValue.priceInfo.motor.value, 300000000);
+  assert.equal(formValue.priceInfo.motor.source, 'form');
+  const settingsValue = calculateInvoice({ ...DEFAULT_INPUTS }, custom);
+  assert.equal(settingsValue.priceInfo.motor.value, 320000000);
+  assert.equal(settingsValue.priceInfo.motor.source, 'settings');
 });
 
 test('استیل درب طبقه، ردیف استیل را فعال می‌کند', () => {
@@ -131,12 +145,13 @@ test('استاندارد جدید، حفاظ‌ها و اجرت دال بتنی 
   assert.ok(withStd.installItems.find((i) => i.name === 'نصب دال بتنی').total > 0);
 });
 
-test('قیمت موتور از تنظیمات پیش‌فرض خوانده می‌شود', () => {
+test('قیمت شاسی کابین از قیمت‌های پیش‌فرض تنظیمات خوانده می‌شود', () => {
   const custom = structuredClone(DEFAULT_SETTINGS);
-  custom.unitPrices.E14 = 320000000;
+  custom.unitPrices.E23 = 50000000;
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, custom);
-  const motor = result.items.find((i) => i.name === 'موتور');
-  assert.equal(motor.unitPrice, 320000000);
+  const panel = result.items.find((i) => i.name === 'شاسی کابین');
+  assert.equal(panel.unitPrice, 50000000);
+  assert.equal(result.priceInfo.cabinPanel.value, 50000000);
 });
 
 test('برنامه پرداخت مطابق فایل مرجع محاسبه می‌شود', () => {

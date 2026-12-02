@@ -61,14 +61,7 @@ export const DEFAULT_INPUTS = {
   extraNote: "",
   workshopMode: "ندارد",
   landingDoorPrice: null,
-  cabinDoorPrice: null,
-  priceMode: {
-    motor: "manual",
-    cabin: "manual",
-    landingDoor: "manual",
-    cabinDoor: "manual",
-    controller: "manual"
-  }
+  cabinDoorPrice: null
 };
 
 const INPUT_CELLS = {
@@ -128,18 +121,39 @@ const DEFAULT_TRAVEL_PRICES = {
   "زر کابل": 1200000
 };
 
-const PRICE_FIELDS = [
-  { key: "motor", cell: "E14", label: "قیمت موتور", suggestion: "R29" },
-  { key: "cabin", cell: "E19", label: "قیمت کابین", suggestion: "N7" },
-  { key: "landingDoor", cell: "E20", label: "قیمت درب طبقه", suggestion: "N12" },
-  { key: "cabinDoor", cell: "E21", label: "قیمت درب کابین", suggestion: "Q12" },
-  { key: "controller", cell: "E27", label: "قیمت تابلو فرمان", suggestion: "S12" }
+export const PRICE_SPECS = [
+  { key: "motor", field: "motorPrice", cell: "E14", label: "قیمت موتور", catalog: "motorPrices", optionKey: "motorBrand" },
+  { key: "cabin", field: "cabinPrice", cell: "E19", label: "قیمت کابین", catalog: "cabinPrices", optionKey: "cabinStyle" },
+  { key: "landingDoor", field: "landingDoorPrice", cell: "E20", label: "قیمت درب طبقه", catalog: "landingDoorPrices", optionKey: "landingDoorBrand" },
+  { key: "cabinDoor", field: "cabinDoorPrice", cell: "E21", label: "قیمت درب کابین", catalog: "cabinDoorPrices", optionKey: "doorType" },
+  { key: "cabinPanel", field: "cabinPanelPrice", cell: "E23", label: "قیمت شاسی کابین" },
+  { key: "landingPanel", field: "landingPanelPrice", cell: "E24", label: "قیمت شاسی طبقه" },
+  { key: "controller", field: "controllerPrice", cell: "E27", label: "قیمت تابلو فرمان", catalog: "controllerPrices", optionKey: "controllerBrand" }
 ];
 
-const FIXED_PRICE_FIELDS = [
-  { key: "cabinPanel", cell: "E23", label: "قیمت شاسی کابین" },
-  { key: "landingPanel", cell: "E24", label: "قیمت شاسی طبقه" }
-];
+export function resolvePrices(inputs, settings = {}) {
+  const unitPrices = settings.unitPrices || {};
+  const result = {};
+  PRICE_SPECS.forEach((spec) => {
+    const manual = num(inputs[spec.field], 0);
+    const catalog = spec.catalog ? settings[spec.catalog] || {} : {};
+    const option = spec.optionKey ? inputs[spec.optionKey] : null;
+    const catalogValue = option && catalog[option] !== undefined && catalog[option] !== null ? num(catalog[option], 0) : null;
+    const fallback = num(unitPrices[spec.cell], 0);
+    const base = catalogValue !== null && catalogValue > 0 ? catalogValue : fallback;
+    const value = manual > 0 ? manual : base;
+    result[spec.key] = {
+      cell: spec.cell,
+      label: spec.label,
+      option: option || null,
+      value,
+      base,
+      manual: manual > 0,
+      source: manual > 0 ? "form" : "settings"
+    };
+  });
+  return result;
+}
 
 const CATEGORY_ROWS = {
   "ریل و متعلقات": [37, 48],
@@ -203,73 +217,15 @@ function buildInputOverrides(inputs) {
   return overrides;
 }
 
-function suggestionValue(model, cell) {
-  let value;
-  try {
-    value = model.getCell(cell);
-  } catch (err) {
-    return { value: 0, text: "استعلام" };
-  }
-  if (typeof value === "number" && Number.isFinite(value) && value > 0) {
-    return { value, text: null };
-  }
-  if (typeof value === "string") {
-    return { value: 0, text: value };
-  }
-  return { value: 0, text: "استعلام" };
-}
-
 export function calculateInvoice(rawInputs, settings = {}) {
   const inputs = { ...DEFAULT_INPUTS, ...rawInputs };
-  const priceMode = { ...DEFAULT_INPUTS.priceMode, ...(rawInputs.priceMode || {}) };
   const literals = buildLiterals(settings);
   const baseOverrides = buildInputOverrides(inputs);
 
-  const probe = new SheetModel({ formulas: sheetGraph, literals, overrides: { ...baseOverrides } });
-
-  const priceInfo = {};
+  const priceInfo = resolvePrices(inputs, settings);
   const priceOverrides = {};
-  PRICE_FIELDS.forEach((field) => {
-    const manual = num(inputs[`${field.key}Price`], 0);
-    const mode = priceMode[field.key] || "auto";
-    const suggestion = suggestionValue(probe, field.suggestion);
-    let value = 0;
-    let source = "manual";
-    if (mode === "auto" && suggestion.value > 0) {
-      value = suggestion.value;
-      source = "auto";
-    } else if (manual > 0) {
-      value = manual;
-      source = "manual";
-    } else {
-      value = num(literals[field.cell], 0);
-      source = "default";
-    }
-    priceOverrides[field.cell] = value;
-    priceInfo[field.key] = {
-      cell: field.cell,
-      label: field.label,
-      value,
-      source,
-      suggestion: suggestion.value,
-      suggestionText: suggestion.text,
-      mode
-    };
-  });
-
-  FIXED_PRICE_FIELDS.forEach((field) => {
-    const manual = num(inputs[`${field.key}Price`], 0);
-    const value = manual > 0 ? manual : num(literals[field.cell], 0);
-    priceOverrides[field.cell] = value;
-    priceInfo[field.key] = {
-      cell: field.cell,
-      label: field.label,
-      value,
-      source: manual > 0 ? "manual" : "default",
-      suggestion: 0,
-      suggestionText: null,
-      mode: "manual"
-    };
+  Object.values(priceInfo).forEach((info) => {
+    priceOverrides[info.cell] = info.value;
   });
 
   const overrides = { ...baseOverrides, ...priceOverrides };

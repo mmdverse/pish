@@ -17,7 +17,12 @@ export function loadSettings() {
       unitPrices: { ...base.unitPrices, ...(parsed.unitPrices || {}) },
       options: { ...base.options, ...(parsed.options || {}) },
       defaults: { ...base.defaults, ...(parsed.defaults || {}) },
-      travelCablePrices: { ...base.travelCablePrices, ...(parsed.travelCablePrices || {}) }
+      travelCablePrices: { ...base.travelCablePrices, ...(parsed.travelCablePrices || {}) },
+      motorPrices: { ...base.motorPrices, ...(parsed.motorPrices || {}) },
+      cabinPrices: { ...base.cabinPrices, ...(parsed.cabinPrices || {}) },
+      landingDoorPrices: { ...base.landingDoorPrices, ...(parsed.landingDoorPrices || {}) },
+      cabinDoorPrices: { ...base.cabinDoorPrices, ...(parsed.cabinDoorPrices || {}) },
+      controllerPrices: { ...base.controllerPrices, ...(parsed.controllerPrices || {}) }
     };
   } catch {
     return base;

@@ -23,6 +23,14 @@ const IGNORED_CATEGORIES = ["محاسبات پیشرفته استعلام قیم
 
 export const PRICE_LABELS = priceCatalog.filter((entry) => !IGNORED_CATEGORIES.includes(entry.category));
 
+const buildCatalog = (keys, value) => {
+  const out = {};
+  keys.forEach((k) => {
+    out[k] = value;
+  });
+  return out;
+};
+
 export const DEFAULT_SETTINGS = {
   version: 2,
   company: {
@@ -96,6 +104,11 @@ export const DEFAULT_SETTINGS = {
     workshopMode: "ندارد",
     layout: "auto"
   },
+  motorPrices: buildCatalog(DEFAULT_OPTIONS.motorBrand, mainPriceDefaults.E14),
+  cabinPrices: buildCatalog(DEFAULT_OPTIONS.cabinStyle, mainPriceDefaults.E19),
+  landingDoorPrices: buildCatalog(DEFAULT_OPTIONS.landingDoorBrand, mainPriceDefaults.E20),
+  cabinDoorPrices: buildCatalog(DEFAULT_OPTIONS.doorType, mainPriceDefaults.E21),
+  controllerPrices: buildCatalog(DEFAULT_OPTIONS.controllerBrand, mainPriceDefaults.E27),
   travelCablePrices: {
     "گلشنی": 1200000,
     "MKS": 1100000,

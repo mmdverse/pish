@@ -23,7 +23,6 @@ function buildInitialInputs() {
   Object.keys(settings.defaults || {}).forEach((k) => {
     if (k in DEFAULT_INPUTS) base[k] = settings.defaults[k];
   });
-  base.priceMode = { ...DEFAULT_INPUTS.priceMode };
   return base;
 }
 
@@ -89,21 +88,13 @@ function readonlyField(id, label, extraClass = '') {
     </div>`;
 }
 
-function priceField(key, label, cell, extraClass = '') {
-  const mode = currentInputs.priceMode?.[key] || 'manual';
+function priceField(key, label, extraClass = '') {
+  const mesh = currentInputs[`${key}Price`];
+  const manualClass = mesh ? ' is-manual' : '';
   return `
-    <div class="cell cell-price ${extraClass}">
+    <div class="cell cell-price${manualClass}">
       <span class="cell-label">${label}</span>
-      <input class="cell-input" data-field="${key}Price" data-type="price" inputmode="numeric" value="${currentInputs[`${key}Price`] ?? ''}" data-price-cell="${cell}">
-      <button type="button" class="cell-chip ${mode === 'auto' ? 'active' : ''}" data-price-mode="${key}" title="محاسبه خودکار از جدول مرجع">خودکار</button>
-    </div>`;
-}
-
-function fixedPriceField(key, label, cell, extraClass = '') {
-  return `
-    <div class="cell cell-price ${extraClass}">
-      <span class="cell-label">${label}</span>
-      <input class="cell-input" data-field="${key}Price" data-type="price" inputmode="numeric" value="${currentInputs[`${key}Price`] ?? ''}" data-price-cell="${cell}">
+      <input class="cell-input" data-field="${key}Price" data-type="price" data-price-key="${key}" inputmode="numeric" value="${mesh ?? ''}">
     </div>`;
 }
 
@@ -114,6 +105,23 @@ function noteField(key, label, placeholder, extraClass = 'span-2') {
       <input class="cell-input" data-field="${key}" data-type="text" placeholder="${placeholder}" value="${currentInputs[key] ?? ''}">
     </div>`;
 }
+
+const PRICE_CATALOGS = [
+  { key: 'motorPrices', optionsKey: 'motorBrand', title: 'قیمت موتورها بر اساس برند' },
+  { key: 'cabinPrices', optionsKey: 'cabinStyle', title: 'قیمت کابین‌ها بر اساس نوع کابین' },
+  { key: 'landingDoorPrices', optionsKey: 'landingDoorBrand', title: 'قیمت درب طبقه بر اساس برند' },
+  { key: 'cabinDoorPrices', optionsKey: 'doorType', title: 'قیمت درب کابین بر اساس نوع درب' },
+  { key: 'controllerPrices', optionsKey: 'controllerBrand', title: 'قیمت تابلو فرمان بر اساس برند' },
+  { key: 'travelCablePrices', optionsKey: 'travelCableBrand', title: 'قیمت تراول کابل بر اساس برند' }
+];
+
+const PRICE_DEPENDENCIES = {
+  motorBrand: 'motor',
+  cabinStyle: 'cabin',
+  landingDoorBrand: 'landingDoor',
+  cabinDoorType: 'cabinDoor',
+  controllerBrand: 'controller'
+};
 
 const SECTIONS = [
   {
@@ -160,8 +168,8 @@ const SECTIONS = [
     title: '۴. درب',
     summary: () => `${currentInputs.landingDoorBrand} • ${currentInputs.doorType} ${toFa(currentInputs.doorWidth)}`,
     body: () => `
-      ${priceField('landingDoor', 'قیمت درب طبقه (تومان)', 'E20')}
-      ${priceField('cabinDoor', 'قیمت درب کابین (تومان)', 'E21')}
+      ${priceField('landingDoor', 'قیمت درب طبقه (تومان)')}
+      ${priceField('cabinDoor', 'قیمت درب کابین (تومان)')}
       ${selectField('landingDoorBrand', 'برند درب', 'landingDoorBrand')}
       ${selectField('doorType', 'نوع درب', 'doorType')}
       ${selectField('doorWidth', 'عرض درب (cm)', 'doorWidth')}
@@ -180,7 +188,7 @@ const SECTIONS = [
     title: '۵. کابین و کادروزنه',
     summary: () => `${currentInputs.cabinStyle} • ${currentInputs.cabinHeight}`,
     body: () => `
-      ${priceField('cabin', 'قیمت کابین (تومان)', 'E19')}
+      ${priceField('cabin', 'قیمت کابین (تومان)')}
       ${selectField('cabinSteelColor', 'تزئینات کابین', 'cabinSteelColor')}
       ${selectField('cabinHeight', 'ارتفاع کابین', 'cabinHeight')}
       ${selectField('cabinStyle', 'نوع کابین', 'cabinStyle')}
@@ -197,8 +205,8 @@ const SECTIONS = [
     title: '۶. شاسی',
     summary: () => currentInputs.landingPanelStatus,
     body: () => `
-      ${fixedPriceField('cabinPanel', 'قیمت شاسی کابین (تومان)', 'E23')}
-      ${fixedPriceField('landingPanel', 'قیمت شاسی طبقه (تومان)', 'E24')}
+      ${priceField('cabinPanel', 'قیمت شاسی کابین (تومان)')}
+      ${priceField('landingPanel', 'قیمت شاسی طبقه (تومان)')}
       ${selectField('landingPanelStatus', 'وضعیت شاسی طبقه', 'landingPanelStatus')}`
   },
   {
@@ -209,7 +217,7 @@ const SECTIONS = [
     body: () => `
       ${selectField('elevatorType', 'نوع آسانسور', 'elevatorType')}
       ${selectField('motorBrand', 'نام موتور', 'motorBrand')}
-      ${priceField('motor', 'قیمت موتور (تومان)', 'E14')}
+      ${priceField('motor', 'قیمت موتور (تومان)')}
       ${selectField('speed', 'سرعت موتور (m/s)', 'speed')}
       ${readonlyField('ro-grooves', 'تعداد شیار فلکه')}
       ${readonlyField('ro-rope', 'قطر سیم بکسل')}
@@ -222,7 +230,7 @@ const SECTIONS = [
     summary: () => `${currentInputs.drive} • ${currentInputs.panelPower}`,
     body: () => `
       ${selectField('controllerBrand', 'برند تابلو', 'controllerBrand')}
-      ${priceField('controller', 'قیمت تابلو (تومان)', 'E27')}
+      ${priceField('controller', 'قیمت تابلو (تومان)')}
       ${selectField('drive', 'درایو', 'drive')}
       ${selectField('panelPower', 'توان', 'panelPower')}
       ${selectField('ups', 'UPS با باتری', 'ups')}`
@@ -301,6 +309,15 @@ function renderForm() {
       } else {
         currentInputs[field] = el.value;
       }
+      const priceKey = PRICE_DEPENDENCIES[field];
+      if (priceKey) {
+        currentInputs[`${priceKey}Price`] = null;
+        const priceInput = container.querySelector(`[data-field="${priceKey}Price"]`);
+        if (priceInput) {
+          priceInput.value = '';
+          priceInput.closest('.cell')?.classList.remove('is-manual');
+        }
+      }
       if (field === 'newStandardItems') {
         container.querySelectorAll('[data-std-note]').forEach((n) => n.classList.toggle('hidden', el.value !== 'اضافه شود'));
       }
@@ -308,15 +325,6 @@ function renderForm() {
     });
   });
 
-  container.querySelectorAll('[data-price-mode]').forEach((btn) => {
-    btn.onclick = () => {
-      const key = btn.dataset.priceMode;
-      const isAuto = currentInputs.priceMode[key] === 'auto';
-      currentInputs.priceMode[key] = isAuto ? 'manual' : 'auto';
-      btn.classList.toggle('active', !isAuto);
-      updateCalculation();
-    };
-  });
 }
 
 function bindUploads(container) {
@@ -378,21 +386,17 @@ function updateSectionSummaries() {
   });
 }
 
-function applyPriceFields() {
+function syncPriceFields() {
   if (!lastResult) return;
   Object.entries(lastResult.priceInfo).forEach(([key, info]) => {
     const input = document.querySelector(`[data-field="${key}Price"]`);
     if (!input) return;
-    if (info.mode === 'auto') {
-      input.readOnly = true;
-      input.value = info.suggestion > 0 ? info.suggestion : '';
-      input.classList.add('is-auto');
-      if (info.suggestionText) input.placeholder = info.suggestionText;
-      currentInputs[`${key}Price`] = info.suggestion > 0 ? info.suggestion : null;
+    if (info.manual) {
+      if (input.value !== String(info.value)) input.value = info.value;
+      input.closest('.cell')?.classList.add('is-manual');
     } else {
-      input.readOnly = false;
-      input.classList.remove('is-auto');
-      if (!input.value && info.value) input.value = info.value;
+      input.value = info.value;
+      input.closest('.cell')?.classList.remove('is-manual');
     }
   });
 }
@@ -409,7 +413,7 @@ function updateCalculation() {
   setText('ro-rope', `${toFa(m.ropeDiameter)} میلی‌متر`);
   setText('ro-motorSpec', m.motorSummary || '—');
 
-  applyPriceFields();
+  syncPriceFields();
 
   const summaryEl = document.getElementById('live-summary');
   if (summaryEl) {
@@ -474,11 +478,17 @@ function renderSettings() {
         <input class="cell-input" type="number" data-price-setting="${item.cell}" value="${settings.unitPrices[item.cell] ?? 0}">
       </div>`).join('');
 
-  const travelPrices = Object.entries(settings.travelCablePrices || {}).map(([brand, price]) => `
+  const catalogGroups = PRICE_CATALOGS.map((group) => {
+    const options = optionsOf(group.optionsKey);
+    const rows = options.map((opt) => `
       <div class="cell">
-        <span class="cell-label">${brand}</span>
-        <input class="cell-input" type="number" data-travel-price="${brand}" value="${price}">
+        <span class="cell-label">${opt}</span>
+        <input class="cell-input" type="number" data-catalog="${group.key}" data-catalog-key="${opt}" value="${(settings[group.key] || {})[opt] ?? 0}">
       </div>`).join('');
+    return `
+      <h4>${group.title}</h4>
+      <div class="cell-grid">${rows}</div>`;
+  }).join('');
 
   const categories = [...new Set(PRICE_LABELS.map((p) => p.category))];
   const priceTables = categories.map((cat) => {
@@ -498,11 +508,10 @@ function renderSettings() {
     <h4>نرخ‌ها و ضرایب مالی</h4>
     ${rateRows}
 
-    <h4>قیمت‌های پیش‌فرض تجهیزات اصلی</h4>
+    <h4>قیمت‌های پایه تجهیزات اصلی (مبنای پیش‌فرض وقتی جدول برند/مدل خالی باشد)</h4>
     <div class="cell-grid">${mainPrices}</div>
 
-    <h4>قیمت تراول کابل بر اساس برند</h4>
-    <div class="cell-grid">${travelPrices}</div>
+    ${catalogGroups}
 
     <h4>لیست کامل قیمت اقلام (بر اساس فایل مرجع)</h4>
     ${priceTables}
@@ -526,8 +535,10 @@ function collectSettings() {
   document.querySelectorAll('[data-price-setting]').forEach((el) => {
     next.unitPrices[el.dataset.priceSetting] = el.value === '' ? 0 : Number(el.value);
   });
-  document.querySelectorAll('[data-travel-price]').forEach((el) => {
-    next.travelCablePrices[el.dataset.travelPrice] = el.value === '' ? 0 : Number(el.value);
+  document.querySelectorAll('[data-catalog]').forEach((el) => {
+    const key = el.dataset.catalog;
+    if (!next[key]) next[key] = {};
+    next[key][el.dataset.catalogKey] = el.value === '' ? 0 : Number(el.value);
   });
   next.defaults.layout = currentLayout;
   return next;
@@ -685,7 +696,12 @@ document.getElementById('btn-import-settings').onchange = async (e) => {
       unitPrices: { ...settings.unitPrices, ...(parsed.unitPrices || {}) },
       options: { ...settings.options, ...(parsed.options || {}) },
       defaults: { ...settings.defaults, ...(parsed.defaults || {}) },
-      travelCablePrices: { ...settings.travelCablePrices, ...(parsed.travelCablePrices || {}) }
+      travelCablePrices: { ...settings.travelCablePrices, ...(parsed.travelCablePrices || {}) },
+      motorPrices: { ...settings.motorPrices, ...(parsed.motorPrices || {}) },
+      cabinPrices: { ...settings.cabinPrices, ...(parsed.cabinPrices || {}) },
+      landingDoorPrices: { ...settings.landingDoorPrices, ...(parsed.landingDoorPrices || {}) },
+      cabinDoorPrices: { ...settings.cabinDoorPrices, ...(parsed.cabinDoorPrices || {}) },
+      controllerPrices: { ...settings.controllerPrices, ...(parsed.controllerPrices || {}) }
     };
     saveSettings(settings);
     renderSettings();
