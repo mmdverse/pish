@@ -1496,3 +1496,22 @@ body.light-mode .cell.cell-price.is-manual {
     gap: 0.6rem;
   }
 }
+
+/* ===== Settings: fill every row, no empty gray slots ===== */
+#settings-container .cell-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#settings-container .cell-grid > .cell {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+#settings-container h4 {
+  margin: 1.35rem 0 0.5rem;
+}
+
+#settings-container h4:first-child {
+  margin-top: 0;
+}

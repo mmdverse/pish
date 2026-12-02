@@ -5,7 +5,6 @@ import { generateInvoicePDF } from './pdf/generator.js';
 import { initBackgroundLogoSweep } from './components/bgLogoSweep.js';
 import { initFooterFlame } from './components/footerFlame.js';
 import { LAYOUTS, MONTHS } from './core/options.js';
-import { PRICE_LABELS } from './core/defaults.js';
 
 let settings = loadSettings();
 let lastResult = null;
@@ -597,68 +596,44 @@ function renderSettings() {
   const container = document.getElementById('settings-container');
   if (!container) return;
 
-  const rateRows = `
-    <div class="cell-grid">
-      <div class="cell"><span class="cell-label">ضریب سود قطعات</span><input class="cell-input" type="number" step="0.01" id="set-partsProfit" value="${settings.rates.partsProfit}"></div>
-      <div class="cell"><span class="cell-label">ضریب سود نصب</span><input class="cell-input" type="number" step="0.01" id="set-installProfit" value="${settings.rates.installProfit}"></div>
-      <div class="cell"><span class="cell-label">مالیات بر عملکرد</span><input class="cell-input" type="number" step="0.01" id="set-performanceTax" value="${settings.rates.performanceTax}"></div>
-      <div class="cell"><span class="cell-label">مالیات بر ارزش افزوده</span><input class="cell-input" type="number" step="0.01" id="set-vat" value="${settings.rates.vat}"></div>
-      <div class="cell"><span class="cell-label">بیمه تامین اجتماعی</span><input class="cell-input" type="number" step="0.01" id="set-socialInsurance" value="${settings.rates.socialInsurance}"></div>
-      <div class="cell"><span class="cell-label">نسبت پیش‌پرداخت</span><input class="cell-input" type="number" step="0.05" id="set-advance" value="${settings.parameters.advancePaymentRatio}"></div>
-    </div>`;
-
-  const mainPrices = [
-    { cell: 'E14', label: 'قیمت موتور' },
-    { cell: 'E19', label: 'قیمت کابین' },
-    { cell: 'E20', label: 'قیمت درب طبقه' },
-    { cell: 'E21', label: 'قیمت درب کابین' },
-    { cell: 'E23', label: 'قیمت شاسی کابین' },
-    { cell: 'E24', label: 'قیمت شاسی طبقه' },
-    { cell: 'E27', label: 'قیمت تابلو فرمان' }
-  ].map((item) => `
+  const paramField = (id, label, value, step) => `
       <div class="cell">
-        <span class="cell-label">${item.label}</span>
-        <input class="cell-input" type="number" data-price-setting="${item.cell}" value="${settings.unitPrices[item.cell] ?? 0}">
-      </div>`).join('');
+        <span class="cell-label">${label}</span>
+        <input class="cell-input" type="number" step="${step}" id="${id}" value="${value}">
+      </div>`;
 
-  const catalogGroups = PRICE_CATALOGS.map((group) => {
-    const options = optionsOf(group.optionsKey);
-    const rows = options.map((opt) => `
+  const moneyField = (cell, label) => `
+      <div class="cell">
+        <span class="cell-label">${label}</span>
+        <input class="cell-input" type="number" data-price-setting="${cell}" value="${settings.unitPrices[cell] ?? 0}">
+      </div>`;
+
+  const catalogBlock = (group) => {
+    const rows = optionsOf(group.optionsKey).map((opt) => `
       <div class="cell">
         <span class="cell-label">${opt}</span>
         <input class="cell-input" type="number" data-catalog="${group.key}" data-catalog-key="${opt}" value="${(settings[group.key] || {})[opt] ?? 0}">
       </div>`).join('');
-    return `
-      <h4>${group.title}</h4>
-      <div class="cell-grid">${rows}</div>`;
-  }).join('');
-
-  const categories = [...new Set(PRICE_LABELS.map((p) => p.category))];
-  const priceTables = categories.map((cat) => {
-    const rows = PRICE_LABELS.filter((p) => p.category === cat).map((p) => `
-      <div class="cell">
-        <span class="cell-label">${p.name}${p.unit ? ` (${p.unit})` : ''}</span>
-        <input class="cell-input" type="number" data-price-setting="${p.cell}" value="${settings.unitPrices[p.cell] ?? 0}">
-      </div>`).join('');
-    return `
-      <details class="settings-group">
-        <summary>${cat || 'سایر'} <span class="muted">${PRICE_LABELS.filter((p) => p.category === cat).length} قلم</span></summary>
-        <div class="cell-grid">${rows}</div>
-      </details>`;
-  }).join('');
+    return `<h4>${group.title}</h4>
+    <div class="cell-grid">${rows}</div>`;
+  };
 
   container.innerHTML = `
-    <h4>نرخ‌ها و ضرایب مالی</h4>
-    ${rateRows}
+    <h4>پارامترهای مالی و ضرایب</h4>
+    <div class="cell-grid">
+      ${paramField('set-partsProfit', 'ضریب سود قطعات (مثلاً 0.15)', settings.rates.partsProfit, '0.01')}
+      ${paramField('set-installProfit', 'ضریب سود نصب (مثلاً 0.15)', settings.rates.installProfit, '0.01')}
+      ${paramField('set-stdCost', 'هزینه استاندارد و بیمه (تومان)', settings.parameters.standardAndInsurance, '1000000')}
+      ${paramField('set-transport', 'هزینه حمل پایه (تومان)', settings.parameters.transportBase, '1000000')}
+    </div>
 
-    <h4>قیمت‌های پایه تجهیزات اصلی (مبنای پیش‌فرض وقتی جدول برند/مدل خالی باشد)</h4>
-    <div class="cell-grid">${mainPrices}</div>
+    <h4>قیمت شاسی کابین و شاسی طبقه (تومان)</h4>
+    <div class="cell-grid">
+      ${moneyField('E23', 'قیمت شاسی کابین')}
+      ${moneyField('E24', 'قیمت شاسی طبقه')}
+    </div>
 
-    ${catalogGroups}
-
-    <h4>لیست کامل قیمت اقلام (بر اساس فایل مرجع)</h4>
-    ${priceTables}
-
+    ${PRICE_CATALOGS.map(catalogBlock).join('\n')}
   `;
 }
 
