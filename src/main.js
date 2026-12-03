@@ -124,11 +124,11 @@ function readonlyField(id, label, extraClass = '') {
 function overrideField(cell, label, extraClass = '', type = 'number') {
   const override = (currentInputs.manualOverrides || {})[cell];
   const active = override !== undefined && override !== null && override !== '' ? ' is-override' : '';
-  const tip = 'اگر خالی بماند برنامه خودش محاسبه می‌کند؛ برای مقدار دستی، عدد را بنویسید.';
+  const tip = 'این مقدار خودکار از فرمول‌های فایل اکسل محاسبه می‌شود. برای مقدار دستی عدد را جای آن بنویسید؛ اگر کادر را پاک کنید، محاسبه خودکار برمی‌گردد.';
   return `
     <div class="cell cell-override${active} ${extraClass}">
       <span class="cell-label">${label}</span>
-      <input class="cell-input" data-override-cell="${cell}" data-override-type="${type}" title="${tip}"
+      <input class="cell-input" data-override-cell="${cell}" data-override-type="${type}" title="${tip}" placeholder="—"
         inputmode="${type === 'number' ? 'decimal' : 'text'}" value="${override ?? ''}">
     </div>`;
 }
@@ -225,14 +225,24 @@ function syncSelectDisplay(select) {
   select.title = text === '—' ? '' : text;
 }
 
+const MOTOR_NEEDS = ['motorBrand', 'capacity', 'speed'];
+
 const OVERRIDE_META = {
-  E11: (m) => m.railLength,
-  F11: (m) => m.effectiveRailLength,
-  F30: (m) => m.counterweightDims,
-  E16: (m) => m.motorGrooves,
-  E17: (m) => m.motorRope,
-  B14: (m) => m.motorSummary || ''
+  E11: { needs: ['stops', 'floorToFloor'], read: (m) => m.railLengthValue },
+  F11: { needs: ['stops', 'floorToFloor'], read: (m) => m.effectiveRailLengthValue },
+  F30: { needs: ['counterweightOpening'], read: (m) => m.counterweightDimsValue },
+  E16: { needs: MOTOR_NEEDS, read: (m) => m.motorGroovesValue },
+  E17: { needs: MOTOR_NEEDS, read: (m) => m.motorRopeValue },
+  T26: { needs: MOTOR_NEEDS, read: (m) => m.motorPowerValue },
+  S26: { needs: MOTOR_NEEDS, read: (m) => m.motorAmpsValue }
 };
+
+function inputsReady(needs) {
+  return needs.every((key) => {
+    const value = currentInputs[key];
+    return value !== '' && value !== null && value !== undefined;
+  });
+}
 
 function syncPicked(el) {
   const field = el.dataset.field;
@@ -254,13 +264,15 @@ function syncAllPicked() {
 
 function updateOverrideFields(meta) {
   const manual = currentInputs.manualOverrides || {};
-  Object.entries(OVERRIDE_META).forEach(([cell, read]) => {
+  Object.entries(OVERRIDE_META).forEach(([cell, spec]) => {
     const input = document.querySelector(`[data-override-cell="${cell}"]`);
     if (!input) return;
     const hasOverride = manual[cell] !== undefined && manual[cell] !== null && manual[cell] !== '';
-    input.closest('.cell')?.classList.toggle('is-override', hasOverride);
+    const cellEl = input.closest('.cell');
+    cellEl?.classList.toggle('is-override', hasOverride);
+    cellEl?.classList.toggle('is-auto-value', !hasOverride && inputsReady(spec.needs));
     if (document.activeElement === input) return;
-    const computed = formReady() ? read(meta) : '';
+    const computed = inputsReady(spec.needs) ? spec.read(meta) : '';
     input.value = hasOverride ? manual[cell] : (computed === null || computed === undefined ? '' : computed);
   });
 }
@@ -436,15 +448,21 @@ const SECTIONS = [
     id: 's7',
     icon: 'ri-settings-5-line',
     title: '۷. موتور',
-    summary: () => `${currentInputs.motorBrand || '—'} • ${currentInputs.speed === '' ? '—' : toFa(currentInputs.speed) + ' m/s'}`,
+    summary: () => {
+      const spec = lastResult?.spec || {};
+      const power = spec.T26 !== undefined && spec.T26 !== null && spec.T26 !== '' ? `${toFa(spec.T26)} KW` : '—';
+      const amps = spec.S26 !== undefined && spec.S26 !== null && spec.S26 !== '' ? `${toFa(spec.S26)} A` : '—';
+      return `${power} • ${amps}`;
+    },
     body: () => `
       ${selectField('elevatorType', 'نوع آسانسور', 'elevatorType')}
       ${selectField('motorBrand', 'نام موتور', 'motorBrand')}
       ${priceField('motor', 'قیمت موتور (تومان)')}
       ${selectField('speed', 'سرعت موتور (m/s)', 'speed')}
-      ${overrideField('E16', 'تعداد شیار فلکه')}
-      ${overrideField('E17', 'قطر سیم بکسل (mm)')}
-      ${overrideField('B14', 'توان و آمپر موتور', 'span-2', 'text')}`
+      ${overrideField('E16', 'تعداد شیار فلکه', '', 'text')}
+      ${overrideField('E17', 'قطر سیم بکسل (mm)', '', 'text')}
+      ${overrideField('T26', 'توان موتور (KW)', '', 'text')}
+      ${overrideField('S26', 'آمپر موتور (A)', '', 'text')}`
   },
   {
     id: 's8',

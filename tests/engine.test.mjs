@@ -160,3 +160,88 @@ test('برنامه پرداخت مطابق فایل مرجع محاسبه می�
   assert.equal(result.paymentPlan[0].value, 705000000);
   assert.equal(total, result.summary.grandTotal);
 });
+
+test('مقادیر محاسباتی مشخصات دقیقاً معادل فایل مرجع است', () => {
+  const { spec } = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  assert.equal(spec.E11, 16.6);
+  assert.equal(spec.F11, 17.5);
+  assert.equal(spec.F30, 137);
+  assert.equal(spec.E16, 4);
+  assert.equal(spec.E17, 10);
+  assert.equal(spec.T26, 6.1);
+  assert.equal(spec.S26, 15);
+  assert.equal(spec.B14, 'با توان 6.1KW و جریان 15A');
+  assert.equal(spec.R24, 'گیربکس');
+});
+
+test('ویرایش دستی طول مسیر روی طول ریل و جمع‌ها اثر می‌گذارد', () => {
+  const base = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  const manual = calculateInvoice(
+    { ...DEFAULT_INPUTS, manualOverrides: { E11: 20 } },
+    DEFAULT_SETTINGS
+  );
+  assert.equal(manual.spec.E11, 20);
+  assert.notEqual(manual.spec.F11, base.spec.F11);
+  assert.notEqual(manual.summary.partsSubtotal, base.summary.partsSubtotal);
+  assert.notEqual(manual.summary.grandTotal, base.summary.grandTotal);
+});
+
+test('پاک کردن مقدار دستی، محاسبه خودکار را برمی‌گرداند', () => {
+  const withOverride = calculateInvoice(
+    { ...DEFAULT_INPUTS, manualOverrides: { E11: 20 } },
+    DEFAULT_SETTINGS
+  );
+  const cleared = calculateInvoice(
+    { ...DEFAULT_INPUTS, manualOverrides: { E11: null } },
+    DEFAULT_SETTINGS
+  );
+  assert.equal(withOverride.spec.E11, 20);
+  assert.equal(cleared.spec.E11, 16.6);
+  assert.equal(cleared.spec.F11, 17.5);
+});
+
+test('توان و آمپر موتور از برند، ظرفیت و سرعت محاسبه و قابل ویرایش دستی است', () => {
+  const gev = calculateInvoice({ ...DEFAULT_INPUTS, motorBrand: 'بهران گیرلس 2:1', capacity: 8 }, DEFAULT_SETTINGS);
+  assert.equal(gev.spec.T26, 4.5);
+  assert.equal(gev.spec.S26, 11.2);
+  const manual = calculateInvoice(
+    { ...DEFAULT_INPUTS, manualOverrides: { T26: 9.9, S26: 22 } },
+    DEFAULT_SETTINGS
+  );
+  assert.equal(manual.spec.T26, 9.9);
+  assert.equal(manual.spec.S26, 22);
+  assert.equal(manual.spec.B14, 'با توان 9.9KW و جریان 22A');
+});
+
+test('تعداد شیار و قطر بکسل بر اقلام وابسته اثر می‌گذارند', () => {
+  const base = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  const manual = calculateInvoice(
+    { ...DEFAULT_INPUTS, manualOverrides: { E16: 6, E17: 8 } },
+    DEFAULT_SETTINGS
+  );
+  const row = (r) => manual.items.find((i) => i.row === r).qty;
+  const baseRow = (r) => base.items.find((i) => i.row === r).qty;
+  assert.equal(manual.spec.E16, 6);
+  assert.equal(manual.spec.E17, 8);
+  assert.notEqual(row(68), baseRow(68));
+});
+
+test('ابعاد وزنه دستی روی وزن‌ها اثر می‌گذارد', () => {
+  const base = calculateInvoice({ ...DEFAULT_INPUTS, capacity: 12 }, DEFAULT_SETTINGS);
+  const manual = calculateInvoice(
+    { ...DEFAULT_INPUTS, capacity: 12, manualOverrides: { F30: 60 } },
+    DEFAULT_SETTINGS
+  );
+  assert.equal(base.spec.F30, 137);
+  assert.equal(manual.spec.F30, 60);
+  const w = (res) => res.items.find((i) => i.row === 79).qty;
+  assert.notEqual(w(manual), w(base));
+});
+
+test('همهٔ هفت فیلد محاسباتی فرم، کادر ویرایش‌پذیر دارند', () => {
+  const src = fs.readFileSync(path.join(here, '..', 'src', 'main.js'), 'utf8');
+  ['E11', 'F11', 'F30', 'E16', 'E17', 'T26', 'S26'].forEach((cell) => {
+    assert.ok(src.includes(`overrideField('${cell}'`), `فیلد ${cell} در فرم نیست`);
+    assert.ok(src.includes(`${cell}: {`), `فیلد ${cell} در OVERRIDE_META نیست`);
+  });
+});

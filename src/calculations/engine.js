@@ -221,7 +221,7 @@ function buildInputOverrides(inputs) {
   return overrides;
 }
 
-export function calculateInvoice(rawInputs, settings = {}) {
+export function createModel(rawInputs, settings = {}) {
   const inputs = { ...DEFAULT_INPUTS, ...rawInputs };
   const literals = buildLiterals(settings);
   const baseOverrides = buildInputOverrides(inputs);
@@ -256,6 +256,20 @@ export function calculateInvoice(rawInputs, settings = {}) {
       return null;
     }
   };
+  return { inputs, model, get, priceInfo };
+}
+
+export function evaluateSheet(rawInputs, settings = {}) {
+  const { get } = createModel(rawInputs, settings);
+  const cells = {};
+  Object.keys(sheetGraph).forEach((ref) => {
+    cells[ref] = get(ref);
+  });
+  return cells;
+}
+
+export function calculateInvoice(rawInputs, settings = {}) {
+  const { get, priceInfo } = createModel(rawInputs, settings);
 
   const items = itemMeta
     .filter((meta) => meta.row <= 147)
@@ -314,7 +328,17 @@ export function calculateInvoice(rawInputs, settings = {}) {
   if (typeof cardWarning === "string" && cardWarning !== "-") warnings.push(`تابلو فرمان: ${cardWarning}`);
   const panelWarning = get("B28");
   if (typeof panelWarning === "string" && panelWarning !== "-") warnings.push(`شاسی: ${panelWarning}`);
+  const specCells = [
+    "E11", "F11", "F30", "E16", "E17", "R26", "U28", "S26", "T26",
+    "B14", "B16", "R24", "R28", "B30", "U11", "S12", "B25", "B26", "B28", "B31", "B32"
+  ];
+  const spec = {};
+  specCells.forEach((ref) => {
+    spec[ref] = get(ref);
+  });
+
   return {
+    spec,
     meta: {
       railLength: num(get("E11"), 0),
       effectiveRailLength: num(get("F11"), 0),
@@ -329,7 +353,17 @@ export function calculateInvoice(rawInputs, settings = {}) {
       counterweightStatus: get("B30"),
       motorSummary: get("B14"),
       panelSummary: get("U11"),
-      driveSuggestion: get("S12")
+      driveSuggestion: get("S12"),
+      railLengthValue: spec.E11,
+      effectiveRailLengthValue: spec.F11,
+      counterweightDimsValue: spec.F30,
+      motorGroovesValue: spec.E16,
+      motorRopeValue: spec.E17,
+      motorPowerValue: spec.T26,
+      motorAmpsValue: spec.S26,
+      motorKindValue: spec.R24,
+      counterweightStatusValue: spec.B30,
+      panelPowerValue: spec.U11
     },
     items,
     installItems,
