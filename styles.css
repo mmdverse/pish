@@ -1149,11 +1149,10 @@ body.light-mode .layout-btn.active {
 
 select.cell-input {
   appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, #9aa2ab 50%), linear-gradient(135deg, #9aa2ab 50%, transparent 50%);
-  background-position: calc(0% + 8px) calc(50% + 1px), calc(0% + 12px) calc(50% + 1px);
-  background-size: 5px 5px, 5px 5px;
-  background-repeat: no-repeat;
-  padding-left: 1.1rem;
+  -webkit-appearance: none;
+  background-image: none;
+  padding-left: 0.45rem;
+  cursor: pointer;
 }
 
 .cell-price {
@@ -2061,10 +2060,7 @@ body.light-mode .cell.cell-override .cell-input {
 .sections-grid .cell.is-override select.cell-input,
 body.light-mode .sections-grid .cell.is-picked select.cell-input,
 body.light-mode .sections-grid .cell.is-override select.cell-input {
-  background-image: linear-gradient(45deg, transparent 50%, #2b2200 50%), linear-gradient(135deg, #2b2200 50%, transparent 50%);
-  background-position: calc(0% + 8px) calc(50% + 1px), calc(0% + 12px) calc(50% + 1px);
-  background-size: 5px 5px, 5px 5px;
-  background-repeat: no-repeat;
+  background-image: none;
   background-color: var(--camac-yellow);
 }
 
