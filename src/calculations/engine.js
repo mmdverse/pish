@@ -61,7 +61,8 @@ export const DEFAULT_INPUTS = {
   extraNote: "",
   workshopMode: "ندارد",
   landingDoorPrice: null,
-  cabinDoorPrice: null
+  cabinDoorPrice: null,
+  manualOverrides: {}
 };
 
 const INPUT_CELLS = {
@@ -229,6 +230,16 @@ export function calculateInvoice(rawInputs, settings = {}) {
   });
 
   const overrides = { ...baseOverrides, ...priceOverrides };
+
+  const manual = inputs.manualOverrides || {};
+  Object.entries(manual).forEach(([cell, value]) => {
+    if (value === null || value === undefined || value === "") return;
+    if (typeof value === "string" && !Number.isFinite(Number(value))) {
+      overrides[cell] = value;
+    } else {
+      overrides[cell] = num(value);
+    }
+  });
   const travelPrices = { ...DEFAULT_TRAVEL_PRICES, ...((settings && settings.travelCablePrices) || {}) };
   if (inputs.travelCableBrand && travelPrices[inputs.travelCableBrand] !== undefined) {
     overrides.F87 = num(travelPrices[inputs.travelCableBrand]);

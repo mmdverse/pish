@@ -22,6 +22,7 @@ function buildInitialInputs() {
   Object.keys(settings.defaults || {}).forEach((k) => {
     if (k in DEFAULT_INPUTS) base[k] = settings.defaults[k];
   });
+  if (!base.manualOverrides || typeof base.manualOverrides !== 'object') base.manualOverrides = {};
   return base;
 }
 
@@ -79,11 +80,36 @@ function numberField(key, label, step = '1', extraClass = '') {
     </div>`;
 }
 
+function formatMoney(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || value === '' || value === null) return '';
+  return n.toLocaleString('en-US');
+}
+
+function parseMoney(text) {
+  const raw = String(text ?? '').replace(/[^\d.-]/g, '');
+  if (raw === '' || raw === '-' || raw === '.') return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
+}
+
 function readonlyField(id, label, extraClass = '') {
   return `
     <div class="cell cell-readonly ${extraClass}">
       <span class="cell-label">${label}</span>
       <span class="cell-value" id="${id}">—</span>
+    </div>`;
+}
+
+function overrideField(cell, label, extraClass = '', type = 'number') {
+  const override = (currentInputs.manualOverrides || {})[cell];
+  const active = override !== undefined && override !== null && override !== '' ? ' is-override' : '';
+  const tip = 'اگر خالی بماند برنامه خودش محاسبه می‌کند؛ برای مقدار دستی، عدد را بنویسید.';
+  return `
+    <div class="cell cell-override${active} ${extraClass}">
+      <span class="cell-label">${label}</span>
+      <input class="cell-input" data-override-cell="${cell}" data-override-type="${type}" title="${tip}"
+        inputmode="${type === 'number' ? 'decimal' : 'text'}" value="${override ?? ''}">
     </div>`;
 }
 
@@ -93,7 +119,7 @@ function priceField(key, label, extraClass = '') {
   return `
     <div class="cell cell-price${manualClass}">
       <span class="cell-label">${label}</span>
-      <input class="cell-input" data-field="${key}Price" data-type="price" data-price-key="${key}" inputmode="numeric" value="${mesh ?? ''}">
+      <input class="cell-input" data-field="${key}Price" data-type="price" data-price-key="${key}" inputmode="numeric" value="${mesh === null || mesh === undefined ? '' : formatMoney(mesh)}">
     </div>`;
 }
 
@@ -122,6 +148,110 @@ const PRICE_DEPENDENCIES = {
   controllerBrand: 'controller'
 };
 
+const PICKED_VALUES = {
+  railInstalledByClient: ['بله'],
+  anchorType: ['آهنکشی با دور بسته', 'فقط آهنکشی شده'],
+  railSpec: ['T5T9', 'T5T16'],
+  railBrand: ['سوپر ساورا چین'],
+  bracketType: ['براکت دوبل'],
+  landingDoorBrand: ['سماتیک', 'سلکوم یاران'],
+  doorType: ['سانترال'],
+  doorWidth: [80, 130],
+  doorHeight: [200, 240],
+  doorLeaves: [3],
+  landingDoorSteel: ['استیل نقره ای', 'استیل طلایی', 'استیل مسی', 'استیل دودی'],
+  cabinDoorSteel: ['استیل نقره ای', 'استیل طلایی', 'استیل مسی', 'استیل دودی'],
+  doorStatus: ['درب پیلوت استیل', 'همه درب ها استیل'],
+  doorColorType: ['مشکی چرمی'],
+  cabinDoorsCount: [2, 3],
+  cabinDoorPosition: ['تونلی', 'مجاور'],
+  cabinSteelColor: ['استیل طلایی', 'استیل مسی', 'استیل دودی'],
+  cabinHeight: ['ارتفاع بلند'],
+  cabinStyle: ['Advance Camac'],
+  cabinBody: ['ورق فولاد'],
+  cabinLightLine: ['لاین نوری'],
+  photocellType: ['پرده ای'],
+  counterweightPos: ['بغل'],
+  counterweightOpening: [54, 64, 74, 84, 94, 114, 124, 134, 144, 154, 164, 174, 184],
+  landingPanelStatus: ['شاسی پیلوت ارتفاع بلند 170cm', 'شاسی همه طبقات ارتفاع بلند 170cm'],
+  speed: [1.6],
+  panelPower: ['5.5 KW', '11 KW', '15 KW'],
+  ups: ['دارد'],
+  travelCableBrand: ['دت وایلر', 'زر کابل', 'ردکاوی', 'MKS'],
+  bufferType: ['هیدرولیک'],
+  compChain: ['دارد'],
+  newStandardItems: ['اضافه شود'],
+  workshopMode: ['دارد']
+};
+
+const OVERRIDE_META = {
+  E11: (m) => m.railLength,
+  F11: (m) => m.effectiveRailLength,
+  F30: (m) => m.counterweightDims,
+  E16: (m) => m.motorGrooves,
+  E17: (m) => m.motorRope,
+  B14: (m) => m.motorSummary || ''
+};
+
+function syncPicked(el) {
+  const list = PICKED_VALUES[el.dataset.field];
+  if (!list) return;
+  const on = list.some((v) => String(v) === String(el.value));
+  const cell = el.closest('.cell');
+  if (cell) cell.classList.toggle('is-picked', on);
+}
+
+function updateOverrideFields(meta) {
+  const manual = currentInputs.manualOverrides || {};
+  Object.entries(OVERRIDE_META).forEach(([cell, read]) => {
+    const input = document.querySelector(`[data-override-cell="${cell}"]`);
+    if (!input) return;
+    const hasOverride = manual[cell] !== undefined && manual[cell] !== null && manual[cell] !== '';
+    input.closest('.cell')?.classList.toggle('is-override', hasOverride);
+    if (document.activeElement === input) return;
+    const computed = read(meta);
+    input.value = hasOverride ? manual[cell] : (computed === null || computed === undefined ? '' : computed);
+  });
+}
+
+const selectFitProbe = document.createElement('span');
+selectFitProbe.className = 'select-fit-probe';
+document.body.appendChild(selectFitProbe);
+
+function fitCellText(el) {
+  const cs = getComputedStyle(el);
+  el.style.fontSize = '';
+  const base = parseFloat(getComputedStyle(el).fontSize) || 12;
+  const avail = el.clientWidth - (el.tagName === 'SELECT' ? 18 : 10);
+  if (avail <= 0) return;
+  let text = '';
+  if (el.tagName === 'SELECT') {
+    const opt = el.options[el.selectedIndex];
+    text = opt ? opt.textContent : '';
+  } else {
+    text = el.value;
+  }
+  if (!text) return;
+  if (el.tagName === 'SELECT') el.title = text;
+  selectFitProbe.style.fontFamily = cs.fontFamily;
+  selectFitProbe.style.fontWeight = cs.fontWeight;
+  selectFitProbe.textContent = text;
+  let size = base;
+  selectFitProbe.style.fontSize = `${size}px`;
+  while (size > 6 && selectFitProbe.offsetWidth > avail) {
+    size -= 0.4;
+    selectFitProbe.style.fontSize = `${size}px`;
+  }
+  if (size < base - 0.01) {
+    el.style.fontSize = `${size}px`;
+    if (el.tagName === 'SELECT') el.style.paddingInline = '1px';
+  }
+}
+
+function fitAllCellText() {
+  document.querySelectorAll('.sections-grid select.cell-input, .sections-grid input.cell-input').forEach(fitCellText);
+}
+
 const SECTIONS = [
   {
     id: 's1',
@@ -146,7 +276,7 @@ const SECTIONS = [
       ${numberField('stops', 'تعداد توقف')}
       ${numberField('floorToFloor', 'کف تا کف (متر)', '0.1')}
       ${numberField('tallRoofDiff', 'تفاوت سقف بلندتر (متر)', '0.1')}
-      ${readonlyField('ro-railLength', 'طول مسیر (متر)')}`
+      ${overrideField('E11', 'طول مسیر (متر)')}`
   },
   {
     id: 's3',
@@ -156,7 +286,7 @@ const SECTIONS = [
     body: () => `
       ${selectField('railInstalledByClient', 'نصب ریل توسط کارفرما انجام شده', 'yesNo')}
       ${selectField('anchorType', 'آهنکشی', 'anchorType')}
-      ${readonlyField('ro-effectiveRail', 'طول محاسبه ریل (متر)')}
+      ${overrideField('F11', 'طول محاسبه ریل (متر)')}
       ${selectField('railSpec', 'نوع ریل', 'railSpec')}
       ${selectField('railBrand', 'برند ریل', 'railBrand')}
       ${selectField('bracketType', 'نوع براکت', 'bracketType')}`
@@ -196,7 +326,7 @@ const SECTIONS = [
       ${selectField('photocellType', 'فتوسل', 'photocellType')}
       ${selectField('counterweightPos', 'جانمایی کادروزنه', 'counterweightPos')}
       ${selectField('counterweightOpening', 'دهنه ریل وزنه', 'counterweightOpening')}
-      ${readonlyField('ro-counterweightDims', 'ابعاد وزنه')}`
+      ${overrideField('F30', 'ابعاد وزنه (cm)')}`
   },
   {
     id: 's6',
@@ -218,9 +348,9 @@ const SECTIONS = [
       ${selectField('motorBrand', 'نام موتور', 'motorBrand')}
       ${priceField('motor', 'قیمت موتور (تومان)')}
       ${selectField('speed', 'سرعت موتور (m/s)', 'speed')}
-      ${readonlyField('ro-grooves', 'تعداد شیار فلکه')}
-      ${readonlyField('ro-rope', 'قطر سیم بکسل')}
-      ${readonlyField('ro-motorSpec', 'توان و آمپر موتور', 'span-2')}`
+      ${overrideField('E16', 'تعداد شیار فلکه')}
+      ${overrideField('E17', 'قطر سیم بکسل (mm)')}
+      ${overrideField('B14', 'توان و آمپر موتور', 'span-2', 'text')}`
   },
   {
     id: 's8',
@@ -306,11 +436,19 @@ function renderForm() {
     if (el.tagName === 'SELECT') el.value = currentInputs[field] ?? '';
     el.addEventListener('input', () => {
       if (type === 'number' || type === 'price') {
-        currentInputs[field] = el.value === '' ? null : Number(el.value);
+        const parsed = parseMoney(el.value);
+        currentInputs[field] = parsed;
       } else if (el.tagName === 'SELECT' && optionsOf(field).some((o) => typeof o === 'number')) {
         currentInputs[field] = el.value === '' ? null : Number(el.value);
       } else {
         currentInputs[field] = el.value;
+      }
+      if (el.tagName === 'SELECT') syncPicked(el);
+      if (type === 'price' && document.activeElement === el) {
+        const caretFromEnd = el.value.length - (el.selectionStart ?? el.value.length);
+        el.value = formatMoney(parseMoney(el.value) ?? '');
+        const pos = Math.max(0, el.value.length - caretFromEnd);
+        el.setSelectionRange(pos, pos);
       }
       const priceKey = PRICE_DEPENDENCIES[field];
       if (priceKey) {
@@ -326,9 +464,34 @@ function renderForm() {
       }
       updateCalculation();
     });
+    if (el.tagName === 'SELECT') syncPicked(el);
+  });
+
+  container.querySelectorAll('[data-override-cell]').forEach((el) => {
+    el.addEventListener('input', () => {
+      const cell = el.dataset.overrideCell;
+      currentInputs.manualOverrides = currentInputs.manualOverrides || {};
+      const raw = el.value.trim();
+      if (raw === '') {
+        delete currentInputs.manualOverrides[cell];
+      } else if (el.dataset.overrideType === 'text') {
+        currentInputs.manualOverrides[cell] = raw;
+      } else {
+        const parsed = parseMoney(raw);
+        if (parsed === null) delete currentInputs.manualOverrides[cell];
+        else currentInputs.manualOverrides[cell] = parsed;
+      }
+      el.closest('.cell')?.classList.toggle('is-override', raw !== '');
+      updateCalculation();
+    });
+    el.addEventListener('blur', () => {
+      if (lastResult) updateOverrideFields(lastResult.meta);
+      fitCellText(el);
+    });
   });
 
   layoutSections();
+  requestAnimationFrame(fitAllCellText);
 }
 
 const MASONRY_MIN_COL = 320;
@@ -445,6 +608,7 @@ window.addEventListener('resize', () => {
     if (grid.contains(document.activeElement)) return;
     const anchorY = window.scrollY;
     layoutSections();
+    fitAllCellText();
     window.scrollTo(0, anchorY);
   }, 200);
 });
@@ -514,10 +678,10 @@ function syncPriceFields() {
     const input = document.querySelector(`[data-field="${key}Price"]`);
     if (!input) return;
     if (info.manual) {
-      if (input.value !== String(info.value)) input.value = info.value;
+      if (document.activeElement !== input) input.value = formatMoney(info.value);
       input.closest('.cell')?.classList.add('is-manual');
     } else {
-      input.value = info.value;
+      if (document.activeElement !== input) input.value = formatMoney(info.value);
       input.closest('.cell')?.classList.remove('is-manual');
     }
   });
@@ -528,13 +692,7 @@ function updateCalculation() {
   const s = lastResult.summary;
   const m = lastResult.meta;
 
-  setText('ro-railLength', `${toFa(m.railLength)} متر`);
-  setText('ro-effectiveRail', `${toFa(m.effectiveRailLength)} متر`);
-  setText('ro-counterweightDims', `${toFa(m.counterweightDims)} (${m.counterweightStatus || '—'})`);
-  setText('ro-grooves', toFa(m.motorGrooves ?? '—'));
-  setText('ro-rope', `${toFa(m.ropeDiameter)} میلی‌متر`);
-  setText('ro-motorSpec', m.motorSummary || '—');
-
+  updateOverrideFields(m);
   syncPriceFields();
 
   const summaryEl = document.getElementById('live-summary');
@@ -554,16 +712,19 @@ function updateCalculation() {
   }
 
   const tbody = document.querySelector('#bom-table tbody');
-  if (tbody) {
+  const editingBom = document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-table');
+  if (tbody && !editingBom) {
     const allRows = [...lastResult.items, ...lastResult.installItems];
+    const overridden = currentInputs.manualOverrides || {};
+    const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
     tbody.innerHTML = allRows.map((it, idx) => `
       <tr>
         <td>${toFa(idx + 1)}</td>
         <td>${it.category}</td>
         <td>${it.name}</td>
-        <td>${toFa(it.qty)}</td>
+        <td><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty}"></td>
         <td>${it.unit}</td>
-        <td>${fmt(it.unitPrice)}</td>
+        <td><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>
         <td style="font-weight:700;">${fmt(it.total)}</td>
       </tr>
     `).join('');
@@ -571,6 +732,7 @@ function updateCalculation() {
 
   updateSectionSummaries();
   markFillerCells();
+  fitAllCellText();
 }
 
 function renderSettings() {
@@ -759,6 +921,30 @@ document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((btn) => {
 });
 
 applyFeatureFlags();
+
+const bomTable = document.getElementById('bom-table');
+if (bomTable) {
+  bomTable.addEventListener('input', (event) => {
+    const el = event.target.closest('[data-override-cell]');
+    if (!el) return;
+    const cell = el.dataset.overrideCell;
+    currentInputs.manualOverrides = currentInputs.manualOverrides || {};
+    const raw = el.value.trim();
+    if (raw === '') {
+      delete currentInputs.manualOverrides[cell];
+      el.classList.remove('is-override');
+    } else {
+      const parsed = parseMoney(raw);
+      if (parsed === null) delete currentInputs.manualOverrides[cell];
+      else currentInputs.manualOverrides[cell] = parsed;
+      el.classList.add('is-override');
+    }
+    updateCalculation();
+  });
+  bomTable.addEventListener('focusout', (event) => {
+    if (event.target.closest('[data-override-cell]')) updateCalculation();
+  });
+}
 
 document.getElementById('btn-save-invoice').onclick = () => {
   const id = 'CMC-' + Date.now().toString().slice(-6);

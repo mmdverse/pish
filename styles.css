@@ -2024,3 +2024,87 @@ body.light-mode .tab-gate-notice {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
 }
+
+/* ===== Price values in red, picked options and manual overrides in yellow ===== */
+.cell.cell-price .cell-input {
+  color: #ff6b6b;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+body.light-mode .cell.cell-price .cell-input {
+  color: #d92d20;
+}
+
+.cell.is-picked {
+  background: rgba(255, 194, 14, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 194, 14, 0.55);
+}
+
+body.light-mode .cell.is-picked {
+  background: #fff6d6;
+  box-shadow: inset 0 0 0 1px #f2c14e;
+}
+
+.cell.cell-override .cell-input {
+  color: var(--camac-yellow);
+  font-weight: 700;
+}
+
+body.light-mode .cell.cell-override .cell-input {
+  color: #a67c00;
+}
+
+.cell.cell-override.is-override {
+  background: rgba(255, 194, 14, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 194, 14, 0.55);
+}
+
+body.light-mode .cell.cell-override.is-override {
+  background: #fff6d6;
+  box-shadow: inset 0 0 0 1px #f2c14e;
+}
+
+.select-fit-probe {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+/* Editable BOM cells (quantities and unit prices) */
+.bom-input {
+  width: 100%;
+  max-width: 120px;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--camac-yellow);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bom-input:focus {
+  outline: none;
+  border-color: var(--camac-yellow);
+}
+
+.bom-input.is-override {
+  background: rgba(255, 194, 14, 0.16);
+  border-color: rgba(255, 194, 14, 0.6);
+}
+
+body.light-mode .bom-input {
+  border-color: #d6dbe1;
+  background: #fff;
+  color: #a67c00;
+}
+
+body.light-mode .bom-input.is-override {
+  background: #fff6d6;
+  border-color: #f2c14e;
+}
