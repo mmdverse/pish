@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=27" />
+  <link rel="stylesheet" href="./styles.css?v=29" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
@@ -83,6 +83,7 @@
     <section id="tab-bom" class="tab-panel hidden">
       <div class="card">
         <div class="card-title">ریز قطعات، تجهیزات و اجرت‌های محاسبه‌شده</div>
+        <div id="bom-hint" class="summary-hint hidden" style="text-align:right;margin:0 0 0.6rem;">فرم پیش‌فاکتور هنوز کامل نیست؛ جدول زیر با مقادیر پایه محاسبه شده است. برای دیدن اعداد واقعی، «موقعیت»، «ظرفیت»، «تعداد توقف» و «کف تا کف» را در فرم وارد کنید.</div>
         <div style="overflow-x:auto;">
           <table id="bom-table">
             <thead>
@@ -100,7 +101,6 @@
           </table>
         </div>
       </div>
-      <div id="bom-notice" class="tab-gate-notice">مشتبا نمی‌خوای قطش کنی؟!</div>
     </section>
 
     <!-- تب ۳: تنظیمات و مدیریت قیمت‌ها -->
@@ -120,7 +120,6 @@
           <button id="btn-reset-settings" class="btn btn-outline">بازگشت به پیش‌فرض</button>
         </div>
       </div>
-      <div id="settings-notice" class="tab-gate-notice">هنوزم نه؟!!!</div>
     </section>
 
     <!-- تب ۴: بایگانی پیش‌فاکتورها -->
@@ -164,6 +163,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/main.js?v=27"></script>
+  <script type="module" src="./src/main.js?v=29"></script>
 </body>
 </html>

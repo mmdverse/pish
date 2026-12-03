@@ -41,7 +41,9 @@ export const DEFAULT_SETTINGS = {
     insuranceMonths: 12
   },
   parameters: {
-    advancePaymentRatio: 0.5
+    advancePaymentRatio: 0.5,
+    standardAndInsurance: 50000000,
+    transportBase: 12000000
   },
   rates: {
     partsProfit: 0.15,

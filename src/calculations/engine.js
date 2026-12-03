@@ -202,6 +202,8 @@ function buildLiterals(settings) {
   if (rates.socialInsurance !== undefined) literals.H177 = num(rates.socialInsurance);
   const params = (settings && settings.parameters) || {};
   if (params.advancePaymentRatio !== undefined) literals.B4 = num(params.advancePaymentRatio);
+  if (params.transportBase !== undefined) literals.F166 = num(params.transportBase);
+  if (params.standardAndInsurance !== undefined) literals.F167 = num(params.standardAndInsurance);
   return literals;
 }
 

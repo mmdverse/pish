@@ -776,6 +776,9 @@ function updateCalculation() {
     `).join('');
   }
 
+  const bomHint = document.getElementById('bom-hint');
+  if (bomHint) bomHint.classList.toggle('hidden', formReady());
+
   updateSectionSummaries();
   markFillerCells();
   syncAllPicked();
@@ -786,23 +789,23 @@ function renderSettings() {
   const container = document.getElementById('settings-container');
   if (!container) return;
 
-  const paramField = (id, label, value, step) => `
+  const paramField = (id, label, value, step, money = false) => `
       <div class="cell">
         <span class="cell-label">${label}</span>
-        <input class="cell-input" type="number" step="${step}" id="${id}" value="${value}">
+        <input class="cell-input" ${money ? 'type="text" inputmode="numeric" data-money="1"' : `type="number" step="${step}"`} id="${id}" value="${money ? (value === undefined || value === null ? '' : formatMoney(value)) : (value ?? '')}">
       </div>`;
 
   const moneyField = (cell, label) => `
       <div class="cell">
         <span class="cell-label">${label}</span>
-        <input class="cell-input" type="number" data-price-setting="${cell}" value="${settings.unitPrices[cell] ?? 0}">
+        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}" value="${formatMoney(settings.unitPrices[cell] ?? 0)}">
       </div>`;
 
   const catalogBlock = (group) => {
     const rows = optionsOf(group.optionsKey).map((opt) => `
       <div class="cell">
         <span class="cell-label">${opt}</span>
-        <input class="cell-input" type="number" data-catalog="${group.key}" data-catalog-key="${opt}" value="${(settings[group.key] || {})[opt] ?? 0}">
+        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-catalog="${group.key}" data-catalog-key="${opt}" value="${formatMoney((settings[group.key] || {})[opt] ?? 0)}">
       </div>`).join('');
     return `<h4>${group.title}</h4>
     <div class="cell-grid">${rows}</div>`;
@@ -813,8 +816,8 @@ function renderSettings() {
     <div class="cell-grid">
       ${paramField('set-partsProfit', 'ضریب سود قطعات (مثلاً 0.15)', settings.rates.partsProfit, '0.01')}
       ${paramField('set-installProfit', 'ضریب سود نصب (مثلاً 0.15)', settings.rates.installProfit, '0.01')}
-      ${paramField('set-stdCost', 'هزینه استاندارد و بیمه (تومان)', settings.parameters.standardAndInsurance, '1000000')}
-      ${paramField('set-transport', 'هزینه حمل پایه (تومان)', settings.parameters.transportBase, '1000000')}
+      ${paramField('set-stdCost', 'هزینه استاندارد و بیمه (تومان)', settings.parameters.standardAndInsurance, '1000000', true)}
+      ${paramField('set-transport', 'هزینه حمل پایه (تومان)', settings.parameters.transportBase, '1000000', true)}
     </div>
 
     <h4>قیمت شاسی کابین و شاسی طبقه (تومان)</h4>
@@ -825,6 +828,25 @@ function renderSettings() {
 
     ${PRICE_CATALOGS.map(catalogBlock).join('\n')}
   `;
+}
+
+function bindSettingsMoneyFormatting() {
+  const container = document.getElementById('settings-container');
+  if (!container || container.dataset.moneyBound) return;
+  container.dataset.moneyBound = '1';
+  container.addEventListener('input', (event) => {
+    const el = event.target.closest('[data-money]');
+    if (!el || document.activeElement !== el) return;
+    const caretFromEnd = el.value.length - (el.selectionStart ?? el.value.length);
+    el.value = formatMoney(parseMoney(el.value) ?? '');
+    const pos = Math.max(0, el.value.length - caretFromEnd);
+    el.setSelectionRange(pos, pos);
+  });
+  container.addEventListener('focusout', (event) => {
+    const el = event.target.closest('[data-money]');
+    if (!el) return;
+    el.value = formatMoney(parseMoney(el.value) ?? '');
+  });
 }
 
 function collectSettings() {
@@ -839,14 +861,23 @@ function collectSettings() {
   next.rates.vat = numOf('set-vat', next.rates.vat);
   next.rates.socialInsurance = numOf('set-socialInsurance', next.rates.socialInsurance);
   next.parameters.advancePaymentRatio = numOf('set-advance', next.parameters.advancePaymentRatio);
+  const moneyOf = (id, fallback) => {
+    const el = document.getElementById(id);
+    const parsed = el ? parseMoney(el.value) : null;
+    return parsed === null ? fallback : parsed;
+  };
+  next.parameters.standardAndInsurance = moneyOf('set-stdCost', next.parameters.standardAndInsurance);
+  next.parameters.transportBase = moneyOf('set-transport', next.parameters.transportBase);
 
   document.querySelectorAll('[data-price-setting]').forEach((el) => {
-    next.unitPrices[el.dataset.priceSetting] = el.value === '' ? 0 : Number(el.value);
+    const parsed = parseMoney(el.value);
+    next.unitPrices[el.dataset.priceSetting] = parsed === null ? 0 : parsed;
   });
   document.querySelectorAll('[data-catalog]').forEach((el) => {
     const key = el.dataset.catalog;
     if (!next[key]) next[key] = {};
-    next[key][el.dataset.catalogKey] = el.value === '' ? 0 : Number(el.value);
+    const parsed = parseMoney(el.value);
+    next[key][el.dataset.catalogKey] = parsed === null ? 0 : parsed;
   });
   next.defaults.layout = currentLayout;
   return next;
@@ -915,46 +946,7 @@ function buildPdfInputs() {
   };
 }
 
-const TAB_GATES = {
-  'tab-bom': { enabled: false, message: 'مشتبا نمی‌خوای قطش کنی؟!' },
-  'tab-settings': { enabled: false, message: 'هنوزم نه؟!!!' }
-};
-
-function tabGate(tabId) {
-  const gate = TAB_GATES[tabId];
-  return gate && !gate.enabled ? gate : null;
-}
-
-function showToast(message) {
-  let toast = document.getElementById('camac-toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'camac-toast';
-    toast.className = 'camac-toast';
-    document.body.appendChild(toast);
-  }
-  toast.textContent = message;
-  toast.classList.add('show');
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove('show'), 3200);
-}
-
-function applyFeatureFlags() {
-  Object.keys(TAB_GATES).forEach((tabId) => {
-    const gate = TAB_GATES[tabId];
-    const btn = document.querySelector(`[data-tab="${tabId}"]`);
-    if (btn && !gate.enabled) btn.title = gate.message;
-    const notice = document.getElementById(tabId.replace('tab-', '') + '-notice');
-    if (notice) notice.textContent = gate.message;
-  });
-}
-
 function switchTab(tabId) {
-  const gate = tabGate(tabId);
-  if (gate) {
-    showToast(gate.message);
-    return;
-  }
   document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.tab === tabId);
   });
@@ -967,7 +959,6 @@ document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
-applyFeatureFlags();
 
 const bomTable = document.getElementById('bom-table');
 if (bomTable) {
@@ -1102,6 +1093,7 @@ bindUploads(document);
 renderLayoutBar();
 renderForm();
 renderSettings();
+bindSettingsMoneyFormatting();
 updateCalculation();
 initFooterFlame();
 
