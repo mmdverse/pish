@@ -246,16 +246,25 @@ function updateOverrideFields(meta) {
   });
 }
 
-const selectFitProbe = document.createElement('span');
-selectFitProbe.className = 'select-fit-probe';
-document.body.appendChild(selectFitProbe);
+const measureContext = document.createElement('canvas').getContext('2d');
+const measureCache = new Map();
+
+function measureTextWidth(text, font) {
+  const key = `${font}||${text}`;
+  if (measureCache.has(key)) return measureCache.get(key);
+  measureContext.font = font;
+  const width = measureContext.measureText(text).width;
+  if (measureCache.size > 2000) measureCache.clear();
+  measureCache.set(key, width);
+  return width;
+}
 
 function fitCellText(el) {
   const cs = getComputedStyle(el);
   el.style.fontSize = '';
   const base = parseFloat(getComputedStyle(el).fontSize) || 12;
   const avail = el.clientWidth - (el.tagName === 'SELECT' ? 18 : 10);
-  if (avail <= 0) return;
+  if (avail < 24) return;
   let text = '';
   if (el.tagName === 'SELECT') {
     const opt = el.options[el.selectedIndex];
@@ -265,19 +274,19 @@ function fitCellText(el) {
   }
   if (!text) return;
   if (el.tagName === 'SELECT') el.title = text;
-  selectFitProbe.style.fontFamily = cs.fontFamily;
-  selectFitProbe.style.fontWeight = cs.fontWeight;
-  selectFitProbe.textContent = text;
+  const fontOf = (px) => `${cs.fontWeight} ${px}px ${cs.fontFamily}`;
   let size = base;
-  selectFitProbe.style.fontSize = `${size}px`;
-  while (size > 6 && selectFitProbe.offsetWidth > avail) {
+  while (size > 7 && measureTextWidth(text, fontOf(size)) > avail) {
     size -= 0.4;
-    selectFitProbe.style.fontSize = `${size}px`;
   }
   if (size < base - 0.01) {
     el.style.fontSize = `${size}px`;
     if (el.tagName === 'SELECT') el.style.paddingInline = '1px';
   }
+}
+
+function fitBomInputs() {
+  document.querySelectorAll('#bom-table .bom-input').forEach(fitCellText);
 }
 
 function fitAllCellText() {
@@ -779,10 +788,11 @@ function updateCalculation() {
         <td>${it.name}</td>
         <td><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty}"></td>
         <td>${it.unit}</td>
-        <td><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${compactBom() ? Math.round(it.unitPrice) : formatMoney(it.unitPrice)}"></td>
+        <td><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>
         <td style="font-weight:700;">${fmt(it.total)}</td>
       </tr>
     `).join('');
+    fitBomInputs();
   }
 
   const bomHint = document.getElementById('bom-hint');
@@ -962,6 +972,10 @@ function switchTab(tabId) {
   document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
   document.getElementById(tabId).classList.remove('hidden');
   if (tabId === 'tab-archive') renderArchive();
+  if (tabId === 'tab-bom') {
+    requestAnimationFrame(fitBomInputs);
+    setTimeout(fitBomInputs, 150);
+  }
 }
 
 document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((btn) => {
