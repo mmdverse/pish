@@ -2120,3 +2120,15 @@ body.light-mode .bom-input.is-override {
   border-color: #d9a500;
   color: #2b2200;
 }
+
+.summary-hint {
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: #9aa2ab;
+  text-align: center;
+}
+
+body.light-mode .summary-hint {
+  color: #6b7280;
+}

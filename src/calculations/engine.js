@@ -212,8 +212,9 @@ function buildInputOverrides(inputs) {
     if (v === undefined || v === null || v === "") return;
     overrides[cell] = v;
   });
-  if (inputs.capacity !== undefined) overrides.E12 = num(inputs.capacity);
-  if (inputs.stops !== undefined) overrides.E9 = num(inputs.stops);
+  const filled = (v) => v !== undefined && v !== null && v !== "";
+  if (filled(inputs.capacity)) overrides.E12 = num(inputs.capacity);
+  if (filled(inputs.stops)) overrides.E9 = num(inputs.stops);
   if (inputs.speed !== undefined) overrides.E15 = inputs.speed === 1.6 || inputs.speed === "1.6" ? 1.6 : 1;
   return overrides;
 }
