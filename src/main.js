@@ -3,7 +3,7 @@ import { loadSettings, saveSettings, resetSettings, loadInvoices, saveInvoice, d
 import { exportInvoiceToExcel } from './excel/exporter.js';
 import { generateInvoicePDF } from './pdf/generator.js';
 import { initFooterFlame } from './components/footerFlame.js';
-import { LAYOUTS, MONTHS } from './core/options.js';
+import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from './core/options.js';
 
 let settings = loadSettings();
 let lastResult = null;
@@ -31,6 +31,9 @@ function buildInitialInputs() {
       if (key in DEFAULT_INPUTS) base[key] = settings.defaults[key];
     });
   }
+  Object.entries(REMOVED_OPTIONS).forEach(([key, removed]) => {
+    if (removed.map(String).includes(String(base[key]))) base[key] = '';
+  });
   base.manualOverrides = {};
   return base;
 }
@@ -54,7 +57,8 @@ function toFa(str) {
 
 function optionsOf(key) {
   const list = (settings.options && settings.options[key]) || DEFAULT_INPUTS[key] || [];
-  return Array.isArray(list) ? list : [];
+  const removed = (REMOVED_OPTIONS[key] || []).map(String);
+  return (Array.isArray(list) ? list : []).filter((item) => !removed.includes(String(item)));
 }
 
 function fieldOptions(key) {

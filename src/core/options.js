@@ -13,6 +13,10 @@ export const MONTHS = [
   "اسفند"
 ];
 
+export const REMOVED_OPTIONS = {
+  controllerBrand: ["HPmont"]
+};
+
 export const DEFAULT_OPTIONS = {
   month: MONTHS,
   location: ["قم", "حومه", "شهرستان"],
