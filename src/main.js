@@ -165,41 +165,41 @@ const PRICE_DEPENDENCIES = {
   controllerBrand: 'controller'
 };
 
-const PICKED_FIELDS = [
-  'railInstalledByClient',
-  'anchorType',
-  'railSpec',
-  'railBrand',
-  'bracketType',
-  'landingDoorBrand',
-  'doorType',
-  'doorWidth',
-  'doorHeight',
-  'doorLeaves',
-  'landingDoorSteel',
-  'cabinDoorSteel',
-  'doorStatus',
-  'doorColorType',
-  'cabinDoorsCount',
-  'cabinDoorPosition',
-  'cabinSteelColor',
-  'cabinHeight',
-  'cabinStyle',
-  'cabinBody',
-  'cabinLightLine',
-  'photocellType',
-  'counterweightPos',
-  'counterweightOpening',
-  'landingPanelStatus',
-  'speed',
-  'panelPower',
-  'ups',
-  'travelCableBrand',
-  'bufferType',
-  'compChain',
-  'newStandardItems',
-  'workshopMode'
-];
+const PICKED_VALUES = {
+  railInstalledByClient: ['بله'],
+  anchorType: ['آهنکشی با دور بسته', 'فقط آهنکشی شده'],
+  railSpec: ['T5T16', 'T9T16'],
+  railBrand: ['سوپر ساورا چین'],
+  bracketType: ['براکت دوبل'],
+  landingDoorBrand: ['سماتیک', 'سلکوم یاران'],
+  doorType: ['سانترال'],
+  doorWidth: [70, 90, 100, 110, 120, 130],
+  doorHeight: [210, 220, 230, 240],
+  doorLeaves: [3],
+  landingDoorSteel: ['استیل نقره ای', 'استیل طلایی', 'استیل مسی', 'استیل دودی'],
+  cabinDoorSteel: ['استیل نقره ای', 'استیل طلایی', 'استیل مسی', 'استیل دودی'],
+  doorStatus: ['درب پیلوت استیل', 'همه درب ها استیل'],
+  doorColorType: ['مشکی چرمی'],
+  cabinDoorsCount: [2, 3],
+  cabinDoorPosition: ['تونلی', 'مجاور'],
+  cabinSteelColor: ['استیل طلایی', 'استیل دودی', 'استیل مسی'],
+  cabinHeight: ['ارتفاع بلند'],
+  cabinStyle: ['Economy'],
+  cabinBody: ['ورق فولاد'],
+  cabinLightLine: ['لاین نوری'],
+  photocellType: ['پرده ای'],
+  counterweightPos: ['بغل'],
+  counterweightOpening: [54, 64, 74, 84, 94, 104, 114, 124, 134, 144, 154, 164, 174, 184],
+  landingPanelStatus: ['شاسی پیلوت ارتفاع بلند 170cm', 'شاسی همه طبقات ارتفاع بلند 170cm'],
+  speed: [1.6],
+  panelPower: ['5.5 KW', '7.5 KW', '11 KW', '15 KW'],
+  ups: ['دارد'],
+  travelCableBrand: ['دت وایلر', 'زر کابل', 'ردکاوی', 'MKS'],
+  bufferType: ['هیدرولیک'],
+  compChain: ['دارد'],
+  newStandardItems: ['اضافه شود'],
+  workshopMode: ['دارد']
+};
 
 const PICKED_EXCLUDE = {
   counterweightOpening: [104],
@@ -217,9 +217,14 @@ const OVERRIDE_META = {
 
 function syncPicked(el) {
   const field = el.dataset.field;
-  if (!PICKED_FIELDS.includes(field)) return;
+  const list = PICKED_VALUES[field];
+  if (!list) return;
   const excluded = PICKED_EXCLUDE[field] || [];
-  const on = el.value !== '' && !excluded.some((v) => String(v) === String(el.value));
+  const value = String(el.value);
+  const on =
+    value !== '' &&
+    list.some((v) => String(v) === value) &&
+    !excluded.some((v) => String(v) === value);
   const cell = el.closest('.cell');
   if (cell) cell.classList.toggle('is-picked', on);
 }
