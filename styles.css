@@ -2089,20 +2089,6 @@ body.light-mode .summary-hint {
   #bom-table th:nth-child(7), #bom-table td:nth-child(7) { width: 22%; }
 }
 
-/* ===== Prices in the invoice page summary are red ===== */
-.summary-row span:last-child {
-  color: #ff6b6b;
-  font-weight: 700;
-}
-
-body.light-mode .summary-row span:last-child {
-  color: #d92d20;
-}
-
-.summary-total .amount {
-  color: #8a1c12;
-}
-
 /* ===== Price values in red, picked options and manual overrides in yellow ===== */
 .cell.cell-price .cell-input {
   color: #ff6b6b;
