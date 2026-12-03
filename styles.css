@@ -2227,3 +2227,22 @@ body.light-mode .sections-grid .cell.is-override .select-display {
 .bom-input {
   text-align: center;
 }
+
+/* ===== Inputs of neighbouring cells sit on the same line ===== */
+.sections-grid .cell-grid > .cell {
+  grid-template-rows: 1fr auto;
+  align-content: stretch;
+}
+
+.sections-grid .cell-grid > .cell > .cell-label {
+  align-self: start;
+}
+
+/* the shell is exactly as tall as its select, so boxes line up with text inputs */
+.select-shell {
+  line-height: 0;
+}
+
+.select-shell > select.cell-input {
+  display: block;
+}
