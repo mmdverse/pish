@@ -2212,3 +2212,18 @@ body.light-mode .sections-grid .cell.is-picked .select-display,
 body.light-mode .sections-grid .cell.is-override .select-display {
   color: #2b2200;
 }
+
+/* ===== Values and numbers sit centered inside their cell ===== */
+.cell-input,
+.cell-value {
+  text-align: center;
+}
+
+.select-display {
+  justify-content: center;
+  text-align: center;
+}
+
+.bom-input {
+  text-align: center;
+}
