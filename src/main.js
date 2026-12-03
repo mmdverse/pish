@@ -719,6 +719,15 @@ function syncPriceFields() {
   });
 }
 
+const bomCompactQuery = window.matchMedia('(max-width: 560px)');
+function compactBom() {
+  return bomCompactQuery.matches;
+}
+
+if (bomCompactQuery.addEventListener) {
+  bomCompactQuery.addEventListener('change', () => updateCalculation());
+}
+
 function updateCalculation() {
   lastResult = calculateInvoice(currentInputs, settings);
   const s = lastResult.summary;
@@ -770,7 +779,7 @@ function updateCalculation() {
         <td>${it.name}</td>
         <td><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty}"></td>
         <td>${it.unit}</td>
-        <td><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>
+        <td><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${compactBom() ? Math.round(it.unitPrice) : formatMoney(it.unitPrice)}"></td>
         <td style="font-weight:700;">${fmt(it.total)}</td>
       </tr>
     `).join('');

@@ -1990,3 +1990,101 @@ body.light-mode .cell.cell-price.is-manual {
 body.light-mode .summary-hint {
   color: #6b7280;
 }
+
+/* ===== Compact calculations table: no horizontal scroll, short rows ===== */
+#bom-table {
+  table-layout: fixed;
+  width: 100%;
+  font-size: 0.76rem;
+}
+
+#bom-table th,
+#bom-table td {
+  padding: 0.2rem 0.28rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+#bom-table th:nth-child(1),
+#bom-table td:nth-child(1) {
+  width: 6%;
+  text-align: center;
+}
+
+#bom-table th:nth-child(2),
+#bom-table td:nth-child(2) {
+  width: 12%;
+}
+
+#bom-table th:nth-child(3),
+#bom-table td:nth-child(3) {
+  width: 29%;
+}
+
+#bom-table th:nth-child(4),
+#bom-table td:nth-child(4) {
+  width: 13%;
+}
+
+#bom-table th:nth-child(5),
+#bom-table td:nth-child(5) {
+  width: 8%;
+  text-align: center;
+}
+
+#bom-table th:nth-child(6),
+#bom-table td:nth-child(6) {
+  width: 16%;
+}
+
+#bom-table th:nth-child(7),
+#bom-table td:nth-child(7) {
+  width: 16%;
+}
+
+#bom-table .bom-input {
+  max-width: none;
+  width: 100%;
+  padding: 0.08rem 0.2rem;
+  font-size: 0.74rem;
+  border-radius: 5px;
+  min-height: 0;
+}
+
+@media (max-width: 560px) {
+  #bom-table th,
+  #bom-table td {
+    padding: 0.14rem 0.16rem;
+    font-size: 0.62rem;
+  }
+
+  #bom-table .bom-input {
+    font-size: 0.62rem;
+    padding: 0.05rem 0.1rem;
+  }
+
+  #bom-table th:nth-child(2),
+  #bom-table td:nth-child(2),
+  #bom-table th:nth-child(5),
+  #bom-table td:nth-child(5) {
+    display: none;
+  }
+
+  #bom-table th:nth-child(1), #bom-table td:nth-child(1) { width: 8%; }
+  #bom-table th:nth-child(3), #bom-table td:nth-child(3) { width: 38%; }
+  #bom-table th:nth-child(4), #bom-table td:nth-child(4) { width: 17%; }
+  #bom-table th:nth-child(6), #bom-table td:nth-child(6) { width: 19%; }
+  #bom-table th:nth-child(7), #bom-table td:nth-child(7) { width: 18%; }
+}
+
+@media (max-width: 560px) {
+  #bom-table th:nth-child(1), #bom-table td:nth-child(1) { width: 6%; }
+  #bom-table th:nth-child(3), #bom-table td:nth-child(3) { width: 34%; }
+  #bom-table th:nth-child(4), #bom-table td:nth-child(4) { width: 16%; }
+  #bom-table th:nth-child(6), #bom-table td:nth-child(6) { width: 22%; }
+  #bom-table th:nth-child(7), #bom-table td:nth-child(7) { width: 22%; }
+}
