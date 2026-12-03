@@ -19,6 +19,7 @@ let uploadedFiles = {
 
 const EMPTY_FORM = true;
 const REQUIRED_FIELDS = ['location', 'capacity', 'stops', 'floorToFloor'];
+const PREFILLED_FIELDS = { floorToFloor: 3.6 };
 
 function buildInitialInputs() {
   const base = { ...DEFAULT_INPUTS };
@@ -33,6 +34,9 @@ function buildInitialInputs() {
   }
   Object.entries(REMOVED_OPTIONS).forEach(([key, removed]) => {
     if (removed.map(String).includes(String(base[key]))) base[key] = '';
+  });
+  Object.entries(PREFILLED_FIELDS).forEach(([key, value]) => {
+    if (base[key] === '' || base[key] === null || base[key] === undefined) base[key] = value;
   });
   base.manualOverrides = {};
   return base;
@@ -49,6 +53,12 @@ let currentInputs = buildInitialInputs();
 
 function fmt(n) {
   return Number(n || 0).toLocaleString('fa-IR');
+}
+
+function roundDisplay(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return value;
+  const rounded = Math.round(value * 100) / 100;
+  return Object.is(rounded, -0) ? 0 : rounded;
 }
 
 function toFa(str) {
@@ -276,7 +286,7 @@ function updateOverrideFields(meta) {
     cellEl?.classList.toggle('is-override', hasOverride);
     cellEl?.classList.toggle('is-auto-value', !hasOverride && inputsReady(spec.needs));
     if (document.activeElement === input) return;
-    const computed = inputsReady(spec.needs) ? spec.read(meta) : '';
+    const computed = inputsReady(spec.needs) ? roundDisplay(spec.read(meta)) : '';
     input.value = hasOverride ? manual[cell] : (computed === null || computed === undefined ? '' : computed);
   });
 }
@@ -844,7 +854,7 @@ function updateCalculation() {
     `;
   } else if (summaryEl) {
     summaryEl.innerHTML = `
-      <div class="summary-row"><span>طول مسیر / ریل:</span><span>${toFa(m.railLength)} متر</span></div>
+      <div class="summary-row"><span>طول مسیر / ریل:</span><span>${toFa(roundDisplay(m.railLength))} متر</span></div>
       <div class="summary-row"><span>جمع کل قطعات:</span><span>${fmt(s.partsSubtotal)} تومان</span></div>
       <div class="summary-row"><span>سود قطعات (${Math.round((settings.rates?.partsProfit ?? 0.15) * 100)}%):</span><span>${fmt(s.partsProfit)} تومان</span></div>
       <div class="summary-row"><span>جمع اجرت نصب:</span><span>${fmt(s.installSubtotal)} تومان</span></div>
