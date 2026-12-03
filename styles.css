@@ -2088,3 +2088,94 @@ body.light-mode .summary-hint {
   #bom-table th:nth-child(6), #bom-table td:nth-child(6) { width: 22%; }
   #bom-table th:nth-child(7), #bom-table td:nth-child(7) { width: 22%; }
 }
+
+/* ===== Prices in the invoice page summary are red ===== */
+.summary-row span:last-child {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+body.light-mode .summary-row span:last-child {
+  color: #d92d20;
+}
+
+.summary-total .amount {
+  color: #8a1c12;
+}
+
+/* ===== Price values in red, picked options and manual overrides in yellow ===== */
+.cell.cell-price .cell-input {
+  color: #ff6b6b;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+body.light-mode .cell.cell-price .cell-input {
+  color: #d92d20;
+}
+
+/* yellow fills the field itself (not the whole cell), in both themes */
+.cell.cell-override .cell-input {
+  color: var(--camac-yellow);
+  font-weight: 700;
+}
+
+body.light-mode .cell.cell-override .cell-input {
+  color: #a67c00;
+}
+
+.sections-grid .cell.is-picked .cell-input,
+.sections-grid .cell.is-override .cell-input {
+  background: var(--camac-yellow);
+  background-color: var(--camac-yellow);
+  background-image: none;
+  border-color: #d9a500;
+  color: #2b2200;
+  font-weight: 700;
+  -webkit-text-fill-color: #2b2200;
+}
+
+.sections-grid .cell.is-picked .cell-input:focus,
+.sections-grid .cell.is-override .cell-input:focus {
+  background: var(--camac-yellow);
+  border-color: #b88900;
+  box-shadow: 0 0 0 2px rgba(255, 194, 14, 0.35);
+}
+
+/* Editable BOM cells (quantities and unit prices) */
+.bom-input {
+  width: 100%;
+  max-width: 120px;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--camac-yellow);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bom-input:focus {
+  outline: none;
+  border-color: var(--camac-yellow);
+}
+
+.bom-input.is-override {
+  background: var(--camac-yellow);
+  border-color: #d9a500;
+  color: #2b2200;
+}
+
+body.light-mode .bom-input {
+  border-color: #d6dbe1;
+  background: #fff;
+  color: #a67c00;
+}
+
+body.light-mode .bom-input.is-override {
+  background: var(--camac-yellow);
+  border-color: #d9a500;
+  color: #2b2200;
+}
