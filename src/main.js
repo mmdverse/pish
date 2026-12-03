@@ -209,29 +209,6 @@ const PICKED_EXCLUDE = {
   panelPower: ['7.5 KW']
 };
 
-const SHORT_LABELS = {
-  'آهنکشی با دور باز': 'دور باز',
-  'آهنکشی با دور بسته': 'دور بسته',
-  'فقط آهنکشی شده': 'آهنکشی شده',
-  'همه درب ها رنگ کوره': 'همه رنگ کوره',
-  'درب پیلوت استیل': 'پیلوت استیل',
-  'همه درب ها استیل': 'همه استیل',
-  'شاسی پیلوت معمولی': 'پیلوت ساده',
-  'شاسی پیلوت ارتفاع بلند 170cm': 'پیلوت بلند',
-  'شاسی همه طبقات ارتفاع بلند 170cm': 'همه طبقات بلند',
-  'بهران بدون انکودر': 'بهران ساده',
-  'بهران با انکودر': 'بهران انکودر',
-  'سوپر ساورا چین': 'ساورا چین',
-  'ارتفاع استاندارد': 'استاندارد',
-  'استیل نقره ای': 'نقره‌ای',
-  'استیل طلایی': 'طلایی',
-  'استیل مسی': 'مسی',
-  'استیل دودی': 'دودی',
-  'براکت معمولی': 'معمولی',
-  'سلکوم یاران': 'سلکوم',
-  'Advance Camac': 'Advance'
-};
-
 function selectDisplayEl(select) {
   const shell = select.parentElement;
   if (!shell || !shell.classList.contains('select-shell')) return null;
@@ -308,24 +285,26 @@ function fitSelectDisplay(select) {
   const base = parseFloat(selCs.fontSize) || 12;
   const full = disp.dataset.full || disp.textContent;
   if (!full) return;
-  disp.style.fontSize = `${base}px`;
-  const padStart = parseFloat(selCs.paddingInlineStart) || 4;
-  const padEnd = parseFloat(selCs.paddingInlineEnd) || 4;
-  disp.style.paddingInline = `${padStart}px ${padEnd}px`;
-  const avail = disp.clientWidth - padStart - padEnd - 2;
-  if (avail < 10) return;
+  const padFull = parseFloat(selCs.paddingInlineStart) || 4;
   const fontOf = (px) => `600 ${px}px ${selCs.fontFamily}`;
-  const fits = (text, px) => measureTextWidth(text, fontOf(px)) <= avail;
-  let text = full;
-  let size = base;
-  while (size > 8 && !fits(text, size)) size -= 0.35;
-  if (!fits(text, size) && SHORT_LABELS[full]) {
-    text = SHORT_LABELS[full];
-    size = base;
-    while (size > 8 && !fits(text, size)) size -= 0.35;
+  disp.style.fontSize = `${base}px`;
+  disp.textContent = full;
+
+  const fitAt = (pad) => {
+    disp.style.paddingInline = `${pad}px ${pad}px`;
+    const avail = disp.clientWidth - pad * 2 - 2;
+    if (avail < 6) return base;
+    let size = base;
+    while (size > 4 && measureTextWidth(full, fontOf(size)) > avail) size -= 0.25;
+    return size;
+  };
+
+  let size = fitAt(padFull);
+  if (size < base - 0.01) {
+    const tighter = fitAt(Math.min(padFull, 1.5));
+    if (tighter > size) size = tighter;
+    else fitAt(padFull);
   }
-  while (size > 6.5 && !fits(text, size)) size -= 0.35;
-  disp.textContent = text;
   disp.style.fontSize = `${Math.round(size * 100) / 100}px`;
 }
 
