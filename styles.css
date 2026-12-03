@@ -2036,16 +2036,7 @@ body.light-mode .cell.cell-price .cell-input {
   color: #d92d20;
 }
 
-.cell.is-picked {
-  background: rgba(255, 194, 14, 0.16);
-  box-shadow: inset 0 0 0 1px rgba(255, 194, 14, 0.55);
-}
-
-body.light-mode .cell.is-picked {
-  background: #fff6d6;
-  box-shadow: inset 0 0 0 1px #f2c14e;
-}
-
+/* yellow fills the field itself (not the whole cell), in both themes */
 .cell.cell-override .cell-input {
   color: var(--camac-yellow);
   font-weight: 700;
@@ -2055,14 +2046,33 @@ body.light-mode .cell.cell-override .cell-input {
   color: #a67c00;
 }
 
-.cell.cell-override.is-override {
-  background: rgba(255, 194, 14, 0.16);
-  box-shadow: inset 0 0 0 1px rgba(255, 194, 14, 0.55);
+.sections-grid .cell.is-picked .cell-input,
+.sections-grid .cell.is-override .cell-input {
+  background: var(--camac-yellow);
+  background-color: var(--camac-yellow);
+  background-image: none;
+  border-color: #d9a500;
+  color: #2b2200;
+  font-weight: 700;
+  -webkit-text-fill-color: #2b2200;
 }
 
-body.light-mode .cell.cell-override.is-override {
-  background: #fff6d6;
-  box-shadow: inset 0 0 0 1px #f2c14e;
+.sections-grid .cell.is-picked select.cell-input,
+.sections-grid .cell.is-override select.cell-input,
+body.light-mode .sections-grid .cell.is-picked select.cell-input,
+body.light-mode .sections-grid .cell.is-override select.cell-input {
+  background-image: linear-gradient(45deg, transparent 50%, #2b2200 50%), linear-gradient(135deg, #2b2200 50%, transparent 50%);
+  background-position: calc(0% + 8px) calc(50% + 1px), calc(0% + 12px) calc(50% + 1px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  background-color: var(--camac-yellow);
+}
+
+.sections-grid .cell.is-picked .cell-input:focus,
+.sections-grid .cell.is-override .cell-input:focus {
+  background: var(--camac-yellow);
+  border-color: #b88900;
+  box-shadow: 0 0 0 2px rgba(255, 194, 14, 0.35);
 }
 
 .select-fit-probe {
@@ -2094,8 +2104,9 @@ body.light-mode .cell.cell-override.is-override {
 }
 
 .bom-input.is-override {
-  background: rgba(255, 194, 14, 0.16);
-  border-color: rgba(255, 194, 14, 0.6);
+  background: var(--camac-yellow);
+  border-color: #d9a500;
+  color: #2b2200;
 }
 
 body.light-mode .bom-input {
@@ -2105,6 +2116,7 @@ body.light-mode .bom-input {
 }
 
 body.light-mode .bom-input.is-override {
-  background: #fff6d6;
-  border-color: #f2c14e;
+  background: var(--camac-yellow);
+  border-color: #d9a500;
+  color: #2b2200;
 }

@@ -181,7 +181,7 @@ const PICKED_VALUES = {
   bufferType: ['هیدرولیک'],
   compChain: ['دارد'],
   newStandardItems: ['اضافه شود'],
-  workshopMode: ['دارد']
+  workshopMode: ['دارد', 'ندارد']
 };
 
 const OVERRIDE_META = {
@@ -199,6 +199,10 @@ function syncPicked(el) {
   const on = list.some((v) => String(v) === String(el.value));
   const cell = el.closest('.cell');
   if (cell) cell.classList.toggle('is-picked', on);
+}
+
+function syncAllPicked() {
+  document.querySelectorAll('.sections-grid select.cell-input[data-field]').forEach(syncPicked);
 }
 
 function updateOverrideFields(meta) {
@@ -732,6 +736,7 @@ function updateCalculation() {
 
   updateSectionSummaries();
   markFillerCells();
+  syncAllPicked();
   fitAllCellText();
 }
 
