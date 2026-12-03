@@ -2165,3 +2165,50 @@ body.light-mode .bom-input.is-override {
   border-color: #d9a500;
   color: #2b2200;
 }
+
+/* ===== Select values are drawn in a fitted layer so they never spill out of the box ===== */
+.select-shell {
+  grid-area: input;
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.select-shell > select.cell-input {
+  width: 100%;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none;
+}
+
+.select-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #f4f6f8;
+}
+
+body.light-mode .select-display {
+  color: #23272b;
+}
+
+.sections-grid .cell.is-picked .select-display,
+.sections-grid .cell.is-override .select-display {
+  color: #2b2200;
+  font-weight: 700;
+}
+
+body.light-mode .sections-grid .cell.is-picked .select-display,
+body.light-mode .sections-grid .cell.is-override .select-display {
+  color: #2b2200;
+}

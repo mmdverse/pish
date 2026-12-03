@@ -76,7 +76,10 @@ function selectField(key, label, source = key, extraClass = '') {
   return `
     <div class="cell ${extraClass}">
       <span class="cell-label">${label}</span>
-      <select class="cell-input" data-field="${key}" data-type="select">${options}</select>
+      <span class="select-shell">
+        <select class="cell-input" data-field="${key}" data-type="select">${options}</select>
+        <span class="select-display" aria-hidden="true"></span>
+      </span>
     </div>`;
 }
 
@@ -206,6 +209,45 @@ const PICKED_EXCLUDE = {
   panelPower: ['7.5 KW']
 };
 
+const SHORT_LABELS = {
+  'آهنکشی با دور باز': 'دور باز',
+  'آهنکشی با دور بسته': 'دور بسته',
+  'فقط آهنکشی شده': 'آهنکشی شده',
+  'همه درب ها رنگ کوره': 'همه رنگ کوره',
+  'درب پیلوت استیل': 'پیلوت استیل',
+  'همه درب ها استیل': 'همه استیل',
+  'شاسی پیلوت معمولی': 'پیلوت ساده',
+  'شاسی پیلوت ارتفاع بلند 170cm': 'پیلوت بلند',
+  'شاسی همه طبقات ارتفاع بلند 170cm': 'همه طبقات بلند',
+  'بهران بدون انکودر': 'بهران ساده',
+  'بهران با انکودر': 'بهران انکودر',
+  'سوپر ساورا چین': 'ساورا چین',
+  'ارتفاع استاندارد': 'استاندارد',
+  'استیل نقره ای': 'نقره‌ای',
+  'استیل طلایی': 'طلایی',
+  'استیل مسی': 'مسی',
+  'استیل دودی': 'دودی',
+  'براکت معمولی': 'معمولی',
+  'سلکوم یاران': 'سلکوم',
+  'Advance Camac': 'Advance'
+};
+
+function selectDisplayEl(select) {
+  const shell = select.parentElement;
+  if (!shell || !shell.classList.contains('select-shell')) return null;
+  return shell.querySelector('.select-display');
+}
+
+function syncSelectDisplay(select) {
+  const disp = selectDisplayEl(select);
+  if (!disp) return;
+  const opt = select.options[select.selectedIndex];
+  const text = opt && String(opt.value) !== '' ? opt.textContent : '—';
+  disp.dataset.full = text;
+  disp.textContent = text;
+  select.title = text === '—' ? '' : text;
+}
+
 const OVERRIDE_META = {
   E11: (m) => m.railLength,
   F11: (m) => m.effectiveRailLength,
@@ -259,7 +301,39 @@ function measureTextWidth(text, font) {
   return width;
 }
 
+function fitSelectDisplay(select) {
+  const disp = selectDisplayEl(select);
+  if (!disp) return;
+  const selCs = getComputedStyle(select);
+  const base = parseFloat(selCs.fontSize) || 12;
+  const full = disp.dataset.full || disp.textContent;
+  if (!full) return;
+  disp.style.fontSize = `${base}px`;
+  const padStart = parseFloat(selCs.paddingInlineStart) || 4;
+  const padEnd = parseFloat(selCs.paddingInlineEnd) || 4;
+  disp.style.paddingInline = `${padStart}px ${padEnd}px`;
+  const avail = disp.clientWidth - padStart - padEnd - 2;
+  if (avail < 10) return;
+  const fontOf = (px) => `600 ${px}px ${selCs.fontFamily}`;
+  const fits = (text, px) => measureTextWidth(text, fontOf(px)) <= avail;
+  let text = full;
+  let size = base;
+  while (size > 8 && !fits(text, size)) size -= 0.35;
+  if (!fits(text, size) && SHORT_LABELS[full]) {
+    text = SHORT_LABELS[full];
+    size = base;
+    while (size > 8 && !fits(text, size)) size -= 0.35;
+  }
+  while (size > 6.5 && !fits(text, size)) size -= 0.35;
+  disp.textContent = text;
+  disp.style.fontSize = `${Math.round(size * 100) / 100}px`;
+}
+
 function fitCellText(el) {
+  if (el.tagName === 'SELECT' && selectDisplayEl(el)) {
+    fitSelectDisplay(el);
+    return;
+  }
   const cs = getComputedStyle(el);
   el.style.fontSize = '';
   const base = parseFloat(getComputedStyle(el).fontSize) || 12;
@@ -474,7 +548,10 @@ function renderForm() {
   container.querySelectorAll('[data-field]').forEach((el) => {
     const field = el.dataset.field;
     const type = el.dataset.type;
-    if (el.tagName === 'SELECT') el.value = currentInputs[field] ?? '';
+    if (el.tagName === 'SELECT') {
+      el.value = currentInputs[field] ?? '';
+      syncSelectDisplay(el);
+    }
     el.addEventListener('input', () => {
       if (type === 'number' || type === 'price') {
         const parsed = parseMoney(el.value);
@@ -484,7 +561,11 @@ function renderForm() {
       } else {
         currentInputs[field] = el.value;
       }
-      if (el.tagName === 'SELECT') syncPicked(el);
+      if (el.tagName === 'SELECT') {
+        syncPicked(el);
+        syncSelectDisplay(el);
+        fitCellText(el);
+      }
       if (type === 'price' && document.activeElement === el) {
         const caretFromEnd = el.value.length - (el.selectionStart ?? el.value.length);
         el.value = formatMoney(parseMoney(el.value) ?? '');
