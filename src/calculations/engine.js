@@ -48,7 +48,7 @@ export const DEFAULT_INPUTS = {
   speed: 1,
   grooves: 4,
   ropeDiameter: 10,
-  controllerBrand: "HPmont",
+  controllerBrand: "آریان",
   controllerPrice: null,
   drive: "HPmont",
   panelPower: "7.5 KW",

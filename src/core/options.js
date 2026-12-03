@@ -62,7 +62,7 @@ export const DEFAULT_OPTIONS = {
   speed: [1, 1.6],
   grooves: [4, 5, 6, 7, 8],
   ropeDiameter: [8, 10, 12],
-  controllerBrand: ["HPmont", "آریان", "پار", "آرکل ترکیه"],
+  controllerBrand: ["آریان", "پار", "آرکل ترکیه"],
   drive: ["HPmont", "HPmont EM", "بلولایت", "Advance آریس", "Advance آرپک", "یاسکاوا", "زیما", "جفران"],
   panelPower: ["5.5 KW", "7.5 KW", "11 KW", "15 KW"],
   yesNo: ["خیر", "بله"],
