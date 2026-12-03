@@ -464,8 +464,9 @@ const SECTIONS = [
     title: '۷. موتور',
     summary: () => {
       const spec = lastResult?.spec || {};
-      const power = spec.T26 !== undefined && spec.T26 !== null && spec.T26 !== '' ? `${toFa(spec.T26)} KW` : '—';
-      const amps = spec.S26 !== undefined && spec.S26 !== null && spec.S26 !== '' ? `${toFa(spec.S26)} A` : '—';
+      if (!inputsReady(MOTOR_NEEDS)) return '—';
+      const power = spec.T26 !== undefined && spec.T26 !== null && spec.T26 !== '' ? `${toFa(roundDisplay(spec.T26))} KW` : '—';
+      const amps = spec.S26 !== undefined && spec.S26 !== null && spec.S26 !== '' ? `${toFa(roundDisplay(spec.S26))} A` : '—';
       return `${power} • ${amps}`;
     },
     body: () => `
