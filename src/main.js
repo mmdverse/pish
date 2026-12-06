@@ -7,15 +7,7 @@ import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from './core/options.js';
 
 let settings = loadSettings();
 let lastResult = null;
-let currentLayout = settings.defaults?.layout || 'auto';
-let bomLayout = settings.defaults?.bomLayout || 'auto';
-let settingsLayout = settings.defaults?.settingsLayout || 'auto';
-
-const LAYOUT_SURFACES = [
-  { barId: 'layout-bar', surfaceId: 'invoice-form-container', key: 'layout', get: () => currentLayout, set: (v) => { currentLayout = v; }, redraw: () => renderForm() },
-  { barId: 'layout-bar-bom', surfaceId: 'bom-stages', key: 'bomLayout', get: () => bomLayout, set: (v) => { bomLayout = v; }, redraw: () => renderBomStages() },
-  { barId: 'layout-bar-settings', surfaceId: 'settings-container', key: 'settingsLayout', get: () => settingsLayout, set: (v) => { settingsLayout = v; }, redraw: () => renderSettings() }
-];
+let currentLayout = settings.defaults?.layout || 'grid3';
 let warehouseTab = 'invoice';
 let sectionNodes = [];
 
@@ -531,32 +523,29 @@ const SECTIONS = [
   }
 ];
 
-function renderLayoutBars() {
-  LAYOUT_SURFACES.forEach((surface) => {
-    const bar = document.getElementById(surface.barId);
-    const target = document.getElementById(surface.surfaceId);
-    const active = surface.get();
-    if (target) target.dataset.layout = active;
-    if (!bar) return;
-    bar.innerHTML = LAYOUTS.map((l) => `
-      <button type="button" class="layout-btn ${active === l.id ? 'active' : ''}" data-layout="${l.id}" title="${l.label}">
-        <i class="${l.icon}"></i><span>${l.label}</span>
-      </button>
-    `).join('');
-    bar.querySelectorAll('[data-layout]').forEach((btn) => {
-      btn.onclick = () => {
-        const anchorY = window.scrollY;
-        surface.set(btn.dataset.layout);
-        settings.defaults[surface.key] = btn.dataset.layout;
-        saveSettings(settings);
-        renderLayoutBars();
-        surface.redraw();
-        updateCalculation();
-        window.scrollTo(0, anchorY);
-      };
-    });
+function renderLayoutBar() {
+  const bar = document.getElementById('layout-bar');
+  if (!bar) return;
+  bar.innerHTML = LAYOUTS.map((l) => `
+    <button type="button" class="layout-btn ${currentLayout === l.id ? 'active' : ''}" data-layout="${l.id}" title="${l.label}">
+      <i class="${l.icon}"></i><span>${l.label}</span>
+    </button>
+  `).join('');
+  bar.querySelectorAll('[data-layout]').forEach((btn) => {
+    btn.onclick = () => {
+      const anchorY = window.scrollY;
+      currentLayout = btn.dataset.layout;
+      document.getElementById('invoice-form-container').dataset.layout = currentLayout;
+      settings.defaults.layout = currentLayout;
+      saveSettings(settings);
+      renderLayoutBar();
+      renderForm();
+      updateCalculation();
+      window.scrollTo(0, anchorY);
+    };
   });
 }
+
 function renderForm() {
   const container = document.getElementById('invoice-form-container');
   container.dataset.layout = currentLayout;
@@ -1202,8 +1191,6 @@ function collectSettings() {
     next[key][el.dataset.catalogKey] = parsed === null ? 0 : parsed;
   });
   next.defaults.layout = currentLayout;
-  next.defaults.bomLayout = bomLayout;
-  next.defaults.settingsLayout = settingsLayout;
 
   const fields = {};
   const overrides = {};
@@ -1462,22 +1449,20 @@ document.getElementById('btn-reset-settings').onclick = () => {
   if (!confirm('آیا از بازگشت تمام قیمت‌ها و پارامترها به حالت پیش‌فرض کارخانه مطمئن هستید؟')) return;
   settings = resetSettings();
   currentInputs = buildInitialInputs();
-  currentLayout = settings.defaults?.layout || 'auto';
-  bomLayout = settings.defaults?.bomLayout || 'auto';
-  settingsLayout = settings.defaults?.settingsLayout || 'auto';
+  currentLayout = settings.defaults?.layout || 'grid3';
   renderSettings();
-  renderLayoutBars();
+  renderLayoutBar();
   renderForm();
   updateCalculation();
   alert('تنظیمات به حالت پیش‌فرض کارخانه بازگشت.');
 };
 
 bindUploads(document);
+renderLayoutBar();
 renderForm();
 renderSettings();
 bindSettingsMoneyFormatting();
 bindFormDefaultsControls();
-renderLayoutBars();
 updateCalculation();
 initFooterFlame();
 
