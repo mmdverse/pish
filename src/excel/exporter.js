@@ -27,7 +27,8 @@ export function exportInvoiceToExcel(invoice) {
     ['سود شرکت از نصب', result.summary.installProfit],
     ['حمل و نقل', result.summary.transportCost],
     ['استاندارد و بیمه مسئولیت', result.summary.stdCost],
-    ['جمع کل نهایی (رند شده)', result.summary.grandTotal]
+    ['جمع کل نهایی (گردکردن جمع هر بخش)', result.summary.grandTotal],
+    ['جمع تخت اکسل (برای مقایسه)', result.summary.flatGrandTotal]
   ];
   const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
   XLSX.utils.book_append_sheet(wb, wsSummary, 'خلاصه پیش‌فاکتور');
@@ -42,6 +43,34 @@ export function exportInvoiceToExcel(invoice) {
   }
   const wsItems = XLSX.utils.aoa_to_sheet(itemRows);
   XLSX.utils.book_append_sheet(wb, wsItems, 'ریز قطعات و اجرت‌ها');
+
+  const stageRows = [];
+  const stages = result.stages || [];
+  stages.forEach((stage) => {
+    stageRows.push([`بخش: ${stage.title}`, '', '', '', '', '', stage.total]);
+    stageRows.push(['ردیف', 'دسته‌بندی', 'شرح', 'تعداد', 'واحد', 'قیمت واحد (تومان)', 'قیمت کل (تومان)']);
+    let rowNo = 1;
+    stage.items.forEach((it) => {
+      stageRows.push([rowNo++, it.category, it.name, it.qty, it.unit, it.unitPrice, it.total]);
+    });
+    if (stage.profit) {
+      stageRows.push(['', '', `سود شرکت (${Math.round((stage.profit.rate || 0) * 100)}٪)`, '', '', '', stage.profit.amount]);
+    }
+    stage.installs.forEach((it) => {
+      stageRows.push([rowNo++, 'اجرت‌ها', it.name, it.qty, it.unit, it.unitPrice, it.total]);
+    });
+    if (stage.installProfit) {
+      stageRows.push(['', '', `سود نصب (${Math.round((stage.installProfit.rate || 0) * 100)}٪)`, '', '', '', stage.installProfit.amount]);
+    }
+    if (stage.transport) {
+      stageRows.push(['', '', 'حمل و نقل', stage.transport.qty, 'دستگاه', stage.transport.base, stage.transport.amount]);
+    }
+    stageRows.push(['', '', 'جمع بخش (گردشده به بالا)', '', '', '', stage.total]);
+    stageRows.push([]);
+  });
+  stageRows.push(['', '', 'جمع کل بخش‌ها', '', '', '', result.breakdownTotal]);
+  const wsStages = XLSX.utils.aoa_to_sheet(stageRows);
+  XLSX.utils.book_append_sheet(wb, wsStages, 'ریز قیمت بخش‌ها');
 
   const customer = (inputs.customerName || 'مشتری').trim();
   const project = (inputs.projectName || inputs.location || 'پروژه').trim();

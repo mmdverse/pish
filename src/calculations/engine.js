@@ -371,7 +371,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
   const installProfit = num(get("E164"), 0);
   const transportCost = num(get("E166"), 0);
   const stdCost = num(get("E167"), 0);
-  const grandTotal = num(get("B179"), 0);
+  const flatGrandTotal = num(get("B179"), 0);
 
   const paymentPlan = [
     { key: "advance", label: "پیش‌پرداخت (نقد)", value: num(get("AH5"), 0) },
@@ -484,6 +484,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
   const specialStage = stages.find((stage) => stage.key === "special");
   const excelBreakdownTotal = num(get("B351"), 0);
   const breakdownTotal = num(get("B351"), 0) + (specialStage ? specialStage.total : 0);
+  const grandTotal = breakdownTotal;
 
   const specCells = [
     "E11", "F11", "F30", "E16", "E17", "R26", "U28", "S26", "T26",
@@ -538,6 +539,8 @@ export function calculateInvoice(rawInputs, settings = {}) {
       transportCost,
       stdCost,
       grandTotal,
+      flatGrandTotal,
+      breakdownTotal,
       installCostProject: num(get("B184"), 0),
       installCostWithStandard: num(get("B187"), 0),
       perStop: num(get("B183"), 0),

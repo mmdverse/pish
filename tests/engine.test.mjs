@@ -34,7 +34,8 @@ test('محاسبه پیش‌فرض دقیقاً معادل Invoice.xlsx است',
   assert.equal(result.summary.installProfit, 13275000);
   assert.equal(result.summary.transportCost, 12000000);
   assert.equal(result.summary.stdCost, 50000000);
-  assert.equal(result.summary.grandTotal, 1891800000);
+  assert.equal(result.summary.grandTotal, 1891700000);
+  assert.equal(result.summary.flatGrandTotal, 1891800000);
 });
 
 test('طول مسیر و طول محاسبه ریل مطابق فایل مرجع', () => {
@@ -74,7 +75,7 @@ test('قیمت درب و کابین از فرم/تنظیمات قابل تغیی
   assert.equal(door.unitPrice, 60000000);
   assert.equal(cabinDoor.unitPrice, 90000000);
   assert.equal(cabin.unitPrice, 400000000);
-  assert.ok(custom.summary.grandTotal > 1891800000);
+  assert.ok(custom.summary.flatGrandTotal > 1891800000);
 });
 
 test('قیمت هر تجهیز از کاتالوگ تنظیمات خوانده می‌شود', () => {
@@ -135,7 +136,7 @@ test('ضریب سود قطعات از تنظیمات روی قیمت نهایی 
   custom.rates.partsProfit = 0.2;
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, custom);
   assert.equal(result.summary.partsProfit, Math.round(1502557500 * 0.2));
-  assert.ok(result.summary.grandTotal > 1891800000);
+  assert.ok(result.summary.flatGrandTotal > 1891800000);
 });
 
 test('استاندارد جدید، حفاظ‌ها و اجرت دال بتنی را اضافه می‌کند', () => {
@@ -158,7 +159,7 @@ test('برنامه پرداخت مطابق فایل مرجع محاسبه می�
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
   const total = result.paymentPlan.reduce((sum, p) => sum + p.value, 0);
   assert.equal(result.paymentPlan[0].value, 705000000);
-  assert.equal(total, result.summary.grandTotal);
+  assert.equal(total, result.summary.flatGrandTotal);
 });
 
 test('مقادیر محاسباتی مشخصات دقیقاً معادل فایل مرجع است', () => {
@@ -244,6 +245,14 @@ test('همهٔ هفت فیلد محاسباتی فرم، کادر ویرایش�
     assert.ok(src.includes(`overrideField('${cell}'`), `فیلد ${cell} در فرم نیست`);
     assert.ok(src.includes(`${cell}: {`), `فیلد ${cell} در OVERRIDE_META نیست`);
   });
+});
+
+test('قیمت نهایی همان جمع گرد‌شدهٔ بخش‌هاست، نه جمع تخت اکسل', () => {
+  const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  assert.equal(result.summary.grandTotal, result.breakdownTotal);
+  assert.equal(result.summary.grandTotal, result.summary.breakdownTotal);
+  assert.equal(result.summary.grandTotal, 1891700000);
+  assert.equal(result.summary.flatGrandTotal, 1891800000);
 });
 
 test('جمع هر بخش با فایل اکسل یکی است', () => {
