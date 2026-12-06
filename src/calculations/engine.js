@@ -166,6 +166,73 @@ const CATEGORY_ROWS = {
   "اجناس اضافی": [145, 147]
 };
 
+export const STAGES = [
+  {
+    key: "rail",
+    title: "ریل و آهنکشی",
+    itemRows: [37, 50],
+    profitRow: 210,
+    installRows: [151, 152],
+    installProfitRow: 215,
+    transportRow: 217,
+    totalCell: "B219"
+  },
+  {
+    key: "door",
+    title: "درب",
+    itemRows: [52, 55],
+    profitRow: 230,
+    installRows: [153],
+    installProfitRow: 234,
+    transportRow: 236,
+    totalCell: "B238"
+  },
+  {
+    key: "mechanical",
+    title: "مکانیک",
+    itemRows: [57, 80],
+    profitRow: 269,
+    installRows: [154],
+    installProfitRow: 273,
+    transportRow: 275,
+    totalCell: "B277"
+  },
+  {
+    key: "electrical",
+    title: "الکتریکال",
+    itemRows: [82, 132],
+    profitRow: 335,
+    installRows: [155],
+    installProfitRow: 339,
+    transportRow: 341,
+    totalCell: "B343"
+  },
+  {
+    key: "standard",
+    title: "استاندارد و بیمه",
+    itemRows: [167, 167],
+    profitRow: null,
+    installRows: [],
+    installProfitRow: null,
+    transportRow: null,
+    totalCell: "B349"
+  },
+  {
+    key: "special",
+    title: "موارد خاص",
+    itemCategories: ["حفاظ‌ها", "کارگاهی", "اجناس اضافی"],
+    installRows: [157, 159, 160, 161, 162, 169, 170, 171],
+    partsProfitRateCell: "H149",
+    installProfitRateCell: "H164"
+  }
+];
+
+const CEIL_TO = 100000;
+
+function ceilTo(value, step = CEIL_TO) {
+  return Math.ceil(num(value, 0) / step) * step;
+}
+
 export const INSTALL_ROWS = [
   { row: 151, name: "نصب آهنکشی و ریل" },
   { row: 152, name: "کادر وزنه L یا U" },
@@ -328,6 +395,96 @@ export function calculateInvoice(rawInputs, settings = {}) {
   if (typeof cardWarning === "string" && cardWarning !== "-") warnings.push(`تابلو فرمان: ${cardWarning}`);
   const panelWarning = get("B28");
   if (typeof panelWarning === "string" && panelWarning !== "-") warnings.push(`شاسی: ${panelWarning}`);
+  const itemByRow = new Map(items.map((it) => [it.row, it]));
+  const installByRow = new Map(installItems.map((it) => [it.row, it]));
+
+  const readRow = (map, row) => {
+    const found = map.get(row);
+    if (found) return found;
+    return {
+      row,
+      category: get(`L${row}`) || "",
+      name: get(`I${row}`) || "",
+      qty: num(get(`H${row}`), 0),
+      unit: get(`G${row}`) || "عدد",
+      unitPrice: num(get(`F${row}`), 0),
+      total: num(get(`E${row}`), 0)
+    };
+  };
+
+  const stages = STAGES.map((stage) => {
+    if (stage.itemCategories) {
+      const rows = itemMeta
+        .filter((meta) => meta.row <= 147 && stage.itemCategories.includes(meta.category))
+        .map((meta) => meta.row);
+      const stageItems = rows.map((row) => readRow(itemByRow, row));
+      const installs = stage.installRows.map((row) => readRow(installByRow, row));
+      const partsBase = stageItems.reduce((sum, it) => sum + it.total, 0);
+      const partsRate = num(get(stage.partsProfitRateCell), 0);
+      const installBase = installs.reduce((sum, it) => sum + it.total, 0);
+      const installRate = num(get(stage.installProfitRateCell), 0);
+      const profitAmount = partsBase * partsRate;
+      const installProfitAmount = installBase * installRate;
+      return {
+        key: stage.key,
+        title: stage.title,
+        items: stageItems,
+        profit: { base: partsBase, rate: partsRate, amount: profitAmount, total: ceilTo(partsBase + profitAmount) },
+        installs,
+        installProfit: { base: installBase, rate: installRate, amount: installProfitAmount, total: ceilTo(installBase + installProfitAmount) },
+        transport: null,
+        total: ceilTo(partsBase + profitAmount + installBase + installProfitAmount)
+      };
+    }
+    const [from, to] = stage.itemRows;
+    const stageItems = [];
+    const knownRows = new Set(itemMeta.map((meta) => meta.row));
+    for (let row = from; row <= to; row += 1) {
+      if (knownRows.has(row)) stageItems.push(readRow(itemByRow, row));
+    }
+    const installs = stage.installRows.map((row) => readRow(installByRow, row));
+    const profitRow = stage.profitRow;
+    const installProfitRow = stage.installProfitRow;
+    const transportRow = stage.transportRow;
+    return {
+      key: stage.key,
+      title: stage.title,
+      items: stageItems,
+      profit: profitRow
+        ? {
+            row: profitRow,
+            base: num(get(`F${profitRow}`), 0),
+            rate: num(get(`H${profitRow}`), 0),
+            amount: num(get(`E${profitRow}`), 0),
+            total: num(get(`B${profitRow}`), 0)
+          }
+        : null,
+      installs,
+      installProfit: installProfitRow
+        ? {
+            row: installProfitRow,
+            base: num(get(`F${installProfitRow}`), 0),
+            rate: num(get(`H${installProfitRow}`), 0),
+            amount: num(get(`E${installProfitRow}`), 0),
+            total: num(get(`B${installProfitRow}`), 0)
+          }
+        : null,
+      transport: transportRow
+        ? {
+            row: transportRow,
+            qty: num(get(`H${transportRow}`), 0),
+            base: num(get(`F${transportRow}`), 0),
+            amount: num(get(`E${transportRow}`), 0)
+          }
+        : null,
+      total: num(get(stage.totalCell), 0)
+    };
+  });
+
+  const specialStage = stages.find((stage) => stage.key === "special");
+  const excelBreakdownTotal = num(get("B351"), 0);
+  const breakdownTotal = num(get("B351"), 0) + (specialStage ? specialStage.total : 0);
+
   const specCells = [
     "E11", "F11", "F30", "E16", "E17", "R26", "U28", "S26", "T26",
     "B14", "B16", "R24", "R28", "B30", "U11", "S12", "B25", "B26", "B28", "B31", "B32"
@@ -339,6 +496,9 @@ export function calculateInvoice(rawInputs, settings = {}) {
 
   return {
     spec,
+    stages,
+    breakdownTotal,
+    excelBreakdownTotal,
     meta: {
       railLength: num(get("E11"), 0),
       effectiveRailLength: num(get("F11"), 0),

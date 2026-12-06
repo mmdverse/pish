@@ -245,3 +245,44 @@ test('همهٔ هفت فیلد محاسباتی فرم، کادر ویرایش�
     assert.ok(src.includes(`${cell}: {`), `فیلد ${cell} در OVERRIDE_META نیست`);
   });
 });
+
+test('جمع هر بخش با فایل اکسل یکی است', () => {
+  const { stages } = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  const totals = Object.fromEntries(stages.map((s) => [s.key, s.total]));
+  assert.equal(totals.rail, 245200000);
+  assert.equal(totals.door, 319900000);
+  assert.equal(totals.mechanical, 845700000);
+  assert.equal(totals.electrical, 430900000);
+  assert.equal(totals.standard, 50000000);
+  assert.equal(totals.special, 0);
+});
+
+test('جمع مبالغ تفکیک‌شده با گردکردن هر بخش معادل اکسل است', () => {
+  const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  assert.equal(result.excelBreakdownTotal, 1891700000);
+  assert.equal(result.breakdownTotal, 1891700000);
+});
+
+test('بخش موارد خاص اقلام حفاظ/کارگاهی/اجناس اضافی و اجرت‌هایشان را جدا جمع می‌زند', () => {
+  const rc = calculateInvoice(
+    { ...DEFAULT_INPUTS, manualOverrides: { H134: 2, H157: 1 } },
+    DEFAULT_SETTINGS
+  );
+  const special = rc.stages.find((s) => s.key === 'special');
+  const partsBase = special.items.reduce((sum, it) => sum + it.total, 0);
+  assert.equal(partsBase, 9 * 0 + 2 * 4800000);
+  assert.ok(special.installProfit.amount > 0);
+  assert.equal(
+    special.total,
+    Math.ceil((partsBase + partsBase * 0.15 + special.installProfit.base + special.installProfit.amount) / 100000) * 100000
+  );
+  assert.equal(rc.breakdownTotal, 1891700000 + special.total);
+});
+
+test('ویرایش تعداد یک قلم، جمع همان بخش را تغییر می‌دهد', () => {
+  const base = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  const more = calculateInvoice({ ...DEFAULT_INPUTS, manualOverrides: { H37: 9 } }, DEFAULT_SETTINGS);
+  const railBase = base.stages.find((s) => s.key === 'rail').total;
+  const railMore = more.stages.find((s) => s.key === 'rail').total;
+  assert.notEqual(railBase, railMore);
+});

@@ -365,7 +365,7 @@ function fitCellText(el) {
 }
 
 function fitBomInputs() {
-  document.querySelectorAll('#bom-table .bom-input').forEach(fitCellText);
+  document.querySelectorAll('.bom-table .bom-input').forEach(fitCellText);
 }
 
 function fitAllCellText() {
@@ -830,6 +830,127 @@ if (bomCompactQuery.addEventListener) {
   bomCompactQuery.addEventListener('change', () => updateCalculation());
 }
 
+function renderBomStages() {
+  const host = document.getElementById('bom-stages');
+  if (!host) return;
+  const editing =
+    document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-stages');
+  if (editing) return;
+  const result = lastResult;
+  if (!result || !Array.isArray(result.stages)) {
+    host.innerHTML = '';
+    return;
+  }
+  const overridden = currentInputs.manualOverrides || {};
+  const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
+  let counter = 0;
+
+  const itemRow = (it) => {
+    counter += 1;
+    return `
+      <tr>
+        <td>${toFa(counter)}</td>
+        <td>${it.category || '—'}</td>
+        <td>${it.name}</td>
+        <td><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty}"></td>
+        <td>${it.unit || 'عدد'}</td>
+        <td><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>
+        <td style="font-weight:700;">${fmt(Math.round(it.total))}</td>
+      </tr>`;
+  };
+
+  const noteRow = (label, unit, qty, unitPrice, amount) => {
+    counter += 1;
+    return `
+      <tr class="bom-row-note">
+        <td>${toFa(counter)}</td>
+        <td>—</td>
+        <td>${label}</td>
+        <td>${qty === null || qty === undefined ? '—' : toFa(Math.round(qty * 100) / 100)}</td>
+        <td>${unit || '—'}</td>
+        <td>${unitPrice === null || unitPrice === undefined ? '—' : fmt(Math.round(unitPrice))}</td>
+        <td>${amount === null || amount === undefined ? '—' : fmt(Math.round(amount))}</td>
+      </tr>`;
+  };
+
+  const blocks = result.stages.map((stage) => {
+    counter = 0;
+    const rows = [];
+    stage.items.forEach((it) => rows.push(itemRow(it)));
+    if (!stage.items.length) {
+      rows.push('');
+    }
+    if (stage.profit) {
+      rows.push(
+        noteRow(
+          `سود شرکت (${Math.round((stage.profit.rate || 0) * 100)}٪)`,
+          'درصد',
+          stage.profit.rate,
+          null,
+          stage.profit.amount
+        )
+      );
+    }
+    stage.installs.forEach((it) => rows.push(itemRow(it)));
+    if (stage.installProfit) {
+      rows.push(
+        noteRow(
+          `سود نصب (${Math.round((stage.installProfit.rate || 0) * 100)}٪)`,
+          'درصد',
+          stage.installProfit.rate,
+          null,
+          stage.installProfit.amount
+        )
+      );
+    }
+    if (stage.transport) {
+      rows.push(noteRow('حمل و نقل', 'عدد', stage.transport.qty, stage.transport.base, stage.transport.amount));
+    }
+    rows.push(`
+      <tr class="bom-row-total">
+        <td colspan="6">جمع کل ${stage.title}</td>
+        <td>${fmt(Math.round(stage.total))}</td>
+      </tr>`);
+    const empty = !stage.items.length && !stage.installs.length;
+    return `
+      <section class="bom-stage" data-stage="${stage.key}">
+        <header class="bom-stage-head">
+          <span class="bom-stage-title">${stage.title}</span>
+          <span class="bom-stage-total"><span>جمع بخش: </span>${fmt(Math.round(stage.total))} تومان</span>
+        </header>
+        ${empty && !stage.profit
+          ? '<div class="bom-empty-stage">قلمی برای این بخش انتخاب نشده است.</div>'
+          : `<div style="overflow-x:auto;">
+          <table class="bom-table">
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>دسته</th>
+                <th>شرح</th>
+                <th>تعداد</th>
+                <th>واحد</th>
+                <th>قیمت واحد (تومان)</th>
+                <th>قیمت کل (تومان)</th>
+              </tr>
+            </thead>
+            <tbody>${rows.join('')}</tbody>
+          </table>
+        </div>`}
+      </section>`;
+  });
+
+  host.innerHTML = blocks.join('');
+
+  const totalHost = document.getElementById('bom-breakdown');
+  if (totalHost) {
+    totalHost.innerHTML = `
+      <span>جمع مبالغ تفکیک‌شده<span class="bom-breakdown-note"> (گرد شدهٔ هر بخش، مثل اکسل)</span></span>
+      <span>${fmt(Math.round(result.breakdownTotal || 0))} تومان</span>`;
+  }
+
+  fitBomInputs();
+}
+
 function updateCalculation() {
   lastResult = calculateInvoice(currentInputs, settings);
   const s = lastResult.summary;
@@ -868,25 +989,7 @@ function updateCalculation() {
     `;
   }
 
-  const tbody = document.querySelector('#bom-table tbody');
-  const editingBom = document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-table');
-  if (tbody && !editingBom) {
-    const allRows = [...lastResult.items, ...lastResult.installItems];
-    const overridden = currentInputs.manualOverrides || {};
-    const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
-    tbody.innerHTML = allRows.map((it, idx) => `
-      <tr>
-        <td>${toFa(idx + 1)}</td>
-        <td>${it.category}</td>
-        <td>${it.name}</td>
-        <td><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty}"></td>
-        <td>${it.unit}</td>
-        <td><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>
-        <td style="font-weight:700;">${fmt(it.total)}</td>
-      </tr>
-    `).join('');
-    fitBomInputs();
-  }
+  renderBomStages();
 
   const bomHint = document.getElementById('bom-hint');
   if (bomHint) bomHint.classList.toggle('hidden', formReady());
@@ -1076,7 +1179,7 @@ document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((btn) => {
 });
 
 
-const bomTable = document.getElementById('bom-table');
+const bomTable = document.getElementById('bom-stages');
 if (bomTable) {
   bomTable.addEventListener('input', (event) => {
     const el = event.target.closest('[data-override-cell]');

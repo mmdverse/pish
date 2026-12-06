@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=42" />
+  <link rel="stylesheet" href="./styles.css?v=43" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
@@ -82,24 +82,10 @@
     <!-- تب ۲: ریز محاسبات و قطعات -->
     <section id="tab-bom" class="tab-panel hidden">
       <div class="card">
-        <div class="card-title">ریز قطعات، تجهیزات و اجرت‌های محاسبه‌شده</div>
+        <div class="card-title">ریز قیمت‌ها به تفکیک بخش‌ها</div>
         <div id="bom-hint" class="summary-hint hidden" style="text-align:right;margin:0 0 0.6rem;">فرم پیش‌فاکتور هنوز کامل نیست؛ جدول زیر با مقادیر پایه محاسبه شده است. برای دیدن اعداد واقعی، «موقعیت»، «ظرفیت»، «تعداد توقف» و «کف تا کف» را در فرم وارد کنید.</div>
-        <div style="overflow-x:auto;">
-          <table id="bom-table">
-            <thead>
-              <tr>
-                <th>ردیف</th>
-                <th>دسته</th>
-                <th>شرح</th>
-                <th>تعداد</th>
-                <th>واحد</th>
-                <th>قیمت واحد (تومان)</th>
-                <th>قیمت کل (تومان)</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
+        <div id="bom-stages"></div>
+        <div id="bom-breakdown" class="bom-breakdown"></div>
       </div>
     </section>
 
@@ -163,6 +149,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/main.js?v=42"></script>
+  <script type="module" src="./src/main.js?v=43"></script>
 </body>
 </html>
