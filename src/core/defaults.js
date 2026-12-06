@@ -60,7 +60,9 @@ export const DEFAULT_SETTINGS = {
     overrides: {}
   },
   defaults: {
-    layout: "auto"
+    layout: "auto",
+    bomLayout: "auto",
+    settingsLayout: "auto"
   },
   motorPrices: buildCatalog(DEFAULT_OPTIONS.motorBrand, mainPriceDefaults.E14),
   cabinPrices: buildCatalog(DEFAULT_OPTIONS.cabinStyle, mainPriceDefaults.E19),

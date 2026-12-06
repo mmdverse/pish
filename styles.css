@@ -2397,3 +2397,120 @@ body.light-mode .bom-table .bom-row-total td {
 .light-mode .defaults-group h5 {
   color: #92400e;
 }
+
+/* ===== Layout selector on the breakdown and settings pages ===== */
+#bom-stages {
+  display: grid;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+#bom-stages[data-layout="grid3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#bom-stages[data-layout="grid2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#bom-stages[data-layout="list"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#bom-stages[data-layout="auto"] {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+#bom-stages .bom-stage {
+  min-width: 0;
+}
+
+#settings-container[data-layout="grid3"] .cell-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#settings-container[data-layout="grid2"] .cell-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#settings-container[data-layout="list"] .cell-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#settings-container[data-layout="auto"] .cell-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+#settings-container[data-layout] .cell-grid > .cell {
+  flex: none;
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  #bom-stages[data-layout] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  #settings-container[data-layout] .cell-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== Narrow breakdown blocks: drop the category/unit columns so numbers stay readable ===== */
+#bom-stages[data-layout="grid3"] .bom-table th,
+#bom-stages[data-layout="grid3"] .bom-table td {
+  padding: 0.14rem 0.18rem;
+  font-size: 0.64rem;
+}
+
+#bom-stages[data-layout="grid3"] .bom-table .bom-input {
+  font-size: 0.62rem;
+  padding: 0.05rem 0.1rem;
+}
+
+#bom-stages[data-layout="grid3"] .bom-table th:nth-child(2),
+#bom-stages[data-layout="grid3"] .bom-table td:nth-child(2),
+#bom-stages[data-layout="grid3"] .bom-table th:nth-child(5),
+#bom-stages[data-layout="grid3"] .bom-table td:nth-child(5) {
+  display: none;
+}
+
+#bom-stages[data-layout="grid3"] .bom-table th:nth-child(1), #bom-stages[data-layout="grid3"] .bom-table td:nth-child(1) { width: 9%; }
+#bom-stages[data-layout="grid3"] .bom-table th:nth-child(3), #bom-stages[data-layout="grid3"] .bom-table td:nth-child(3) { width: 35%; }
+#bom-stages[data-layout="grid3"] .bom-table th:nth-child(4), #bom-stages[data-layout="grid3"] .bom-table td:nth-child(4) { width: 14%; }
+#bom-stages[data-layout="grid3"] .bom-table th:nth-child(6), #bom-stages[data-layout="grid3"] .bom-table td:nth-child(6) { width: 21%; }
+#bom-stages[data-layout="grid3"] .bom-table th:nth-child(7), #bom-stages[data-layout="grid3"] .bom-table td:nth-child(7) { width: 21%; }
+
+#bom-stages[data-layout="grid2"] .bom-table th,
+#bom-stages[data-layout="grid2"] .bom-table td {
+  padding: 0.16rem 0.22rem;
+  font-size: 0.68rem;
+}
+
+#bom-stages[data-layout="grid2"] .bom-table .bom-input {
+  font-size: 0.66rem;
+}
+
+/* ===== Settings layout: separated compact cells instead of one grey table block ===== */
+#settings-container[data-layout] .cell-grid {
+  gap: 0.5rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+#settings-container[data-layout] .cell {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+}
+
+body.light-mode #settings-container[data-layout] .cell {
+  border-color: #d6dbe1;
+}
