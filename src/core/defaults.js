@@ -53,6 +53,7 @@ export const DEFAULT_SETTINGS = {
     socialInsurance: 0
   },
   unitPrices,
+  priceOverrides: {},
   options: structuredClone(DEFAULT_OPTIONS),
   applyDefaults: true,
   formDefaults: {

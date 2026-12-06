@@ -350,3 +350,29 @@ test('قیمت فلکه هرزگرد گیرلس با تغییر ظرفیت از 
   const small = calculateInvoice({ ...DEFAULT_INPUTS, capacity: 6 }, custom);
   assert.equal(small.items.find((it) => it.row === 78).unitPrice, 17000000);
 });
+
+test('ویرایش قیمت واحد هر ردیف از جدول قیمت‌ها روی محاسبه اثر می‌گذارد', () => {
+  const custom = structuredClone(DEFAULT_SETTINGS);
+  custom.priceOverrides = { F52: 60000000, F151: 90000000 };
+  const result = calculateInvoice({ ...DEFAULT_INPUTS }, custom);
+  assert.equal(result.items.find((it) => it.row === 52).unitPrice, 60000000);
+  assert.equal(result.installItems.find((it) => it.row === 151).unitPrice, 90000000);
+  assert.ok(result.summary.grandTotal > calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS).summary.grandTotal);
+});
+
+test('قیمت جدول تا وقتی دستی پاک نشود بر فرم مقدم است', () => {
+  const custom = structuredClone(DEFAULT_SETTINGS);
+  custom.priceOverrides = { F52: 60000000 };
+  const withTable = calculateInvoice({ ...DEFAULT_INPUTS, landingDoorPrice: 50000000 }, custom);
+  assert.equal(withTable.items.find((it) => it.row === 52).unitPrice, 60000000);
+  const cleared = structuredClone(DEFAULT_SETTINGS);
+  const plain = calculateInvoice({ ...DEFAULT_INPUTS, landingDoorPrice: 50000000 }, cleared);
+  assert.equal(plain.items.find((it) => it.row === 52).unitPrice, 50000000);
+});
+
+test('ویرایش دستی داخل بلوک‌ها بر جدول قیمت‌ها مقدم است', () => {
+  const custom = structuredClone(DEFAULT_SETTINGS);
+  custom.priceOverrides = { F151: 90000000 };
+  const result = calculateInvoice({ ...DEFAULT_INPUTS, manualOverrides: { F151: 1000000 } }, custom);
+  assert.equal(result.installItems.find((it) => it.row === 151).unitPrice, 1000000);
+});

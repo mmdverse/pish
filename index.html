@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=47" />
+  <link rel="stylesheet" href="./styles.css?v=48" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
@@ -24,10 +24,6 @@
       <button class="nav-btn footer-icon-btn active" data-tab="tab-invoice" title="صدور پیش‌فاکتور" aria-label="صدور پیش‌فاکتور">
         <i class="ri-file-text-line" style="font-size:1.15rem;"></i>
         <span class="icon-label">پیش‌فاکتور</span>
-      </button>
-      <button class="nav-btn footer-icon-btn" data-tab="tab-prices" title="استعلام قیمت" aria-label="استعلام قیمت">
-        <i class="ri-search-eye-line" style="font-size:1.15rem;"></i>
-        <span class="icon-label">استعلام</span>
       </button>
       <button class="nav-btn footer-icon-btn" data-tab="tab-bom" title="ریز محاسبات و قطعات" aria-label="ریز محاسبات و قطعات">
         <i class="ri-calculator-line" style="font-size:1.15rem;"></i>
@@ -96,26 +92,30 @@
 
     <!-- تب ۲: ریز محاسبات و قطعات -->
     <section id="tab-bom" class="tab-panel hidden">
-      <div class="card">
-        <div class="card-title">ریز قیمت‌ها به تفکیک بخش‌ها</div>
-        <div class="bom-section-title">محاسبهٔ کامل</div>
-        <div id="bom-items"></div>
-        <div class="bom-section-title">تفکیک بخش‌ها</div>
-        <div id="bom-stages"></div>
-        <div id="bom-breakdown" class="bom-breakdown"></div>
+      <div class="bom-tabs">
+        <button class="bom-tab active" data-bom-tab="calc">ریز قیمت‌ها</button>
+        <button class="bom-tab" data-bom-tab="prices">جدول قیمت‌ها</button>
       </div>
-    </section>
 
-    <!-- تب: استعلام قیمت (جدول قیمت‌های مدل‌محور) -->
-    <section id="tab-prices" class="tab-panel hidden">
-      <div class="card">
-        <div class="card-title">
-          <span>استعلام قیمت</span>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+      <div id="bom-panel-calc">
+        <div class="card">
+          <div class="card-title">ریز قیمت‌ها به تفکیک بخش‌ها</div>
+          <div class="bom-section-title">محاسبهٔ کامل</div>
+          <div id="bom-items"></div>
+          <div class="bom-section-title">تفکیک بخش‌ها</div>
+          <div id="bom-stages"></div>
+          <div id="bom-breakdown" class="bom-breakdown"></div>
+        </div>
+      </div>
+
+      <div id="bom-panel-prices" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>جدول قیمت‌ها</span>
             <button id="btn-save-prices" class="btn" style="background:var(--camac-yellow);color:var(--camac-black);padding:0.4rem 0.8rem;font-size:0.8rem;">ذخیره قیمت‌ها</button>
           </div>
+          <div id="price-tables"></div>
         </div>
-        <div id="price-tables"></div>
       </div>
     </section>
 
@@ -179,6 +179,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/main.js?v=47"></script>
+  <script type="module" src="./src/main.js?v=48"></script>
 </body>
 </html>

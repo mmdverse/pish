@@ -5,6 +5,7 @@ import { generateInvoicePDF } from './pdf/generator.js';
 import { initFooterFlame } from './components/footerFlame.js';
 import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from './core/options.js';
 import { MODEL_PRICE_GROUPS, modelPriceValue } from './core/modelPrices.js';
+import sheetGraph from './calculations/sheetGraph.js';
 
 let settings = loadSettings();
 let lastResult = null;
@@ -196,6 +197,16 @@ function noteField(key, label, placeholder, extraClass = 'span-2') {
       <input class="cell-input" data-field="${key}" data-type="text" placeholder="${placeholder}" value="${currentInputs[key] ?? ''}">
     </div>`;
 }
+
+const PRICE_FIELD_ROWS = {
+  motorPrice: ['F57'],
+  cabinPrice: ['F61'],
+  landingDoorPrice: ['F52'],
+  cabinDoorPrice: ['F53'],
+  controllerPrice: ['F82'],
+  cabinPanelPrice: ['F84'],
+  landingPanelPrice: ['F85']
+};
 
 const PRICE_CATALOGS = [
   { key: 'motorPrices', optionsKey: 'motorBrand', title: 'قیمت موتورها بر اساس برند' },
@@ -616,6 +627,12 @@ function renderForm() {
         const pos = Math.max(0, el.value.length - caretFromEnd);
         el.setSelectionRange(pos, pos);
       }
+      if (PRICE_FIELD_ROWS[field] && settings.priceOverrides) {
+        PRICE_FIELD_ROWS[field].forEach((cell) => {
+          delete settings.priceOverrides[cell];
+        });
+        renderPriceTables();
+      }
       const priceKey = PRICE_DEPENDENCIES[field];
       if (priceKey) {
         currentInputs[`${priceKey}Price`] = null;
@@ -864,7 +881,8 @@ if (bomCompactQuery.addEventListener) {
 
 function bomTabVisible() {
   const panel = document.getElementById('tab-bom');
-  return !!panel && !panel.classList.contains('hidden');
+  const calc = document.getElementById('bom-panel-calc');
+  return !!panel && !panel.classList.contains('hidden') && !!calc && !calc.classList.contains('hidden');
 }
 
 function renderBomItems() {
@@ -1210,11 +1228,13 @@ function formDefaultsBlock() {
 function renderPriceTables() {
   const container = document.getElementById('price-tables');
   if (!container) return;
+  const focused = document.activeElement;
+  if (focused && focused.closest && focused.closest('#price-tables')) return;
 
-  const priceCell = (cell, label, value) => `
+  const priceCell = (cell, label, value, hint = '') => `
       <div class="cell">
         <span class="cell-label">${label}</span>
-        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}" value="${formatMoney(value)}">
+        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}"${hint ? ` title="${hint}"` : ''} value="${formatMoney(value)}">
       </div>`;
 
   const catalogBlock = (group) => {
@@ -1235,7 +1255,38 @@ function renderPriceTables() {
     <div class="cell-grid">${rows}</div>`;
   };
 
+  const result = lastResult;
+  const unitRows = result
+    ? [...result.items, ...result.installItems].filter((it) => it && it.name).map((it, index) => {
+        const cell = `F${it.row}`;
+        const stored = (settings.priceOverrides || {})[cell];
+        const value = stored !== undefined && stored !== null && stored !== '' ? stored : it.unitPrice;
+        const isFormula = sheetGraph[cell] !== undefined;
+        const hint = isFormula
+          ? 'قیمت این قلم در اکسل فرمولی است؛ عددی که اینجا بنویسید جای فرمول می‌نشیند.'
+          : '';
+        return `<tr>
+            <td>${toFa(index + 1)}</td>
+            <td>${it.category}</td>
+            <td>${it.name}</td>
+            <td>${toFa(it.qty)}</td>
+            <td>${it.unit}</td>
+            <td>
+              <input class="bom-input price-row-input" data-price-row="${cell}" inputmode="numeric"${hint ? ` title="${hint}"` : ''} value="${formatMoney(value)}">
+            </td>
+          </tr>`;
+      }).join('')
+    : '';
+
   container.innerHTML = `
+    <h4>قیمت واحد اقلام و اجرت‌ها (تومان)</h4>
+    <table class="bom-table price-table">
+      <thead>
+        <tr><th>ردیف</th><th>دسته</th><th>شرح</th><th>تعداد</th><th>واحد</th><th>قیمت واحد (تومان)</th></tr>
+      </thead>
+      <tbody>${unitRows}</tbody>
+    </table>
+
     <h4>شاسی کابین و شاسی طبقه (تومان)</h4>
     <div class="cell-grid">
       ${priceCell('E23', 'قیمت شاسی کابین', settings.unitPrices.E23 ?? 0)}
@@ -1244,6 +1295,32 @@ function renderPriceTables() {
     ${PRICE_CATALOGS.map(catalogBlock).join('')}
     ${MODEL_PRICE_GROUPS.map(modelBlock).join('')}
   `;
+  bindPriceRowInputs();
+}
+
+function bindPriceRowInputs() {
+  const container = document.getElementById('price-tables');
+  if (!container || container.dataset.rowsBound) return;
+  container.dataset.rowsBound = '1';
+  container.addEventListener('input', (event) => {
+    const el = event.target.closest('[data-price-row]');
+    if (!el) return;
+    const cell = el.dataset.priceRow;
+    const caretFromEnd = el.value.length - (el.selectionStart ?? el.value.length);
+    el.value = formatMoney(parseMoney(el.value) ?? '');
+    const pos = Math.max(0, el.value.length - caretFromEnd);
+    el.setSelectionRange(pos, pos);
+    const parsed = parseMoney(el.value);
+    if (!settings.priceOverrides) settings.priceOverrides = {};
+    if (parsed === null) delete settings.priceOverrides[cell];
+    else settings.priceOverrides[cell] = parsed;
+    updateCalculation();
+  });
+  container.addEventListener('focusout', (event) => {
+    const el = event.target.closest('[data-price-row]');
+    if (!el) return;
+    el.value = formatMoney(parseMoney(el.value) ?? '');
+  });
 }
 
 function bindSettingsMoneyFormatting() {
@@ -1415,6 +1492,24 @@ function buildPdfInputs() {
   };
 }
 
+function switchBomTab(name) {
+  document.querySelectorAll('.bom-tab').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.bomTab === name);
+  });
+  document.getElementById('bom-panel-calc').classList.toggle('hidden', name !== 'calc');
+  document.getElementById('bom-panel-prices').classList.toggle('hidden', name !== 'prices');
+  if (name === 'prices') renderPriceTables();
+  if (name === 'calc') {
+    renderBomItems();
+    renderBomStages();
+    requestAnimationFrame(fitBomInputs);
+  }
+}
+
+document.querySelectorAll('.bom-tab').forEach((btn) => {
+  btn.addEventListener('click', () => switchBomTab(btn.dataset.bomTab));
+});
+
 function switchTab(tabId) {
   document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.tab === tabId);
@@ -1425,6 +1520,7 @@ function switchTab(tabId) {
   if (tabId === 'tab-bom') {
     renderBomItems();
     renderBomStages();
+    renderPriceTables();
     requestAnimationFrame(fitBomInputs);
     setTimeout(fitBomInputs, 150);
   }

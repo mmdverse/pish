@@ -299,7 +299,8 @@ export function createModel(rawInputs, settings = {}) {
     priceOverrides[info.cell] = info.value;
   });
 
-  const overrides = { ...baseOverrides, ...priceOverrides };
+  const settingsPriceOverrides = (settings && settings.priceOverrides) || {};
+  const overrides = { ...settingsPriceOverrides, ...baseOverrides, ...priceOverrides };
 
   const manual = inputs.manualOverrides || {};
   Object.entries(manual).forEach(([cell, value]) => {

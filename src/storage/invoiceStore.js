@@ -15,6 +15,7 @@ export function loadSettings() {
       rates: { ...base.rates, ...(parsed.rates || {}) },
       parameters: { ...base.parameters, ...(parsed.parameters || {}) },
       unitPrices: { ...base.unitPrices, ...(parsed.unitPrices || {}) },
+      priceOverrides: { ...base.priceOverrides, ...(parsed.priceOverrides || {}) },
       options: { ...base.options, ...(parsed.options || {}) },
       defaults: { ...base.defaults, ...(parsed.defaults || {}) },
       formDefaults: {

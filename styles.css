@@ -2543,3 +2543,93 @@ body.light-mode #price-tables .cell {
 body.light-mode #price-tables h4 {
   border-right-color: #ffc20e;
 }
+
+/* ===== Sub tabs inside the breakdown page ===== */
+.bom-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bom-tab {
+  flex: 0 0 auto;
+  min-width: 8.5rem;
+  padding: 0.42rem 1rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #d6dae0;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.bom-tab:hover {
+  border-color: var(--camac-yellow);
+  color: #fff;
+}
+
+.bom-tab.active {
+  background: var(--camac-yellow);
+  border-color: var(--camac-yellow);
+  color: #2f3338;
+}
+
+body.light-mode .bom-tabs {
+  background: #f2f4f6;
+  border-color: #d6dbe1;
+}
+
+body.light-mode .bom-tab {
+  color: #3a4048;
+}
+
+body.light-mode .bom-tab.active {
+  background: #ffc20e;
+  color: #2f3338;
+}
+
+/* ===== Unit price table ===== */
+.price-table {
+  width: 100%;
+}
+
+.price-table th:nth-child(1), .price-table td:nth-child(1) { width: 8%; text-align: center; }
+.price-table th:nth-child(2), .price-table td:nth-child(2) { width: 14%; }
+.price-table th:nth-child(3), .price-table td:nth-child(3) { width: 40%; }
+.price-table th:nth-child(4), .price-table td:nth-child(4) { width: 10%; }
+.price-table th:nth-child(5), .price-table td:nth-child(5) { width: 10%; }
+.price-table th:nth-child(6), .price-table td:nth-child(6) { width: 18%; }
+
+.price-row-input {
+  width: 100%;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #ffd166;
+  font-weight: 700;
+}
+
+body.light-mode .price-row-input {
+  color: #a15c00;
+}
+
+.price-row-input[title] {
+  box-shadow: inset 0 -1px 0 rgba(255, 194, 14, 0.55);
+}
+
+@media (max-width: 560px) {
+  .price-table th:nth-child(2), .price-table td:nth-child(2),
+  .price-table th:nth-child(5), .price-table td:nth-child(5) {
+    display: none;
+  }
+  .price-table th:nth-child(1), .price-table td:nth-child(1) { width: 9%; }
+  .price-table th:nth-child(3), .price-table td:nth-child(3) { width: 45%; }
+  .price-table th:nth-child(4), .price-table td:nth-child(4) { width: 12%; }
+  .price-table th:nth-child(6), .price-table td:nth-child(6) { width: 34%; }
+}
