@@ -302,3 +302,51 @@ test('پیش‌فرض‌های فرم فقط کف تا کف ۳٫۶ را پر م�
   assert.equal(DEFAULT_SETTINGS.applyDefaults, true);
   assert.deepEqual(DEFAULT_SETTINGS.defaults, { layout: 'auto' });
 });
+
+test('قیمت ریل از جدول استعلام همان برند خوانده می‌شود', () => {
+  const custom = structuredClone(DEFAULT_SETTINGS);
+  custom.unitPrices.O24 = 9000000;
+  const result = calculateInvoice({ ...DEFAULT_INPUTS, railBrand: 'چیلیک', railSpec: 'T5T9' }, custom);
+  const t5 = result.items.find((it) => it.row === 37);
+  assert.equal(t5.unitPrice, 9000000);
+  const other = structuredClone(DEFAULT_SETTINGS);
+  other.unitPrices.N24 = 20000000;
+  const second = calculateInvoice({ ...DEFAULT_INPUTS, railBrand: 'سوپر ساورا چین', railSpec: 'T5T9' }, other);
+  assert.equal(second.items.find((it) => it.row === 37).unitPrice, 20000000);
+});
+
+test('قیمت براکت و لقمه از جدول استعلام خوانده می‌شود', () => {
+  const custom = structuredClone(DEFAULT_SETTINGS);
+  custom.unitPrices.CA1 = 100000;
+  custom.unitPrices.CA2 = 400000;
+  custom.unitPrices.CA8 = 12000;
+  const normal = calculateInvoice({ ...DEFAULT_INPUTS, bracketType: 'براکت معمولی' }, custom);
+  assert.equal(normal.items.find((it) => it.row === 43).unitPrice, 100000);
+  const heavy = calculateInvoice({ ...DEFAULT_INPUTS, bracketType: 'براکت غیر معمولی' }, custom);
+  assert.equal(heavy.items.find((it) => it.row === 43).unitPrice, 400000);
+});
+
+test('قیمت ورق استیل درب‌ها از جدول استعلام خوانده می‌شود', () => {
+  const custom = structuredClone(DEFAULT_SETTINGS);
+  custom.unitPrices.P19 = 30000000;
+  const result = calculateInvoice(
+    { ...DEFAULT_INPUTS, landingDoorSteel: 'استیل دودی', doorWidth: 80, doorLeaves: 2 },
+    custom
+  );
+  const steel = result.items.find((it) => it.row === 54);
+  assert.ok(steel && steel.unitPrice > 0);
+  const base = calculateInvoice(
+    { ...DEFAULT_INPUTS, landingDoorSteel: 'استیل دودی', doorWidth: 80, doorLeaves: 2 },
+    DEFAULT_SETTINGS
+  );
+  assert.ok(steel.unitPrice > base.items.find((it) => it.row === 54).unitPrice);
+});
+
+test('قیمت فلکه هرزگرد گیرلس با تغییر ظرفیت از جدول خوانده می‌شود', () => {
+  const custom = structuredClone(DEFAULT_SETTINGS);
+  custom.unitPrices.CA10 = 30000000;
+  const big = calculateInvoice({ ...DEFAULT_INPUTS, capacity: 10 }, custom);
+  assert.equal(big.items.find((it) => it.row === 78).unitPrice, 30000000);
+  const small = calculateInvoice({ ...DEFAULT_INPUTS, capacity: 6 }, custom);
+  assert.equal(small.items.find((it) => it.row === 78).unitPrice, 17000000);
+});

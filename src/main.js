@@ -4,12 +4,34 @@ import { exportInvoiceToExcel } from './excel/exporter.js';
 import { generateInvoicePDF } from './pdf/generator.js';
 import { initFooterFlame } from './components/footerFlame.js';
 import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from './core/options.js';
+import { MODEL_PRICE_GROUPS, modelPriceValue } from './core/modelPrices.js';
 
 let settings = loadSettings();
 let lastResult = null;
 let currentLayout = settings.defaults?.layout || 'grid3';
 let warehouseTab = 'invoice';
 let sectionNodes = [];
+
+const pct = (value, fallback) => {
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.round(n * 10000) / 100 : Math.round(fallback * 10000) / 100;
+};
+
+let uiRates = {
+  partsProfit: pct(settings.rates?.partsProfit, 0.15),
+  installProfit: pct(settings.rates?.installProfit, 0.15)
+};
+
+function effectiveSettings() {
+  return {
+    ...settings,
+    rates: {
+      ...settings.rates,
+      partsProfit: uiRates.partsProfit / 100,
+      installProfit: uiRates.installProfit / 100
+    }
+  };
+}
 
 let uploadedFiles = {
   cabinImage: null,
@@ -840,9 +862,76 @@ if (bomCompactQuery.addEventListener) {
   bomCompactQuery.addEventListener('change', () => updateCalculation());
 }
 
+function bomTabVisible() {
+  const panel = document.getElementById('tab-bom');
+  return !!panel && !panel.classList.contains('hidden');
+}
+
+function renderBomItems() {
+  const host = document.getElementById('bom-items');
+  if (!host || !bomTabVisible()) return;
+  const editing =
+    document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-items');
+  if (editing) return;
+  const result = lastResult;
+  if (!result || !Array.isArray(result.items)) {
+    host.innerHTML = '';
+    return;
+  }
+  const s = result.summary;
+  const p = uiRates.partsProfit;
+  const ip = uiRates.installProfit;
+  const rows = [];
+  let no = 0;
+  result.items.forEach((it) => {
+    no += 1;
+    rows.push(
+      `<tr><td>${toFa(no)}</td><td>${it.category}</td><td>${it.name}</td><td>${toFa(it.qty)}</td><td>${it.unit}</td><td>${fmt(it.unitPrice)}</td><td>${fmt(it.total)}</td></tr>`
+    );
+  });
+  rows.push(
+    `<tr class="bom-row-note"><td>—</td><td>—</td><td>سود شرکت (${toFa(p)}٪)</td><td>—</td><td>—</td><td>${fmt(s.partsSubtotal)}</td><td>${fmt(s.partsProfit)}</td></tr>`
+  );
+  result.installItems.forEach((it) => {
+    no += 1;
+    rows.push(
+      `<tr><td>${toFa(no)}</td><td>${it.category}</td><td>${it.name}</td><td>${toFa(it.qty)}</td><td>${it.unit}</td><td>${fmt(it.unitPrice)}</td><td>${fmt(it.total)}</td></tr>`
+    );
+  });
+  rows.push(
+    `<tr class="bom-row-note"><td>—</td><td>—</td><td>سود نصب (${toFa(ip)}٪)</td><td>—</td><td>—</td><td>${fmt(s.installSubtotal)}</td><td>${fmt(s.installProfit)}</td></tr>`
+  );
+  rows.push(
+    `<tr><td>—</td><td>حمل</td><td>حمل و نقل</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.transportCost)}</td></tr>`
+  );
+  rows.push(
+    `<tr><td>—</td><td>استاندارد</td><td>استاندارد و بیمه مسئولیت</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.stdCost)}</td></tr>`
+  );
+  rows.push(
+    `<tr class="bom-row-total"><td>—</td><td>—</td><td>جمع سطرها</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.flatGrandTotal)}</td></tr>`
+  );
+  rows.push(
+    `<tr class="bom-row-total bom-row-final"><td>—</td><td>—</td><td>جمع نهایی (گردکردن هر بخش)</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.grandTotal)}</td></tr>`
+  );
+
+  host.innerHTML = `
+    <div class="bom-stage">
+      <div class="bom-stage-head">
+        <span class="bom-stage-title">اقلام و سرجمع‌ها</span>
+        <span class="bom-stage-total">جمع نهایی: ${fmt(s.grandTotal)} تومان</span>
+      </div>
+      <table class="bom-table">
+        <thead>
+          <tr><th>ردیف</th><th>دسته</th><th>شرح</th><th>تعداد</th><th>واحد</th><th>قیمت واحد (تومان)</th><th>قیمت کل (تومان)</th></tr>
+        </thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+    </div>`;
+}
+
 function renderBomStages() {
   const host = document.getElementById('bom-stages');
-  if (!host) return;
+  if (!host || !bomTabVisible()) return;
   const editing =
     document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-stages');
   if (editing) return;
@@ -962,7 +1051,7 @@ function renderBomStages() {
 }
 
 function updateCalculation() {
-  lastResult = calculateInvoice(currentInputs, settings);
+  lastResult = calculateInvoice(currentInputs, effectiveSettings());
   const s = lastResult.summary;
   const m = lastResult.meta;
 
@@ -999,6 +1088,7 @@ function updateCalculation() {
     `;
   }
 
+  renderBomItems();
   renderBomStages();
 
 
@@ -1018,38 +1108,14 @@ function renderSettings() {
         <input class="cell-input" ${money ? 'type="text" inputmode="numeric" data-money="1"' : `type="number" step="${step}"`} id="${id}" value="${money ? (value === undefined || value === null ? '' : formatMoney(value)) : (value ?? '')}">
       </div>`;
 
-  const moneyField = (cell, label) => `
-      <div class="cell">
-        <span class="cell-label">${label}</span>
-        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}" value="${formatMoney(settings.unitPrices[cell] ?? 0)}">
-      </div>`;
-
-  const catalogBlock = (group) => {
-    const rows = optionsOf(group.optionsKey).map((opt) => `
-      <div class="cell">
-        <span class="cell-label">${opt}</span>
-        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-catalog="${group.key}" data-catalog-key="${opt}" value="${formatMoney((settings[group.key] || {})[opt] ?? 0)}">
-      </div>`).join('');
-    return `<h4>${group.title}</h4>
-    <div class="cell-grid">${rows}</div>`;
-  };
-
   container.innerHTML = `
-    <h4>پارامترهای مالی و ضرایب</h4>
+    <h4>درصدها و پارامترهای مالی</h4>
     <div class="cell-grid">
-      ${paramField('set-partsProfit', 'ضریب سود قطعات (مثلاً 0.15)', settings.rates.partsProfit, '0.01')}
-      ${paramField('set-installProfit', 'ضریب سود نصب (مثلاً 0.15)', settings.rates.installProfit, '0.01')}
+      ${paramField('set-partsProfit', 'درصد سود فروش (٪)', uiRates.partsProfit, '0.01')}
+      ${paramField('set-installProfit', 'درصد سود نصب (٪)', uiRates.installProfit, '0.01')}
       ${paramField('set-stdCost', 'هزینه استاندارد و بیمه (تومان)', settings.parameters.standardAndInsurance, '1000000', true)}
       ${paramField('set-transport', 'هزینه حمل پایه (تومان)', settings.parameters.transportBase, '1000000', true)}
     </div>
-
-    <h4>قیمت شاسی کابین و شاسی طبقه (تومان)</h4>
-    <div class="cell-grid">
-      ${moneyField('E23', 'قیمت شاسی کابین')}
-      ${moneyField('E24', 'قیمت شاسی طبقه')}
-    </div>
-
-    ${PRICE_CATALOGS.map(catalogBlock).join('\n')}
 
     ${formDefaultsBlock()}
   `;
@@ -1141,8 +1207,51 @@ function formDefaultsBlock() {
     <div id="form-defaults" class="defaults-list">${groups}</div>`;
 }
 
+function renderPriceTables() {
+  const container = document.getElementById('price-tables');
+  if (!container) return;
+
+  const priceCell = (cell, label, value) => `
+      <div class="cell">
+        <span class="cell-label">${label}</span>
+        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}" value="${formatMoney(value)}">
+      </div>`;
+
+  const catalogBlock = (group) => {
+    const rows = optionsOf(group.optionsKey).map((opt) => `
+      <div class="cell">
+        <span class="cell-label">${opt}</span>
+        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-catalog="${group.key}" data-catalog-key="${opt}" value="${formatMoney((settings[group.key] || {})[opt] ?? 0)}">
+      </div>`).join('');
+    return `<h4>${group.title}</h4>
+    <div class="cell-grid">${rows}</div>`;
+  };
+
+  const modelBlock = (group) => {
+    const rows = group.items
+      .map(([cell, label]) => priceCell(cell, label, modelPriceValue(cell, settings.unitPrices)))
+      .join('');
+    return `<h4>${group.title}</h4>
+    <div class="cell-grid">${rows}</div>`;
+  };
+
+  container.innerHTML = `
+    <h4>شاسی کابین و شاسی طبقه (تومان)</h4>
+    <div class="cell-grid">
+      ${priceCell('E23', 'قیمت شاسی کابین', settings.unitPrices.E23 ?? 0)}
+      ${priceCell('E24', 'قیمت شاسی طبقه', settings.unitPrices.E24 ?? 0)}
+    </div>
+    ${PRICE_CATALOGS.map(catalogBlock).join('')}
+    ${MODEL_PRICE_GROUPS.map(modelBlock).join('')}
+  `;
+}
+
 function bindSettingsMoneyFormatting() {
-  const container = document.getElementById('settings-container');
+  ['settings-container', 'price-tables'].forEach(bindMoneyFormattingFor);
+}
+
+function bindMoneyFormattingFor(id) {
+  const container = document.getElementById(id);
   if (!container || container.dataset.moneyBound) return;
   container.dataset.moneyBound = '1';
   container.addEventListener('input', (event) => {
@@ -1166,8 +1275,8 @@ function collectSettings() {
     const el = document.getElementById(id);
     return el && el.value !== '' ? Number(el.value) : fallback;
   };
-  next.rates.partsProfit = numOf('set-partsProfit', next.rates.partsProfit);
-  next.rates.installProfit = numOf('set-installProfit', next.rates.installProfit);
+  next.rates.partsProfit = numOf('set-partsProfit', uiRates.partsProfit) / 100;
+  next.rates.installProfit = numOf('set-installProfit', uiRates.installProfit) / 100;
   next.rates.performanceTax = numOf('set-performanceTax', next.rates.performanceTax);
   next.rates.vat = numOf('set-vat', next.rates.vat);
   next.rates.socialInsurance = numOf('set-socialInsurance', next.rates.socialInsurance);
@@ -1314,6 +1423,8 @@ function switchTab(tabId) {
   document.getElementById(tabId).classList.remove('hidden');
   if (tabId === 'tab-archive') renderArchive();
   if (tabId === 'tab-bom') {
+    renderBomItems();
+    renderBomStages();
     requestAnimationFrame(fitBomInputs);
     setTimeout(fitBomInputs, 150);
   }
@@ -1384,14 +1495,63 @@ document.getElementById('btn-export-pdf').onclick = async () => {
   prog.textContent = 'PDF با موفقیت آماده و دانلود شد.';
 };
 
-document.getElementById('btn-save-settings').onclick = () => {
-  if (!confirm('آیا از ذخیره تنظیمات و قیمت‌های جدید مطمئن هستید؟')) return;
+function persistSettings(message) {
   settings = collectSettings();
+  uiRates.partsProfit = Math.round(settings.rates.partsProfit * 10000) / 100;
+  uiRates.installProfit = Math.round(settings.rates.installProfit * 10000) / 100;
   saveSettings(settings);
+  syncRateBox();
+  renderSettings();
+  renderPriceTables();
+  bindMoneyFormattingFor('price-tables');
   renderForm();
   updateCalculation();
-  alert('تنظیمات جدید ذخیره شد و روی محاسبات جدید اعمال گردید.');
+  alert(message);
+}
+
+document.getElementById('btn-save-settings').onclick = () => {
+  if (!confirm('آیا از ذخیره تنظیمات و قیمت‌های جدید مطمئن هستید؟')) return;
+  persistSettings('تنظیمات جدید ذخیره شد و روی محاسبات جدید اعمال گردید.');
 };
+
+document.getElementById('btn-save-prices').onclick = () => {
+  if (!confirm('آیا از ذخیره قیمت‌های جدید مطمئن هستید؟')) return;
+  persistSettings('قیمت‌ها ذخیره شد و از همین حالا روی محاسبات اعمال می‌شود.');
+};
+
+function syncRateBox() {
+  const partsEl = document.getElementById('ui-parts-profit');
+  const instEl = document.getElementById('ui-install-profit');
+  if (partsEl) partsEl.value = uiRates.partsProfit;
+  if (instEl) instEl.value = uiRates.installProfit;
+}
+
+function bindRateBox() {
+  const partsEl = document.getElementById('ui-parts-profit');
+  const instEl = document.getElementById('ui-install-profit');
+  const saveBtn = document.getElementById('btn-save-rates');
+  const readPercent = (value, fallback) => {
+    const n = Number(String(value).replace(/[^\d.-]/g, ''));
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const onInput = () => {
+    uiRates.partsProfit = readPercent(partsEl.value, uiRates.partsProfit);
+    uiRates.installProfit = readPercent(instEl.value, uiRates.installProfit);
+    updateCalculation();
+  };
+  if (partsEl) partsEl.addEventListener('input', onInput);
+  if (instEl) instEl.addEventListener('input', onInput);
+  if (saveBtn) {
+    saveBtn.onclick = () => {
+      settings.rates.partsProfit = uiRates.partsProfit / 100;
+      settings.rates.installProfit = uiRates.installProfit / 100;
+      saveSettings(settings);
+      renderSettings();
+      alert('درصدها به‌عنوان پیش‌فرض ذخیره شد.');
+    };
+  }
+  syncRateBox();
+}
 
 document.getElementById('btn-json-help').onclick = () => {
   document.getElementById('json-help-modal').classList.remove('hidden');
@@ -1461,8 +1621,10 @@ bindUploads(document);
 renderLayoutBar();
 renderForm();
 renderSettings();
+renderPriceTables();
 bindSettingsMoneyFormatting();
 bindFormDefaultsControls();
+bindRateBox();
 updateCalculation();
 initFooterFlame();
 

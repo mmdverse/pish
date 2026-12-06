@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=46" />
+  <link rel="stylesheet" href="./styles.css?v=47" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
@@ -24,6 +24,10 @@
       <button class="nav-btn footer-icon-btn active" data-tab="tab-invoice" title="صدور پیش‌فاکتور" aria-label="صدور پیش‌فاکتور">
         <i class="ri-file-text-line" style="font-size:1.15rem;"></i>
         <span class="icon-label">پیش‌فاکتور</span>
+      </button>
+      <button class="nav-btn footer-icon-btn" data-tab="tab-prices" title="استعلام قیمت" aria-label="استعلام قیمت">
+        <i class="ri-search-eye-line" style="font-size:1.15rem;"></i>
+        <span class="icon-label">استعلام</span>
       </button>
       <button class="nav-btn footer-icon-btn" data-tab="tab-bom" title="ریز محاسبات و قطعات" aria-label="ریز محاسبات و قطعات">
         <i class="ri-calculator-line" style="font-size:1.15rem;"></i>
@@ -70,6 +74,17 @@
         </div>
         <aside class="summary-box">
           <h3 style="margin-bottom:1rem;color:var(--camac-yellow);">خلاصه محاسبات پروژه</h3>
+          <div class="rates-box">
+            <div class="rate-field">
+              <span class="rate-label">درصد سود فروش</span>
+              <span class="rate-input"><input id="ui-parts-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
+            </div>
+            <div class="rate-field">
+              <span class="rate-label">درصد سود نصب</span>
+              <span class="rate-input"><input id="ui-install-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
+            </div>
+            <button id="btn-save-rates" class="btn rate-save">ذخیره به‌عنوان پیش‌فرض</button>
+          </div>
           <div id="live-summary"></div>
           <button id="btn-save-invoice" class="btn btn-primary">ذخیره پیش‌فاکتور در بایگانی</button>
           <button id="btn-export-pdf" class="btn btn-secondary">دانلود PDF پیش‌فاکتور</button>
@@ -83,8 +98,24 @@
     <section id="tab-bom" class="tab-panel hidden">
       <div class="card">
         <div class="card-title">ریز قیمت‌ها به تفکیک بخش‌ها</div>
+        <div class="bom-section-title">محاسبهٔ کامل</div>
+        <div id="bom-items"></div>
+        <div class="bom-section-title">تفکیک بخش‌ها</div>
         <div id="bom-stages"></div>
         <div id="bom-breakdown" class="bom-breakdown"></div>
+      </div>
+    </section>
+
+    <!-- تب: استعلام قیمت (جدول قیمت‌های مدل‌محور) -->
+    <section id="tab-prices" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>استعلام قیمت</span>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <button id="btn-save-prices" class="btn" style="background:var(--camac-yellow);color:var(--camac-black);padding:0.4rem 0.8rem;font-size:0.8rem;">ذخیره قیمت‌ها</button>
+          </div>
+        </div>
+        <div id="price-tables"></div>
       </div>
     </section>
 
@@ -148,6 +179,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/main.js?v=46"></script>
+  <script type="module" src="./src/main.js?v=47"></script>
 </body>
 </html>

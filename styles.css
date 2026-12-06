@@ -2397,3 +2397,149 @@ body.light-mode .bom-table .bom-row-total td {
 .light-mode .defaults-group h5 {
   color: #92400e;
 }
+
+/* ===== Percentages on the invoice page ===== */
+.rates-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.rates-box .rate-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rate-label {
+  font-size: 0.78rem;
+  color: #d6dae0;
+}
+
+.rate-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rate-input input {
+  width: 54px;
+  border: 0;
+  background: transparent;
+  color: var(--camac-yellow);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+}
+
+.rate-input input::-webkit-outer-spin-button,
+.rate-input input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.rate-unit {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--camac-yellow);
+}
+
+.rate-save {
+  background: #3f3f46;
+  color: #ffffff;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.6rem;
+}
+
+body.light-mode .rates-box {
+  border-color: #d6dbe1;
+  background: #f7f8fa;
+}
+
+body.light-mode .rate-label {
+  color: #3a4048;
+}
+
+body.light-mode .rate-input {
+  border-color: #cbd2d9;
+  background: #ffffff;
+}
+
+body.light-mode .rate-input input,
+body.light-mode .rate-unit {
+  color: #a67c00;
+}
+
+/* ===== Full calculation block on the breakdown page ===== */
+.bom-section-title {
+  margin: 0.4rem 0 0.55rem;
+  padding-right: 0.5rem;
+  border-right: 3px solid var(--camac-yellow);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--camac-yellow);
+}
+
+body.light-mode .bom-section-title {
+  color: #92560a;
+  border-right-color: #ffc20e;
+}
+
+#bom-items {
+  margin-bottom: 1.1rem;
+}
+
+.bom-table tr.bom-row-final td {
+  background: rgba(255, 194, 14, 0.16);
+  font-weight: 800;
+}
+
+body.light-mode .bom-table tr.bom-row-final td {
+  background: #fff6d9;
+}
+
+/* ===== Price tables tab: separated compact cells, no grey empty slots ===== */
+#price-tables .cell-grid {
+  gap: 0.5rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+#price-tables .cell {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+}
+
+body.light-mode #price-tables .cell {
+  border-color: #d6dbe1;
+}
+
+#price-tables h4 {
+  margin: 1.2rem 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding-right: 0.6rem;
+  border-right: 4px solid var(--camac-yellow);
+}
+
+#price-tables h4:first-child {
+  margin-top: 0;
+}
+
+body.light-mode #price-tables h4 {
+  border-right-color: #ffc20e;
+}
