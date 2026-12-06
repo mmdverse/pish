@@ -286,3 +286,10 @@ test('ویرایش تعداد یک قلم، جمع همان بخش را تغیی
   const railMore = more.stages.find((s) => s.key === 'rail').total;
   assert.notEqual(railBase, railMore);
 });
+
+test('پیش‌فرض‌های فرم فقط کف تا کف ۳٫۶ را پر می‌کنند و بقیه فیلدها خالی می‌مانند', () => {
+  assert.deepEqual(DEFAULT_SETTINGS.formDefaults.fields, { floorToFloor: 3.6 });
+  assert.deepEqual(DEFAULT_SETTINGS.formDefaults.overrides, {});
+  assert.equal(DEFAULT_SETTINGS.applyDefaults, true);
+  assert.deepEqual(DEFAULT_SETTINGS.defaults, { layout: 'auto' });
+});

@@ -2344,3 +2344,56 @@ body.light-mode .bom-table .bom-row-total td {
   font-size: 0.72rem;
   color: #9aa2ab;
 }
+
+/* ===== Form default values (settings) ===== */
+.settings-note {
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: #9ca3af;
+  margin: 0 0 0.75rem;
+  text-align: right;
+}
+
+.defaults-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.defaults-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.defaults-switch input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--camac-yellow);
+  cursor: pointer;
+}
+
+.defaults-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.light-mode .settings-note {
+  color: #6b7280;
+}
+
+.defaults-group h5 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--camac-yellow);
+}
+
+.light-mode .defaults-group h5 {
+  color: #92400e;
+}

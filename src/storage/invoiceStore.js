@@ -17,6 +17,10 @@ export function loadSettings() {
       unitPrices: { ...base.unitPrices, ...(parsed.unitPrices || {}) },
       options: { ...base.options, ...(parsed.options || {}) },
       defaults: { ...base.defaults, ...(parsed.defaults || {}) },
+      formDefaults: {
+        fields: { ...base.formDefaults.fields, ...((parsed.formDefaults || {}).fields || {}) },
+        overrides: { ...base.formDefaults.overrides, ...((parsed.formDefaults || {}).overrides || {}) }
+      },
       travelCablePrices: { ...base.travelCablePrices, ...(parsed.travelCablePrices || {}) },
       motorPrices: { ...base.motorPrices, ...(parsed.motorPrices || {}) },
       cabinPrices: { ...base.cabinPrices, ...(parsed.cabinPrices || {}) },

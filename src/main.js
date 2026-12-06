@@ -17,9 +17,12 @@ let uploadedFiles = {
   planImage: null
 };
 
-const EMPTY_FORM = true;
 const REQUIRED_FIELDS = ['location', 'capacity', 'stops', 'floorToFloor'];
-const PREFILLED_FIELDS = { floorToFloor: 3.6 };
+
+function formDefaultsOf() {
+  const fd = settings.formDefaults || {};
+  return { fields: fd.fields || {}, overrides: fd.overrides || {} };
+}
 
 function buildInitialInputs() {
   const base = { ...DEFAULT_INPUTS };
@@ -27,18 +30,25 @@ function buildInitialInputs() {
     if (key === 'manualOverrides') return;
     base[key] = '';
   });
-  if (!EMPTY_FORM) {
-    Object.keys(settings.defaults || {}).forEach((key) => {
-      if (key in DEFAULT_INPUTS) base[key] = settings.defaults[key];
+  const fd = formDefaultsOf();
+  const applyDefaults = settings.applyDefaults !== false;
+  if (applyDefaults) {
+    Object.entries(fd.fields).forEach(([key, value]) => {
+      if (!(key in DEFAULT_INPUTS) || key === 'manualOverrides') return;
+      if (value === undefined || value === null || value === '') return;
+      base[key] = value;
     });
   }
   Object.entries(REMOVED_OPTIONS).forEach(([key, removed]) => {
     if (removed.map(String).includes(String(base[key]))) base[key] = '';
   });
-  Object.entries(PREFILLED_FIELDS).forEach(([key, value]) => {
-    if (base[key] === '' || base[key] === null || base[key] === undefined) base[key] = value;
-  });
   base.manualOverrides = {};
+  if (applyDefaults) {
+    Object.entries(fd.overrides).forEach(([cell, value]) => {
+      if (value === undefined || value === null || value === '') return;
+      base.manualOverrides[cell] = value;
+    });
+  }
   return base;
 }
 
@@ -1042,7 +1052,96 @@ function renderSettings() {
     </div>
 
     ${PRICE_CATALOGS.map(catalogBlock).join('\n')}
+
+    ${formDefaultsBlock()}
   `;
+  syncFormDefaultSelects();
+}
+
+function syncFormDefaultSelects() {
+  document.querySelectorAll('#form-defaults select[data-default-key]').forEach(syncSelectDisplay);
+}
+
+function collectFormDefaultRows() {
+  const rows = [];
+  document.querySelectorAll('#invoice-form-container .section-cell').forEach((section) => {
+    const title = section.querySelector('.section-title')?.textContent?.trim() || '';
+    const items = [];
+    section.querySelectorAll('.cell').forEach((cell) => {
+      const label = cell.querySelector('.cell-label')?.textContent?.trim() || '';
+      const select = cell.querySelector('select[data-field]');
+      const input = cell.querySelector('input[data-field]');
+      const override = cell.querySelector('input[data-override-cell]');
+      if (select) {
+        const options = Array.from(select.options)
+          .map((opt) => opt.value)
+          .filter((value) => value !== '');
+        items.push({ kind: 'select', key: select.dataset.field, label, options });
+      } else if (input && input.dataset.type !== 'price') {
+        items.push({ kind: input.dataset.type === 'number' ? 'number' : 'text', key: input.dataset.field, label });
+      } else if (override) {
+        items.push({ kind: 'override', key: override.dataset.overrideCell, label });
+      }
+    });
+    if (items.length) rows.push({ title, items });
+  });
+  return rows;
+}
+
+function formDefaultValue(item) {
+  const fd = formDefaultsOf();
+  const source = item.kind === 'override' ? fd.overrides : fd.fields;
+  const value = source[item.key];
+  return value === undefined || value === null ? '' : value;
+}
+
+function formDefaultsBlock() {
+  const rows = collectFormDefaultRows();
+  const groups = rows.map((group) => `
+    <div class="defaults-group">
+      <h5>${group.title}</h5>
+      <div class="cell-grid">
+        ${group.items.map((item) => {
+          const value = formDefaultValue(item);
+          if (item.kind === 'select') {
+            const options = item.options.slice();
+            if (value !== '' && !options.map(String).includes(String(value))) options.unshift(String(value));
+            const opts = ['<option value="">—</option>']
+              .concat(options.map((opt) => `<option value="${opt}" ${String(opt) === String(value) ? 'selected' : ''}>${opt}</option>`))
+              .join('');
+            return `
+              <div class="cell">
+                <span class="cell-label">${item.label}</span>
+                <span class="select-shell">
+                  <select class="cell-input" data-default-key="${item.key}" data-default-kind="select">${opts}</select>
+                  <span class="select-display" aria-hidden="true"></span>
+                </span>
+              </div>`;
+          }
+          const hint = item.kind === 'override'
+            ? ' title="خالی بماند تا این مقدار مثل اکسل خودکار محاسبه شود؛ عدد بگذارید تا همیشه با همان عدد شروع شود."'
+            : '';
+          return `
+            <div class="cell">
+              <span class="cell-label">${item.label}</span>
+              <input class="cell-input" data-default-key="${item.key}" data-default-kind="${item.kind}"${hint}
+                inputmode="${item.kind === 'number' ? 'decimal' : 'text'}" value="${value}">
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`).join('');
+
+  return `
+    <h4>پیش‌فرض‌های فرم پیش‌فاکتور</h4>
+    <p class="settings-note">هر مقداری که اینجا ثبت شود، در پیش‌فاکتور جدید خودکار داخل همان کادر می‌نشیند. کادر خالی (—) یعنی آن فیلد خالی باز می‌شود. قیمت‌ها پیش‌فرض جدا ندارند و از جدول قیمت‌های بالا خوانده می‌شوند.</p>
+    <div class="defaults-toolbar">
+      <label class="defaults-switch">
+        <input type="checkbox" id="set-apply-defaults" ${settings.applyDefaults !== false ? 'checked' : ''}>
+        <span>اعمال این پیش‌فرض‌ها روی پیش‌فاکتور جدید</span>
+      </label>
+      <button type="button" id="btn-apply-defaults-to-form" class="btn">اعمال روی فرم فعلی</button>
+    </div>
+    <div id="form-defaults" class="defaults-list">${groups}</div>`;
 }
 
 function bindSettingsMoneyFormatting() {
@@ -1095,7 +1194,56 @@ function collectSettings() {
     next[key][el.dataset.catalogKey] = parsed === null ? 0 : parsed;
   });
   next.defaults.layout = currentLayout;
+
+  const fields = {};
+  const overrides = {};
+  document.querySelectorAll('#form-defaults [data-default-key]').forEach((el) => {
+    const key = el.dataset.defaultKey;
+    const kind = el.dataset.defaultKind;
+    const raw = String(el.value ?? '').trim();
+    if (raw === '') return;
+    if (kind === 'override') {
+      overrides[key] = kind === 'number' ? raw : raw;
+      return;
+    }
+    if (kind === 'number') {
+      const num = Number(raw.replace(/[^\d.-]/g, ''));
+      if (!Number.isFinite(num)) return;
+      fields[key] = num;
+      return;
+    }
+    fields[key] = raw;
+  });
+  next.formDefaults = { fields, overrides };
+  const applyToggle = document.getElementById('set-apply-defaults');
+  next.applyDefaults = applyToggle ? applyToggle.checked : settings.applyDefaults !== false;
   return next;
+}
+
+function bindFormDefaultsControls() {
+  const container = document.getElementById('settings-container');
+  if (!container || container.dataset.defaultsBound) return;
+  container.dataset.defaultsBound = '1';
+  container.addEventListener('change', (event) => {
+    const picked = event.target.closest('#form-defaults select[data-default-key]');
+    if (picked) syncSelectDisplay(picked);
+    const toggle = event.target.closest('#set-apply-defaults');
+    if (!toggle) return;
+    settings.applyDefaults = toggle.checked;
+    saveSettings(settings);
+  });
+  container.addEventListener('click', (event) => {
+    const btn = event.target.closest('#btn-apply-defaults-to-form');
+    if (!btn) return;
+    const draft = collectSettings();
+    settings = draft;
+    saveSettings(settings);
+    currentInputs = buildInitialInputs();
+    renderForm();
+    renderSettings();
+    updateCalculation();
+    alert('پیش‌فرض‌ها روی فرم فعلی اعمال شد.');
+  });
 }
 
 function renderArchive() {
@@ -1279,6 +1427,10 @@ document.getElementById('btn-import-settings').onchange = async (e) => {
       unitPrices: { ...settings.unitPrices, ...(parsed.unitPrices || {}) },
       options: { ...settings.options, ...(parsed.options || {}) },
       defaults: { ...settings.defaults, ...(parsed.defaults || {}) },
+      formDefaults: {
+        fields: { ...formDefaultsOf().fields, ...((parsed.formDefaults || {}).fields || {}) },
+        overrides: { ...formDefaultsOf().overrides, ...((parsed.formDefaults || {}).overrides || {}) }
+      },
       travelCablePrices: { ...settings.travelCablePrices, ...(parsed.travelCablePrices || {}) },
       motorPrices: { ...settings.motorPrices, ...(parsed.motorPrices || {}) },
       cabinPrices: { ...settings.cabinPrices, ...(parsed.cabinPrices || {}) },
@@ -1313,6 +1465,7 @@ renderLayoutBar();
 renderForm();
 renderSettings();
 bindSettingsMoneyFormatting();
+bindFormDefaultsControls();
 updateCalculation();
 initFooterFlame();
 
