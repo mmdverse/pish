@@ -3322,3 +3322,57 @@ body.light-mode .price-unit-title {
     max-width: none;
   }
 }
+
+/* ===== night mode: readable text in the cost block, tax rows and hints ===== */
+.cost-table td:nth-child(1),
+.cost-table td:nth-child(2) {
+  color: #eef2f6;
+}
+
+body.light-mode .cost-table td:nth-child(1),
+body.light-mode .cost-table td:nth-child(2) {
+  color: #111827;
+}
+
+.cost-table td:nth-child(3) {
+  color: #9aa4ae;
+}
+
+body.light-mode .cost-table td:nth-child(3) {
+  color: #6b7280;
+}
+
+.cost-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.light-mode .cost-table td {
+  border-bottom-color: #eef0f4;
+}
+
+.bom-row-tax td {
+  background: rgba(255, 255, 255, 0.055);
+  color: #e6ebf0;
+}
+
+body.light-mode .bom-row-tax td {
+  background: #fbfbfd;
+  color: #1f2937;
+}
+
+.bom-tax-sign {
+  color: #9aa4ae;
+}
+
+body.light-mode .bom-tax-sign {
+  color: #6b7280;
+}
+
+/* the only section label left above the full calculation table */
+.bom-section-title {
+  color: #e6ebf0;
+}
+
+body.light-mode .bom-section-title {
+  color: #2f3338;
+}

@@ -969,7 +969,7 @@ function renderBomItems() {
   rows.push({
     band: 'جمع کل',
     cls: 'bom-row-total bom-row-final',
-    cells: `<td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع نهایی (گردکردن هر بخش)</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.grandTotal)}</td>`
+    cells: `<td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع نهایی</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.grandTotal)}</td>`
   });
 
   // نوار عمودی دسته‌بندی: هر گروه یک خانهٔ rowspan‌دار (مثل ستون کنارِ ردیف در اکسل)
