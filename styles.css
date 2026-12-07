@@ -3413,3 +3413,30 @@ body:not(.light-mode) .bom-table .c-band span {
     padding: 0.3rem 0.05rem;
   }
 }
+
+/* ===== Calculations page when the invoice form is still empty ===== */
+.bom-empty-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.2rem 1.2rem;
+  border: 1px dashed rgba(255, 194, 14, 0.6);
+  border-radius: 12px;
+  background: rgba(255, 194, 14, 0.07);
+  color: #e6ebf0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.bom-empty-note i {
+  font-size: 1.2rem;
+  color: var(--camac-yellow);
+}
+
+body.light-mode .bom-empty-note {
+  background: #fffbeb;
+  color: #4a3a00;
+}

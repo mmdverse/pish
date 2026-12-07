@@ -891,12 +891,30 @@ function bomTabVisible() {
   return !!panel && !panel.classList.contains('hidden') && !!calc && !calc.classList.contains('hidden');
 }
 
+function renderCalcEmpty() {
+  // فرم پیش‌فاکتور کامل نیست: هیچ عدد پیش‌فرضی در صفحهٔ محاسبات نشان داده نمی‌شود
+  const items = document.getElementById('bom-items');
+  const stages = document.getElementById('bom-stages');
+  const breakdown = document.getElementById('bom-breakdown');
+  const note = `<div class="bom-empty-note">
+      <i class="ri-information-line"></i>
+      <span>برای دیدن ریز قیمت‌ها، ابتدا «موقعیت»، «ظرفیت»، «تعداد توقف» و «کف تا کف» را در فرم پیش‌فاکتور پر کنید.</span>
+    </div>`;
+  if (stages) stages.innerHTML = '';
+  if (items) items.innerHTML = note;
+  if (breakdown) breakdown.innerHTML = `<span>جمع مبالغ تفکیک‌شده</span><span>—</span>`;
+}
+
 function renderBomItems() {
   const host = document.getElementById('bom-items');
   if (!host || !bomTabVisible()) return;
   const editing =
     document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-items');
   if (editing) return;
+  if (!formReady()) {
+    renderCalcEmpty();
+    return;
+  }
   const result = lastResult;
   if (!result || !Array.isArray(result.items)) {
     host.innerHTML = '';
@@ -1074,6 +1092,10 @@ function renderBomStages() {
   const editing =
     document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-stages');
   if (editing) return;
+  if (!formReady()) {
+    renderCalcEmpty();
+    return;
+  }
   const result = lastResult;
   if (!result || !Array.isArray(result.stages)) {
     host.innerHTML = '';
@@ -1223,9 +1245,12 @@ function updateCalculation() {
     `;
   }
 
-  renderBomItems();
-  renderBomStages();
-
+  if (formReady()) {
+    renderBomItems();
+    renderBomStages();
+  } else {
+    renderCalcEmpty();
+  }
 
   updateSectionSummaries();
   markFillerCells();
@@ -1386,7 +1411,7 @@ function renderPriceTables() {
             <td>${toFa(index + 1)}</td>
             <td>${it.category}</td>
             <td>${it.name}</td>
-            <td>${toFa(it.qty)}</td>
+            <td>${formReady() ? toFa(it.qty) : '—'}</td>
             <td>${it.unit}</td>
             <td>
               <input class="bom-input price-row-input" data-price-row="${cell}" inputmode="numeric"${hint ? ` title="${hint}"` : ''} value="${formatMoney(value)}">
