@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=55" />
+  <link rel="stylesheet" href="./styles.css?v=56" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
@@ -96,9 +96,9 @@
 
     <!-- تب ۲: ریز محاسبات و قطعات -->
     <section id="tab-bom" class="tab-panel hidden">
-      <div class="bom-tabs">
-        <button class="bom-tab active" data-bom-tab="calc">ریز قیمت‌ها</button>
-        <button class="bom-tab" data-bom-tab="prices">جدول قیمت‌ها</button>
+      <div class="bom-tabs" role="tablist">
+        <button class="bom-tab active" data-bom-tab="calc" role="tab"><i class="ri-list-check-2"></i><span>ریز قیمت‌ها</span></button>
+        <button class="bom-tab" data-bom-tab="prices" role="tab"><i class="ri-price-tag-3-line"></i><span>جدول قیمت‌ها</span></button>
       </div>
 
       <div id="bom-panel-calc">
@@ -183,6 +183,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/main.js?v=55"></script>
+  <script type="module" src="./src/main.js?v=56"></script>
 </body>
 </html>

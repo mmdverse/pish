@@ -1014,7 +1014,6 @@ function renderBomItems() {
   host.innerHTML = `
     <div class="bom-stage">
       <div class="bom-stage-head">
-        <span class="bom-stage-title">اقلام و سرجمع‌ها</span>
         <span class="bom-stage-total">جمع نهایی: ${fmt(s.grandTotal)} تومان</span>
       </div>
       <div style="overflow-x:auto;">
@@ -1150,8 +1149,7 @@ function renderBomStages() {
     return `
       <section class="bom-stage" data-stage="${stage.key}">
         <header class="bom-stage-head">
-          <span class="bom-stage-title">${stage.title}</span>
-          <span class="bom-stage-total"><span>جمع بخش: </span>${fmt(Math.round(stage.total))} تومان</span>
+          <span class="bom-stage-total">جمع بخش: ${fmt(Math.round(stage.total))} تومان</span>
         </header>
         ${empty && !stage.profit
           ? '<div class="bom-empty-stage">قلمی برای این بخش انتخاب نشده است.</div>'
@@ -1398,14 +1396,6 @@ function renderPriceTables() {
     : '';
 
   container.innerHTML = `
-    <h4>قیمت واحد اقلام و اجرت‌ها (تومان)</h4>
-    <table class="bom-table price-table">
-      <thead>
-        <tr><th>ردیف</th><th>دسته</th><th>شرح</th><th>تعداد</th><th>واحد</th><th>قیمت واحد (تومان)</th></tr>
-      </thead>
-      <tbody>${unitRows}</tbody>
-    </table>
-
     <h4>شاسی کابین و شاسی طبقه (تومان)</h4>
     <div class="cell-grid">
       ${priceCell('E23', 'قیمت شاسی کابین', settings.unitPrices.E23 ?? 0)}
@@ -1413,6 +1403,14 @@ function renderPriceTables() {
     </div>
     ${PRICE_CATALOGS.map(catalogBlock).join('')}
     ${MODEL_PRICE_GROUPS.map(modelBlock).join('')}
+
+    <h4 class="price-unit-title">قیمت واحد اقلام و اجرت‌ها (تومان)</h4>
+    <table class="bom-table price-table">
+      <thead>
+        <tr><th>ردیف</th><th>دسته</th><th>شرح</th><th>تعداد</th><th>واحد</th><th>قیمت واحد (تومان)</th></tr>
+      </thead>
+      <tbody>${unitRows}</tbody>
+    </table>
   `;
   bindPriceRowInputs();
 }
