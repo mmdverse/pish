@@ -3440,3 +3440,18 @@ body.light-mode .bom-empty-note {
   background: #fffbeb;
   color: #4a3a00;
 }
+
+/* disabled price/qty boxes while the invoice form is still empty */
+.bom-table .bom-input:disabled {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #8b949e;
+  cursor: not-allowed;
+  text-align: center;
+}
+
+body.light-mode .bom-table .bom-input:disabled {
+  background: #f4f6f8;
+  border-color: #dfe4ea;
+  color: #9aa3ad;
+}

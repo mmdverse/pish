@@ -891,18 +891,42 @@ function bomTabVisible() {
   return !!panel && !panel.classList.contains('hidden') && !!calc && !calc.classList.contains('hidden');
 }
 
-function renderCalcEmpty() {
-  // فرم پیش‌فاکتور کامل نیست: هیچ عدد پیش‌فرضی در صفحهٔ محاسبات نشان داده نمی‌شود
-  const items = document.getElementById('bom-items');
-  const stages = document.getElementById('bom-stages');
-  const breakdown = document.getElementById('bom-breakdown');
-  const note = `<div class="bom-empty-note">
-      <i class="ri-information-line"></i>
-      <span>برای دیدن ریز قیمت‌ها، ابتدا «موقعیت»، «ظرفیت»، «تعداد توقف» و «کف تا کف» را در فرم پیش‌فاکتور پر کنید.</span>
-    </div>`;
-  if (stages) stages.innerHTML = '';
-  if (items) items.innerHTML = note;
-  if (breakdown) breakdown.innerHTML = `<span>جمع مبالغ تفکیک‌شده</span><span>—</span>`;
+function blankCalcNumbers() {
+  // فرم پیش‌فاکتور کامل نیست: ساختار همهٔ بخش‌ها می‌ماند ولی هیچ عددی نشان داده نمی‌شود
+  const ready = formReady();
+  const hosts = [document.getElementById('bom-items'), document.getElementById('bom-stages')].filter(Boolean);
+  hosts.forEach((host) => {
+    host.querySelectorAll('.c-qty, .c-price, .c-total').forEach((cell) => {
+      const input = cell.querySelector('input');
+      if (input) {
+        if (ready) {
+          input.disabled = false;
+          input.removeAttribute('placeholder');
+        } else {
+          input.value = '';
+          input.placeholder = '—';
+          input.disabled = true;
+        }
+        return;
+      }
+      if (!ready) cell.textContent = '—';
+    });
+    if (!ready) {
+      host.querySelectorAll('.bom-row-sub').forEach((el) => {
+        el.textContent = 'جمع: —';
+      });
+      host.querySelectorAll('.bom-stage-total').forEach((el) => {
+        el.textContent = el.textContent.includes('جمع نهایی') ? 'جمع نهایی: — تومان' : 'جمع بخش: — تومان';
+      });
+      host.querySelectorAll('.cost-table td:nth-child(2)').forEach((td) => {
+        td.textContent = '—';
+      });
+      const breakdown = document.getElementById('bom-breakdown');
+      if (breakdown && host.id === 'bom-stages') {
+        breakdown.innerHTML = '<span>جمع مبالغ تفکیک‌شده</span><span>—</span>';
+      }
+    }
+  });
 }
 
 function renderBomItems() {
@@ -911,10 +935,6 @@ function renderBomItems() {
   const editing =
     document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-items');
   if (editing) return;
-  if (!formReady()) {
-    renderCalcEmpty();
-    return;
-  }
   const result = lastResult;
   if (!result || !Array.isArray(result.items)) {
     host.innerHTML = '';
@@ -1084,6 +1104,8 @@ function renderBomItems() {
       renderBomStages();
     });
   });
+
+  blankCalcNumbers();
 }
 
 function renderBomStages() {
@@ -1092,10 +1114,6 @@ function renderBomStages() {
   const editing =
     document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-stages');
   if (editing) return;
-  if (!formReady()) {
-    renderCalcEmpty();
-    return;
-  }
   const result = lastResult;
   if (!result || !Array.isArray(result.stages)) {
     host.innerHTML = '';
@@ -1205,6 +1223,7 @@ function renderBomStages() {
   }
 
   fitBomInputs();
+  blankCalcNumbers();
 }
 
 function updateCalculation() {
@@ -1245,12 +1264,8 @@ function updateCalculation() {
     `;
   }
 
-  if (formReady()) {
-    renderBomItems();
-    renderBomStages();
-  } else {
-    renderCalcEmpty();
-  }
+  renderBomItems();
+  renderBomStages();
 
   updateSectionSummaries();
   markFillerCells();
