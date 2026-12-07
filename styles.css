@@ -2009,41 +2009,66 @@ body.light-mode .summary-hint {
   white-space: normal;
 }
 
-.bom-table th:nth-child(1),
-.bom-table td:nth-child(1) {
-  width: 6%;
+/* ستون‌ها بر اساس کلاس، تا جدول ۸ ستونی «محاسبهٔ کامل» و جدول ۸ ستونی بلوک‌ها
+   (هر دو با نوار عمودی دسته) با هم هم‌خوان بمانند */
+.bom-table .c-no {
+  width: 5%;
   text-align: center;
 }
 
-.bom-table th:nth-child(2),
-.bom-table td:nth-child(2) {
+.bom-table .c-cat {
+  width: 11%;
+}
+
+.bom-table .c-name {
+  width: 27%;
+}
+
+.bom-table .c-qty {
   width: 12%;
 }
 
-.bom-table th:nth-child(3),
-.bom-table td:nth-child(3) {
-  width: 29%;
-}
-
-.bom-table th:nth-child(4),
-.bom-table td:nth-child(4) {
-  width: 13%;
-}
-
-.bom-table th:nth-child(5),
-.bom-table td:nth-child(5) {
+.bom-table .c-unit {
   width: 8%;
   text-align: center;
 }
 
-.bom-table th:nth-child(6),
-.bom-table td:nth-child(6) {
+.bom-table .c-price {
   width: 16%;
 }
 
-.bom-table th:nth-child(7),
-.bom-table td:nth-child(7) {
-  width: 16%;
+.bom-table .c-total {
+  width: 17%;
+}
+
+.bom-table .c-band {
+  width: 3.4%;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+  background: rgba(255, 194, 14, 0.14);
+}
+
+.bom-table .c-band span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 0.35rem 0.1rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: #7a5c00;
+}
+
+.bom-table th.c-band {
+  writing-mode: horizontal-tb;
+  font-size: 0.6rem;
+  padding: 0.2rem 0;
+}
+
+body:not(.light-mode) .bom-table .c-band span {
+  color: #ffd24a;
 }
 
 .bom-table .bom-input {
@@ -2067,26 +2092,26 @@ body.light-mode .summary-hint {
     padding: 0.05rem 0.1rem;
   }
 
-  .bom-table th:nth-child(2),
-  .bom-table td:nth-child(2),
-  .bom-table th:nth-child(5),
-  .bom-table td:nth-child(5) {
+  .bom-table .c-cat,
+  .bom-table .c-unit {
     display: none;
   }
 
-  .bom-table th:nth-child(1), .bom-table td:nth-child(1) { width: 8%; }
-  .bom-table th:nth-child(3), .bom-table td:nth-child(3) { width: 38%; }
-  .bom-table th:nth-child(4), .bom-table td:nth-child(4) { width: 17%; }
-  .bom-table th:nth-child(6), .bom-table td:nth-child(6) { width: 19%; }
-  .bom-table th:nth-child(7), .bom-table td:nth-child(7) { width: 18%; }
-}
+  .bom-table .c-band {
+    width: 4.6%;
+    display: table-cell;
+  }
 
-@media (max-width: 560px) {
-  .bom-table th:nth-child(1), .bom-table td:nth-child(1) { width: 6%; }
-  .bom-table th:nth-child(3), .bom-table td:nth-child(3) { width: 34%; }
-  .bom-table th:nth-child(4), .bom-table td:nth-child(4) { width: 16%; }
-  .bom-table th:nth-child(6), .bom-table td:nth-child(6) { width: 22%; }
-  .bom-table th:nth-child(7), .bom-table td:nth-child(7) { width: 22%; }
+  .bom-table .c-band span {
+    font-size: 0.58rem;
+    padding: 0.25rem 0;
+  }
+
+  .bom-table .c-no { width: 7%; }
+  .bom-table .c-name { width: 39%; }
+  .bom-table .c-qty { width: 15%; }
+  .bom-table .c-price { width: 18%; }
+  .bom-table .c-total { width: 16.4%; }
 }
 
 /* ===== Price values in red, picked options and manual overrides in yellow ===== */
@@ -2900,4 +2925,36 @@ body.light-mode .price-row-input {
   .bom-table td:nth-child(7) {
     width: 22%;
   }
+}
+
+/* ===== Section header boxes in yellow (like the workbook band) ===== */
+.bom-stage-head {
+  background: var(--camac-yellow);
+  color: #191400;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.bom-stage-head .bom-stage-title,
+body.light-mode .bom-stage-head .bom-stage-title {
+  color: #191400;
+}
+
+.bom-stage-head .bom-stage-total,
+body.light-mode .bom-stage-head .bom-stage-total {
+  color: #191400;
+}
+
+body.light-mode .bom-stage-head {
+  background: var(--camac-yellow);
+  color: #191400;
+}
+
+/* ===== Cell borders for the category band ===== */
+.bom-table .c-band {
+  border-inline-start: 1px solid rgba(0, 0, 0, 0.1);
+  border-inline-end: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+body:not(.light-mode) .bom-table .c-band {
+  background: rgba(255, 194, 14, 0.1);
 }

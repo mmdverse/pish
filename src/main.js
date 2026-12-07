@@ -905,63 +905,86 @@ function renderBomItems() {
   const s = result.summary;
   const p = uiRates.partsProfit;
   const ip = uiRates.installProfit;
+  const ceil100k = (v) => Math.ceil(Math.round(v) / 100000) * 100000;
+
+  // هر ردیف: { band: نام نوار عمودی، cls: کلاس ردیف، cells: سلول‌ها (بدون ستون نوار) }
   const rows = [];
   let no = 0;
+  const itemCells = (n, it) => `<td class="c-no">${toFa(n)}</td><td class="c-cat">${it.category}</td><td class="c-name">${it.name}</td><td class="c-qty">${toFa(it.qty)}</td><td class="c-unit">${it.unit}</td><td class="c-price">${fmt(it.unitPrice)}</td><td class="c-total">${fmt(it.total)}</td>`;
+  const profitCells = (label, base, rate, amount) => `<td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>`;
+
   result.items.forEach((it) => {
     no += 1;
-    rows.push(
-      `<tr><td>${toFa(no)}</td><td>${it.category}</td><td>${it.name}</td><td>${toFa(it.qty)}</td><td>${it.unit}</td><td>${fmt(it.unitPrice)}</td><td>${fmt(it.total)}</td></tr>`
-    );
+    rows.push({ band: it.category, cls: '', cells: itemCells(no, it) });
   });
-  const ceil100k = (v) => Math.ceil(Math.round(v) / 100000) * 100000;
-  const profitRow = (label, base, rate, amount) => `
-      <tr class="bom-row-note">
-        <td>—</td><td>—</td>
-        <td>${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td>
-        <td>${toFa(Math.round(rate * 10000) / 100)}٪</td>
-        <td>درصد</td>
-        <td>${fmt(Math.round(base))}</td>
-        <td>${fmt(Math.round(amount))}</td>
-      </tr>`;
-  rows.push(profitRow("سود شرکت از قطعات", s.partsSubtotal, p / 100, s.partsProfit));
+  rows.push({
+    band: 'سود',
+    cls: 'bom-row-note',
+    cells: profitCells('سود شرکت از قطعات', s.partsSubtotal, p / 100, s.partsProfit)
+  });
   result.installItems.forEach((it) => {
     no += 1;
-    rows.push(
-      `<tr><td>${toFa(no)}</td><td>${it.category}</td><td>${it.name}</td><td>${toFa(it.qty)}</td><td>${it.unit}</td><td>${fmt(it.unitPrice)}</td><td>${fmt(it.total)}</td></tr>`
-    );
+    rows.push({ band: it.category, cls: '', cells: itemCells(no, it) });
   });
-  rows.push(profitRow("سود شرکت از نصب", s.installSubtotal, ip / 100, s.installProfit));
-  rows.push(
-    `<tr><td>—</td><td>حمل</td><td>حمل و نقل</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.transportCost)}</td></tr>`
-  );
-  rows.push(
-    `<tr><td>—</td><td>استاندارد</td><td>استاندارد و بیمه مسئولیت</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.stdCost)}</td></tr>`
-  );
+  rows.push({
+    band: 'سود',
+    cls: 'bom-row-note',
+    cells: profitCells('سود شرکت از نصب', s.installSubtotal, ip / 100, s.installProfit)
+  });
+  rows.push({
+    band: 'حمل',
+    cls: '',
+    cells: `<td class="c-no">—</td><td class="c-cat">حمل</td><td class="c-name">حمل و نقل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.transportCost)}</td>`
+  });
+  rows.push({
+    band: 'استاندارد',
+    cls: '',
+    cells: `<td class="c-no">—</td><td class="c-cat">استاندارد</td><td class="c-name">استاندارد و بیمه مسئولیت</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.stdCost)}</td>`
+  });
 
   const taxRows = [
-    ["performanceTax", "مالیات بر عملکرد", s.performanceTaxBase, s.performanceTax],
-    ["vat", "مالیات بر ارزش افزوده", s.vatBase, s.vat],
-    ["socialInsurance", "بیمه تأمین اجتماعی", s.socialInsuranceBase, s.socialInsurance]
+    ["performanceTax", "مالیات بر عملکرد", s.performanceTaxBase, s.performanceTax, "مالیات"],
+    ["vat", "مالیات بر ارزش افزوده", s.vatBase, s.vat, "مالیات"],
+    ["socialInsurance", "بیمه تأمین اجتماعی", s.socialInsuranceBase, s.socialInsurance, "بیمه"]
   ];
-  taxRows.forEach(([key, label, base, amount]) => {
-    rows.push(`
-      <tr class="bom-row-tax">
-        <td>—</td>
-        <td>مالیات</td>
-        <td>${label}</td>
-        <td><span class="bom-tax-cell"><input class="bom-input bom-tax-input" data-tax-rate="${key}" inputmode="decimal" value="${uiRates[key]}"><span class="bom-tax-sign">٪</span></span></td>
-        <td>درصد</td>
-        <td>${fmt(Math.round(base))}</td>
-        <td>${fmt(Math.round(amount))}</td>
-      </tr>`);
+  taxRows.forEach(([key, label, base, amount, band]) => {
+    rows.push({
+      band,
+      cls: 'bom-row-tax',
+      cells: `<td class="c-no">—</td>
+        <td class="c-cat">${band}</td>
+        <td class="c-name">${label}</td>
+        <td class="c-qty"><span class="bom-tax-cell"><input class="bom-input bom-tax-input" data-tax-rate="${key}" inputmode="decimal" value="${uiRates[key]}"><span class="bom-tax-sign">٪</span></span></td>
+        <td class="c-unit">درصد</td>
+        <td class="c-price">${fmt(Math.round(base))}</td>
+        <td class="c-total">${fmt(Math.round(amount))}</td>`
+    });
   });
 
-  rows.push(
-    `<tr class="bom-row-total"><td>—</td><td>—</td><td>جمع سطرها</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.flatGrandTotal)}</td></tr>`
-  );
-  rows.push(
-    `<tr class="bom-row-total bom-row-final"><td>—</td><td>—</td><td>جمع نهایی (گردکردن هر بخش)</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.grandTotal)}</td></tr>`
-  );
+  rows.push({
+    band: 'جمع کل',
+    cls: 'bom-row-total',
+    cells: `<td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع سطرها</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.flatGrandTotal)}</td>`
+  });
+  rows.push({
+    band: 'جمع کل',
+    cls: 'bom-row-total bom-row-final',
+    cells: `<td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع نهایی (گردکردن هر بخش)</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.grandTotal)}</td>`
+  });
+
+  // نوار عمودی دسته‌بندی: هر گروه یک خانهٔ rowspan‌دار (مثل ستون کنارِ ردیف در اکسل)
+  const bodyRows = [];
+  for (let i = 0; i < rows.length; ) {
+    let j = i;
+    while (j < rows.length && rows[j].band === rows[i].band) j += 1;
+    const span = j - i;
+    for (let k = i; k < j; k += 1) {
+      const bandCell =
+        k === i ? `<td class="c-band" rowspan="${span}"><span>${rows[i].band || '—'}</span></td>` : '';
+      bodyRows.push(`<tr class="${rows[k].cls}">${bandCell}${rows[k].cells}</tr>`);
+    }
+    i = j;
+  }
 
   const costRows = [
     ["نصب هر توقف بدون استاندارد", s.perStop],
@@ -994,12 +1017,14 @@ function renderBomItems() {
         <span class="bom-stage-title">اقلام و سرجمع‌ها</span>
         <span class="bom-stage-total">جمع نهایی: ${fmt(s.grandTotal)} تومان</span>
       </div>
-      <table class="bom-table">
-        <thead>
-          <tr><th>ردیف</th><th>دسته</th><th>شرح</th><th>تعداد</th><th>واحد</th><th>قیمت واحد (تومان)</th><th>قیمت کل (تومان)</th></tr>
-        </thead>
-        <tbody>${rows.join('')}</tbody>
-      </table>
+      <div style="overflow-x:auto;">
+        <table class="bom-table">
+          <thead>
+            <tr><th class="c-band" title="نوار دسته‌بندی">بخش</th><th class="c-no">ردیف</th><th class="c-cat">دسته</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد (تومان)</th><th class="c-total">قیمت کل (تومان)</th></tr>
+          </thead>
+          <tbody>${bodyRows.join('')}</tbody>
+        </table>
+      </div>
     </div>
     ${costCard}`;
 
@@ -1016,12 +1041,15 @@ function renderBomItems() {
     host.querySelectorAll('.bom-row-tax').forEach((tr) => {
       const input = tr.querySelector('[data-tax-rate]');
       if (!input) return;
-      const amountCell = tr.children[6];
+      const amountCell = tr.querySelector('.c-total');
       if (amountCell) amountCell.textContent = fmt(Math.round(amounts[input.dataset.taxRate] || 0));
     });
     const totals = host.querySelectorAll('.bom-row-total');
-    if (totals[0]) totals[0].children[6].textContent = fmt(live.flatGrandTotal);
-    if (totals[1]) totals[1].children[6].textContent = fmt(live.grandTotal);
+    totals.forEach((tr) => {
+      const cell = tr.querySelector('.c-total');
+      if (!cell) return;
+      cell.textContent = fmt(tr.classList.contains('bom-row-final') ? live.grandTotal : live.flatGrandTotal);
+    });
     const head = host.querySelector('.bom-stage-total');
     if (head) head.textContent = `جمع نهایی: ${fmt(live.grandTotal)} تومان`;
   };
@@ -1056,63 +1084,68 @@ function renderBomStages() {
   const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
   let counter = 0;
 
-  const itemRow = (it) => {
+  const itemCells = (it) => {
     counter += 1;
-    return `
-      <tr>
-        <td>${toFa(counter)}</td>
-        <td>${it.category || '—'}</td>
-        <td>${it.name}</td>
-        <td><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty}"></td>
-        <td>${it.unit || 'عدد'}</td>
-        <td><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>
-        <td style="font-weight:700;">${fmt(Math.round(it.total))}</td>
-      </tr>`;
+    return `<td class="c-no">${toFa(counter)}</td>
+        <td class="c-cat">${it.category || '—'}</td>
+        <td class="c-name">${it.name}</td>
+        <td class="c-qty"><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty}"></td>
+        <td class="c-unit">${it.unit || 'عدد'}</td>
+        <td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>
+        <td class="c-total" style="font-weight:700;">${fmt(Math.round(it.total))}</td>`;
   };
 
-  const noteRow = (label, unit, qty, unitPrice, amount) => {
+  const noteCells = (label, unit, qty, unitPrice, amount) => {
     counter += 1;
-    return `
-      <tr class="bom-row-note">
-        <td>${toFa(counter)}</td>
-        <td>—</td>
-        <td>${label}</td>
-        <td>${qty === null || qty === undefined ? '—' : toFa(Math.round(qty * 100) / 100)}</td>
-        <td>${unit || '—'}</td>
-        <td>${unitPrice === null || unitPrice === undefined ? '—' : fmt(Math.round(unitPrice))}</td>
-        <td>${amount === null || amount === undefined ? '—' : fmt(Math.round(amount))}</td>
-      </tr>`;
+    return `<td class="c-no">${toFa(counter)}</td>
+        <td class="c-cat">—</td>
+        <td class="c-name">${label}</td>
+        <td class="c-qty">${qty === null || qty === undefined ? '—' : toFa(Math.round(qty * 100) / 100)}</td>
+        <td class="c-unit">${unit || '—'}</td>
+        <td class="c-price">${unitPrice === null || unitPrice === undefined ? '—' : fmt(Math.round(unitPrice))}</td>
+        <td class="c-total">${amount === null || amount === undefined ? '—' : fmt(Math.round(amount))}</td>`;
   };
 
-  const profitNoteRow = (label, p) =>
-    `<tr class="bom-row-note">
-        <td>${toFa(counter)}</td>
-        <td>—</td>
-        <td>${label}<span class="bom-row-sub">جمع: ${fmt(Math.round(p.total || 0))}</span></td>
-        <td>${toFa(Math.round((p.rate || 0) * 10000) / 100)}٪</td>
-        <td>درصد</td>
-        <td>${fmt(Math.round(p.base || 0))}</td>
-        <td>${fmt(Math.round(p.amount || 0))}</td>
-      </tr>`;
+  const profitCells = (label, p) => {
+    counter += 1;
+    return `<td class="c-no">${toFa(counter)}</td>
+        <td class="c-cat">—</td>
+        <td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(Math.round(p.total || 0))}</span></td>
+        <td class="c-qty">${toFa(Math.round((p.rate || 0) * 10000) / 100)}٪</td>
+        <td class="c-unit">درصد</td>
+        <td class="c-price">${fmt(Math.round(p.base || 0))}</td>
+        <td class="c-total">${fmt(Math.round(p.amount || 0))}</td>`;
+  };
 
   const blocks = result.stages.map((stage) => {
     counter = 0;
-    const rows = [];
-    stage.items.forEach((it) => rows.push(itemRow(it)));
-    if (!stage.items.length) {
-      rows.push('');
-    }
-    if (stage.profit) rows.push(profitNoteRow("سود شرکت از قطعات", stage.profit));
-    stage.installs.forEach((it) => rows.push(itemRow(it)));
-    if (stage.installProfit) rows.push(profitNoteRow("سود شرکت از نصب", stage.installProfit));
+    const body = [];
+    stage.items.forEach((it) => body.push({ cls: '', cells: itemCells(it) }));
+    if (!stage.items.length && !stage.installs.length) body.push({ cls: '', cells: '' });
+    if (stage.profit) body.push({ cls: 'bom-row-note', cells: profitCells('سود شرکت از قطعات', stage.profit) });
+    stage.installs.forEach((it) => body.push({ cls: '', cells: itemCells(it) }));
+    if (stage.installProfit) body.push({ cls: 'bom-row-note', cells: profitCells('سود شرکت از نصب', stage.installProfit) });
     if (stage.transport) {
-      rows.push(noteRow('حمل و نقل', 'عدد', stage.transport.qty, stage.transport.base, stage.transport.amount));
+      body.push({
+        cls: '',
+        cells: noteCells('حمل و نقل', 'عدد', stage.transport.qty, stage.transport.base, stage.transport.amount)
+      });
     }
-    rows.push(`
-      <tr class="bom-row-total">
-        <td colspan="6">جمع کل ${stage.title}</td>
-        <td>${fmt(Math.round(stage.total))}</td>
-      </tr>`);
+    body.push({
+      cls: 'bom-row-total',
+      cells: `<td colspan="6">جمع کل ${stage.title}</td><td class="c-total">${fmt(Math.round(stage.total))}</td>`
+    });
+
+    const band = (stage.items[0] && stage.items[0].category) || stage.title;
+    const bodyHtml = body
+      .map(
+        (row, index) =>
+          `<tr class="${row.cls}">${
+            index === 0 ? `<td class="c-band" rowspan="${body.length}"><span>${band}</span></td>` : ''
+          }${row.cells}</tr>`
+      )
+      .join('');
+
     const empty = !stage.items.length && !stage.installs.length;
     return `
       <section class="bom-stage" data-stage="${stage.key}">
@@ -1126,16 +1159,17 @@ function renderBomStages() {
           <table class="bom-table">
             <thead>
               <tr>
-                <th>ردیف</th>
-                <th>دسته</th>
-                <th>شرح</th>
-                <th>تعداد</th>
-                <th>واحد</th>
-                <th>قیمت واحد (تومان)</th>
-                <th>قیمت کل (تومان)</th>
+                <th class="c-band" title="نوار دسته‌بندی">بخش</th>
+                <th class="c-no">ردیف</th>
+                <th class="c-cat">دسته</th>
+                <th class="c-name">شرح</th>
+                <th class="c-qty">تعداد</th>
+                <th class="c-unit">واحد</th>
+                <th class="c-price">قیمت واحد (تومان)</th>
+                <th class="c-total">قیمت کل (تومان)</th>
               </tr>
             </thead>
-            <tbody>${rows.join('')}</tbody>
+            <tbody>${bodyHtml}</tbody>
           </table>
         </div>`}
       </section>`;
