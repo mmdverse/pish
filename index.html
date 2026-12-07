@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=49" />
+  <link rel="stylesheet" href="./styles.css?v=50" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
@@ -50,14 +50,16 @@
           <div class="card rates-card">
             <div class="rates-box rates-inline">
               <div class="rate-field">
-                <span class="rate-label">درصد سود فروش</span>
+                <span class="rate-label">درصد فروش</span>
                 <span class="rate-input"><input id="ui-parts-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
               </div>
               <div class="rate-field">
-                <span class="rate-label">درصد سود نصب</span>
+                <span class="rate-label">درصد نصب</span>
                 <span class="rate-input"><input id="ui-install-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
               </div>
-              <button id="btn-save-rates" class="btn rate-save">ذخیره به‌عنوان پیش‌فرض</button>
+              <button id="btn-save-rates" class="btn rate-save" title="ذخیره به‌عنوان پیش‌فرض">
+                <i class="ri-save-3-line"></i><span class="rate-save-label">ذخیره</span>
+              </button>
             </div>
           </div>
           <div class="card upload-card">
@@ -181,6 +183,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/main.js?v=49"></script>
+  <script type="module" src="./src/main.js?v=50"></script>
 </body>
 </html>

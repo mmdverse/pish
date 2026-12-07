@@ -2676,3 +2676,81 @@ body.light-mode .price-row-input {
     justify-content: space-between;
   }
 }
+
+/* ===== Slimmer percentage bar ===== */
+.rates-card {
+  margin-top: 0.55rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 10px;
+}
+
+.rates-box.rates-inline {
+  gap: 0.35rem 0.6rem;
+}
+
+.rates-box.rates-inline .rate-field {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 0.3rem;
+}
+
+.rates-box.rates-inline .rate-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rates-box.rates-inline .rate-input {
+  padding: 0 0.28rem;
+  border-radius: 7px;
+  height: 26px;
+}
+
+.rates-box.rates-inline .rate-input input {
+  width: 34px;
+  font-size: 0.78rem;
+  height: 24px;
+}
+
+.rates-box.rates-inline .rate-unit {
+  font-size: 0.7rem;
+}
+
+.rates-box.rates-inline .rate-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.5rem;
+  height: 26px;
+  font-size: 0.7rem;
+  border-radius: 7px;
+}
+
+.rates-box.rates-inline .rate-save i {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+@media (max-width: 560px) {
+  .rates-box.rates-inline {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .rates-box.rates-inline .rate-field {
+    flex: 1 1 0;
+    justify-content: space-between;
+  }
+
+  .rates-box.rates-inline .rate-save {
+    flex: 0 0 auto;
+    width: 26px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .rates-box.rates-inline .rate-save-label {
+    display: none;
+  }
+}
