@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=48" />
+  <link rel="stylesheet" href="./styles.css?v=49" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
@@ -47,6 +47,19 @@
       <div class="grid-layout">
         <div class="form-col">
           <div id="invoice-form-container"></div>
+          <div class="card rates-card">
+            <div class="rates-box rates-inline">
+              <div class="rate-field">
+                <span class="rate-label">درصد سود فروش</span>
+                <span class="rate-input"><input id="ui-parts-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
+              </div>
+              <div class="rate-field">
+                <span class="rate-label">درصد سود نصب</span>
+                <span class="rate-input"><input id="ui-install-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
+              </div>
+              <button id="btn-save-rates" class="btn rate-save">ذخیره به‌عنوان پیش‌فرض</button>
+            </div>
+          </div>
           <div class="card upload-card">
             <div class="card-title">بارگذاری تصاویر و نقشه اختصاصی پروژه</div>
             <div class="form-grid upload-grid">
@@ -70,17 +83,6 @@
         </div>
         <aside class="summary-box">
           <h3 style="margin-bottom:1rem;color:var(--camac-yellow);">خلاصه محاسبات پروژه</h3>
-          <div class="rates-box">
-            <div class="rate-field">
-              <span class="rate-label">درصد سود فروش</span>
-              <span class="rate-input"><input id="ui-parts-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
-            </div>
-            <div class="rate-field">
-              <span class="rate-label">درصد سود نصب</span>
-              <span class="rate-input"><input id="ui-install-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
-            </div>
-            <button id="btn-save-rates" class="btn rate-save">ذخیره به‌عنوان پیش‌فرض</button>
-          </div>
           <div id="live-summary"></div>
           <button id="btn-save-invoice" class="btn btn-primary">ذخیره پیش‌فاکتور در بایگانی</button>
           <button id="btn-export-pdf" class="btn btn-secondary">دانلود PDF پیش‌فاکتور</button>
@@ -179,6 +181,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/main.js?v=48"></script>
+  <script type="module" src="./src/main.js?v=49"></script>
 </body>
 </html>

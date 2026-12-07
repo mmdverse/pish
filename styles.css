@@ -2633,3 +2633,46 @@ body.light-mode .price-row-input {
   .price-table th:nth-child(4), .price-table td:nth-child(4) { width: 12%; }
   .price-table th:nth-child(6), .price-table td:nth-child(6) { width: 34%; }
 }
+
+/* ===== Percentages sit above the upload card on the invoice page ===== */
+.rates-card {
+  margin-top: 1rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.rates-box.rates-inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.rates-box.rates-inline .rate-field {
+  flex: 1 1 190px;
+}
+
+.rates-box.rates-inline .rate-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.rates-box.rates-inline .rate-save {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 560px) {
+  .rates-box.rates-inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rates-box.rates-inline .rate-field {
+    flex: 0 0 auto;
+    justify-content: space-between;
+  }
+}
