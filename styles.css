@@ -3376,3 +3376,40 @@ body.light-mode .bom-tax-sign {
 body.light-mode .bom-section-title {
   color: #2f3338;
 }
+
+/* ===== Category band: no header label, bigger and bolder names ===== */
+.bom-table th.c-band {
+  background: var(--camac-yellow);
+  border: 0;
+}
+
+.bom-table th.c-band::before,
+.bom-table th.c-band::after {
+  content: none;
+}
+
+.bom-table .c-band {
+  width: 4.2%;
+}
+
+.bom-table .c-band span,
+body:not(.light-mode) .bom-table .c-band span {
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #191400;
+  padding: 0.5rem 0.12rem;
+}
+
+@media (max-width: 560px) {
+  .bom-table .c-band {
+    width: 24px;
+  }
+
+  .bom-table .c-band span,
+  body:not(.light-mode) .bom-table .c-band span {
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 0.3rem 0.05rem;
+  }
+}

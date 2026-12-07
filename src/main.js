@@ -1019,7 +1019,7 @@ function renderBomItems() {
       <div style="overflow-x:auto;">
         <table class="bom-table">
           <thead>
-            <tr><th class="c-band" title="نوار دسته‌بندی">بخش</th><th class="c-no">ردیف</th><th class="c-cat">دسته</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد (تومان)</th><th class="c-total">قیمت کل (تومان)</th></tr>
+            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-no">ردیف</th><th class="c-cat">دسته</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد (تومان)</th><th class="c-total">قیمت کل (تومان)</th></tr>
           </thead>
           <tbody>${bodyRows.join('')}</tbody>
         </table>
@@ -1157,7 +1157,7 @@ function renderBomStages() {
           <table class="bom-table">
             <thead>
               <tr>
-                <th class="c-band" title="نوار دسته‌بندی">بخش</th>
+                <th class="c-band" aria-label="دسته‌بندی"></th>
                 <th class="c-no">ردیف</th>
                 <th class="c-cat">دسته</th>
                 <th class="c-name">شرح</th>
