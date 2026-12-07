@@ -1284,10 +1284,8 @@ function renderSettings() {
       </div>`;
 
   container.innerHTML = `
-    <h4>درصدها و پارامترهای مالی</h4>
+    <h4>پارامترهای مالی و هزینه‌های پایه</h4>
     <div class="cell-grid">
-      ${paramField('set-partsProfit', 'درصد سود فروش (٪)', uiRates.partsProfit, '0.01')}
-      ${paramField('set-installProfit', 'درصد سود نصب (٪)', uiRates.installProfit, '0.01')}
       ${paramField('set-stdCost', 'هزینه استاندارد و بیمه (تومان)', settings.parameters.standardAndInsurance, '1000000', true)}
       ${paramField('set-transport', 'هزینه حمل پایه (تومان)', settings.parameters.transportBase, '1000000', true)}
     </div>
@@ -1509,8 +1507,9 @@ function collectSettings() {
     const el = document.getElementById(id);
     return el && el.value !== '' ? Number(el.value) : fallback;
   };
-  next.rates.partsProfit = numOf('set-partsProfit', uiRates.partsProfit) / 100;
-  next.rates.installProfit = numOf('set-installProfit', uiRates.installProfit) / 100;
+  // درصد سود فروش و نصب فقط از نوار صفحهٔ پیش‌فاکتور می‌آید (در تنظیمات فیلد ندارند)
+  next.rates.partsProfit = uiRates.partsProfit / 100;
+  next.rates.installProfit = uiRates.installProfit / 100;
   next.rates.performanceTax = numOf('set-performanceTax', next.rates.performanceTax);
   next.rates.vat = numOf('set-vat', next.rates.vat);
   next.rates.socialInsurance = numOf('set-socialInsurance', next.rates.socialInsurance);
@@ -1748,13 +1747,18 @@ document.getElementById('btn-export-pdf').onclick = async () => {
   prog.textContent = 'PDF با موفقیت آماده و دانلود شد.';
 };
 
+function syncUiRatesFromSettings() {
+  const rates = settings.rates || {};
+  uiRates.partsProfit = Math.round((rates.partsProfit ?? 0.15) * 10000) / 100;
+  uiRates.installProfit = Math.round((rates.installProfit ?? 0.15) * 10000) / 100;
+  uiRates.performanceTax = Math.round((rates.performanceTax || 0) * 10000) / 100;
+  uiRates.vat = Math.round((rates.vat || 0) * 10000) / 100;
+  uiRates.socialInsurance = Math.round((rates.socialInsurance || 0) * 10000) / 100;
+}
+
 function persistSettings(message) {
   settings = collectSettings();
-  uiRates.partsProfit = Math.round(settings.rates.partsProfit * 10000) / 100;
-  uiRates.installProfit = Math.round(settings.rates.installProfit * 10000) / 100;
-  uiRates.performanceTax = Math.round((settings.rates.performanceTax || 0) * 10000) / 100;
-  uiRates.vat = Math.round((settings.rates.vat || 0) * 10000) / 100;
-  uiRates.socialInsurance = Math.round((settings.rates.socialInsurance || 0) * 10000) / 100;
+  syncUiRatesFromSettings();
   saveSettings(settings);
   syncRateBox();
   renderSettings();
@@ -1867,6 +1871,8 @@ document.getElementById('btn-import-settings').onchange = async (e) => {
 document.getElementById('btn-reset-settings').onclick = () => {
   if (!confirm('آیا از بازگشت تمام قیمت‌ها و پارامترها به حالت پیش‌فرض کارخانه مطمئن هستید؟')) return;
   settings = resetSettings();
+  syncUiRatesFromSettings();
+  syncRateBox();
   currentInputs = buildInitialInputs();
   currentLayout = settings.defaults?.layout || 'grid3';
   renderSettings();
