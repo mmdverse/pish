@@ -20,7 +20,10 @@ const pct = (value, fallback) => {
 
 let uiRates = {
   partsProfit: pct(settings.rates?.partsProfit, 0.15),
-  installProfit: pct(settings.rates?.installProfit, 0.15)
+  installProfit: pct(settings.rates?.installProfit, 0.15),
+  performanceTax: pct(settings.rates?.performanceTax, 0),
+  vat: pct(settings.rates?.vat, 0),
+  socialInsurance: pct(settings.rates?.socialInsurance, 0)
 };
 
 function effectiveSettings() {
@@ -29,7 +32,10 @@ function effectiveSettings() {
     rates: {
       ...settings.rates,
       partsProfit: uiRates.partsProfit / 100,
-      installProfit: uiRates.installProfit / 100
+      installProfit: uiRates.installProfit / 100,
+      performanceTax: uiRates.performanceTax / 100,
+      vat: uiRates.vat / 100,
+      socialInsurance: uiRates.socialInsurance / 100
     }
   };
 }
@@ -907,30 +913,80 @@ function renderBomItems() {
       `<tr><td>${toFa(no)}</td><td>${it.category}</td><td>${it.name}</td><td>${toFa(it.qty)}</td><td>${it.unit}</td><td>${fmt(it.unitPrice)}</td><td>${fmt(it.total)}</td></tr>`
     );
   });
-  rows.push(
-    `<tr class="bom-row-note"><td>—</td><td>—</td><td>سود شرکت (${toFa(p)}٪)</td><td>—</td><td>—</td><td>${fmt(s.partsSubtotal)}</td><td>${fmt(s.partsProfit)}</td></tr>`
-  );
+  const ceil100k = (v) => Math.ceil(Math.round(v) / 100000) * 100000;
+  const profitRow = (label, base, rate, amount) => `
+      <tr class="bom-row-note">
+        <td>—</td><td>—</td>
+        <td>${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td>
+        <td>${toFa(Math.round(rate * 10000) / 100)}٪</td>
+        <td>درصد</td>
+        <td>${fmt(Math.round(base))}</td>
+        <td>${fmt(Math.round(amount))}</td>
+      </tr>`;
+  rows.push(profitRow("سود شرکت از قطعات", s.partsSubtotal, p / 100, s.partsProfit));
   result.installItems.forEach((it) => {
     no += 1;
     rows.push(
       `<tr><td>${toFa(no)}</td><td>${it.category}</td><td>${it.name}</td><td>${toFa(it.qty)}</td><td>${it.unit}</td><td>${fmt(it.unitPrice)}</td><td>${fmt(it.total)}</td></tr>`
     );
   });
-  rows.push(
-    `<tr class="bom-row-note"><td>—</td><td>—</td><td>سود نصب (${toFa(ip)}٪)</td><td>—</td><td>—</td><td>${fmt(s.installSubtotal)}</td><td>${fmt(s.installProfit)}</td></tr>`
-  );
+  rows.push(profitRow("سود شرکت از نصب", s.installSubtotal, ip / 100, s.installProfit));
   rows.push(
     `<tr><td>—</td><td>حمل</td><td>حمل و نقل</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.transportCost)}</td></tr>`
   );
   rows.push(
     `<tr><td>—</td><td>استاندارد</td><td>استاندارد و بیمه مسئولیت</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.stdCost)}</td></tr>`
   );
+
+  const taxRows = [
+    ["performanceTax", "مالیات بر عملکرد", s.performanceTaxBase, s.performanceTax],
+    ["vat", "مالیات بر ارزش افزوده", s.vatBase, s.vat],
+    ["socialInsurance", "بیمه تأمین اجتماعی", s.socialInsuranceBase, s.socialInsurance]
+  ];
+  taxRows.forEach(([key, label, base, amount]) => {
+    rows.push(`
+      <tr class="bom-row-tax">
+        <td>—</td>
+        <td>مالیات</td>
+        <td>${label}</td>
+        <td><span class="bom-tax-cell"><input class="bom-input bom-tax-input" data-tax-rate="${key}" inputmode="decimal" value="${uiRates[key]}"><span class="bom-tax-sign">٪</span></span></td>
+        <td>درصد</td>
+        <td>${fmt(Math.round(base))}</td>
+        <td>${fmt(Math.round(amount))}</td>
+      </tr>`);
+  });
+
   rows.push(
     `<tr class="bom-row-total"><td>—</td><td>—</td><td>جمع سطرها</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.flatGrandTotal)}</td></tr>`
   );
   rows.push(
     `<tr class="bom-row-total bom-row-final"><td>—</td><td>—</td><td>جمع نهایی (گردکردن هر بخش)</td><td>—</td><td>—</td><td>—</td><td>${fmt(s.grandTotal)}</td></tr>`
   );
+
+  const costRows = [
+    ["نصب هر توقف بدون استاندارد", s.perStop],
+    ["نصب کل بدون استاندارد", s.installCostProject],
+    ["نصب هر توقف با استاندارد", s.perStopWithStandard],
+    ["نصب کل با استاندارد", s.installCostWithStandard]
+  ];
+  const costCard = `
+    <div class="bom-stage bom-cost">
+      <div class="bom-stage-head">
+        <span class="bom-stage-title">هزینهٔ نصب آسانسور</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="cost-table">
+          <tbody>
+            ${costRows
+              .map(
+                ([label, value]) =>
+                  `<tr><td>${label}</td><td>${fmt(Math.round(value))}</td><td class="bom-cost-unit">تومان</td></tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
 
   host.innerHTML = `
     <div class="bom-stage">
@@ -944,7 +1000,45 @@ function renderBomItems() {
         </thead>
         <tbody>${rows.join('')}</tbody>
       </table>
-    </div>`;
+    </div>
+    ${costCard}`;
+
+  const paintLiveTotals = () => {
+    // while the user types in a tax box the whole table is not re-rendered,
+    // so refresh the live numbers of those rows by hand.
+    if (!lastResult || !lastResult.summary) return;
+    const live = lastResult.summary;
+    const amounts = {
+      performanceTax: live.performanceTax,
+      vat: live.vat,
+      socialInsurance: live.socialInsurance
+    };
+    host.querySelectorAll('.bom-row-tax').forEach((tr) => {
+      const input = tr.querySelector('[data-tax-rate]');
+      if (!input) return;
+      const amountCell = tr.children[6];
+      if (amountCell) amountCell.textContent = fmt(Math.round(amounts[input.dataset.taxRate] || 0));
+    });
+    const totals = host.querySelectorAll('.bom-row-total');
+    if (totals[0]) totals[0].children[6].textContent = fmt(live.flatGrandTotal);
+    if (totals[1]) totals[1].children[6].textContent = fmt(live.grandTotal);
+    const head = host.querySelector('.bom-stage-total');
+    if (head) head.textContent = `جمع نهایی: ${fmt(live.grandTotal)} تومان`;
+  };
+
+  host.querySelectorAll('[data-tax-rate]').forEach((el) => {
+    const apply = () => {
+      const value = Number(String(el.value).replace(/[^\d.-]/g, ''));
+      uiRates[el.dataset.taxRate] = Number.isFinite(value) ? value : 0;
+      updateCalculation();
+      paintLiveTotals();
+    };
+    el.addEventListener('input', apply);
+    el.addEventListener('blur', () => {
+      renderBomItems();
+      renderBomStages();
+    });
+  });
 }
 
 function renderBomStages() {
@@ -990,6 +1084,17 @@ function renderBomStages() {
       </tr>`;
   };
 
+  const profitNoteRow = (label, p) =>
+    `<tr class="bom-row-note">
+        <td>${toFa(counter)}</td>
+        <td>—</td>
+        <td>${label}<span class="bom-row-sub">جمع: ${fmt(Math.round(p.total || 0))}</span></td>
+        <td>${toFa(Math.round((p.rate || 0) * 10000) / 100)}٪</td>
+        <td>درصد</td>
+        <td>${fmt(Math.round(p.base || 0))}</td>
+        <td>${fmt(Math.round(p.amount || 0))}</td>
+      </tr>`;
+
   const blocks = result.stages.map((stage) => {
     counter = 0;
     const rows = [];
@@ -997,29 +1102,9 @@ function renderBomStages() {
     if (!stage.items.length) {
       rows.push('');
     }
-    if (stage.profit) {
-      rows.push(
-        noteRow(
-          `سود شرکت (${Math.round((stage.profit.rate || 0) * 100)}٪)`,
-          'درصد',
-          stage.profit.rate,
-          null,
-          stage.profit.amount
-        )
-      );
-    }
+    if (stage.profit) rows.push(profitNoteRow("سود شرکت از قطعات", stage.profit));
     stage.installs.forEach((it) => rows.push(itemRow(it)));
-    if (stage.installProfit) {
-      rows.push(
-        noteRow(
-          `سود نصب (${Math.round((stage.installProfit.rate || 0) * 100)}٪)`,
-          'درصد',
-          stage.installProfit.rate,
-          null,
-          stage.installProfit.amount
-        )
-      );
-    }
+    if (stage.installProfit) rows.push(profitNoteRow("سود شرکت از نصب", stage.installProfit));
     if (stage.transport) {
       rows.push(noteRow('حمل و نقل', 'عدد', stage.transport.qty, stage.transport.base, stage.transport.amount));
     }
@@ -1595,6 +1680,9 @@ function persistSettings(message) {
   settings = collectSettings();
   uiRates.partsProfit = Math.round(settings.rates.partsProfit * 10000) / 100;
   uiRates.installProfit = Math.round(settings.rates.installProfit * 10000) / 100;
+  uiRates.performanceTax = Math.round((settings.rates.performanceTax || 0) * 10000) / 100;
+  uiRates.vat = Math.round((settings.rates.vat || 0) * 10000) / 100;
+  uiRates.socialInsurance = Math.round((settings.rates.socialInsurance || 0) * 10000) / 100;
   saveSettings(settings);
   syncRateBox();
   renderSettings();
@@ -1641,6 +1729,9 @@ function bindRateBox() {
     saveBtn.onclick = () => {
       settings.rates.partsProfit = uiRates.partsProfit / 100;
       settings.rates.installProfit = uiRates.installProfit / 100;
+      settings.rates.performanceTax = uiRates.performanceTax / 100;
+      settings.rates.vat = uiRates.vat / 100;
+      settings.rates.socialInsurance = uiRates.socialInsurance / 100;
       saveSettings(settings);
       renderSettings();
       alert('درصدها به‌عنوان پیش‌فرض ذخیره شد.');

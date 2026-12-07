@@ -546,6 +546,9 @@ export function calculateInvoice(rawInputs, settings = {}) {
       installCostWithStandard: num(get("B187"), 0),
       perStop: num(get("B183"), 0),
       perStopWithStandard: num(get("B186"), 0),
+      performanceTaxBase: num(get("F173"), 0),
+      vatBase: num(get("F175"), 0),
+      socialInsuranceBase: num(get("F177"), 0),
       performanceTax: num(get("E173"), 0),
       vat: num(get("E175"), 0),
       socialInsurance: num(get("E177"), 0)

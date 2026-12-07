@@ -2754,3 +2754,150 @@ body.light-mode .price-row-input {
     display: none;
   }
 }
+
+/* ===== Excel-like extras: profit sub-line, tax rows, installation cost ===== */
+.bom-row-sub {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: #6b7280;
+  margin-top: 1px;
+}
+
+.bom-row-tax td {
+  background: #fbfbfd;
+}
+
+.bom-tax-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.bom-tax-input {
+  width: 46px;
+  padding: 0.15rem 0.3rem;
+  text-align: center;
+}
+
+.bom-tax-sign {
+  font-size: 0.72rem;
+  color: #6b7280;
+}
+
+.bom-cost {
+  margin-top: 0.75rem;
+}
+
+.bom-cost-table td {
+  padding: 0.45rem 0.6rem;
+}
+
+.bom-cost-table td:first-child {
+  font-weight: 600;
+}
+
+.bom-cost-table td:nth-child(2) {
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.bom-cost-unit {
+  font-size: 0.72rem;
+  color: #6b7280;
+  width: 60px;
+}
+
+/* cost table (independent of .bom-table) */
+.cost-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.cost-table td {
+  padding: 0.4rem 0.55rem;
+  border-bottom: 1px solid #eef0f4;
+  vertical-align: middle;
+}
+
+.cost-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.cost-table td:nth-child(1) {
+  width: 62%;
+  text-align: right;
+  font-weight: 600;
+  color: #111827;
+}
+
+.cost-table td:nth-child(2) {
+  width: 26%;
+  text-align: left;
+  direction: ltr;
+  white-space: nowrap;
+  font-weight: 700;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-table td:nth-child(3) {
+  width: 12%;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  color: #6b7280;
+}
+
+@media (max-width: 560px) {
+  .cost-table {
+    font-size: 0.74rem;
+  }
+
+  .cost-table td {
+    padding: 0.38rem 0.45rem;
+  }
+
+  .cost-table td:nth-child(1) {
+    width: 54%;
+  }
+
+  .cost-table td:nth-child(2) {
+    width: 34%;
+  }
+
+  .cost-table td:nth-child(3) {
+    width: 12%;
+  }
+}
+
+/* mobile: keep ردیف and تعداد readable now that tax inputs live in تعداد */
+@media (max-width: 560px) {
+  .bom-table th:nth-child(1),
+  .bom-table td:nth-child(1) {
+    width: 8%;
+  }
+
+  .bom-table th:nth-child(3),
+  .bom-table td:nth-child(3) {
+    width: 34%;
+  }
+
+  .bom-table th:nth-child(4),
+  .bom-table td:nth-child(4) {
+    width: 14%;
+  }
+
+  .bom-table th:nth-child(6),
+  .bom-table td:nth-child(6) {
+    width: 22%;
+  }
+
+  .bom-table th:nth-child(7),
+  .bom-table td:nth-child(7) {
+    width: 22%;
+  }
+}

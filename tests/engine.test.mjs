@@ -376,3 +376,35 @@ test('ویرایش دستی داخل بلوک‌ها بر جدول قیمت‌ه
   const result = calculateInvoice({ ...DEFAULT_INPUTS, manualOverrides: { F151: 1000000 } }, custom);
   assert.equal(result.installItems.find((it) => it.row === 151).unitPrice, 1000000);
 });
+
+test('درصدهای مالیات روی «جمع سطرها» اثر می‌گذارند و در جمع تفکیک‌شده نمی‌آیند', () => {
+  const plain = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  assert.equal(plain.summary.performanceTax, 0);
+  assert.equal(plain.summary.flatGrandTotal, 1891800000);
+
+  const taxed = structuredClone(DEFAULT_SETTINGS);
+  taxed.rates.performanceTax = 0.04;
+  const withTax = calculateInvoice({ ...DEFAULT_INPUTS }, taxed);
+  assert.equal(Math.round(withTax.summary.performanceTaxBase), 1891716125);
+  assert.equal(Math.round(withTax.summary.performanceTax), Math.round(1891716125 * 0.04));
+  assert.ok(withTax.summary.flatGrandTotal > plain.summary.flatGrandTotal);
+  assert.equal(withTax.summary.grandTotal, plain.summary.grandTotal);
+});
+
+test('هزینهٔ نصب هر توقف و کل با و بدون استاندارد مثل اکسل خوانده می‌شود', () => {
+  const { summary } = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  assert.equal(summary.perStop, 82000000);
+  assert.equal(summary.installCostProject, 328000000);
+  assert.equal(summary.perStopWithStandard, 94500000);
+  assert.equal(summary.installCostWithStandard, 378000000);
+});
+
+test('ردیف سود هر بخش مانند اکسل پایه، درصد، سود و جمع را دارد', () => {
+  const { stages } = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  const rail = stages.find((st) => st.key === 'rail');
+  assert.equal(Math.round(rail.profit.base), 179196000);
+  assert.equal(Math.round(rail.profit.rate * 100), 15);
+  assert.equal(Math.round(rail.profit.amount), 26879400);
+  assert.equal(Math.round(rail.profit.total), 206100000);
+  assert.equal(Math.round(rail.total), 245200000);
+});
