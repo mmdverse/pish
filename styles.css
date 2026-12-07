@@ -2958,3 +2958,219 @@ body.light-mode .bom-stage-head {
 body:not(.light-mode) .bom-table .c-band {
   background: rgba(255, 194, 14, 0.1);
 }
+
+/* ===== Yellow everywhere in the calculations page (no pale yellow left) ===== */
+.bom-table .c-band,
+body:not(.light-mode) .bom-table .c-band {
+  background: var(--camac-yellow);
+}
+
+.bom-table .c-band span,
+body:not(.light-mode) .bom-table .c-band span {
+  color: #191400;
+}
+
+.bom-table th.c-band {
+  background: var(--camac-yellow);
+  color: #191400;
+}
+
+.bom-table .bom-row-total td,
+body.light-mode .bom-table .bom-row-total td {
+  background: var(--camac-yellow);
+  color: #191400;
+}
+
+.bom-table tr.bom-row-final td,
+body.light-mode .bom-table tr.bom-row-final td {
+  background: var(--camac-yellow);
+  color: #191400;
+}
+
+.bom-breakdown,
+body.light-mode .bom-breakdown {
+  background: var(--camac-yellow);
+  color: #191400;
+  font-weight: 800;
+}
+
+.bom-breakdown span {
+  color: inherit;
+}
+
+/* numbers never break into a second line */
+.bom-table .c-price,
+.bom-table .c-total,
+.bom-table .c-qty {
+  white-space: nowrap;
+}
+
+/* sections fill the card: no dead space beside them */
+#bom-panel-calc > .card {
+  padding-inline: 0.45rem;
+  padding-block: 0.9rem;
+}
+
+#bom-panel-calc .bom-stage,
+#bom-panel-calc .bom-cost {
+  margin-bottom: 0.6rem;
+}
+
+#bom-panel-prices > .card {
+  padding-inline: 0.45rem;
+}
+
+@media (max-width: 560px) {
+  #bom-panel-calc > .card {
+    padding-inline: 0.3rem;
+  }
+
+  .bom-table th,
+  .bom-table td {
+    padding-inline: 0.12rem;
+  }
+
+  .bom-table .bom-input {
+    font-size: 0.6rem;
+    padding-inline: 0.08rem;
+  }
+}
+
+/* mobile: tight columns, no horizontal scrolling inside the sections */
+@media (max-width: 560px) {
+  .bom-table {
+    font-size: 0.6rem;
+  }
+
+  .bom-table th,
+  .bom-table td {
+    font-size: 0.6rem;
+    padding: 0.12rem 0.1rem;
+  }
+
+  .bom-table .c-band {
+    width: 4%;
+  }
+
+  .bom-table .c-band span {
+    font-size: 0.52rem;
+    padding: 0.2rem 0;
+    letter-spacing: 0;
+  }
+
+  .bom-table .c-no {
+    width: 6.5%;
+  }
+
+  .bom-table .c-name {
+    width: 36%;
+  }
+
+  .bom-table .c-qty {
+    width: 13%;
+  }
+
+  .bom-table .c-price {
+    width: 20%;
+    font-size: 0.58rem;
+  }
+
+  .bom-table .c-total {
+    width: 20.5%;
+    font-size: 0.58rem;
+  }
+
+  .bom-table .bom-input {
+    font-size: 0.58rem;
+    padding: 0.04rem 0.06rem;
+  }
+
+  .bom-table .bom-row-sub {
+    font-size: 0.52rem;
+  }
+
+  .bom-table .bom-tax-input {
+    width: 34px;
+    font-size: 0.58rem;
+  }
+
+  .bom-table .c-name,
+  .bom-table .c-cat {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* inputs must be allowed to shrink inside fixed-layout cells */
+.bom-table td {
+  min-width: 0;
+}
+
+.bom-table .bom-input {
+  min-width: 0;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* ===== phones: compact self-fitting table (no overflow, nothing clipped) ===== */
+@media (max-width: 560px) {
+  .bom-table {
+    table-layout: auto;
+    font-size: 0.56rem;
+  }
+
+  .bom-table th,
+  .bom-table td {
+    padding: 0.1rem 0.06rem;
+    font-size: 0.56rem;
+  }
+
+  .bom-table .c-band {
+    width: 16px;
+  }
+
+  .bom-table .c-band span {
+    font-size: 0.46rem;
+    padding: 0.1rem 0;
+    letter-spacing: 0;
+  }
+
+  .bom-table .c-no,
+  .bom-table .c-name {
+    width: auto;
+    min-width: 0;
+  }
+
+  .bom-table .c-qty,
+  .bom-table .c-price,
+  .bom-table .c-total {
+    width: auto;
+    font-size: 0.5rem;
+  }
+
+  .bom-table .bom-input {
+    font-size: 0.5rem;
+    padding: 0.03rem 0.04rem;
+    min-width: 0;
+  }
+
+  .bom-table .bom-row-sub {
+    font-size: 0.46rem;
+  }
+
+  .bom-table .bom-tax-input {
+    width: 30px;
+    font-size: 0.5rem;
+  }
+}
+
+/* profit rows and other highlighted lines: solid yellow, like the workbook */
+.bom-table .bom-row-note td,
+body.light-mode .bom-table .bom-row-note td {
+  background: var(--camac-yellow);
+  color: #191400;
+}
+
+.bom-table .bom-row-note .bom-row-sub,
+body.light-mode .bom-table .bom-row-note .bom-row-sub {
+  color: #4a3a00;
+}

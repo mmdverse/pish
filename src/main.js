@@ -1133,7 +1133,7 @@ function renderBomStages() {
     }
     body.push({
       cls: 'bom-row-total',
-      cells: `<td colspan="6">جمع کل ${stage.title}</td><td class="c-total">${fmt(Math.round(stage.total))}</td>`
+      cells: `<td class="c-no"></td><td class="c-cat"></td><td class="c-name">جمع کل ${stage.title}</td><td class="c-qty"></td><td class="c-unit"></td><td class="c-price"></td><td class="c-total">${fmt(Math.round(stage.total))}</td>`
     });
 
     const band = (stage.items[0] && stage.items[0].category) || stage.title;
