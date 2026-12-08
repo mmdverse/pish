@@ -4894,3 +4894,15 @@ body:not(.light-mode) .bom-cost .cost-value {
     line-height: 0;
   }
 }
+
+/* ستون «قیمت کل/جمع کل»: ارقام چپ‌چین (هم‌راستا با عدد نوار جمع کل) */
+#bom-items .bom-table td.c-total,
+.stage-table td.c-total {
+  text-align: left;
+}
+
+/* نوار جمع کل و نوار جمع هر مرحله هم مثل قبل چپ‌چین می‌مانند */
+#bom-items .bom-table tbody tr.bom-row-final td.c-total,
+.stage-table tbody tr.bom-row-final td.c-total {
+  text-align: left;
+}
