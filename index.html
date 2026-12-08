@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=72" />
+  <link rel="stylesheet" href="./styles.css?v=78" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
@@ -43,6 +43,12 @@
   <main class="container">
     <!-- تب ۱: فرم صدور پیش‌فاکتور -->
     <section id="tab-invoice" class="tab-panel">
+      <div id="archive-view-banner" class="archive-view-banner hidden">
+        <span id="archive-view-text"></span>
+        <div class="archive-view-actions">
+          <button id="btn-view-close" class="btn">بستن حالت مشاهده</button>
+        </div>
+      </div>
       <div class="layout-bar" id="layout-bar"></div>
       <div class="grid-layout">
         <div class="form-col">
@@ -180,6 +186,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/main.js?v=72"></script>
+  <script type="module" src="./src/main.js?v=78"></script>
 </body>
 </html>

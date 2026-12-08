@@ -3696,3 +3696,124 @@ body:not(.light-mode) .bom-cost .cost-table td.cost-flag {
 
 
 }
+
+/* ── نوار «در حال مشاهدهٔ پیش‌فاکتور بایگانی» ── */
+.archive-view-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff7e0;
+  border: 1px solid #f0c14b;
+  border-right: 5px solid var(--camac-yellow);
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4a3200;
+}
+
+.archive-view-banner .archive-view-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.archive-view-banner .btn {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  background: var(--camac-yellow);
+  color: #191400;
+  font-weight: 800;
+}
+
+.archive-view-banner .btn-outline {
+  background: transparent;
+  border: 1px solid #b98a00;
+  color: #6b4a00;
+}
+
+body:not(.light-mode) .archive-view-banner {
+  background: rgba(255, 194, 14, 0.12);
+  border-color: rgba(255, 194, 14, 0.45);
+  color: #ffe9ab;
+}
+
+/* ── بایگانی: اسکرول افقی داخل کارت (بدون سرریز صفحه در موبایل) ── */
+.archive-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.archive-scroll table {
+  min-width: 760px;
+  width: 100%;
+}
+
+.archive-scroll td:last-child,
+.archive-scroll th:last-child {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .archive-scroll table {
+    min-width: 680px;
+    font-size: 0.72rem;
+  }
+
+  .archive-scroll th,
+  .archive-scroll td {
+    padding: 0.3rem 0.35rem;
+  }
+}
+
+/* ── ستون‌های «توضیحات» و «کارگاهی» جدول محاسبات (مثل ستون‌های C و B شیت) ── */
+.bom-table .c-note {
+  width: 15%;
+}
+
+.bom-table .c-work {
+  width: 7%;
+}
+
+.bom-table .bom-note {
+  width: 100%;
+  text-align: right;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.14rem 0.3rem;
+}
+
+.bom-table .bom-work {
+  width: 100%;
+  text-align: center;
+  font-size: 0.68rem;
+  padding: 0.14rem 0.2rem;
+}
+
+@media (max-width: 560px) {
+  .bom-table .c-note,
+  .bom-table .c-work {
+    display: none;
+  }
+}
+
+/* ستون‌های توضیحات/کارگاهی مثل شیت: خانهٔ سادهٔ جدول، نه کادر ورودی */
+.bom-table .bom-note,
+.bom-table .bom-work {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+}
+
+.bom-table .bom-note:focus,
+.bom-table .bom-work:focus {
+  outline: 2px solid var(--camac-yellow);
+  outline-offset: -2px;
+  background: rgba(255, 194, 14, 0.12);
+}

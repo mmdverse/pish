@@ -6,6 +6,20 @@ import { initFooterFlame } from './components/footerFlame.js';
 import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from './core/options.js';
 import { MODEL_PRICE_GROUPS, modelPriceValue } from './core/modelPrices.js';
 import sheetGraph from './calculations/sheetGraph.js';
+import sheetLiterals from './calculations/sheetLiterals.js';
+
+// ستون‌های «توضیحات» (C) و «کارگاهی» (B) شیت اکسل، برای ردیف‌های ۳۵ تا ۱۷۹
+const SHEET_NOTES = {};
+const SHEET_WORKSHOP = {};
+Object.entries(sheetLiterals).forEach(([cell, value]) => {
+  const m = /^([BC])(\d+)$/.exec(cell);
+  if (!m) return;
+  const row = Number(m[2]);
+  if (row < 36 || row > 179) return;
+  if (m[1] === 'C' && typeof value === 'string' && value.trim()) SHEET_NOTES[cell] = value.trim();
+  if (m[1] === 'B' && typeof value === 'number') SHEET_WORKSHOP[cell] = value;
+});
+const TAX_NOTE_CELLS = { performanceTax: 'C173', vat: 'C175', socialInsurance: 'C177' };
 
 let settings = loadSettings();
 let lastResult = null;
@@ -72,6 +86,8 @@ function buildInitialInputs() {
     if (removed.map(String).includes(String(base[key]))) base[key] = '';
   });
   base.manualOverrides = {};
+  base.notes = {};
+  base.workshopQty = {};
   if (applyDefaults) {
     Object.entries(fd.overrides).forEach(([cell, value]) => {
       if (value === undefined || value === null || value === '') return;
@@ -950,6 +966,15 @@ function renderBomItems() {
   let no = 0;
   const overridden = currentInputs.manualOverrides || {};
   const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
+  const noteCell = (cell) => {
+    const value = (currentInputs.notes && currentInputs.notes[cell]) ?? SHEET_NOTES[cell] ?? '';
+    return `<td class="c-note"><input class="bom-input bom-note" data-note-cell="${cell}" value="${value}"></td>`;
+  };
+  const workshopCell = (cell) => {
+    const value = (currentInputs.workshopQty && currentInputs.workshopQty[cell]) ?? SHEET_WORKSHOP[cell] ?? '';
+    return `<td class="c-work"><input class="bom-input bom-work" data-work-cell="${cell}" inputmode="decimal" value="${value}"></td>`;
+  };
+  const emptyExtra = '<td class="c-note"></td><td class="c-work"></td>';
   const itemCells = (n, it) => {
     const qtyCell =
       it.row === undefined || it.row === null
@@ -959,9 +984,10 @@ function renderBomItems() {
       it.row === undefined || it.row === null
         ? `<td class="c-price">${fmt(it.unitPrice)}</td>`
         : `<td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>`;
-    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-cat">${it.category}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit">${it.unit}</td>${priceCell}<td class="c-total">${fmt(it.total)}</td>`;
+    const note = it.row === undefined || it.row === null ? emptyExtra : noteCell(`C${it.row}`) + workshopCell(`B${it.row}`);
+    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-cat">${it.category}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit">${it.unit}</td>${priceCell}<td class="c-total">${fmt(it.total)}</td>${note}`;
   };
-  const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>`;
+  const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>${emptyExtra}`;
 
   result.items.forEach((it) => {
     no += 1;
@@ -984,12 +1010,12 @@ function renderBomItems() {
   rows.push({
     band: 'حمل',
     cls: '',
-    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">حمل</td><td class="c-name">حمل و نقل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.transportCost)}</td>`
+    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">حمل</td><td class="c-name">حمل و نقل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.transportCost)}</td>${emptyExtra}`
   });
   rows.push({
     band: 'استاندارد',
     cls: '',
-    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">استاندارد</td><td class="c-name">استاندارد و بیمه مسئولیت</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.stdCost)}</td>`
+    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">استاندارد</td><td class="c-name">استاندارد و بیمه مسئولیت</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.stdCost)}</td>${emptyExtra}`
   });
 
   const taxRows = [
@@ -1007,7 +1033,8 @@ function renderBomItems() {
         <td class="c-qty"><span class="bom-tax-cell"><input class="bom-input bom-tax-input" data-tax-rate="${key}" inputmode="decimal" value="${uiRates[key]}"><span class="bom-tax-sign">٪</span></span></td>
         <td class="c-unit">درصد</td>
         <td class="c-price">${fmt(Math.round(base))}</td>
-        <td class="c-total">${fmt(Math.round(amount))}</td>`
+        <td class="c-total">${fmt(Math.round(amount))}</td>
+        ${noteCell(TAX_NOTE_CELLS[key] || '')}<td class="c-work"></td>`
     });
   });
 
@@ -1015,7 +1042,7 @@ function renderBomItems() {
   rows.push({
     band: 'جمع کل',
     cls: 'bom-row-total bom-row-final',
-    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع کل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.flatGrandTotal)}</td>`
+    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع کل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.flatGrandTotal)}</td>${emptyExtra}`
   });
 
   // نوار عمودی دسته‌بندی: هر گروه یک خانهٔ rowspan‌دار (مثل ستون کنارِ ردیف در اکسل)
@@ -1029,7 +1056,7 @@ function renderBomItems() {
         k === i ? `<td class="c-band" rowspan="${span}"><span>${rows[i].band || '—'}</span></td>` : '';
       bodyRows.push(`<tr class="${rows[k].cls}">${bandCell}${rows[k].cells}</tr>`);
     }
-    if (j < rows.length) bodyRows.push(`<tr class="bom-spacer"><td colspan="9"></td></tr>`);
+    if (j < rows.length) bodyRows.push(`<tr class="bom-spacer"><td colspan="11"></td></tr>`);
     i = j;
   }
 
@@ -1062,7 +1089,7 @@ function renderBomItems() {
       <div style="overflow-x:auto;">
         <table class="bom-table">
           <thead>
-            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-cat">دسته</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد (تومان)</th><th class="c-total">قیمت کل (تومان)</th></tr>
+            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-cat">دسته</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد (تومان)</th><th class="c-total">قیمت کل (تومان)</th><th class="c-note">توضیحات</th><th class="c-work">کارگاهی</th></tr>
           </thead>
           <tbody>${bodyRows.join('')}</tbody>
         </table>
@@ -1595,6 +1622,40 @@ function bindFormDefaultsControls() {
   });
 }
 
+let archivedInvoiceId = null;
+
+function showArchiveBanner(inv) {
+  const banner = document.getElementById('archive-view-banner');
+  const text = document.getElementById('archive-view-text');
+  if (!banner || !text) return;
+  archivedInvoiceId = inv.id;
+  const date = new Date(inv.createdAt).toLocaleDateString('fa-IR');
+  const name = inv.inputs.projectName || inv.inputs.location || inv.inputs.customerName || '';
+  text.textContent = `در حال مشاهدهٔ پیش‌فاکتور ${inv.id}${name ? ' — ' + name : ''} (${date})؛ قیمت‌ها با همان قیمت زمان صدور محاسبه می‌شوند.`;
+  banner.classList.remove('hidden');
+}
+
+function hideArchiveBanner() {
+  archivedInvoiceId = null;
+  const banner = document.getElementById('archive-view-banner');
+  if (banner) banner.classList.add('hidden');
+}
+
+// مشاهدهٔ پیش‌فاکتور بایگانی: اطلاعات ذخیره‌شده دوباره داخل صفحات می‌آید
+function viewArchivedInvoice(id) {
+  const inv = loadInvoices().find((x) => x.id === id);
+  if (!inv) return;
+  currentInputs = { ...buildInitialInputs(), ...structuredClone(inv.inputs) };
+  if (inv.settingsSnapshot) settings = structuredClone(inv.settingsSnapshot);
+  syncUiRatesFromSettings();
+  renderForm();
+  renderSettings();
+  updateCalculation();
+  showArchiveBanner(inv);
+  switchTab('tab-invoice');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function renderArchive() {
   const list = loadInvoices();
   const container = document.getElementById('archive-list');
@@ -1604,28 +1665,32 @@ function renderArchive() {
     return;
   }
   container.innerHTML = `
+    <div class="archive-scroll">
     <table>
-      <thead><tr><th>شماره</th><th>مشتری</th><th>پروژه</th><th>توقف / ظرفیت</th><th>مبلغ کل (تومان)</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+      <thead><tr><th>شماره</th><th>عملیات</th><th>مشتری</th><th>پروژه</th><th>توقف / ظرفیت</th><th>مبلغ کل (تومان)</th><th>تاریخ</th></tr></thead>
       <tbody>
         ${list.map((inv) => `
           <tr>
             <td>${inv.id}</td>
+            <td style="display:flex;gap:0.4rem;flex-wrap:nowrap;">              <button class="btn" style="padding:0.25rem 0.6rem;font-size:0.8rem;background:var(--camac-yellow);color:#191400;font-weight:800;" data-view-id="${inv.id}">مشاهده</button>
+              <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;" data-pdf-id="${inv.id}">PDF</button>
+              <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;" data-xls-id="${inv.id}">Excel</button>
+              <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;color:#dc2626;" data-del-id="${inv.id}">حذف</button></td>
             <td>${inv.inputs.customerName || '-'}</td>
             <td>${inv.inputs.projectName || inv.inputs.location}</td>
             <td>${toFa(inv.inputs.stops)} توقف / ${toFa(inv.inputs.capacity)} نفر</td>
             <td style="font-weight:700;">${fmt(inv.result.summary.grandTotal)}</td>
             <td>${new Date(inv.createdAt).toLocaleDateString('fa-IR')}</td>
-            <td style="display:flex;gap:0.4rem;">
-              <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;" data-pdf-id="${inv.id}">PDF</button>
-              <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;" data-xls-id="${inv.id}">Excel</button>
-              <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;color:#dc2626;" data-del-id="${inv.id}">حذف</button>
-            </td>
           </tr>
         `).join('')}
       </tbody>
     </table>
+    </div>
   `;
 
+  container.querySelectorAll('[data-view-id]').forEach((btn) => {
+    btn.onclick = () => viewArchivedInvoice(btn.dataset.viewId);
+  });
   container.querySelectorAll('[data-pdf-id]').forEach((btn) => {
     btn.onclick = () => {
       const inv = loadInvoices().find((x) => x.id === btn.dataset.pdfId);
@@ -1697,9 +1762,29 @@ document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((btn) => {
 });
 
 
+const archiveViewClose = document.getElementById('btn-view-close');
+if (archiveViewClose) archiveViewClose.onclick = () => hideArchiveBanner();
+
 const bomTable = document.getElementById('bom-items');
 if (bomTable) {
   bomTable.addEventListener('input', (event) => {
+    const noteEl = event.target.closest('[data-note-cell]');
+    if (noteEl) {
+      const key = noteEl.dataset.noteCell;
+      currentInputs.notes = currentInputs.notes || {};
+      if (noteEl.value.trim() === '') delete currentInputs.notes[key];
+      else currentInputs.notes[key] = noteEl.value;
+      return;
+    }
+    const workEl = event.target.closest('[data-work-cell]');
+    if (workEl) {
+      const key = workEl.dataset.workCell;
+      currentInputs.workshopQty = currentInputs.workshopQty || {};
+      const raw = workEl.value.trim();
+      if (raw === '') delete currentInputs.workshopQty[key];
+      else currentInputs.workshopQty[key] = parseMoney(raw) ?? raw;
+      return;
+    }
     const el = event.target.closest('[data-override-cell]');
     if (!el) return;
     const cell = el.dataset.overrideCell;
