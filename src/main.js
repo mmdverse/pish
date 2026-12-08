@@ -1279,15 +1279,14 @@ function renderBomStages() {
   );
 
   const blocks = stageList.map((stage, index) => {
-    const body = [];
     let counter = 0;
+    const dash = '—';
 
-    const pushRow = (cells, cls = '') => body.push({ cls, cells });
-    const rowCells = (label, qty, unit, unitPrice, total, note) => {
+    const rowCells = (label, qty, unit, unitPrice, total, note, sub) => {
       counter += 1;
-      const dash = '—';
+      const subLine = sub ? `<span class="bom-row-sub">جمع: ${sub}</span>` : '';
       return `<td class="c-gap"></td><td class="c-no">${toFa(counter)}</td>
-        <td class="c-name">${escapeHtml(label)}</td>
+        <td class="c-name">${escapeHtml(label)}${subLine}</td>
         <td class="c-qty">${qty === null || qty === undefined || qty === '' ? dash : qty}</td>
         <td class="c-unit">${unit || dash}</td>
         <td class="c-price">${unitPrice === null || unitPrice === undefined || unitPrice === '' ? dash : unitPrice}</td>
@@ -1295,42 +1294,63 @@ function renderBomStages() {
         <td class="c-note">${escapeHtml(note || '')}</td>`;
     };
 
-    stage.items.forEach((it) =>
-      pushRow(rowCells(it.name, toFa(it.qty), it.unit, fmt(it.unitPrice), fmt(it.total), noteFor(it.row)))
+    // هر گروه یک نوار عمودی جدا دارد (مثل اکسل: ریل و متعلقات / سود / اجرت / سود / حمل / جمع کل)
+    const groups = [];
+    const addGroup = (label, rows, cls = '') => {
+      if (!rows.length) return;
+      groups.push({ label, cls, rows });
+    };
+
+    addGroup(
+      stage.title,
+      stage.items.map((it) =>
+        rowCells(it.name, toFa(it.qty), it.unit, fmt(it.unitPrice), fmt(it.total), noteFor(it.row))
+      )
     );
 
     if (stage.profit) {
-      pushRow(
-        rowCells(
-          'سود شرکت از قطعات',
-          `${toFa(Math.round((stage.profit.rate || 0) * 10000) / 100)}٪`,
-          'درصد',
-          fmt(Math.round(stage.profit.base || 0)),
-          fmt(Math.round(stage.profit.amount || 0)),
-          ''
-        ),
+      addGroup(
+        'سود',
+        [
+          rowCells(
+            'سود شرکت از قطعات',
+            `${toFa(Math.round((stage.profit.rate || 0) * 10000) / 100)}٪`,
+            'درصد',
+            fmt(Math.round(stage.profit.base || 0)),
+            fmt(Math.round(stage.profit.amount || 0)),
+            '',
+            fmt(Math.round(stage.profit.total || 0))
+          )
+        ],
         'bom-row-note'
       );
     }
 
-    stage.installs.forEach((it) => pushRow(rowCells(it.name, toFa(it.qty), it.unit, fmt(it.unitPrice), fmt(it.total), '')));
+    addGroup(
+      'اجرت',
+      stage.installs.map((it) => rowCells(it.name, toFa(it.qty), it.unit, fmt(it.unitPrice), fmt(it.total), ''))
+    );
 
     if (stage.installProfit) {
-      pushRow(
-        rowCells(
-          'سود شرکت از نصب',
-          `${toFa(Math.round((stage.installProfit.rate || 0) * 10000) / 100)}٪`,
-          'درصد',
-          fmt(Math.round(stage.installProfit.base || 0)),
-          fmt(Math.round(stage.installProfit.amount || 0)),
-          ''
-        ),
+      addGroup(
+        'سود',
+        [
+          rowCells(
+            'سود شرکت از نصب',
+            `${toFa(Math.round((stage.installProfit.rate || 0) * 10000) / 100)}٪`,
+            'درصد',
+            fmt(Math.round(stage.installProfit.base || 0)),
+            fmt(Math.round(stage.installProfit.amount || 0)),
+            '',
+            fmt(Math.round(stage.installProfit.total || 0))
+          )
+        ],
         'bom-row-note'
       );
     }
 
     if (stage.transport) {
-      pushRow(
+      addGroup('حمل', [
         rowCells(
           'حمل و نقل',
           toFa(stage.transport.qty),
@@ -1339,24 +1359,29 @@ function renderBomStages() {
           fmt(Math.round(stage.transport.amount || 0)),
           ''
         )
-      );
+      ]);
     }
 
-    // ردیف جمع هر مرحله، مثل نوار جمع («جمع کل» راست، مبلغ چپ)
-    pushRow(
+    // نوار جمع هر مرحله («جمع کل» راست، مبلغ چپ) — جدا از جدول، مثل اکسل
+    addGroup('جمع کل', [
       `<td class="c-gap"></td><td class="c-no"></td><td class="c-name">جمع کل</td>
         <td class="c-qty"></td><td class="c-unit"></td><td class="c-price"></td>
-        <td class="c-total" colspan="2"><span class="bar-value">${fmt(Math.round(stage.total || 0))}</span><span class="bar-unit">تومان</span></td>`,
-      'bom-row-total bom-row-final'
-    );
+        <td class="c-total" colspan="2"><span class="bar-value">${fmt(Math.round(stage.total || 0))}</span><span class="bar-unit">تومان</span></td>`
+    ], 'bom-row-total bom-row-final');
 
-    const rowsHtml = body
-      .map(
-        (row, i) =>
-          `<tr class="${row.cls}">${
-            i === 0 ? `<td class="c-band" rowspan="${body.length}"><span>${escapeHtml(stage.title)}</span></td>` : ''
-          }${row.cells}</tr>`
-      )
+    const rowsHtml = groups
+      .map((group, groupIndex) => {
+        const rows = group.rows
+          .map(
+            (cells, i) =>
+              `<tr class="${group.cls}">${
+                i === 0 ? `<td class="c-band" rowspan="${group.rows.length}"><span>${escapeHtml(group.label)}</span></td>` : ''
+              }${cells}</tr>`
+          )
+          .join('');
+        const spacer = groupIndex < groups.length - 1 ? '<tr class="bom-spacer"><td colspan="9"></td></tr>' : '';
+        return rows + spacer;
+      })
       .join('');
 
     return `<section class="stage-block" data-stage="${stage.key}">

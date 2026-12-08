@@ -4777,3 +4777,28 @@ body:not(.light-mode) .bom-cost .cost-value {
     opacity: 0;
   }
 }
+
+/* ── جدول مراحل: جدایی گروه‌ها مثل اکسل و نمایش نام بخش در نوار عمودی ── */
+.stage-table tbody tr.bom-spacer td {
+  height: 9px;
+  background: transparent;
+  border: 0;
+}
+
+/* نام گروه روی نوار عمودی، در موبایل هم دیده شود */
+.stage-table td.c-band span {
+  opacity: 1;
+}
+
+@media (max-width: 560px) {
+  .stage-table td.c-band span {
+    opacity: 1;
+    font-size: 0.34rem;
+    letter-spacing: 0;
+  }
+}
+
+/* نوار جمع هر مرحله همچنان بی‌برچسب عمودی و یکدست بماند */
+.stage-table tbody tr.bom-row-final td.c-band span {
+  opacity: 0;
+}
