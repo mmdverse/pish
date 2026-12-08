@@ -169,7 +169,7 @@ const CATEGORY_ROWS = {
 export const STAGES = [
   {
     key: "rail",
-    title: "ریل و آهنکشی",
+    title: "ریل و متعلقات",
     itemRows: [37, 50],
     profitRow: 210,
     installRows: [151, 152],

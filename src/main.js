@@ -6,20 +6,13 @@ import { initFooterFlame } from './components/footerFlame.js';
 import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from './core/options.js';
 import { MODEL_PRICE_GROUPS, modelPriceValue } from './core/modelPrices.js';
 import sheetGraph from './calculations/sheetGraph.js';
-import sheetLiterals from './calculations/sheetLiterals.js';
 
 // ستون‌های «توضیحات» (C) و «کارگاهی» (B) شیت اکسل، برای ردیف‌های ۳۵ تا ۱۷۹
 const SHEET_NOTES = {};
 const SHEET_WORKSHOP = {};
-Object.entries(sheetLiterals).forEach(([cell, value]) => {
-  const m = /^([BC])(\d+)$/.exec(cell);
-  if (!m) return;
-  const row = Number(m[2]);
-  if (row < 36 || row > 179) return;
-  if (m[1] === 'C' && typeof value === 'string' && value.trim()) SHEET_NOTES[cell] = value.trim();
-  if (m[1] === 'B' && typeof value === 'number') SHEET_WORKSHOP[cell] = value;
-});
-const TAX_NOTE_CELLS = { performanceTax: 'C173', vat: 'C175', socialInsurance: 'C177' };
+// مقادیر پیش‌فرض اکسل برای «توضیحات» و «کارگاهی» عمداً بارگذاری نمی‌شوند؛
+// این دو ستون باید خالی و آمادهٔ ورود دستی باشند.
+const TAX_NOTE_CELLS = {};
 
 let settings = loadSettings();
 let lastResult = null;
@@ -1269,10 +1262,16 @@ function renderBomStages() {
       </tr>
     </thead>`;
 
+  // ستون «توضیحات» در این بخش هم مثل جدول اصلی قابل نوشتن است
   const noteFor = (row) => {
-    if (!row) return '';
+    if (!row) return '<td class="c-note"></td>';
     const cell = `C${row}`;
-    return (currentInputs.notes && currentInputs.notes[cell]) ?? SHEET_NOTES[cell] ?? '';
+    const shown = String((currentInputs.notes && currentInputs.notes[cell]) ?? SHEET_NOTES[cell] ?? '');
+    return `<td class="c-note"><input class="bom-input bom-note" data-note-cell="${cell}" value="${escapeHtml(
+      shown
+    )}" title="${escapeHtml(shown)}"><button type="button" class="note-btn${
+      shown ? ' has-note' : ''
+    }" data-note-edit="${cell}" aria-label="ویرایش توضیحات">${shown ? '✎' : '+'}</button></td>`;
   };
 
   // مثل اکسل فقط پنج مرحلهٔ اصلی (ریل، درب، مکانیک، الکتریکال، استاندارد)؛
@@ -1294,7 +1293,7 @@ function renderBomStages() {
         <td class="c-unit">${unit || dash}</td>
         <td class="c-price">${unitPrice === null || unitPrice === undefined || unitPrice === '' ? dash : unitPrice}</td>
         <td class="c-total">${total === null || total === undefined || total === '' ? dash : total}</td>
-        <td class="c-note">${escapeHtml(note || '')}</td>`;
+        ${note || '<td class="c-note"></td>'}`;
     };
 
     // هر گروه یک نوار عمودی جدا دارد (مثل اکسل: ریل و متعلقات / سود / اجرت / سود / حمل / جمع کل)
@@ -1321,7 +1320,7 @@ function renderBomStages() {
             'درصد',
             fmt(Math.round(stage.profit.base || 0)),
             fmt(Math.round(stage.profit.amount || 0)),
-            '',
+            noteFor(null),
             fmt(Math.round(stage.profit.total || 0))
           )
         ],
@@ -1331,7 +1330,9 @@ function renderBomStages() {
 
     addGroup(
       'اجرت',
-      stage.installs.map((it) => rowCells(it.name, toFa(it.qty), it.unit, fmt(it.unitPrice), fmt(it.total), ''))
+      stage.installs.map((it) =>
+        rowCells(it.name, toFa(it.qty), it.unit, fmt(it.unitPrice), fmt(it.total), noteFor(it.row))
+      )
     );
 
     if (stage.installProfit) {
@@ -1344,7 +1345,7 @@ function renderBomStages() {
             'درصد',
             fmt(Math.round(stage.installProfit.base || 0)),
             fmt(Math.round(stage.installProfit.amount || 0)),
-            '',
+            noteFor(null),
             fmt(Math.round(stage.installProfit.total || 0))
           )
         ],
@@ -1360,7 +1361,7 @@ function renderBomStages() {
           'عدد',
           fmt(Math.round(stage.transport.base || 0)),
           fmt(Math.round(stage.transport.amount || 0)),
-          ''
+          noteFor(null)
         )
       ]);
     }
@@ -1388,9 +1389,6 @@ function renderBomStages() {
       .join('');
 
     return `<section class="stage-block" data-stage="${stage.key}">
-        <div class="stage-title"><span class="stage-index">${toFa(index + 1)}</span><span>${escapeHtml(
-      stage.title
-    )}</span></div>
         <div class="stage-table-wrap">
           <table class="bom-table stage-table">${colgroup}${thead}<tbody>${rowsHtml}</tbody></table>
         </div>
@@ -1919,6 +1917,47 @@ document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
+
+// ستون «توضیحات» در بخش مراحل هم قابل نوشتن است و با جدول اصلی هم‌گام می‌شود
+const stagesHost = document.getElementById('bom-stages');
+if (stagesHost) {
+  stagesHost.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-note-edit]');
+    if (!btn) return;
+    const cell = btn.dataset.noteEdit;
+    const current = (currentInputs.notes && currentInputs.notes[cell]) ?? SHEET_NOTES[cell] ?? '';
+    const next = window.prompt('توضیحات این ردیف:', current);
+    if (next === null) return;
+    currentInputs.notes = currentInputs.notes || {};
+    if (next.trim() === '') delete currentInputs.notes[cell];
+    else currentInputs.notes[cell] = next;
+    renderBomItems();
+  });
+  stagesHost.addEventListener('input', (event) => {
+    const noteEl = event.target.closest('[data-note-cell]');
+    if (!noteEl) return;
+    const key = noteEl.dataset.noteCell;
+    currentInputs.notes = currentInputs.notes || {};
+    if (noteEl.value.trim() === '') delete currentInputs.notes[key];
+    else currentInputs.notes[key] = noteEl.value;
+  });
+  stagesHost.addEventListener('change', (event) => {
+    const noteEl = event.target.closest('[data-note-cell]');
+    if (!noteEl) return;
+    const key = noteEl.dataset.noteCell;
+    const mirror = document.querySelector(`#bom-items [data-note-cell="${key}"]`);
+    if (mirror) {
+      mirror.value = noteEl.value;
+      mirror.title = noteEl.value;
+    }
+    const btn = document.querySelector(`#bom-items [data-note-edit="${key}"]`);
+    const has = noteEl.value.trim() !== '';
+    if (btn) {
+      btn.classList.toggle('has-note', has);
+      btn.textContent = has ? '✎' : '+';
+    }
+  });
+}
 
 const archiveViewClose = document.getElementById('btn-view-close');
 if (archiveViewClose) archiveViewClose.onclick = () => hideArchiveBanner();

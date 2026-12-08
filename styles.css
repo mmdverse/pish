@@ -4831,3 +4831,48 @@ body:not(.light-mode) .bom-cost .cost-value {
     border-radius: 8px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ?v=122 — اندازهٔ متناسب مبالغ، «توضیحات» قابل‌نوشتن در جدول مراحل
+   ═══════════════════════════════════════════════════════════ */
+
+/* مبالغ «قیمت کل/قیمت واحد»: بزرگ‌تر از متن جدول ولی نه درشتِ نامتناسب */
+#bom-items .bom-table td.c-total,
+.stage-table td.c-total {
+  font-size: 0.86rem;
+}
+
+#bom-items .bom-table td.c-price,
+.stage-table td.c-price {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 560px) {
+  #bom-items .bom-table td.c-total,
+  .stage-table td.c-total {
+    font-size: 0.55rem;
+  }
+
+  #bom-items .bom-table td.c-price,
+  .stage-table td.c-price {
+    font-size: 0.5rem;
+  }
+}
+
+/* ستون توضیحات در جدول مراحل: دقیقاً مثل جدول اصلی (ورودی شفاف + دکمه در موبایل) */
+.stage-table td.c-note {
+  font-size: inherit;
+  white-space: normal;
+  text-overflow: clip;
+  padding-inline: 0.15rem;
+  border: 0;
+  background: transparent;
+}
+
+@media (max-width: 560px) {
+  .stage-table td.c-note {
+    font-size: inherit;
+    line-height: 1.1;
+    padding-inline: 0.02rem;
+  }
+}
