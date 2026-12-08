@@ -937,6 +937,9 @@ function blankCalcNumbers() {
       host.querySelectorAll('.cost-value').forEach((td) => {
         td.textContent = '—';
       });
+      host.querySelectorAll('.stages-grand-value').forEach((el) => {
+        el.textContent = '—';
+      });
     }
   });
 }
@@ -1394,7 +1397,14 @@ function renderBomStages() {
       </section>`;
   });
 
-  host.innerHTML = blocks.join('');
+  // نوار پایانی «جمع مبالغ تفکیک‌شده» = جمع پنج مرحلهٔ نمایش‌داده‌شده (B351 در اکسل)
+  const stagesSum = stageList.reduce((sum, stage) => sum + (stage.total || 0), 0);
+  const grandBar = `<div class="stages-grand">
+      <span>جمع مبالغ تفکیک‌شده:</span>
+      <span class="stages-grand-value">${fmt(Math.round(stagesSum))} تومان</span>
+    </div>`;
+
+  host.innerHTML = blocks.join('') + grandBar;
   blankCalcNumbers();
   scheduleFitMoneyCells();
 }
