@@ -5462,3 +5462,94 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
     padding-right: 0.05rem;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ?v=153 — برچسب نوار عمودی در حالت شب: همان اندازهٔ حالت روز
+   ═══════════════════════════════════════════════════════════ */
+body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
+body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+  font-size: 0.88rem;
+  padding: 0.5rem 0.12rem;
+}
+
+body:not(.light-mode) .stage-table thead th.c-band span,
+body:not(.light-mode) .stage-table tbody td.c-band span {
+  font-size: 0.6rem;
+  padding: 0 0.05rem;
+  line-height: 1;
+}
+
+@media (max-width: 560px) {
+  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+    font-size: 0.46rem;
+    padding: 0.15rem 0;
+  }
+
+  body:not(.light-mode) .stage-table thead th.c-band span,
+  body:not(.light-mode) .stage-table tbody td.c-band span {
+    font-size: 0.36rem;
+    padding: 0 0.03rem;
+  }
+}
+
+@media (max-width: 340px) {
+  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+    font-size: 0.42rem;
+  }
+
+  body:not(.light-mode) .stage-table thead th.c-band span,
+  body:not(.light-mode) .stage-table tbody td.c-band span {
+    font-size: 0.32rem;
+  }
+}
+
+/* تبلت: برچسب نوار اصلی کمی کوچک‌تر تا از نوار بیرون نزند */
+@media (min-width: 561px) and (max-width: 1179px) {
+  #bom-items .bom-table thead th.c-band span,
+  #bom-items .bom-table tbody td.c-band span,
+  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.05rem;
+  }
+}
+
+/* هم‌اندازه کردن پدینگ برچسب جدول مراحل در موبایل (روز و شب) */
+@media (max-width: 560px) {
+  .stage-table thead th.c-band span,
+  .stage-table tbody td.c-band span,
+  body:not(.light-mode) .stage-table thead th.c-band span,
+  body:not(.light-mode) .stage-table tbody td.c-band span {
+    padding: 0.03rem 0.02rem;
+  }
+}
+
+/* نوار باریک تبلت (۵۶۱–۷۰۰) و گوشی باریک: برچسب ریزتر تا سرریز صفر شود */
+@media (min-width: 561px) and (max-width: 700px) {
+  #bom-items .bom-table thead th.c-band span,
+  #bom-items .bom-table tbody td.c-band span,
+  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+    font-size: 0.5rem;
+    padding: 0.18rem 0;
+  }
+}
+
+@media (max-width: 340px) {
+  #bom-items .bom-table thead th.c-band span,
+  #bom-items .bom-table tbody td.c-band span,
+  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+    font-size: 0.4rem;
+    padding: 0.1rem 0;
+  }
+
+  .stage-table thead th.c-band span,
+  .stage-table tbody td.c-band span,
+  body:not(.light-mode) .stage-table thead th.c-band span,
+  body:not(.light-mode) .stage-table tbody td.c-band span {
+    font-size: 0.3rem;
+  }
+}
