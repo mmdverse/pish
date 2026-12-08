@@ -918,7 +918,7 @@ function blankCalcNumbers() {
       host.querySelectorAll('.bom-stage-total').forEach((el) => {
         el.textContent = el.textContent.includes('جمع نهایی') ? 'جمع نهایی: — تومان' : 'جمع بخش: — تومان';
       });
-      host.querySelectorAll('.cost-table td:nth-child(2)').forEach((td) => {
+      host.querySelectorAll('.cost-value').forEach((td) => {
         td.textContent = '—';
       });
     }
@@ -1037,29 +1037,29 @@ function renderBomItems() {
     i = j;
   }
 
-  const costRows = [
-    ["نصب هر توقف بدون استاندارد", s.perStop],
-    ["نصب کل بدون استاندارد", s.installCostProject],
-    ["نصب هر توقف با استاندارد", s.perStopWithStandard],
-    ["نصب کل با استاندارد", s.installCostWithStandard]
+  const costPairs = [
+    ["بدون", [["نصب هر توقف بدون استاندارد:", s.perStop], ["نصب کل بدون استاندارد:", s.installCostProject]]],
+    ["با", [["نصب هر توقف با استاندارد:", s.perStopWithStandard], ["نصب کل با استاندارد:", s.installCostWithStandard]]]
   ];
+  const costPair = ([flag, rows]) => `
+    <div class="cost-pair">
+      <table class="cost-table">
+        <tbody>
+          ${rows
+            .map(
+              ([label, value], i) =>
+                `<tr>${
+                  i === 0 ? `<td class="cost-flag" rowspan="${rows.length}"><span>${flag}</span></td>` : ''
+                }<td class="cost-label">${label}</td><td class="cost-value">${fmt(Math.round(value))}</td></tr>`
+            )
+            .join("")}
+        </tbody>
+      </table>
+    </div>`;
   const costCard = `
     <div class="bom-stage bom-cost">
-      <div class="bom-stage-head">
-        <span class="bom-stage-title">هزینهٔ نصب آسانسور</span>
-      </div>
-      <div style="overflow-x:auto;">
-        <table class="cost-table">
-          <tbody>
-            ${costRows
-              .map(
-                ([label, value]) =>
-                  `<tr><td>${label}</td><td>${fmt(Math.round(value))}</td><td class="bom-cost-unit">تومان</td></tr>`
-              )
-              .join("")}
-          </tbody>
-        </table>
-      </div>
+      <div class="cost-title">Elevator Installation Cost</div>
+      ${costPairs.map(costPair).join("")}
     </div>`;
 
   host.innerHTML = `

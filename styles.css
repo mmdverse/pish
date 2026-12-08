@@ -3581,3 +3581,129 @@ body.light-mode .bom-table thead th {
     height: 9px;
   }
 }
+
+/* ── بلوک «Elevator Installation Cost»: جدا و خانه‌خانه مثل شیت اکسل ── */
+.bom-cost {
+  margin-top: 0.9rem;
+}
+
+.bom-cost .cost-title {
+  /* کادر عنوان در شیت تا قبل از ستون کنار («بدون/با») کشیده شده است */
+  margin-right: 40px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  padding: 0.42rem 0.6rem;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.86rem;
+  letter-spacing: 0.2px;
+  direction: ltr;
+  color: inherit;
+}
+
+.bom-cost .cost-pair {
+  margin-top: 7px;
+}
+
+.bom-cost .cost-pair + .cost-pair {
+  margin-top: 9px;
+}
+
+.bom-cost .cost-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.bom-cost .cost-table td {
+  border: 1px solid #c9d4bb;
+  padding: 0.34rem 0.5rem;
+  color: inherit;
+  vertical-align: middle;
+}
+
+.bom-cost .cost-table tr:nth-child(1) td {
+  background: #dee7d1;
+}
+
+.bom-cost .cost-table tr:nth-child(2) td {
+  background: #eff3ea;
+}
+
+.bom-cost .cost-table td.cost-flag {
+  background: transparent;
+}
+
+.bom-cost .cost-table .cost-flag {
+  width: 34px;
+  padding: 0.2rem 0.1rem;
+  text-align: center;
+  border-color: #c9d4bb;
+}
+
+.bom-cost .cost-table .cost-flag span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.bom-cost .cost-table .cost-label {
+  width: auto;
+  text-align: right;
+  font-weight: 600;
+}
+
+.bom-cost .cost-table .cost-value {
+  width: 44%;
+  text-align: right;
+  direction: ltr;
+  white-space: nowrap;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* حالت شب */
+body:not(.light-mode) .bom-cost .cost-table td {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+body:not(.light-mode) .bom-cost .cost-table tr:nth-child(1) td {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body:not(.light-mode) .bom-cost .cost-table tr:nth-child(2) td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+body:not(.light-mode) .bom-cost .cost-title {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #eef2f6;
+}
+
+@media (max-width: 560px) {
+  .bom-cost .cost-table {
+    font-size: 0.68rem;
+  }
+
+  .bom-cost .cost-table td {
+    padding: 0.24rem 0.3rem;
+  }
+
+  .bom-cost .cost-table .cost-flag {
+    width: 22px;
+  }
+
+  .bom-cost .cost-table .cost-value {
+    width: 38%;
+    font-size: 0.66rem;
+  }
+
+  .bom-cost .cost-title {
+    margin-right: 26px;
+    font-size: 0.76rem;
+    padding: 0.32rem 0.4rem;
+  }
+}
