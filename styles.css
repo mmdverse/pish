@@ -3920,3 +3920,213 @@ body:not(.light-mode) .bom-scroll-hint {
     line-height: 1.25;
   }
 }
+
+/* ── موبایل: همهٔ ستون‌ها بدون اسکرول افقی ── */
+.note-btn {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .bom-table {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .bom-table th,
+  .bom-table td {
+    padding: 0.05rem 0.06rem;
+    font-size: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .bom-table .c-band {
+    width: 13px;
+    padding: 0;
+  }
+
+  .bom-table .c-band span {
+    font-size: 0.46rem;
+    font-weight: 900;
+    padding: 0.15rem 0;
+    letter-spacing: 0;
+  }
+
+  .bom-table .c-no {
+    width: 14px;
+    font-size: 0.46rem;
+  }
+
+  .bom-table .c-name {
+    width: 25%;
+    font-size: 0.5rem;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .bom-table .c-qty { width: 8%; }
+  .bom-table .c-unit { width: 8.5%; font-size: 0.46rem; }
+  .bom-table .c-price { width: 12.5%; }
+  .bom-table .c-total { width: 14.5%; }
+  .bom-table .c-note { width: 11.5%; }
+  .bom-table .c-work { width: 7%; }
+
+  .bom-table .c-price,
+  .bom-table .c-total {
+    font-size: 0.46rem;
+    white-space: nowrap;
+  }
+
+  .bom-table .bom-input {
+    font-size: 0.48rem;
+    padding: 0.02rem 0.02rem;
+    border-radius: 3px;
+  }
+
+  .bom-table .bom-qty,
+  .bom-table td.c-work .bom-work {
+    text-align: center;
+  }
+
+  /* توضیحات در موبایل: دکمهٔ کوچک، متن با لمس ویرایش می‌شود */
+  .bom-table td.c-note {
+    padding: 0;
+    text-align: center;
+  }
+
+  .bom-table td.c-note .bom-note {
+    display: none;
+  }
+
+  .note-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 16px;
+    border: 0;
+    background: transparent;
+    color: #8a6d1f;
+    font-size: 0.55rem;
+    font-weight: 900;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .note-btn.has-note {
+    color: #1c64d9;
+  }
+
+  .bom-table .bom-row-sub {
+    font-size: 0.44rem;
+  }
+}
+
+@media (max-width: 560px) {
+  /* ستون خالی باریکِ اکسل در موبایل: بدون عرض ولی سر جایش (حذفش عرض ستون‌ها را جابه‌جا می‌کرد) */
+  .bom-table .c-gap {
+    display: table-cell;
+    width: 0;
+    padding: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+/* ── عرض ستون‌ها با colgroup (دقیق و مستقل از محتوا) ── */
+.bom-table {
+  table-layout: fixed;
+}
+
+.bom-table .col-band { width: 26px; }
+.bom-table .col-gap { width: 14px; }
+.bom-table .col-no { width: 46px; }
+.bom-table .col-qty { width: 92px; }
+.bom-table .col-unit { width: 72px; }
+.bom-table .col-price { width: 132px; }
+.bom-table .col-total { width: 152px; }
+.bom-table .col-note { width: 190px; }
+.bom-table .col-work { width: 84px; }
+
+@media (max-width: 560px) {
+  .bom-table .col-band { width: 13px; }
+  .bom-table .col-gap { width: 0; }
+  .bom-table .col-no { width: 15px; }
+  .bom-table .col-qty { width: 30px; }
+  .bom-table .col-unit { width: 27px; }
+  .bom-table .col-price { width: 50px; }
+  .bom-table .col-total { width: 56px; }
+  .bom-table .col-note { width: 33px; }
+  .bom-table .col-work { width: 24px; }
+}
+
+@media (max-width: 560px) {
+  .bom-table th,
+  .bom-table td {
+    padding: 0.03rem 0.04rem;
+  }
+
+  .bom-table .col-band { width: 12px; }
+  .bom-table .col-no { width: 19px; }
+  .bom-table .col-qty { width: 26px; }
+  .bom-table .col-unit { width: 24px; }
+  .bom-table .col-price { width: 44px; }
+  .bom-table .col-total { width: 50px; }
+  .bom-table .col-note { width: 22px; }
+  .bom-table .col-work { width: 20px; }
+
+  .bom-table th {
+    font-size: 0.46rem;
+    line-height: 1.15;
+  }
+}
+
+@media (max-width: 560px) {
+  /* درصدها جمعاً ۱۰۰٪ تا هر ستون دقیقاً همان عرض را بگیرد */
+  .bom-table .col-band { width: 3.5%; }
+  .bom-table .col-gap { width: 0; }
+  .bom-table .col-no { width: 5%; }
+  .bom-table .col-name { width: 33%; }
+  .bom-table .col-qty { width: 8%; }
+  .bom-table .col-unit { width: 7.5%; }
+  .bom-table .col-price { width: 12.5%; }
+  .bom-table .col-total { width: 14%; }
+  .bom-table .col-note { width: 9%; }
+  .bom-table .col-work { width: 7.5%; }
+}
+
+@media (max-width: 560px) {
+  /* با وجود colgroup، عرض خانه‌ها آزاد بماند (وگرنه روی عرض ستون اثر می‌گذارد) */
+  .bom-table .c-band,
+  .bom-table .c-gap,
+  .bom-table .c-no,
+  .bom-table .c-name,
+  .bom-table .c-qty,
+  .bom-table .c-unit,
+  .bom-table .c-price,
+  .bom-table .c-total,
+  .bom-table .c-note,
+  .bom-table .c-work {
+    width: auto;
+  }
+}
+
+/* موبایل: عرض ستون‌ها به پیکسل، جمعاً نزدیک عرض جدول (بدون اسکرول) */
+@media (max-width: 560px) {
+  .bom-table .col-band { width: 12px; }
+  .bom-table .col-gap { width: 0; }
+  .bom-table .col-no { width: 16px; }
+  .bom-table .col-name { width: 92px; }
+  .bom-table .col-qty { width: 30px; }
+  .bom-table .col-unit { width: 24px; }
+  .bom-table .col-price { width: 44px; }
+  .bom-table .col-total { width: 50px; }
+  .bom-table .col-note { width: 22px; }
+  .bom-table .col-work { width: 20px; }
+}
+
+@media (min-width: 561px) {
+  .bom-table .col-note { width: 168px; }
+  .bom-table .col-work { width: 78px; }
+  .bom-table .col-no { width: 44px; }
+}

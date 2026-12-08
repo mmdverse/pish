@@ -968,7 +968,8 @@ function renderBomItems() {
   const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
   const noteCell = (cell) => {
     const value = (currentInputs.notes && currentInputs.notes[cell]) ?? SHEET_NOTES[cell] ?? '';
-    return `<td class="c-note"><input class="bom-input bom-note" data-note-cell="${cell}" value="${value}"></td>`;
+    const shown = String(value || '');
+    return `<td class="c-note"><input class="bom-input bom-note" data-note-cell="${cell}" value="${escapeHtml(shown)}" title="${escapeHtml(shown)}"><button type="button" class="note-btn${shown ? ' has-note' : ''}" data-note-edit="${cell}" aria-label="ویرایش توضیحات">${shown ? '✎' : '+'}</button></td>`;
   };
   const workshopCell = (cell) => {
     const value = (currentInputs.workshopQty && currentInputs.workshopQty[cell]) ?? SHEET_WORKSHOP[cell] ?? '';
@@ -985,9 +986,9 @@ function renderBomItems() {
         ? `<td class="c-price">${fmt(it.unitPrice)}</td>`
         : `<td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>`;
     const note = it.row === undefined || it.row === null ? emptyExtra : noteCell(`C${it.row}`) + workshopCell(`B${it.row}`);
-    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-cat">${it.category}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit">${it.unit}</td>${priceCell}<td class="c-total">${fmt(it.total)}</td>${note}`;
+    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit">${it.unit}</td>${priceCell}<td class="c-total">${fmt(it.total)}</td>${note}`;
   };
-  const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>${emptyExtra}`;
+  const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>${emptyExtra}`;
 
   result.items.forEach((it) => {
     no += 1;
@@ -1010,12 +1011,12 @@ function renderBomItems() {
   rows.push({
     band: 'حمل',
     cls: '',
-    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">حمل</td><td class="c-name">حمل و نقل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.transportCost)}</td>${emptyExtra}`
+    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">حمل و نقل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.transportCost)}</td>${emptyExtra}`
   });
   rows.push({
     band: 'استاندارد',
     cls: '',
-    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">استاندارد</td><td class="c-name">استاندارد و بیمه مسئولیت</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.stdCost)}</td>${emptyExtra}`
+    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">استاندارد و بیمه مسئولیت</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.stdCost)}</td>${emptyExtra}`
   });
 
   const taxRows = [
@@ -1028,7 +1029,6 @@ function renderBomItems() {
       band,
       cls: 'bom-row-tax',
       cells: `<td class="c-gap"></td><td class="c-no">—</td>
-        <td class="c-cat">${band}</td>
         <td class="c-name">${label}</td>
         <td class="c-qty"><span class="bom-tax-cell"><input class="bom-input bom-tax-input" data-tax-rate="${key}" inputmode="decimal" value="${uiRates[key]}"><span class="bom-tax-sign">٪</span></span></td>
         <td class="c-unit">درصد</td>
@@ -1042,7 +1042,7 @@ function renderBomItems() {
   rows.push({
     band: 'جمع کل',
     cls: 'bom-row-total bom-row-final',
-    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع کل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.flatGrandTotal)}</td>${emptyExtra}`
+    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">جمع کل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.flatGrandTotal)}</td>${emptyExtra}`
   });
 
   // نوار عمودی دسته‌بندی: هر گروه یک خانهٔ rowspan‌دار (مثل ستون کنارِ ردیف در اکسل)
@@ -1056,7 +1056,7 @@ function renderBomItems() {
         k === i ? `<td class="c-band" rowspan="${span}"><span>${rows[i].band || '—'}</span></td>` : '';
       bodyRows.push(`<tr class="${rows[k].cls}">${bandCell}${rows[k].cells}</tr>`);
     }
-    if (j < rows.length) bodyRows.push(`<tr class="bom-spacer"><td colspan="11"></td></tr>`);
+    if (j < rows.length) bodyRows.push(`<tr class="bom-spacer"><td colspan="10"></td></tr>`);
     i = j;
   }
 
@@ -1088,8 +1088,12 @@ function renderBomItems() {
     <div class="bom-stage">
       <div style="overflow-x:auto;">
         <table class="bom-table">
+          <colgroup>
+            <col class="col-band"><col class="col-gap"><col class="col-no"><col class="col-name"><col class="col-qty">
+            <col class="col-unit"><col class="col-price"><col class="col-total"><col class="col-note"><col class="col-work">
+          </colgroup>
           <thead>
-            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-cat">دسته</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد (تومان)</th><th class="c-total">قیمت کل (تومان)</th><th class="c-note">توضیحات</th><th class="c-work">کارگاهی</th></tr>
+            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد (تومان)</th><th class="c-total">قیمت کل (تومان)</th><th class="c-note">توضیحات</th><th class="c-work">کارگاهی</th></tr>
           </thead>
           <tbody>${bodyRows.join('')}</tbody>
         </table>
@@ -1779,6 +1783,18 @@ if (archiveViewClose) archiveViewClose.onclick = () => hideArchiveBanner();
 
 const bomTable = document.getElementById('bom-items');
 if (bomTable) {
+  bomTable.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-note-edit]');
+    if (!btn) return;
+    const cell = btn.dataset.noteEdit;
+    const current = (currentInputs.notes && currentInputs.notes[cell]) ?? SHEET_NOTES[cell] ?? '';
+    const next = window.prompt('توضیحات این ردیف:', current);
+    if (next === null) return;
+    currentInputs.notes = currentInputs.notes || {};
+    if (next.trim() === '') delete currentInputs.notes[cell];
+    else currentInputs.notes[cell] = next;
+    renderBomItems();
+  });
   bomTable.addEventListener('input', (event) => {
     const noteEl = event.target.closest('[data-note-cell]');
     if (noteEl) {
