@@ -4195,3 +4195,88 @@ body .bom-table td.c-work .bom-work:focus {
     padding: 0.1rem 0;
   }
 }
+
+@media (max-width: 560px) {
+  /* اعداد جدول سود/مالیات در موبایل: کوچک‌تر و بدون سرریز روی خانهٔ بغلی */
+  .bom-table td.c-price,
+  .bom-table td.c-total {
+    font-size: 0.42rem;
+    letter-spacing: -0.2px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .bom-table td.c-qty,
+  .bom-table td.c-unit {
+    overflow: hidden;
+  }
+
+  .bom-table .bom-row-note .bom-row-sub {
+    font-size: 0.4rem;
+  }
+}
+
+@media (max-width: 560px) {
+  /* سلول درصد مالیات در موبایل: بدون سرریز */
+  .bom-table .bom-tax-cell {
+    gap: 0.05rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bom-table .bom-tax-input {
+    width: 16px;
+    min-width: 0;
+    padding: 0.02rem 0;
+    text-align: center;
+  }
+
+  .bom-table .bom-tax-sign {
+    font-size: 0.4rem;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  /* کمی عرض بیشتر برای اعداد، کم‌تر برای شرح */
+  .bom-table .col-name { width: 88px; }
+  .bom-table .col-price { width: 58px; }
+  .bom-table .col-total { width: 64px; }
+
+  .bom-table td.c-price,
+  .bom-table td.c-total {
+    font-size: 0.46rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .bom-table .col-name { width: 80px; }
+  .bom-table .col-price { width: 56px; }
+  .bom-table .col-total { width: 62px; }
+  .bom-table .col-note { width: 21px; }
+  .bom-table .col-work { width: 19px; }
+}
+
+@media (max-width: 340px) {
+  .bom-table .col-name { width: 62px; }
+  .bom-table .col-qty { width: 26px; }
+  .bom-table .col-unit { width: 22px; }
+  .bom-table .col-price { width: 50px; }
+  .bom-table .col-total { width: 56px; }
+  .bom-table .col-note { width: 18px; }
+  .bom-table .col-work { width: 16px; }
+
+  .bom-table td.c-price,
+  .bom-table td.c-total {
+    font-size: 0.42rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .bom-table .col-price { width: 46px; }
+  .bom-table .col-total { width: 54px; }
+}
+
+@media (max-width: 340px) {
+  .bom-table .col-name { width: 54px; }
+}
