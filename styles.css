@@ -4521,3 +4521,259 @@ body:not(.light-mode) .bom-cost .cost-value {
     width: auto;
   }
 }
+
+/* ── ردیف «جمع کل» به شکل نوار جمع (مثل نوار حذف‌شدهٔ «جمع مبالغ تفکیک‌شده») ── */
+#bom-items .bom-table tbody tr.bom-row-final td {
+  background: var(--camac-yellow);
+  border-left-width: 0;
+  border-right-width: 0;
+  border-top-width: 0;
+  border-bottom-width: 0;
+  padding-top: 0.66rem;
+  padding-bottom: 0.66rem;
+  color: #191400;
+  vertical-align: middle;
+}
+
+#bom-items .bom-table tbody tr.bom-row-final td.c-name {
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-align: right;
+  padding-right: 0.85rem;
+  white-space: nowrap;
+}
+
+#bom-items .bom-table tbody tr.bom-row-final td.c-total {
+  text-align: left;
+  padding-left: 0.85rem;
+  font-weight: 900;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+#bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-value {
+  font-variant-numeric: tabular-nums;
+}
+
+#bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-unit {
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-right: 0.35rem;
+  opacity: 0.82;
+}
+
+/* نوار عمودی بخش در این ردیف هم زرد و بی‌خط بماند */
+#bom-items .bom-table tbody tr.bom-row-final td.c-band {
+  background: var(--camac-yellow);
+}
+
+#bom-items .bom-table tbody tr.bom-row-final td.c-band span {
+  font-size: 0.6rem;
+  opacity: 0.55;
+}
+
+@media (max-width: 560px) {
+  #bom-items .bom-table tbody tr.bom-row-final td {
+    padding-top: 0.42rem;
+    padding-bottom: 0.42rem;
+  }
+
+  #bom-items .bom-table tbody tr.bom-row-final td.c-name {
+    font-size: 0.62rem;
+    padding-right: 0.4rem;
+  }
+
+  #bom-items .bom-table tbody tr.bom-row-final td.c-total {
+    font-size: 0.62rem;
+    padding-left: 0.4rem;
+  }
+
+  #bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-unit {
+    font-size: 0.5rem;
+    margin-right: 0.15rem;
+  }
+
+  #bom-items .bom-table tbody tr.bom-row-final td.c-band span {
+    display: none;
+  }
+}
+
+/* نوار جمع: برچسب عمودی بخش در این ردیف پنهان تا نوار یکدست دیده شود */
+#bom-items .bom-table tbody tr.bom-row-final td.c-band span {
+  opacity: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   بخش «جمع مبالغ هر قسمت به تفکیک مراحل» (مثل اکسل، B189)
+   ═══════════════════════════════════════════════════════════ */
+.bom-section-title.stages-heading {
+  margin-top: 26px;
+}
+
+.bom-stages {
+  margin-top: 6px;
+}
+
+.stage-block {
+  margin-top: 14px;
+}
+
+.stage-block:first-child {
+  margin-top: 0;
+}
+
+.stage-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 900;
+  padding: 0 0 0.4rem;
+}
+
+.stage-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--camac-yellow);
+  color: #191400;
+  font-size: 0.72rem;
+  font-weight: 900;
+  flex: 0 0 auto;
+}
+
+.stage-table-wrap {
+  overflow: visible;
+}
+
+.stage-table td.c-total,
+.stage-table td.c-price {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-table td.c-total {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.stage-table td.c-price {
+  font-size: 0.92rem;
+}
+
+.stage-table td.c-note {
+  font-size: 0.72rem;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline: 0.3rem;
+  border: 0;
+  background: transparent;
+}
+
+@media (max-width: 560px) {
+  .stage-table td.c-total {
+    font-size: 0.66rem;
+  }
+
+  .stage-table td.c-price {
+    font-size: 0.58rem;
+  }
+
+  .stage-table td.c-note {
+    font-size: 0.4rem;
+    padding-inline: 0.05rem;
+  }
+
+  .stage-title {
+    font-size: 0.72rem;
+    gap: 0.3rem;
+  }
+
+  .stage-index {
+    width: 1rem;
+    height: 1rem;
+    font-size: 0.55rem;
+  }
+}
+
+/* ردیف جمع هر مرحله: همان نوار زرد جمع کل */
+.stage-table tbody tr.bom-row-final td {
+  background: var(--camac-yellow);
+  border-left-width: 0;
+  border-right-width: 0;
+  border-top-width: 0;
+  border-bottom-width: 0;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  color: #191400;
+  vertical-align: middle;
+}
+
+.stage-table tbody tr.bom-row-final td.c-name {
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-align: right;
+  padding-right: 0.85rem;
+  white-space: nowrap;
+}
+
+.stage-table tbody tr.bom-row-final td.c-total {
+  text-align: left;
+  padding-left: 0.85rem;
+  font-weight: 900;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.stage-table tbody tr.bom-row-final td.c-total .bar-unit {
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-right: 0.35rem;
+  opacity: 0.82;
+}
+
+.stage-table tbody tr.bom-row-final td.c-band span {
+  opacity: 0;
+}
+
+@media (max-width: 560px) {
+  .stage-table tbody tr.bom-row-final td {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .stage-table tbody tr.bom-row-final td.c-name {
+    font-size: 0.62rem;
+    padding-right: 0.35rem;
+  }
+
+  .stage-table tbody tr.bom-row-final td.c-total {
+    font-size: 0.62rem;
+    padding-left: 0.35rem;
+  }
+
+  .stage-table tbody tr.bom-row-final td.c-total .bar-unit {
+    font-size: 0.48rem;
+    margin-right: 0.12rem;
+  }
+}
+
+/* موبایل: متن «توضیحات» در جدول مراحل جا نمی‌شود؛ ستون می‌ماند ولی متن پنهان */
+@media (max-width: 560px) {
+  .stage-table td.c-note {
+    font-size: 0;
+    line-height: 0;
+  }
+}
+
+/* موبایل: برچسب عمودی نوار بخش در جدول مراحل پنهان (عنوان بالای هر مرحله کافی است) */
+@media (max-width: 560px) {
+  .stage-table td.c-band span {
+    opacity: 0;
+  }
+}
