@@ -1301,8 +1301,9 @@ function renderBomStages() {
       groups.push({ label, cls, rows });
     };
 
+    const bandLabel = (stage.items[0] && stage.items[0].category) || stage.title;
     addGroup(
-      stage.title,
+      bandLabel,
       stage.items.map((it) =>
         rowCells(it.name, toFa(it.qty), it.unit, fmt(it.unitPrice), fmt(it.total), noteFor(it.row))
       )
@@ -1365,7 +1366,7 @@ function renderBomStages() {
     }
 
     // نوار جمع هر مرحله («جمع کل» راست، مبلغ چپ) — جدا از جدول، مثل اکسل
-    addGroup('جمع کل', [
+    addGroup('', [
       `<td class="c-gap"></td><td class="c-no"></td><td class="c-name">جمع کل</td>
         <td class="c-qty"></td><td class="c-unit"></td><td class="c-price"></td>
         <td class="c-total" colspan="2"><span class="bar-value">${fmt(Math.round(stage.total || 0))}</span><span class="bar-unit">تومان</span></td>`
@@ -1377,7 +1378,11 @@ function renderBomStages() {
           .map(
             (cells, i) =>
               `<tr class="${group.cls}">${
-                i === 0 ? `<td class="c-band" rowspan="${group.rows.length}"><span>${escapeHtml(group.label)}</span></td>` : ''
+                i === 0
+                  ? `<td class="c-band" rowspan="${group.rows.length}">${
+                      group.label ? `<span>${escapeHtml(group.label)}</span>` : ''
+                    }</td>`
+                  : ''
               }${cells}</tr>`
           )
           .join('');

@@ -4906,3 +4906,91 @@ body:not(.light-mode) .bom-cost .cost-value {
 .stage-table tbody tr.bom-row-final td.c-total {
   text-align: left;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ?v=128 — تمیزکاری بخش مراحل: هم‌ترازی ستون‌ها با جدول اصلی،
+   برچسب‌های عمودی خوانا، ارتفاع یکدست ردیف‌ها
+   ═══════════════════════════════════════════════════════════ */
+
+/* ستون «توضیحات» این جدول‌ها جای ستون حذف‌شدهٔ «کارگاهی» را هم می‌گیرد،
+   تا عرض بقیهٔ ستون‌ها دقیقاً با جدول اصلی یکی بماند. */
+@media (min-width: 1180px) {
+  .stage-table .col-note {
+    width: 246px; /* 168 + 78 */
+  }
+}
+
+@media (min-width: 561px) and (max-width: 1179px) {
+  .stage-table .col-note {
+    width: 23.3%; /* 15.6% + 7.7% */
+  }
+}
+
+@media (max-width: 560px) {
+  .stage-table .col-note {
+    width: 40px; /* 21 + 19 */
+  }
+}
+
+@media (max-width: 340px) {
+  .stage-table .col-note {
+    width: 34px; /* 18 + 16 */
+  }
+}
+
+/* برچسب عمودی گروه‌ها: کوچک‌تر تا در ردیف‌های کوتاه بریده نشود */
+.stage-table td.c-band span {
+  font-size: 0.56rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* ردیف‌های اقلام یکدست */
+.stage-table tbody tr {
+  height: 28px;
+}
+
+.stage-table tbody tr.bom-row-note {
+  height: 40px;
+}
+
+.stage-table tbody tr.bom-spacer {
+  height: 8px;
+}
+
+/* نوار جمع هر مرحله: کم‌ارتفاع و یکدست با نوار جمع کل */
+.stage-table tbody tr.bom-row-final td {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.stage-table tbody tr.bom-row-final td.c-name {
+  font-size: 0.86rem;
+}
+
+/* پالایش پایانی بخش مراحل: فاصلهٔ بلوک‌ها، برچسب‌های خواناتر، نوار پایانی هم‌فاصله */
+.bom-stages .stage-block + .stage-block {
+  margin-top: 22px;
+}
+
+.stage-table td.c-band span {
+  font-size: 0.6rem;
+}
+
+.bom-stages .stages-grand {
+  margin-top: 22px;
+}
+
+@media (max-width: 560px) {
+  .bom-stages .stage-block + .stage-block {
+    margin-top: 16px;
+  }
+
+  .bom-stages .stages-grand {
+    margin-top: 16px;
+  }
+
+  .stage-table td.c-band span {
+    font-size: 0.36rem;
+  }
+}
