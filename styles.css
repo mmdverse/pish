@@ -4130,3 +4130,36 @@ body:not(.light-mode) .bom-scroll-hint {
   .bom-table .col-work { width: 78px; }
   .bom-table .col-no { width: 44px; }
 }
+
+/* سرستون‌های «توضیحات» و «کارگاهی»: فونت کوچک‌تر تا در یک خط جا شوند */
+.bom-table th.c-note,
+.bom-table th.c-work {
+  font-size: 0.62rem;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+@media (max-width: 560px) {
+  .bom-table th.c-note,
+  .bom-table th.c-work {
+    font-size: 0.4rem;
+    padding: 0 0.02rem;
+  }
+}
+
+/* خانه‌های توضیحات/کارگاهی در دسکتاپ هم ساده بمانند (بر پایهٔ .bom-input و light-mode) */
+body .bom-table td.c-note .bom-note,
+body .bom-table td.c-work .bom-work {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.08rem 0.2rem;
+}
+
+body .bom-table td.c-note .bom-note:focus,
+body .bom-table td.c-work .bom-work:focus {
+  outline: 2px solid var(--camac-yellow);
+  outline-offset: -2px;
+  background: rgba(255, 194, 14, 0.12);
+}

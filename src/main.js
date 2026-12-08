@@ -1093,7 +1093,7 @@ function renderBomItems() {
             <col class="col-unit"><col class="col-price"><col class="col-total"><col class="col-note"><col class="col-work">
           </colgroup>
           <thead>
-            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد (تومان)</th><th class="c-total">قیمت کل (تومان)</th><th class="c-note">توضیحات</th><th class="c-work">کارگاهی</th></tr>
+            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد</th><th class="c-total">قیمت کل</th><th class="c-note">توضیحات</th><th class="c-work">کارگاهی</th></tr>
           </thead>
           <tbody>${bodyRows.join('')}</tbody>
         </table>
