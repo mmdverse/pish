@@ -4876,3 +4876,21 @@ body:not(.light-mode) .bom-cost .cost-value {
     padding-inline: 0.02rem;
   }
 }
+
+/* جدول مراحل: ستون «توضیحات» فقط‌خواندنی (آینهٔ جدول اصلی) */
+.stage-table td.c-note {
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline: 0.3rem;
+  border: 0;
+  background: transparent;
+}
+
+@media (max-width: 560px) {
+  .stage-table td.c-note {
+    font-size: 0;
+    line-height: 0;
+  }
+}
