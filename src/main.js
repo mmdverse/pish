@@ -921,12 +921,12 @@ function blankCalcNumbers() {
       host.querySelectorAll('.cost-table td:nth-child(2)').forEach((td) => {
         td.textContent = '—';
       });
-      const breakdown = document.getElementById('bom-breakdown');
-      if (breakdown && host.id === 'bom-stages') {
-        breakdown.innerHTML = '<span>جمع مبالغ تفکیک‌شده</span><span>—</span>';
-      }
     }
   });
+  if (!ready) {
+    const breakdown = document.getElementById('bom-breakdown');
+    if (breakdown) breakdown.innerHTML = '<span>جمع مبالغ تفکیک‌شده</span><span>—</span>';
+  }
 }
 
 function renderBomItems() {
@@ -948,7 +948,19 @@ function renderBomItems() {
   // هر ردیف: { band: نام نوار عمودی، cls: کلاس ردیف، cells: سلول‌ها (بدون ستون نوار) }
   const rows = [];
   let no = 0;
-  const itemCells = (n, it) => `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-cat">${it.category}</td><td class="c-name">${it.name}</td><td class="c-qty">${toFa(it.qty)}</td><td class="c-unit">${it.unit}</td><td class="c-price">${fmt(it.unitPrice)}</td><td class="c-total">${fmt(it.total)}</td>`;
+  const overridden = currentInputs.manualOverrides || {};
+  const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
+  const itemCells = (n, it) => {
+    const qtyCell =
+      it.row === undefined || it.row === null
+        ? `<td class="c-qty">${toFa(it.qty)}</td>`
+        : `<td class="c-qty"><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty}"></td>`;
+    const priceCell =
+      it.row === undefined || it.row === null
+        ? `<td class="c-price">${fmt(it.unitPrice)}</td>`
+        : `<td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>`;
+    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-cat">${it.category}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit">${it.unit}</td>${priceCell}<td class="c-total">${fmt(it.total)}</td>`;
+  };
   const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>`;
 
   result.items.forEach((it) => {
@@ -1092,6 +1104,13 @@ function renderBomItems() {
     if (head) head.textContent = `جمع نهایی: ${fmt(live.grandTotal)} تومان`;
   };
 
+  const totalHost = document.getElementById('bom-breakdown');
+  if (totalHost) {
+    totalHost.innerHTML = `
+      <span>جمع مبالغ تفکیک‌شده</span>
+      <span>${fmt(Math.round(result.breakdownTotal || 0))} تومان</span>`;
+  }
+
   host.querySelectorAll('[data-tax-rate]').forEach((el) => {
     const apply = () => {
       const value = Number(String(el.value).replace(/[^\d.-]/g, ''));
@@ -1109,6 +1128,7 @@ function renderBomItems() {
   blankCalcNumbers();
 }
 
+// بلوک‌های تکراری بالای «محاسبهٔ کامل» حذف شده‌اند؛ بدون #bom-stages این تابع کاری نمی‌کند.
 function renderBomStages() {
   const host = document.getElementById('bom-stages');
   if (!host || !bomTabVisible()) return;
@@ -1689,7 +1709,7 @@ document.querySelectorAll('.nav-btn, .footer-icon-btn').forEach((btn) => {
 });
 
 
-const bomTable = document.getElementById('bom-stages');
+const bomTable = document.getElementById('bom-items');
 if (bomTable) {
   bomTable.addEventListener('input', (event) => {
     const el = event.target.closest('[data-override-cell]');
