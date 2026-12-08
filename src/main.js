@@ -963,15 +963,10 @@ function renderBomItems() {
     const shown = String(value || '');
     return `<td class="c-note"><input class="bom-input bom-note" data-note-cell="${cell}" value="${escapeHtml(shown)}" title="${escapeHtml(shown)}"><button type="button" class="note-btn${shown ? ' has-note' : ''}" data-note-edit="${cell}" aria-label="ویرایش توضیحات">${shown ? '✎' : '+'}</button></td>`;
   };
-  const workshopCell = (cell, qty) => {
-    const override = currentInputs.workshopQty && currentInputs.workshopQty[cell];
-    const hasOverride = override !== undefined && override !== null && override !== '';
-    const seed = SHEET_WORKSHOP[cell];
-    const mirror = qty === undefined || qty === null ? '' : qty;
-    const value = hasOverride ? override : seed !== undefined ? seed : mirror;
-    return `<td class="c-work"><input class="bom-input bom-work${
-      hasOverride ? ' is-override' : ''
-    }" data-work-cell="${cell}" data-work-mirror="${mirror}" inputmode="decimal" value="${value}"></td>`;
+  // «کارگاهی» همیشه دستی و خالی شروع می‌شود (هیچ پیش‌فرض یا آینه‌ای ندارد)
+  const workshopCell = (cell) => {
+    const value = (currentInputs.workshopQty && currentInputs.workshopQty[cell]) ?? SHEET_WORKSHOP[cell] ?? '';
+    return `<td class="c-work"><input class="bom-input bom-work" data-work-cell="${cell}" inputmode="decimal" value="${value}"></td>`;
   };
   const emptyExtra = '<td class="c-note"></td><td class="c-work"></td>';
   const itemCells = (n, it) => {
@@ -984,7 +979,7 @@ function renderBomItems() {
         ? `<td class="c-price">${fmt(it.unitPrice)}</td>`
         : `<td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>`;
     const note =
-      it.row === undefined || it.row === null ? emptyExtra : noteCell(`C${it.row}`) + workshopCell(`B${it.row}`, it.qty);
+      it.row === undefined || it.row === null ? emptyExtra : noteCell(`C${it.row}`) + workshopCell(`B${it.row}`);
     return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit">${it.unit}</td>${priceCell}<td class="c-total">${fmt(it.total)}</td>${note}`;
   };
   const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>${emptyExtra}`;
@@ -1971,22 +1966,6 @@ if (bomTable) {
       el.classList.add('is-override');
     }
     updateCalculation();
-  });
-  bomTable.addEventListener('change', (event) => {
-    const workEl = event.target.closest('[data-work-cell]');
-    if (!workEl) return;
-    const key = workEl.dataset.workCell;
-    const mirror = String(workEl.dataset.workMirror || '');
-    const raw = workEl.value.trim();
-    if (raw === '' || raw === mirror) {
-      if (currentInputs.workshopQty) delete currentInputs.workshopQty[key];
-      workEl.value = mirror;
-      workEl.classList.remove('is-override');
-      return;
-    }
-    currentInputs.workshopQty = currentInputs.workshopQty || {};
-    currentInputs.workshopQty[key] = parseMoney(raw) ?? raw;
-    workEl.classList.add('is-override');
   });
   bomTable.addEventListener('focusout', (event) => {
     if (event.target.closest('[data-override-cell]')) updateCalculation();
