@@ -3817,3 +3817,106 @@ body:not(.light-mode) .archive-view-banner {
   outline-offset: -2px;
   background: rgba(255, 194, 14, 0.12);
 }
+
+/* ── موبایل: همهٔ ستون‌ها بمانند؛ جدول داخل کارت افقی اسکرول می‌شود ── */
+@media (max-width: 560px) {
+  .bom-table {
+    min-width: 800px;
+    table-layout: fixed;
+  }
+
+  .bom-table .c-cat,
+  .bom-table .c-unit,
+  .bom-table .c-note,
+  .bom-table .c-work {
+    display: table-cell;
+  }
+
+  .bom-table .c-no { width: 30px; }
+  .bom-table .c-cat { width: 74px; }
+  .bom-table .c-name { width: 132px; }
+  .bom-table .c-qty { width: 52px; }
+  .bom-table .c-unit { width: 44px; }
+  .bom-table .c-price { width: 78px; }
+  .bom-table .c-total { width: 78px; }
+  .bom-table .c-note { width: 108px; }
+  .bom-table .c-work { width: 54px; }
+
+  .bom-table .c-cat,
+  .bom-table .c-unit,
+  .bom-table .c-name {
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  .bom-table td.c-note,
+  .bom-table td.c-work {
+    padding: 0.1rem 0.12rem;
+  }
+
+  /* نوار بخش موقع اسکرول، چسبیده به لبهٔ راست می‌ماند */
+  .bom-table .c-band {
+    position: sticky;
+    right: 0;
+    z-index: 3;
+    background: var(--camac-yellow);
+  }
+
+  .bom-table .bom-note,
+  .bom-table .bom-work {
+    font-size: 0.6rem;
+  }
+}
+
+.bom-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .bom-scroll-hint {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #7a5a00;
+    background: #fff7e0;
+    border: 1px solid #f0d38a;
+    border-radius: 6px;
+    padding: 0.25rem 0.4rem;
+    margin: 0.1rem 0 0.35rem;
+  }
+
+  .bom-table {
+    min-width: 690px;
+  }
+}
+
+body:not(.light-mode) .bom-scroll-hint {
+  background: rgba(255, 194, 14, 0.12);
+  border-color: rgba(255, 194, 14, 0.4);
+  color: #ffe9ab;
+}
+
+@media (max-width: 560px) {
+  .bom-table {
+    min-width: 650px;
+  }
+
+  .bom-table .c-no {
+    width: 26px;
+  }
+
+  .bom-table .c-cat {
+    width: 74px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bom-table .c-name {
+    width: 110px;
+  }
+
+  .bom-table .c-name {
+    line-height: 1.25;
+  }
+}
