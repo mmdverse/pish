@@ -1624,14 +1624,26 @@ function bindFormDefaultsControls() {
 
 let archivedInvoiceId = null;
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// نام پیش‌فاکتور در بایگانی: مشتری — موقعیت
+function invoiceTitle(inputs = {}) {
+  const clean = (v) => String(v ?? '').trim();
+  const parts = [clean(inputs.customerName), clean(inputs.location)].filter(Boolean);
+  if (!parts.length) return clean(inputs.projectName) || 'بدون نام';
+  return parts.join(' — ');
+}
+
 function showArchiveBanner(inv) {
   const banner = document.getElementById('archive-view-banner');
   const text = document.getElementById('archive-view-text');
   if (!banner || !text) return;
   archivedInvoiceId = inv.id;
   const date = new Date(inv.createdAt).toLocaleDateString('fa-IR');
-  const name = inv.inputs.projectName || inv.inputs.location || inv.inputs.customerName || '';
-  text.textContent = `در حال مشاهدهٔ پیش‌فاکتور ${inv.id}${name ? ' — ' + name : ''} (${date})؛ قیمت‌ها با همان قیمت زمان صدور محاسبه می‌شوند.`;
+  const name = inv.title || invoiceTitle(inv.inputs);
+  text.textContent = `در حال مشاهدهٔ پیش‌فاکتور ${name} (${inv.id} — ${date})؛ قیمت‌ها با همان قیمت زمان صدور محاسبه می‌شوند.`;
   banner.classList.remove('hidden');
 }
 
@@ -1667,17 +1679,17 @@ function renderArchive() {
   container.innerHTML = `
     <div class="archive-scroll">
     <table>
-      <thead><tr><th>شماره</th><th>عملیات</th><th>مشتری</th><th>پروژه</th><th>توقف / ظرفیت</th><th>مبلغ کل (تومان)</th><th>تاریخ</th></tr></thead>
+      <thead><tr><th>مشتری و موقعیت</th><th>عملیات</th><th>شماره</th><th>پروژه</th><th>توقف / ظرفیت</th><th>مبلغ کل (تومان)</th><th>تاریخ</th></tr></thead>
       <tbody>
         ${list.map((inv) => `
           <tr>
-            <td>${inv.id}</td>
+            <td style="font-weight:800;">${escapeHtml(inv.title || invoiceTitle(inv.inputs))}</td>
             <td style="display:flex;gap:0.4rem;flex-wrap:nowrap;">              <button class="btn" style="padding:0.25rem 0.6rem;font-size:0.8rem;background:var(--camac-yellow);color:#191400;font-weight:800;" data-view-id="${inv.id}">مشاهده</button>
               <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;" data-pdf-id="${inv.id}">PDF</button>
               <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;" data-xls-id="${inv.id}">Excel</button>
               <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;color:#dc2626;" data-del-id="${inv.id}">حذف</button></td>
-            <td>${inv.inputs.customerName || '-'}</td>
-            <td>${inv.inputs.projectName || inv.inputs.location}</td>
+            <td style="font-size:0.78rem;">${inv.id}</td>
+            <td>${escapeHtml(inv.inputs.projectName || '-')}</td>
             <td>${toFa(inv.inputs.stops)} توقف / ${toFa(inv.inputs.capacity)} نفر</td>
             <td style="font-weight:700;">${fmt(inv.result.summary.grandTotal)}</td>
             <td>${new Date(inv.createdAt).toLocaleDateString('fa-IR')}</td>
@@ -1810,6 +1822,7 @@ document.getElementById('btn-save-invoice').onclick = () => {
   const id = 'CMC-' + Date.now().toString().slice(-6);
   const record = {
     id,
+    title: invoiceTitle(currentInputs),
     createdAt: new Date().toISOString(),
     inputs: structuredClone(currentInputs),
     settingsSnapshot: structuredClone(settings),
