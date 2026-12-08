@@ -1137,9 +1137,10 @@ function renderBomItems() {
   });
 
   blankCalcNumbers();
-  fitMoneyCells();
-  scheduleFitMoneyCells();
   renderBomStages();
+  fitMoneyCells();
+  fitUnitText();
+  scheduleFitMoneyCells();
 }
 
 // اعداد (قیمت واحد/قیمت کل/مبالغ نصب) تا جای ممکن بزرگ بمانند، ولی هرگز از خانه بیرون نزنند
@@ -1205,31 +1206,62 @@ function fitMoneyCells() {
   });
 }
 
+// واحد/تعداد متنی (مثل «کیلوگرم» یا «درصد») هرگز در دو خط نشکند و از خانه بیرون نزند
+function fitUnitText() {
+  if (typeof document === 'undefined') return;
+  const range = document.createRange();
+  document
+    .querySelectorAll(
+      '#bom-items tbody td.c-unit, .stage-table tbody td.c-unit, #bom-items tbody td.c-qty, .stage-table tbody td.c-qty, #bom-items tbody td.c-no, .stage-table tbody td.c-no'
+    )
+    .forEach((cell) => {
+      if (cell.querySelector('input, select, button')) return;
+      cell.style.fontSize = '';
+      const cs = getComputedStyle(cell);
+      const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const avail = cell.clientWidth - Math.min(padding, cell.clientWidth * 0.25) - 1;
+      if (avail < 5) return;
+      range.selectNodeContents(cell);
+      const w = range.getBoundingClientRect().width;
+      if (!w || w <= avail) return;
+      const base = parseFloat(cs.fontSize) || 10;
+      const size = Math.max(4.6, Math.floor(base * (avail / w) * 0.93 * 100) / 100);
+      cell.style.fontSize = `${size}px`;
+    });
+}
+
 // چند بار پس از رندر دوباره اندازه‌گیری شود تا اعداد همیشه دقیقاً جا شوند
 function scheduleFitMoneyCells() {
   if (typeof requestAnimationFrame !== 'function') return;
-  requestAnimationFrame(() => {
+  const refit = () => {
     fitMoneyCells();
-    setTimeout(fitMoneyCells, 120);
-    setTimeout(fitMoneyCells, 420);
-    setTimeout(fitMoneyCells, 1100);
-    setTimeout(fitMoneyCells, 2000);
+    fitUnitText();
+  };
+  requestAnimationFrame(() => {
+    refit();
+    setTimeout(refit, 120);
+    setTimeout(refit, 420);
+    setTimeout(refit, 1100);
+    setTimeout(refit, 2000);
   });
 }
 
 // پس از بارگذاری فونت و تغییر اندازهٔ پنجره دوباره اندازه‌گیری شود
 if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => fitMoneyCells()).catch(() => {});
+  document.fonts.ready.then(() => { fitMoneyCells(); fitUnitText(); }).catch(() => {});
   if (typeof document.fonts.addEventListener === 'function') {
-    document.fonts.addEventListener('loadingdone', () => fitMoneyCells());
+    document.fonts.addEventListener('loadingdone', () => { fitMoneyCells(); fitUnitText(); });
   }
-  window.addEventListener('load', () => setTimeout(fitMoneyCells, 250));
+  window.addEventListener('load', () => setTimeout(() => { fitMoneyCells(); fitUnitText(); }, 250));
 }
 if (typeof window !== 'undefined') {
   let fitTimer = 0;
   window.addEventListener('resize', () => {
     clearTimeout(fitTimer);
-    fitTimer = setTimeout(() => fitMoneyCells(), 150);
+    fitTimer = setTimeout(() => {
+      fitMoneyCells();
+      fitUnitText();
+    }, 150);
   });
 }
 

@@ -5391,3 +5391,74 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
     font-size: 0.42rem;
   }
 }
+
+/* واحد و تعداد متنی در موبایل هرگز دو خط نشوند */
+@media (max-width: 560px) {
+  .bom-table tbody td.c-unit,
+  .bom-table tbody td.c-qty {
+    white-space: nowrap;
+  }
+}
+
+/* موبایل: واحد کمی پهن‌تر تا «کیلوگرم/دستگاه/درصد» خیلی ریز نشوند */
+@media (max-width: 560px) {
+  .bom-table .col-band,
+  .bom-table th.c-band,
+  .bom-table td.c-band { width: 2.6%; }
+
+  .bom-table .col-no,
+  .bom-table th.c-no,
+  .bom-table td.c-no { width: 4.6%; }
+
+  .bom-table .col-name,
+  .bom-table th.c-name,
+  .bom-table td.c-name { width: 18.6%; }
+
+  .bom-table .col-qty,
+  .bom-table th.c-qty,
+  .bom-table td.c-qty { width: 6.4%; }
+
+  .bom-table .col-unit,
+  .bom-table th.c-unit,
+  .bom-table td.c-unit { width: 7.6%; }
+
+  .bom-table .col-price,
+  .bom-table th.c-price,
+  .bom-table td.c-price { width: 12.8%; }
+
+  .bom-table .col-total,
+  .bom-table th.c-total,
+  .bom-table td.c-total { width: 14.4%; }
+
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 23.6%; }
+
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 9.4%; }
+
+  .stage-table .col-note,
+  .stage-table th.c-note,
+  .stage-table td.c-note { width: 33%; }
+}
+
+/* واحد/تعداد متنی در همهٔ عرض‌ها یک‌خطی؛ سپس JS فونت را تا جا شدن کوچک می‌کند */
+.bom-table tbody td.c-unit,
+.bom-table tbody td.c-qty {
+  white-space: nowrap;
+}
+
+.bom-table tbody td.c-no {
+  white-space: nowrap;
+}
+
+/* پدینگ کم ستون‌های باریک تا متن یک‌خطی جا شود */
+@media (max-width: 760px) {
+  .bom-table tbody td.c-unit,
+  .bom-table tbody td.c-qty,
+  .bom-table tbody td.c-no {
+    padding-left: 0.05rem;
+    padding-right: 0.05rem;
+  }
+}
