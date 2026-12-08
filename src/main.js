@@ -1058,7 +1058,6 @@ function renderBomItems() {
     </div>`;
   const costCard = `
     <div class="bom-stage bom-cost">
-      <div class="cost-title">Elevator Installation Cost</div>
       ${costPairs.map(costPair).join("")}
     </div>`;
 
