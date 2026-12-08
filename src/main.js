@@ -1153,7 +1153,7 @@ function measureFitSize(cell, range) {
   range.selectNodeContents(cell);
   const textWidth = range.getBoundingClientRect().width;
   if (!textWidth) return base;
-  return Math.min(base, Math.max(5.5, (base * available * 0.99) / textWidth));
+  return Math.min(base, Math.max(5, (base * available * 0.99) / textWidth));
 }
 
 // هر ستون یک اندازهٔ یکسان می‌گیرد: بزرگ‌ترین اندازه‌ای که همهٔ خانه‌های همان ستون در آن جا شوند
@@ -1200,7 +1200,7 @@ function fitMoneyCells() {
       const available = cell.clientWidth - padding;
       if (!textWidth || textWidth <= available) return;
       const current = parseFloat(cs.fontSize) || 12;
-      cell.style.fontSize = `${Math.max(5.5, Math.floor(current * (available / textWidth) * 0.97 * 100) / 100)}px`;
+      cell.style.fontSize = `${Math.max(5, Math.floor(current * (available / textWidth) * 0.97 * 100) / 100)}px`;
     }
   });
 }

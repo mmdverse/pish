@@ -5105,3 +5105,289 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note td.c-price,
 body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
   color: #e8f0fd;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ?v=136 — ستون «توضیحات» پهن‌تر و قابل نوشتن درجا (بدون پنجره)
+   ═══════════════════════════════════════════════════════════ */
+
+/* دسکتاپ: توضیحات پهن‌تر، کارگاهی کمی باریک‌تر */
+@media (min-width: 1180px) {
+  .bom-table .col-note { width: 250px; }
+  .bom-table .col-work { width: 84px; }
+  .bom-table .col-price { width: 144px; }
+  .bom-table .col-total { width: 164px; }
+  .bom-table .col-qty { width: 96px; }
+  .bom-table .col-unit { width: 76px; }
+  .bom-table .col-no { width: 42px; }
+
+  /* جدول مراحل: عرض ستون توضیحات = توضیحات + کارگاهی */
+  .stage-table .col-note { width: 334px; }
+}
+
+/* تبلت: درصدها دوباره تنظیم شد (جمعاً ۱۰۰٪) */
+@media (min-width: 561px) and (max-width: 1179px) {
+  .bom-table .col-band { width: 2.5%; }
+  .bom-table .col-gap { width: 0.9%; }
+  .bom-table .col-no { width: 4%; }
+  .bom-table .col-name { width: 25%; }
+  .bom-table .col-qty { width: 8%; }
+  .bom-table .col-unit { width: 6.2%; }
+  .bom-table .col-price { width: 11%; }
+  .bom-table .col-total { width: 13%; }
+  .bom-table .col-note { width: 23.4%; }
+  .bom-table .col-work { width: 6%; }
+
+  .stage-table .col-note { width: 29.4%; }
+}
+
+/* موبایل: ستون توضیحات به‌قدر کافی پهن، ورودی درجا */
+@media (max-width: 560px) {
+  .bom-table .col-band { width: 10px; }
+  .bom-table .col-gap { width: 0; }
+  .bom-table .col-no { width: 15px; }
+  .bom-table .col-name { width: 66px; }
+  .bom-table .col-qty { width: 24px; }
+  .bom-table .col-unit { width: 20px; }
+  .bom-table .col-price { width: 44px; }
+  .bom-table .col-total { width: 50px; }
+  .bom-table .col-note { width: 88px; }
+  .bom-table .col-work { width: 35px; }
+
+  .stage-table .col-note { width: 123px; }
+
+  /* توضیحات: ورودی نمایش داده شود، دکمهٔ پنجره پنهان */
+  .bom-table td.c-note {
+    padding: 0.04rem 0.06rem;
+    text-align: right;
+  }
+
+  .bom-table td.c-note .bom-note {
+    display: block;
+    width: 100%;
+    text-align: right;
+    font-size: 0.44rem;
+    padding: 0.02rem 0.06rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .note-btn {
+    display: none !important;
+  }
+
+  .bom-table .col-work { width: 35px; }
+}
+
+@media (max-width: 340px) {
+  .bom-table .col-band { width: 9px; }
+  .bom-table .col-no { width: 13px; }
+  .bom-table .col-name { width: 50px; }
+  .bom-table .col-qty { width: 20px; }
+  .bom-table .col-unit { width: 17px; }
+  .bom-table .col-price { width: 34px; }
+  .bom-table .col-total { width: 40px; }
+  .bom-table .col-note { width: 74px; }
+  .bom-table .col-work { width: 25px; }
+
+  .stage-table .col-note { width: 99px; }
+}
+
+/* موبایل: عرض ستون‌ها درصدی تا در همهٔ عرض‌ها (۳۲۰ تا ۵۶۰) جا شود */
+@media (max-width: 560px) {
+  .bom-table .col-band { width: 2.8%; }
+  .bom-table .col-gap { width: 0; }
+  .bom-table .col-no { width: 4.3%; }
+  .bom-table .col-name { width: 18.8%; }
+  .bom-table .col-qty { width: 6.8%; }
+  .bom-table .col-unit { width: 5.7%; }
+  .bom-table .col-price { width: 12.5%; }
+  .bom-table .col-total { width: 14.2%; }
+  .bom-table .col-note { width: 25%; }
+  .bom-table .col-work { width: 9.9%; }
+
+  .stage-table .col-note { width: 34.9%; }
+}
+
+/* موبایل: عرض ستون‌ها را روی خود سلول‌ها هم بگذار تا با <col> نجنگد */
+@media (max-width: 560px) {
+  .bom-table th.c-band,
+  .bom-table td.c-band { width: 2.8%; }
+
+  .bom-table th.c-gap,
+  .bom-table td.c-gap { width: 0; }
+
+  .bom-table th.c-no,
+  .bom-table td.c-no { width: 4.3%; }
+
+  .bom-table th.c-name,
+  .bom-table td.c-name { width: 18.8%; }
+
+  .bom-table th.c-qty,
+  .bom-table td.c-qty { width: 6.8%; }
+
+  .bom-table th.c-unit,
+  .bom-table td.c-unit { width: 5.7%; }
+
+  .bom-table th.c-price,
+  .bom-table td.c-price { width: 12.5%; }
+
+  .bom-table th.c-total,
+  .bom-table td.c-total { width: 14.2%; }
+
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 25%; }
+
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 9.9%; }
+
+  /* جدول مراحل: توضیحات + کارگاهی */
+  .stage-table th.c-note,
+  .stage-table td.c-note { width: 34.9%; }
+}
+
+/* توزیع نهایی عرض‌ها در موبایل: عددها و ردیف هم جا شوند، توضیحات هم پهن بماند */
+@media (max-width: 560px) {
+  .bom-table .col-band,
+  .bom-table th.c-band,
+  .bom-table td.c-band { width: 2.6%; }
+
+  .bom-table .col-no,
+  .bom-table th.c-no,
+  .bom-table td.c-no { width: 5%; }
+
+  .bom-table .col-name,
+  .bom-table th.c-name,
+  .bom-table td.c-name { width: 17.6%; }
+
+  .bom-table .col-qty,
+  .bom-table th.c-qty,
+  .bom-table td.c-qty { width: 6.6%; }
+
+  .bom-table .col-unit,
+  .bom-table th.c-unit,
+  .bom-table td.c-unit { width: 5.6%; }
+
+  .bom-table .col-price,
+  .bom-table th.c-price,
+  .bom-table td.c-price { width: 13.2%; }
+
+  .bom-table .col-total,
+  .bom-table th.c-total,
+  .bom-table td.c-total { width: 15%; }
+
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 24.6%; }
+
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 9.8%; }
+
+  .stage-table .col-note,
+  .stage-table th.c-note,
+  .stage-table td.c-note { width: 34.4%; }
+
+  .bom-table td.c-no,
+  .bom-table th.c-no { font-size: 0.5rem; }
+}
+
+/* گوشی‌های باریک (≤۳۴۰px): عددها کمی جا بازتر، نام و توضیحات کمی باریک‌تر */
+@media (max-width: 340px) {
+  .bom-table .col-band,
+  .bom-table th.c-band,
+  .bom-table td.c-band { width: 3%; }
+
+  .bom-table .col-no,
+  .bom-table th.c-no,
+  .bom-table td.c-no { width: 5%; }
+
+  .bom-table .col-name,
+  .bom-table th.c-name,
+  .bom-table td.c-name { width: 15.5%; }
+
+  .bom-table .col-qty,
+  .bom-table th.c-qty,
+  .bom-table td.c-qty { width: 6.6%; }
+
+  .bom-table .col-unit,
+  .bom-table th.c-unit,
+  .bom-table td.c-unit { width: 5.6%; }
+
+  .bom-table .col-price,
+  .bom-table th.c-price,
+  .bom-table td.c-price { width: 15.8%; }
+
+  .bom-table .col-total,
+  .bom-table th.c-total,
+  .bom-table td.c-total { width: 16.5%; }
+
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 22%; }
+
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 10%; }
+
+  .stage-table .col-note,
+  .stage-table th.c-note,
+  .stage-table td.c-note { width: 32%; }
+}
+
+/* گوشی باریک: عنوان ردیف‌های سود به‌جای سرریز، می‌شکند */
+@media (max-width: 340px) {
+  .bom-table tbody tr.bom-row-note td.c-name,
+  .bom-table tbody td.c-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* گوشی باریک: برچسب «جمع کل» نوارهای مرحله هم کوچک شود */
+@media (max-width: 340px) {
+  .stage-table tbody tr.bom-row-final td.c-name,
+  .bom-table tbody tr.bom-row-final td.c-name {
+    font-size: 0.5rem;
+    padding-right: 0.2rem;
+  }
+}
+
+/* موبایل: نام کالا یک‌خطی و کمی جمع‌تر تا ردیف‌ها بلند نشوند */
+@media (max-width: 560px) {
+  .bom-table .col-name,
+  .bom-table th.c-name,
+  .bom-table td.c-name { width: 20%; }
+
+  .bom-table .col-price,
+  .bom-table th.c-price,
+  .bom-table td.c-price { width: 13%; }
+
+  .bom-table .col-total,
+  .bom-table th.c-total,
+  .bom-table td.c-total { width: 14.8%; }
+
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 23%; }
+
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 9.4%; }
+
+  .stage-table .col-note,
+  .stage-table th.c-note,
+  .stage-table td.c-note { width: 32.4%; }
+
+  .bom-table td.c-name {
+    font-size: 0.42rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bom-table tbody tr.bom-row-note td.c-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.42rem;
+  }
+}
