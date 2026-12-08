@@ -1011,15 +1011,11 @@ function renderBomItems() {
     });
   });
 
-  rows.push({
-    band: 'جمع کل',
-    cls: 'bom-row-total',
-    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع سطرها</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.flatGrandTotal)}</td>`
-  });
+  // یک ردیف جمع، مثل اکسل (L179 = «جمع کل» و B179 = CEILING(SUM(...),100000))
   rows.push({
     band: 'جمع کل',
     cls: 'bom-row-total bom-row-final',
-    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع نهایی</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.grandTotal)}</td>`
+    cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-cat">—</td><td class="c-name">جمع کل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.flatGrandTotal)}</td>`
   });
 
   // نوار عمودی دسته‌بندی: هر گروه یک خانهٔ rowspan‌دار (مثل ستون کنارِ ردیف در اکسل)
@@ -1063,9 +1059,6 @@ function renderBomItems() {
 
   host.innerHTML = `
     <div class="bom-stage">
-      <div class="bom-stage-head">
-        <span class="bom-stage-total">جمع نهایی: ${fmt(s.grandTotal)} تومان</span>
-      </div>
       <div style="overflow-x:auto;">
         <table class="bom-table">
           <thead>
@@ -1093,14 +1086,10 @@ function renderBomItems() {
       const amountCell = tr.querySelector('.c-total');
       if (amountCell) amountCell.textContent = fmt(Math.round(amounts[input.dataset.taxRate] || 0));
     });
-    const totals = host.querySelectorAll('.bom-row-total');
-    totals.forEach((tr) => {
+    host.querySelectorAll('.bom-row-total').forEach((tr) => {
       const cell = tr.querySelector('.c-total');
-      if (!cell) return;
-      cell.textContent = fmt(tr.classList.contains('bom-row-final') ? live.grandTotal : live.flatGrandTotal);
+      if (cell) cell.textContent = fmt(live.flatGrandTotal);
     });
-    const head = host.querySelector('.bom-stage-total');
-    if (head) head.textContent = `جمع نهایی: ${fmt(live.grandTotal)} تومان`;
   };
 
   const totalHost = document.getElementById('bom-breakdown');
