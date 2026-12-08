@@ -4994,3 +4994,75 @@ body:not(.light-mode) .bom-cost .cost-value {
     font-size: 0.36rem;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ?v=131 — بخش تفکیکی: «تعداد» وسط‌چین، نوارهای جمع کل سبز کم‌رنگ
+   ═══════════════════════════════════════════════════════════ */
+
+/* عدد ستون تعداد در جدول مراحل، وسط خانه */
+.stage-table td.c-qty {
+  text-align: center;
+}
+
+/* نوار جمع هر مرحله: سبز کم‌رنگ */
+.stage-table tbody tr.bom-row-final td {
+  background: #e7f1da;
+  color: #22310f;
+  border-color: #d3e2c4;
+}
+
+.stage-table tbody tr.bom-row-final td.c-band {
+  background: #e7f1da;
+}
+
+.stage-table tbody tr.bom-row-final td.c-name {
+  color: #22310f;
+}
+
+.stage-table tbody tr.bom-row-final td.c-total .bar-unit {
+  color: #3c4a26;
+  opacity: 0.9;
+}
+
+/* حالت شب: سبز کم‌رنگ تیرهٔ ملایم */
+body:not(.light-mode) .stage-table tbody tr.bom-row-final td {
+  background: rgba(126, 176, 92, 0.22);
+  color: #eaf4dd;
+  border-color: rgba(160, 200, 130, 0.25);
+}
+
+body:not(.light-mode) .stage-table tbody tr.bom-row-final td.c-band {
+  background: rgba(126, 176, 92, 0.22);
+}
+
+body:not(.light-mode) .stage-table tbody tr.bom-row-final td.c-total .bar-unit {
+  color: #d8e9c8;
+}
+
+@media (max-width: 560px) {
+  .stage-table td.c-qty {
+    text-align: center;
+  }
+}
+
+/* غلبه بر قاعدهٔ زرد حالت روشن: نوار جمع مراحل باید سبز کم‌رنگ بماند */
+body.light-mode .stage-table tbody tr.bom-row-final td,
+body.light-mode .bom-table.stage-table tbody tr.bom-row-final td {
+  background: #e7f1da;
+  color: #22310f;
+  border-color: #d3e2c4;
+}
+
+body.light-mode .stage-table tbody tr.bom-row-final td.c-band {
+  background: #e7f1da;
+}
+
+body.light-mode .stage-table tbody tr.bom-row-final td.c-name,
+body.light-mode .stage-table tbody tr.bom-row-final td.c-total {
+  color: #22310f;
+}
+
+body.light-mode .stage-table tbody tr.bom-row-final td.c-total .bar-unit {
+  color: #3c4a26;
+  opacity: 0.9;
+}
