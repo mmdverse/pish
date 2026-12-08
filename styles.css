@@ -5066,3 +5066,42 @@ body.light-mode .stage-table tbody tr.bom-row-final td.c-total .bar-unit {
   color: #3c4a26;
   opacity: 0.9;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ?v=134 — نوارهای «سود» در بخش تفکیکی: آبی کم‌رنگ
+   ═══════════════════════════════════════════════════════════ */
+body.light-mode .stage-table tbody tr.bom-row-note td,
+body.light-mode .bom-table.stage-table tbody tr.bom-row-note td {
+  background: #e6eefc;
+  color: #17263f;
+  border-color: #d2def5;
+}
+
+body.light-mode .stage-table tbody tr.bom-row-note td.c-band {
+  background: #e6eefc;
+}
+
+body.light-mode .stage-table tbody tr.bom-row-note td.c-name,
+body.light-mode .stage-table tbody tr.bom-row-note td.c-total,
+body.light-mode .stage-table tbody tr.bom-row-note td.c-price,
+body.light-mode .stage-table tbody tr.bom-row-note .bom-row-sub {
+  color: #17263f;
+}
+
+/* حالت شب */
+body:not(.light-mode) .stage-table tbody tr.bom-row-note td {
+  background: rgba(96, 140, 210, 0.22);
+  color: #e8f0fd;
+  border-color: rgba(150, 180, 230, 0.25);
+}
+
+body:not(.light-mode) .stage-table tbody tr.bom-row-note td.c-band {
+  background: rgba(96, 140, 210, 0.22);
+}
+
+body:not(.light-mode) .stage-table tbody tr.bom-row-note td.c-name,
+body:not(.light-mode) .stage-table tbody tr.bom-row-note td.c-total,
+body:not(.light-mode) .stage-table tbody tr.bom-row-note td.c-price,
+body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
+  color: #e8f0fd;
+}
