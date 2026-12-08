@@ -4163,3 +4163,35 @@ body .bom-table td.c-work .bom-work:focus {
   outline-offset: -2px;
   background: rgba(255, 194, 14, 0.12);
 }
+
+/* ── یکدست‌سازی سرستون‌های جدول محاسبات ── */
+.bom-table thead th:not(.c-band) {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.32rem 0.26rem;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.bom-table thead th.c-note,
+.bom-table thead th.c-work {
+  font-size: 0.6rem;
+}
+
+@media (max-width: 560px) {
+  .bom-table thead th:not(.c-band) {
+    font-size: 0.44rem;
+    line-height: 1.35;
+    padding: 0.1rem 0.02rem;
+    white-space: nowrap;
+  }
+
+  .bom-table thead th.c-note,
+  .bom-table thead th.c-work {
+    font-size: 0.38rem;
+    padding: 0.1rem 0;
+  }
+}
