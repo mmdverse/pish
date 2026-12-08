@@ -3455,3 +3455,129 @@ body.light-mode .bom-table .bom-input:disabled {
   border-color: #dfe4ea;
   color: #9aa3ad;
 }
+
+/* ===== Excel-like sheet grid: every cell boxed, spacer rows between groups ===== */
+.bom-table {
+  border-collapse: collapse;
+  border: 1px solid #c9d3bd;
+}
+
+.bom-table th,
+.bom-table td {
+  border: 1px solid #d6dfcc;
+}
+
+body:not(.light-mode) .bom-table,
+body:not(.light-mode) .bom-table th,
+body:not(.light-mode) .bom-table td {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* narrow empty column between the band and ردیف, like the workbook */
+.bom-table .c-gap {
+  width: 14px;
+  padding: 0;
+  background: transparent;
+}
+
+body.light-mode .bom-table .c-gap {
+  background: #fbfdf8;
+}
+
+/* empty separator row between category groups */
+.bom-table .bom-spacer td {
+  height: 13px;
+  padding: 0;
+  background: transparent;
+  font-size: 0;
+}
+
+body.light-mode .bom-table .bom-spacer td {
+  background: #fafcf6;
+}
+
+/* item rows get the pale green fill of the workbook */
+body.light-mode .bom-table tbody tr td.c-gap,
+body.light-mode .bom-table tbody tr td.c-no,
+body.light-mode .bom-table tbody tr td.c-cat,
+body.light-mode .bom-table tbody tr td.c-name,
+body.light-mode .bom-table tbody tr td.c-qty,
+body.light-mode .bom-table tbody tr td.c-unit,
+body.light-mode .bom-table tbody tr td.c-price,
+body.light-mode .bom-table tbody tr td.c-total {
+  background: #f2f7ec;
+}
+
+body.light-mode .bom-table tbody tr.bom-row-note td,
+body.light-mode .bom-table tbody tr.bom-row-total td,
+body.light-mode .bom-table tbody tr.bom-row-final td {
+  background: var(--camac-yellow);
+}
+
+body.light-mode .bom-table tbody tr.bom-row-tax td {
+  background: #fbfdf8;
+}
+
+/* column headers: light tinted band, bold like the sheet */
+.bom-table thead th {
+  background: rgba(120, 160, 90, 0.16);
+  font-weight: 800;
+}
+
+body.light-mode .bom-table thead th {
+  background: #e3edd7;
+  color: #2f3a26;
+}
+
+.bom-table thead th.c-band {
+  background: var(--camac-yellow);
+}
+
+/* the section box itself: flat panel, like a worksheet block */
+.bom-stage {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* ── Excel grid: phone compaction (keeps the cell boxes, drops the spacer column) ── */
+@media (max-width: 560px) {
+  .bom-table .c-gap {
+    display: none;
+  }
+
+  .bom-table th,
+  .bom-table td {
+    border-width: 1px;
+    padding: 0.1rem 0.09rem;
+    font-size: 0.6rem;
+    line-height: 1.25;
+  }
+
+  .bom-table .c-band {
+    width: 12px;
+  }
+
+  .bom-table .c-no { width: 28px; }
+  .bom-table .c-name { width: auto; min-width: 84px; }
+  .bom-table .c-qty { width: 44px; }
+  .bom-table .c-price { width: 84px; }
+  .bom-table .c-total { width: 84px; }
+
+  .bom-table .c-qty,
+  .bom-table .c-price,
+  .bom-table .c-total,
+  .bom-table .c-no {
+    white-space: nowrap;
+    font-size: 0.55rem;
+  }
+
+  .bom-table .bom-input {
+    font-size: 0.56rem;
+    padding: 0.04rem 0.05rem;
+    text-align: center;
+  }
+
+  .bom-spacer td {
+    height: 9px;
+  }
+}
