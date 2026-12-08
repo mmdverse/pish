@@ -1060,28 +1060,28 @@ function renderBomItems() {
     i = j;
   }
 
-  const costPairs = [
-    ["بدون", [["نصب هر توقف بدون استاندارد:", s.perStop], ["نصب کل بدون استاندارد:", s.installCostProject]]],
-    ["با", [["نصب هر توقف با استاندارد:", s.perStopWithStandard], ["نصب کل با استاندارد:", s.installCostWithStandard]]]
+  const costGroups = [
+    ["بدون استاندارد", [["نصب هر توقف", s.perStop], ["نصب کل", s.installCostProject]]],
+    ["با استاندارد", [["نصب هر توقف", s.perStopWithStandard], ["نصب کل", s.installCostWithStandard]]]
   ];
-  const costPair = ([flag, rows]) => `
-    <div class="cost-pair">
-      <table class="cost-table">
-        <tbody>
-          ${rows
-            .map(
-              ([label, value], i) =>
-                `<tr>${
-                  i === 0 ? `<td class="cost-flag" rowspan="${rows.length}"><span>${flag}</span></td>` : ''
-                }<td class="cost-label">${label}</td><td class="cost-value">${fmt(Math.round(value))}</td></tr>`
-            )
-            .join("")}
-        </tbody>
-      </table>
-    </div>`;
   const costCard = `
     <div class="bom-stage bom-cost">
-      ${costPairs.map(costPair).join("")}
+      ${costGroups
+        .map(
+          ([title, rows]) => `
+        <section class="cost-card">
+          <header class="cost-card-head">${title}</header>
+          ${rows
+            .map(
+              ([label, value]) =>
+                `<div class="cost-card-row"><span class="cost-label">${label}</span><span class="cost-value">${fmt(
+                  Math.round(value)
+                )}</span></div>`
+            )
+            .join("")}
+        </section>`
+        )
+        .join("")}
     </div>`;
 
   host.innerHTML = `
@@ -1145,6 +1145,99 @@ function renderBomItems() {
   });
 
   blankCalcNumbers();
+  fitMoneyCells();
+  scheduleFitMoneyCells();
+}
+
+// اعداد (قیمت واحد/قیمت کل/مبالغ نصب) تا جای ممکن بزرگ بمانند، ولی هرگز از خانه بیرون نزنند
+function measureFitSize(cell, range) {
+  cell.style.fontSize = '';
+  const cs = getComputedStyle(cell);
+  const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+  const available = cell.clientWidth - padding - 2;
+  const base = parseFloat(cs.fontSize) || 12;
+  if (available <= 0) return base;
+  range.selectNodeContents(cell);
+  const textWidth = range.getBoundingClientRect().width;
+  if (!textWidth) return base;
+  return Math.min(base, Math.max(5.5, (base * available * 0.99) / textWidth));
+}
+
+// هر ستون یک اندازهٔ یکسان می‌گیرد: بزرگ‌ترین اندازه‌ای که همهٔ خانه‌های همان ستون در آن جا شوند
+// (سطرهای معمولی و سطرهای ویژهٔ مالیات/جمع به‌صورت جدا اندازه‌گیری می‌شوند)
+function fitMoneyCells() {
+  const SPECIAL = 'tr.bom-row-tax, tr.bom-row-total, tr.bom-row-note, tr.bom-row-final';
+  const range = document.createRange();
+  const buckets = new Map();
+
+  document.querySelectorAll('#bom-items td.c-total, #bom-items td.c-price, .bom-cost .cost-value').forEach((cell) => {
+    if (cell.querySelector('input')) return;
+    const group = cell.classList.contains('c-total') ? 'total' : cell.classList.contains('c-price') ? 'price' : 'cost';
+    const row = cell.closest('tr');
+    const special = row && row.matches(SPECIAL) ? 's' : 'n';
+    const key = `${group}|${special}`;
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(cell);
+  });
+
+  buckets.forEach((cells) => {
+    for (let pass = 0; pass < 6; pass += 1) {
+      const size = Math.min(...cells.map((c) => measureFitSize(c, range)));
+      cells.forEach((c) => {
+        c.style.fontSize = `${Math.floor(size * 100) / 100}px`;
+      });
+      const overflowing = cells.some((c) => {
+        const cs = getComputedStyle(c);
+        const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        range.selectNodeContents(c);
+        return range.getBoundingClientRect().width > c.clientWidth - padding;
+      });
+      if (!overflowing) return;
+    }
+  });
+
+  // آخرین پاس: اگر با اندازهٔ یکسانِ ستون جایی سرریز ماند، فقط همان خانه کمی کوچک‌تر شود
+  document.querySelectorAll('#bom-items td.c-total, #bom-items td.c-price, .bom-cost .cost-value').forEach((cell) => {
+    if (cell.querySelector('input')) return;
+    for (let pass = 0; pass < 4; pass += 1) {
+      const cs = getComputedStyle(cell);
+      const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      range.selectNodeContents(cell);
+      const textWidth = range.getBoundingClientRect().width;
+      const available = cell.clientWidth - padding;
+      if (!textWidth || textWidth <= available) return;
+      const current = parseFloat(cs.fontSize) || 12;
+      cell.style.fontSize = `${Math.max(5.5, Math.floor(current * (available / textWidth) * 0.97 * 100) / 100)}px`;
+    }
+  });
+}
+
+// چند بار پس از رندر دوباره اندازه‌گیری شود تا اعداد همیشه دقیقاً جا شوند
+function scheduleFitMoneyCells() {
+  if (typeof requestAnimationFrame !== 'function') return;
+  requestAnimationFrame(() => {
+    fitMoneyCells();
+    setTimeout(fitMoneyCells, 120);
+    setTimeout(fitMoneyCells, 420);
+    setTimeout(fitMoneyCells, 1100);
+    setTimeout(fitMoneyCells, 2000);
+  });
+}
+
+// پس از بارگذاری فونت و تغییر اندازهٔ پنجره دوباره اندازه‌گیری شود
+if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => fitMoneyCells()).catch(() => {});
+  if (typeof document.fonts.addEventListener === 'function') {
+    document.fonts.addEventListener('loadingdone', () => fitMoneyCells());
+  }
+  window.addEventListener('load', () => setTimeout(fitMoneyCells, 250));
+}
+if (typeof window !== 'undefined') {
+  let fitTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(() => fitMoneyCells(), 150);
+  });
 }
 
 // بلوک‌های تکراری بالای «محاسبهٔ کامل» حذف شده‌اند؛ بدون #bom-stages این تابع کاری نمی‌کند.

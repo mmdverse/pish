@@ -4280,3 +4280,244 @@ body .bom-table td.c-work .bom-work:focus {
 @media (max-width: 340px) {
   .bom-table .col-name { width: 54px; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   پالایش نهایی جدول محاسبات: پالت خاکستری، سطرهای یک‌درمیان،
+   وسط‌چین شدن مبالغ و کارت‌های بلوک هزینهٔ نصب
+   ═══════════════════════════════════════════════════════════ */
+
+/* — تراز و اندازهٔ اعداد — */
+#bom-items .bom-table td.c-total,
+#bom-items .bom-table td.c-price {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#bom-items .bom-table td.c-total {
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+#bom-items .bom-table td.c-price {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  #bom-items .bom-table td.c-total {
+    font-size: 0.56rem;
+  }
+
+  #bom-items .bom-table td.c-price {
+    font-size: 0.52rem;
+  }
+}
+
+/* — پالت روشن: خاکستری کمرنگ به‌جای سبز، یک‌درمیان — */
+body.light-mode .bom-table tbody tr td.c-gap,
+body.light-mode .bom-table tbody tr td.c-no,
+body.light-mode .bom-table tbody tr td.c-name,
+body.light-mode .bom-table tbody tr td.c-qty,
+body.light-mode .bom-table tbody tr td.c-unit,
+body.light-mode .bom-table tbody tr td.c-price,
+body.light-mode .bom-table tbody tr td.c-total,
+body.light-mode .bom-table tbody tr td.c-note,
+body.light-mode .bom-table tbody tr td.c-work {
+  background: #ffffff;
+}
+
+body.light-mode .bom-table tbody tr:nth-child(even) td.c-gap,
+body.light-mode .bom-table tbody tr:nth-child(even) td.c-no,
+body.light-mode .bom-table tbody tr:nth-child(even) td.c-name,
+body.light-mode .bom-table tbody tr:nth-child(even) td.c-qty,
+body.light-mode .bom-table tbody tr:nth-child(even) td.c-unit,
+body.light-mode .bom-table tbody tr:nth-child(even) td.c-price,
+body.light-mode .bom-table tbody tr:nth-child(even) td.c-total,
+body.light-mode .bom-table tbody tr:nth-child(even) td.c-note,
+body.light-mode .bom-table tbody tr:nth-child(even) td.c-work {
+  background: #f3f4f6;
+}
+
+body.light-mode .bom-table tbody tr.bom-row-tax td {
+  background: #fbfbfc;
+}
+
+body.light-mode .bom-table tbody tr.bom-row-note td,
+body.light-mode .bom-table tbody tr.bom-row-total td,
+body.light-mode .bom-table tbody tr.bom-row-final td {
+  background: var(--camac-yellow);
+}
+
+body.light-mode .bom-table .bom-spacer td {
+  background: #ffffff;
+}
+
+/* سرستون خاکستری روشن */
+body.light-mode .bom-table thead th {
+  background: #edf0f3;
+  color: #252b33;
+}
+
+body.light-mode .bom-table thead th.c-band {
+  background: var(--camac-yellow);
+  color: #191400;
+}
+
+/* نوار عمودی بخش همیشه زرد بماند */
+#bom-items .bom-table td.c-band {
+  background: var(--camac-yellow);
+}
+
+/* — پالت شب: یک‌درمیان ملایم — */
+body:not(.light-mode) .bom-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+body:not(.light-mode) .bom-table tbody tr.bom-row-note td,
+body:not(.light-mode) .bom-table tbody tr.bom-row-total td,
+body:not(.light-mode) .bom-table tbody tr.bom-row-final td,
+body:not(.light-mode) .bom-table td.c-band {
+  background: var(--camac-yellow);
+}
+
+/* — بلوک هزینهٔ نصب: دو کارت تمیز — */
+.bom-cost {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.bom-cost .cost-card {
+  border: 1px solid #d6dfcc;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.bom-cost .cost-card-head {
+  background: var(--camac-yellow);
+  color: #191400;
+  font-weight: 900;
+  font-size: 0.84rem;
+  text-align: center;
+  padding: 0.42rem 0.6rem;
+}
+
+.bom-cost .cost-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.48rem 0.75rem;
+  font-size: 0.84rem;
+  background: #ffffff;
+}
+
+.bom-cost .cost-card-row:nth-of-type(even) {
+  background: #f4f5f7;
+}
+
+.bom-cost .cost-card-row + .cost-card-row {
+  border-top: 1px solid #eceef1;
+}
+
+.bom-cost .cost-label {
+  color: #3c4653;
+  font-weight: 600;
+}
+
+.bom-cost .cost-value {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  color: #141a22;
+}
+
+body:not(.light-mode) .bom-cost .cost-card {
+  background: #171b20;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body:not(.light-mode) .bom-cost .cost-card-row {
+  background: transparent;
+}
+
+body:not(.light-mode) .bom-cost .cost-card-row:nth-of-type(even) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body:not(.light-mode) .bom-cost .cost-card-row + .cost-card-row {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+body:not(.light-mode) .bom-cost .cost-label {
+  color: #c9d1d9;
+}
+
+body:not(.light-mode) .bom-cost .cost-value {
+  color: #f3f6f8;
+}
+
+@media (max-width: 640px) {
+  .bom-cost {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .bom-cost .cost-card-row {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.74rem;
+  }
+
+  .bom-cost .cost-card-head {
+    font-size: 0.76rem;
+    padding: 0.34rem 0.5rem;
+  }
+}
+
+/* اندازهٔ پایهٔ بزرگ‌تر برای مبالغ؛ fitMoneyCells هر خانه را دقیقاً اندازهٔ جا شدن می‌کند */
+#bom-items .bom-table td.c-total {
+  font-size: 1.05rem;
+}
+
+#bom-items .bom-table td.c-price {
+  font-size: 0.92rem;
+}
+
+@media (max-width: 560px) {
+  #bom-items .bom-table td.c-total {
+    font-size: 0.66rem;
+  }
+
+  #bom-items .bom-table td.c-price {
+    font-size: 0.58rem;
+  }
+}
+
+/* ── تبلت (۵۶۱ تا ۱۱۸۰ پیکسل): عرض ستون‌ها درصدی تا جدول هرگز از کادر بیرون نزند ── */
+@media (min-width: 561px) and (max-width: 1180px) {
+  .bom-table .col-band { width: 2.6%; }
+  .bom-table .col-gap { width: 1%; }
+  .bom-table .col-no { width: 4.2%; }
+  .bom-table .col-name { width: 27%; }
+  .bom-table .col-qty { width: 8.5%; }
+  .bom-table .col-unit { width: 6.7%; }
+  .bom-table .col-price { width: 12.4%; }
+  .bom-table .col-total { width: 14.3%; }
+  .bom-table .col-note { width: 15.6%; }
+  .bom-table .col-work { width: 7.7%; }
+
+  .bom-table .c-band,
+  .bom-table .c-gap,
+  .bom-table .c-no,
+  .bom-table .c-name,
+  .bom-table .c-qty,
+  .bom-table .c-unit,
+  .bom-table .c-price,
+  .bom-table .c-total,
+  .bom-table .c-note,
+  .bom-table .c-work {
+    width: auto;
+  }
+}
