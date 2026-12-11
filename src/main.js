@@ -1140,6 +1140,7 @@ function renderBomItems() {
   renderBomStages();
   fitMoneyCells();
   fitUnitText();
+  fitBandLabels();
   scheduleFitMoneyCells();
 }
 
@@ -1206,6 +1207,39 @@ function fitMoneyCells() {
   });
 }
 
+// برچسب نوار عمودی: اگر گروه فقط یک ردیف دارد، متن بلندتر از ارتفاع ردیف می‌شود و
+// ردیف را بلند می‌کند؛ این‌جا فونت همان برچسب تا جا شدن در ارتفاع طبیعی ردیف کوچک می‌شود.
+function fitBandLabels() {
+  if (typeof document === 'undefined') return;
+  const list = document.querySelectorAll(
+    '#bom-items .bom-table tbody td.c-band, .stage-table tbody td.c-band'
+  );
+  list.forEach((td) => {
+    const sp = td.querySelector('span');
+    if (!sp) return;
+    const text = sp.textContent.trim();
+    if (!text) return;
+    sp.style.fontSize = '';
+    sp.style.paddingTop = '';
+    sp.style.paddingBottom = '';
+    sp.style.display = 'none';
+    const natural = td.clientHeight;
+    sp.style.display = '';
+    if (!natural) return;
+    const cs = getComputedStyle(sp);
+    const base = parseFloat(cs.fontSize) || 12;
+    const avail = natural - 2;
+    if (avail <= 8) return;
+    const w = measureTextWidth(text, `${cs.fontWeight} ${base}px ${cs.fontFamily}`);
+    if (!w || w <= avail) return;
+    sp.style.paddingTop = '0';
+    sp.style.paddingBottom = '0';
+    const avail2 = natural - 2;
+    const size = Math.max(5, Math.floor(base * (avail2 / w) * 100) / 100);
+    sp.style.fontSize = `${size}px`;
+  });
+}
+
 // واحد/تعداد متنی (مثل «کیلوگرم» یا «درصد») هرگز در دو خط نشکند و از خانه بیرون نزند
 function fitUnitText() {
   if (typeof document === 'undefined') return;
@@ -1236,6 +1270,7 @@ function scheduleFitMoneyCells() {
   const refit = () => {
     fitMoneyCells();
     fitUnitText();
+    fitBandLabels();
   };
   requestAnimationFrame(() => {
     refit();

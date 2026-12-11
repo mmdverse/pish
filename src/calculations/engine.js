@@ -233,20 +233,23 @@ function ceilTo(value, step = CEIL_TO) {
   return Math.ceil(num(value, 0) / step) * step;
 }
 
+// گروه‌بندی «اجرت‌ها» عیناً مثل اکسل (ستون L): اجرت‌ها ۱۵۱–۱۵۵، کارگاهی ۱۵۷،
+// اجرت موارد خاص ۱۵۹–۱۶۲ و اجرت اضافی ۱۶۹–۱۷۱ — ردیف‌های خالی اکسل (۱۵۶/۱۵۸/۱۶۳/۱۶۸)
+// به‌صورت جداکنندهٔ خودکار بین گروه‌ها ساخته می‌شوند.
 export const INSTALL_ROWS = [
-  { row: 151, name: "نصب آهنکشی و ریل" },
-  { row: 152, name: "کادر وزنه L یا U" },
-  { row: 153, name: "نصب درب" },
-  { row: 154, name: "نصب مکانیکال" },
-  { row: 155, name: "نصب الکتریکال" },
-  { row: 157, name: "اجرت نصب کارگاهی" },
-  { row: 159, name: "نصب دال بتنی" },
-  { row: 160, name: "نصب سکوی کف چاه" },
-  { row: 161, name: "حفاظ قاب وزنه و نرده روی کابین" },
-  { row: 162, name: "صفحات زیر درب" },
-  { row: 169, name: "اجرت اضافی ۱" },
-  { row: 170, name: "اجرت اضافی ۲" },
-  { row: 171, name: "اجرت اضافی ۳" }
+  { row: 151, name: "نصب آهنکشی و ریل", category: "اجرت‌ها" },
+  { row: 152, name: "کادر وزنه L یا U", category: "اجرت‌ها" },
+  { row: 153, name: "نصب درب", category: "اجرت‌ها" },
+  { row: 154, name: "نصب مکانیکال", category: "اجرت‌ها" },
+  { row: 155, name: "نصب الکتریکال", category: "اجرت‌ها" },
+  { row: 157, name: "اجرت نصب کارگاهی", category: "کارگاهی" },
+  { row: 159, name: "نصب دال بتنی", category: "اجرت موارد خاص" },
+  { row: 160, name: "نصب سکوی کف چاه", category: "اجرت موارد خاص" },
+  { row: 161, name: "حفاظ قاب وزنه و نرده روی کابین", category: "اجرت موارد خاص" },
+  { row: 162, name: "صفحات زیر درب", category: "اجرت موارد خاص" },
+  { row: 169, name: "اجرت اضافی ۱", category: "اجرت اضافی" },
+  { row: 170, name: "اجرت اضافی ۲", category: "اجرت اضافی" },
+  { row: 171, name: "اجرت اضافی ۳", category: "اجرت اضافی" }
 ];
 
 function num(value, fallback = 0) {
@@ -358,7 +361,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
 
   const installItems = INSTALL_ROWS.map((row) => ({
     row: row.row,
-    category: "اجرت‌ها",
+    category: row.category,
     name: row.name,
     qty: Math.round(num(get(`H${row.row}`), 0) * 1000) / 1000,
     unit: get(`G${row.row}`) || "عدد",
