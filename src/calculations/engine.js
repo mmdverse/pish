@@ -248,9 +248,10 @@ export const INSTALL_ROWS = [
   { row: 160, name: "نصب سکوی کف چاه", category: "اجرت موارد خاص" },
   { row: 161, name: "حفاظ قاب وزنه و نرده روی کابین", category: "اجرت موارد خاص" },
   { row: 162, name: "صفحات زیر درب", category: "اجرت موارد خاص" },
-  { row: 169, name: "اجرت اضافی ۱", category: "اجرت اضافی" },
-  { row: 170, name: "اجرت اضافی ۲", category: "اجرت اضافی" },
-  { row: 171, name: "اجرت اضافی ۳", category: "اجرت اضافی" }
+  // ردیف‌های «اجرت اضافی» خالی و آمادهٔ ورود دستی‌اند (مثل ۱۴۶–۱۴۸)
+  { row: 169, name: "", category: "اجرت اضافی", blank: true },
+  { row: 170, name: "", category: "اجرت اضافی", blank: true },
+  { row: 171, name: "", category: "اجرت اضافی", blank: true }
 ];
 
 function num(value, fallback = 0) {
@@ -377,6 +378,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
 
   const installItems = INSTALL_ROWS.map((row) => ({
     row: row.row,
+    blank: row.blank === true,
     category: row.category,
     name: row.name,
     qty: Math.round(num(get(`H${row.row}`), 0) * 1000) / 1000,

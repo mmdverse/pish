@@ -986,37 +986,34 @@ function renderBomItems() {
   };
   const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>${emptyExtra}`;
 
-  result.items.forEach((it) => {
+  // ردیف‌های خالی آمادهٔ ورود («اجناس اضافی» ۱۴۶–۱۴۸ و «اجرت اضافی» ۱۶۹–۱۷۱):
+  // شرح/واحد دستی، تعداد/قیمت واحد قابل ویرایش، قیمت کل = تعداد × قیمت واحد (فرمول اکسل).
+  const blankCells = (n, it) => {
+    const extra = (currentInputs.extraItems && currentInputs.extraItems[it.row]) || {};
+    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td>
+      <td class="c-name"><input class="bom-input bom-extra-name" data-extra-name="${it.row}" value="${escapeHtml(extra.name || '')}" placeholder="شرح…"></td>
+      <td class="c-qty"><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty || ''}"></td>
+      <td class="c-unit"><input class="bom-input bom-extra-unit" data-extra-unit="${it.row}" value="${escapeHtml(extra.unit || '')}" placeholder="واحد…"></td>
+      <td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${it.unitPrice ? formatMoney(it.unitPrice) : ''}"></td>
+      <td class="c-total" data-extra-total="${it.row}">${fmt(it.total)}</td>
+      ${noteCell(`C${it.row}`)}${workshopCell(`B${it.row}`)}`;
+  };
+  const pushItemRow = (it) => {
+    no += 1;
     if (it.blank) {
-      // ردیف‌های «اجناس اضافی» (۱۴۶–۱۴۸): شرح/واحد دستی و تعداد/قیمت واحد قابل ویرایش؛
-      // قیمت کل با همان فرمول اکسل (تعداد × قیمت واحد) و مثل بقیهٔ اقلام در جمع‌ها می‌آید.
-      no += 1;
-      const extra = (currentInputs.extraItems && currentInputs.extraItems[it.row]) || {};
-      rows.push({
-        band: it.category,
-        cls: 'bom-row-blank bom-row-extra',
-        cells: `<td class="c-gap"></td><td class="c-no">${toFa(no)}</td>
-          <td class="c-name"><input class="bom-input bom-extra-name" data-extra-name="${it.row}" value="${escapeHtml(extra.name || '')}" placeholder="شرح…"></td>
-          <td class="c-qty"><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty || ''}"></td>
-          <td class="c-unit"><input class="bom-input bom-extra-unit" data-extra-unit="${it.row}" value="${escapeHtml(extra.unit || '')}" placeholder="واحد…"></td>
-          <td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${it.unitPrice ? formatMoney(it.unitPrice) : ''}"></td>
-          <td class="c-total" data-extra-total="${it.row}">${fmt(it.total)}</td>
-          ${noteCell(`C${it.row}`)}${workshopCell(`B${it.row}`)}`
-      });
+      rows.push({ band: it.category, cls: 'bom-row-blank bom-row-extra', cells: blankCells(no, it) });
       return;
     }
-    no += 1;
     rows.push({ band: it.category, cls: '', cells: itemCells(no, it) });
-  });
+  };
+
+  result.items.forEach(pushItemRow);
   rows.push({
     band: 'سود',
     cls: 'bom-row-note',
     cells: profitCells('سود شرکت از قطعات', s.partsSubtotal, p / 100, s.partsProfit)
   });
-  result.installItems.forEach((it) => {
-    no += 1;
-    rows.push({ band: it.category, cls: '', cells: itemCells(no, it) });
-  });
+  result.installItems.forEach(pushItemRow);
   rows.push({
     band: 'سود',
     cls: 'bom-row-note',
