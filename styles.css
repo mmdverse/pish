@@ -5745,3 +5745,37 @@ body:not(.light-mode) .bom-table td.c-note .bom-note {
   .bom-table th.c-work,
   .bom-table td.c-work { width: 6.2%; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ?v=166 — ردیف‌های «اجناس اضافی» ورودی‌دار (شرح/واحد دستی، تعداد/قیمت ویرایش‌پذیر)
+   ═══════════════════════════════════════════════════════════ */
+.bom-table tr.bom-row-extra td.c-name .bom-extra-name {
+  font-weight: 700;
+  color: inherit;
+  width: 100%;
+  text-align: right;
+  background: transparent;
+  border: 0;
+}
+
+.bom-table tr.bom-row-extra td.c-unit .bom-extra-unit {
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  border: 0;
+}
+
+.bom-table tr.bom-row-extra .bom-input::placeholder {
+  color: #9aa3ad;
+  font-weight: 500;
+}
+
+body:not(.light-mode) .bom-table tr.bom-row-extra .bom-input::placeholder {
+  color: #6f7a86;
+}
+
+/* قیمت کل ردیف‌های اضافی هم مثل بقیهٔ اعداد چپ‌چین و درشت‌نما */
+.bom-table tr.bom-row-extra td.c-total {
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}

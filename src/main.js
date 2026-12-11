@@ -81,6 +81,7 @@ function buildInitialInputs() {
   base.manualOverrides = {};
   base.notes = {};
   base.workshopQty = {};
+  base.extraItems = {};
   if (applyDefaults) {
     Object.entries(fd.overrides).forEach(([cell, value]) => {
       if (value === undefined || value === null || value === '') return;
@@ -987,12 +988,20 @@ function renderBomItems() {
 
   result.items.forEach((it) => {
     if (it.blank) {
-      // ردیف خالی «اجناس اضافی» (مثل ردیف‌های ۱۴۶–۱۴۸ اکسل): فقط شمارهٔ ردیف دارد
+      // ردیف‌های «اجناس اضافی» (۱۴۶–۱۴۸): شرح/واحد دستی و تعداد/قیمت واحد قابل ویرایش؛
+      // قیمت کل با همان فرمول اکسل (تعداد × قیمت واحد) و مثل بقیهٔ اقلام در جمع‌ها می‌آید.
       no += 1;
+      const extra = (currentInputs.extraItems && currentInputs.extraItems[it.row]) || {};
       rows.push({
         band: it.category,
-        cls: 'bom-row-blank',
-        cells: `<td class="c-gap"></td><td class="c-no">${toFa(no)}</td><td class="c-name"></td><td class="c-qty"></td><td class="c-unit"></td><td class="c-price"></td><td class="c-total"></td>${emptyExtra}`
+        cls: 'bom-row-blank bom-row-extra',
+        cells: `<td class="c-gap"></td><td class="c-no">${toFa(no)}</td>
+          <td class="c-name"><input class="bom-input bom-extra-name" data-extra-name="${it.row}" value="${escapeHtml(extra.name || '')}" placeholder="شرح…"></td>
+          <td class="c-qty"><input class="bom-input${mark(`H${it.row}`)}" data-override-cell="H${it.row}" data-override-type="number" inputmode="decimal" value="${it.qty || ''}"></td>
+          <td class="c-unit"><input class="bom-input bom-extra-unit" data-extra-unit="${it.row}" value="${escapeHtml(extra.unit || '')}" placeholder="واحد…"></td>
+          <td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${it.unitPrice ? formatMoney(it.unitPrice) : ''}"></td>
+          <td class="c-total" data-extra-total="${it.row}">${fmt(it.total)}</td>
+          ${noteCell(`C${it.row}`)}${workshopCell(`B${it.row}`)}`
       });
       return;
     }
@@ -1228,7 +1237,24 @@ function fitNameText() {
   if (!list.length) return;
   const range = document.createRange();
   list.forEach((td) => {
-    if (td.querySelector('input, .bom-row-sub') || !td.textContent.trim()) return;
+    if (td.querySelector('input') || !td.textContent.trim()) return;
+    const subEl = td.querySelector('.bom-row-sub');
+    if (subEl) {
+      // ردیف‌های سود/جمع: برچسب باید یک‌خطی بماند و خط دوم («جمع: …») زیرش کامل دیده شود
+      const label = (td.childNodes[0] && td.childNodes[0].textContent ? td.childNodes[0].textContent : '').trim();
+      if (!label) return;
+      td.style.fontSize = '';
+      const csSub = getComputedStyle(td);
+      const padSub = (parseFloat(csSub.paddingLeft) || 0) + (parseFloat(csSub.paddingRight) || 0);
+      const availSub = td.clientWidth - padSub - 2;
+      if (availSub < 8) return;
+      const baseSub = parseFloat(csSub.fontSize) || 12;
+      const wSub = measureTextWidth(label, `${csSub.fontWeight} ${baseSub}px ${csSub.fontFamily}`);
+      if (!wSub || wSub <= availSub) return;
+      const sizeSub = Math.max(5.5, Math.floor(baseSub * (availSub / wSub) * 0.97 * 100) / 100);
+      td.style.fontSize = `${sizeSub}px`;
+      return;
+    }
     td.style.fontSize = '';
     td.style.whiteSpace = 'nowrap';
     const cs = getComputedStyle(td);
@@ -2053,6 +2079,20 @@ if (bomTable) {
     renderBomItems();
   });
   bomTable.addEventListener('input', (event) => {
+    const nameEl = event.target.closest('[data-extra-name]');
+    if (nameEl) {
+      const key = nameEl.dataset.extraName;
+      currentInputs.extraItems = currentInputs.extraItems || {};
+      currentInputs.extraItems[key] = { ...(currentInputs.extraItems[key] || {}), name: nameEl.value };
+      return;
+    }
+    const unitEl = event.target.closest('[data-extra-unit]');
+    if (unitEl) {
+      const key = unitEl.dataset.extraUnit;
+      currentInputs.extraItems = currentInputs.extraItems || {};
+      currentInputs.extraItems[key] = { ...(currentInputs.extraItems[key] || {}), unit: unitEl.value };
+      return;
+    }
     const noteEl = event.target.closest('[data-note-cell]');
     if (noteEl) {
       const key = noteEl.dataset.noteCell;
@@ -2084,10 +2124,38 @@ if (bomTable) {
       else currentInputs.manualOverrides[cell] = parsed;
       el.classList.add('is-override');
     }
+    // قیمت کل همان ردیف زنده به‌روز شود (تعداد × قیمت واحد) تا کاربر بلافاصله نتیجه را ببیند
+    const row = el.closest('tr');
+    if (row) {
+      const qtyEl = row.querySelector('[data-override-cell^="H"]');
+      const priceEl = row.querySelector('[data-override-cell^="F"]');
+      const totalCell = row.querySelector('td.c-total');
+      if (qtyEl && priceEl && totalCell && !totalCell.querySelector('input')) {
+        const q = parseMoney(qtyEl.value) || 0;
+        const pr = parseMoney(priceEl.value) || 0;
+        totalCell.textContent = fmt(Math.round(q * pr));
+        return;
+      }
+    }
     updateCalculation();
   });
   bomTable.addEventListener('focusout', (event) => {
-    if (event.target.closest('[data-override-cell]')) updateCalculation();
+    if (
+      !event.target.closest(
+        '[data-override-cell], [data-extra-name], [data-extra-unit], [data-note-cell], [data-work-cell]'
+      )
+    ) {
+      return;
+    }
+    // تا فوکوس روی خانهٔ بعدی ننشسته، جدول دوباره ساخته نمی‌شود؛ وگرنه کلیک بعدی
+    // روی عنصر حذف‌شده می‌افتد و کاربر مجبور می‌شود دو بار کلیک کند.
+    setTimeout(() => {
+      const active = document.activeElement;
+      if (active && active.closest && active.closest('#bom-items')) return;
+      updateCalculation();
+      renderBomItems();
+      renderBomStages();
+    }, 0);
   });
 }
 

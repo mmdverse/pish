@@ -319,7 +319,10 @@ export function createModel(rawInputs, settings = {}) {
   if (inputs.travelCableBrand && travelPrices[inputs.travelCableBrand] !== undefined) {
     overrides.F87 = num(travelPrices[inputs.travelCableBrand]);
   }
-  const model = new SheetModel({ formulas: sheetGraph, literals, overrides });
+  // سه ردیف «اجناس اضافی» (۱۴۶–۱۴۸) مثل اکسل فرمول دارند: قیمت کل = تعداد × قیمت واحد
+  // و جمع اقلام (F149) تا ۱۴۸ ادامه دارد تا این سه ردیف هم در سود و جمع کل بیایند.
+  const formulas = { ...sheetGraph, E148: "H148*F148", F149: "SUM(E37:E148)" };
+  const model = new SheetModel({ formulas, literals, overrides });
   const get = (ref) => {
     try {
       const v = model.getCell(ref);
@@ -365,10 +368,10 @@ export function calculateInvoice(rawInputs, settings = {}) {
     row,
     category: "اجناس اضافی",
     name: "",
-    qty: 0,
+    qty: Math.round(num(get(`H${row}`), 0) * 1000) / 1000,
     unit: "",
-    unitPrice: 0,
-    total: 0,
+    unitPrice: num(get(`F${row}`), 0),
+    total: num(get(`E${row}`), 0),
     blank: true
   }));
 
