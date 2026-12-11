@@ -5654,3 +5654,94 @@ body:not(.light-mode) .bom-table td.c-note .bom-note {
     font-size: 0.58rem;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ?v=164 — کارگاهی باریک‌تر و شرح‌ها همیشه یک‌خطی (بلندترها ریزتر، نه چندخطی)
+   ═══════════════════════════════════════════════════════════ */
+.bom-table tbody td.c-name {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@media (max-width: 560px) {
+  .bom-table tbody td.c-name {
+    white-space: nowrap;
+    font-size: 0.5rem;
+  }
+
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 5.4%; }
+
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 27.6%; }
+
+  .stage-table .col-note,
+  .stage-table th.c-note,
+  .stage-table td.c-note { width: 33%; }
+
+  .bom-table td.c-work .bom-work {
+    padding-left: 0.06rem;
+    padding-right: 0.06rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 6.2%; }
+
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 25.3%; }
+}
+
+/* دسکتاپ و تبلت: کارگاهی باریک‌تر */
+@media (min-width: 1180px) {
+  .bom-table .col-work { width: 46px; }
+  .bom-table .col-note { width: 288px; }
+  .stage-table .col-note { width: 334px; }
+}
+
+@media (min-width: 561px) and (max-width: 1179px) {
+  .bom-table .col-work { width: 3.1%; }
+  .bom-table .col-note { width: 26.3%; }
+}
+
+/* موبایل: سهم بیشتر برای «شرح» تا نام‌های بلند ریز نشوند */
+@media (max-width: 560px) {
+  .bom-table .col-name,
+  .bom-table th.c-name,
+  .bom-table td.c-name { width: 23.5%; }
+
+  .bom-table .col-price,
+  .bom-table th.c-price,
+  .bom-table td.c-price { width: 12.6%; }
+
+  .bom-table .col-total,
+  .bom-table th.c-total,
+  .bom-table td.c-total { width: 14.2%; }
+
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 23.1%; }
+
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 5.4%; }
+}
+
+@media (max-width: 340px) {
+  .bom-table .col-name,
+  .bom-table th.c-name,
+  .bom-table td.c-name { width: 22.5%; }
+
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 21.9%; }
+
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 6.2%; }
+}

@@ -1220,36 +1220,33 @@ function fitMoneyCells() {
   });
 }
 
-// «شرح» اقلام: تا جای ممکن بزرگ و بولد؛ اگر متن بلند بود فقط همان خانه کوچک‌تر می‌شود
-// تا کامل و خوانا بماند (نه پنهان شود، نه از خانه بیرون بزند). در موبایل متن بلند به
-// جای ریز شدن، در دو/سه خط کامل نمایش داده می‌شود.
+// «شرح» اقلام: همیشه یک‌خطی — تا جای ممکن بزرگ و بولد، و اگر بلند بود فقط فونت همان
+// خانه کوچک می‌شود تا کامل توی سلول جا شود (نه پنهان، نه چندخطی).
 function fitNameText() {
   if (typeof document === 'undefined') return;
   const list = document.querySelectorAll('#bom-items tbody td.c-name, .stage-table tbody td.c-name');
   if (!list.length) return;
-  const narrow = typeof window !== 'undefined' && window.innerWidth <= 560;
   const range = document.createRange();
   list.forEach((td) => {
     if (td.querySelector('input, .bom-row-sub') || !td.textContent.trim()) return;
     td.style.fontSize = '';
-    td.style.whiteSpace = narrow ? 'normal' : 'nowrap';
-    if (narrow) return; // موبایل: اندازهٔ CSS (۰٫۵rem) و شکستن خط، برای خوانایی کامل
+    td.style.whiteSpace = 'nowrap';
     const cs = getComputedStyle(td);
     const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
     const avail = td.clientWidth - padding - 2;
-    if (avail < 10) return;
+    if (avail < 8) return;
     range.selectNodeContents(td);
     const w = range.getBoundingClientRect().width;
     if (!w) return;
     const base = parseFloat(cs.fontSize) || 12;
-    let size = Math.max(6.5, Math.min((base * avail) / w * 0.99, base * 1.2));
-    for (let pass = 0; pass < 6; pass += 1) {
+    let size = Math.max(5, Math.min((base * avail) / w * 0.99, base * 1.2));
+    for (let pass = 0; pass < 8; pass += 1) {
       td.style.fontSize = `${Math.floor(size * 100) / 100}px`;
       range.selectNodeContents(td);
       if (range.getBoundingClientRect().width <= avail) return;
       size *= 0.94;
-      if (size <= 6.5) {
-        td.style.fontSize = '6.5px';
+      if (size <= 5) {
+        td.style.fontSize = '5px';
         return;
       }
     }
