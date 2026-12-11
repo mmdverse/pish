@@ -5553,3 +5553,104 @@ body:not(.light-mode) .stage-table tbody td.c-band span {
     font-size: 0.3rem;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ?v=161 — درخواست کارفرما: شرح درشت‌تر و بولد، توضیحات پهن‌تر و مشکی،
+   کارگاهی باریک‌تر، مبالغ با ارقام انگلیسی
+   ═══════════════════════════════════════════════════════════ */
+
+/* شرح: بولد و درشت (اندازهٔ نهایی را fitNameText تنظیم می‌کند) */
+.bom-table tbody td.c-name {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: #14161a;
+}
+
+body:not(.light-mode) .bom-table tbody td.c-name {
+  color: #eef1f6;
+}
+
+/* ردیف‌های سود/جمع برچسب دوخطی دارند؛ دست‌نخورده بمانند */
+.bom-table tbody tr.bom-row-note td.c-name,
+.bom-table tbody tr.bom-row-final td.c-name {
+  font-size: 0.9rem;
+}
+
+/* توضیحات: پهن‌تر، مشکی و درشت‌تر */
+.bom-table td.c-note .bom-note {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #000;
+}
+
+body:not(.light-mode) .bom-table td.c-note .bom-note {
+  color: #f0f2f6;
+}
+
+/* کارگاهی باریک‌تر → توضیحات پهن‌تر (دسکتاپ) */
+@media (min-width: 1180px) {
+  .bom-table .col-note { width: 278px; }
+  .bom-table .col-work { width: 58px; }
+  .stage-table .col-note { width: 336px; }
+}
+
+/* تبلت */
+@media (min-width: 561px) and (max-width: 1179px) {
+  .bom-table .col-note { width: 25.6%; }
+  .bom-table .col-work { width: 3.8%; }
+  .stage-table .col-note { width: 29.4%; }
+}
+
+/* موبایل */
+@media (max-width: 560px) {
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 26.2%; }
+
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 6.8%; }
+
+  .stage-table .col-note,
+  .stage-table th.c-note,
+  .stage-table td.c-note { width: 33%; }
+
+  .bom-table td.c-name {
+    font-size: 0.52rem;
+  }
+
+  .bom-table td.c-note .bom-note {
+    font-size: 0.5rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .bom-table .col-note,
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 24%; }
+
+  .bom-table .col-work,
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 7.5%; }
+}
+
+/* موبایل: شرح‌های بلند به‌جای ریز شدن، کامل در چند خط دیده شوند */
+@media (max-width: 560px) {
+  .bom-table tbody td.c-name {
+    white-space: normal;
+    line-height: 1.18;
+    font-size: 0.5rem;
+    padding-left: 0.1rem;
+  }
+}
+
+/* توضیحات: فونت درشت‌تر طبق درخواست (بدون سرریز؛ fitCellText در صورت نیاز کوچک می‌کند) */
+.bom-table td.c-note .bom-note {
+  font-size: 0.92rem;
+}
+
+@media (max-width: 560px) {
+  .bom-table td.c-note .bom-note {
+    font-size: 0.58rem;
+  }
+}

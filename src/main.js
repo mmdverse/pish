@@ -99,8 +99,9 @@ function formReady() {
 
 let currentInputs = buildInitialInputs();
 
+// مبالغ (قیمت واحد، قیمت کل، جمع‌ها) به‌درخواست کارفرما با ارقام انگلیسی نمایش داده می‌شوند
 function fmt(n) {
-  return Number(n || 0).toLocaleString('fa-IR');
+  return Number(n || 0).toLocaleString('en-US');
 }
 
 function roundDisplay(value) {
@@ -985,6 +986,16 @@ function renderBomItems() {
   const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>${emptyExtra}`;
 
   result.items.forEach((it) => {
+    if (it.blank) {
+      // ردیف خالی «اجناس اضافی» (مثل ردیف‌های ۱۴۶–۱۴۸ اکسل): فقط شمارهٔ ردیف دارد
+      no += 1;
+      rows.push({
+        band: it.category,
+        cls: 'bom-row-blank',
+        cells: `<td class="c-gap"></td><td class="c-no">${toFa(no)}</td><td class="c-name"></td><td class="c-qty"></td><td class="c-unit"></td><td class="c-price"></td><td class="c-total"></td>${emptyExtra}`
+      });
+      return;
+    }
     no += 1;
     rows.push({ band: it.category, cls: '', cells: itemCells(no, it) });
   });
@@ -1002,8 +1013,9 @@ function renderBomItems() {
     cls: 'bom-row-note',
     cells: profitCells('سود شرکت از نصب', s.installSubtotal, ip / 100, s.installProfit)
   });
+  // مثل اکسل: «حمل و نقل» و «استاندارد و بیمه مسئولیت» هر دو زیر نوار «استاندارد» (L166:L167)
   rows.push({
-    band: 'حمل',
+    band: 'استاندارد',
     cls: '',
     cells: `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">حمل و نقل</td><td class="c-qty">—</td><td class="c-unit">—</td><td class="c-price">—</td><td class="c-total">${fmt(s.transportCost)}</td>${emptyExtra}`
   });
@@ -1140,6 +1152,7 @@ function renderBomItems() {
   renderBomStages();
   fitMoneyCells();
   fitUnitText();
+  fitNameText();
   fitBandLabels();
   scheduleFitMoneyCells();
 }
@@ -1207,6 +1220,42 @@ function fitMoneyCells() {
   });
 }
 
+// «شرح» اقلام: تا جای ممکن بزرگ و بولد؛ اگر متن بلند بود فقط همان خانه کوچک‌تر می‌شود
+// تا کامل و خوانا بماند (نه پنهان شود، نه از خانه بیرون بزند). در موبایل متن بلند به
+// جای ریز شدن، در دو/سه خط کامل نمایش داده می‌شود.
+function fitNameText() {
+  if (typeof document === 'undefined') return;
+  const list = document.querySelectorAll('#bom-items tbody td.c-name, .stage-table tbody td.c-name');
+  if (!list.length) return;
+  const narrow = typeof window !== 'undefined' && window.innerWidth <= 560;
+  const range = document.createRange();
+  list.forEach((td) => {
+    if (td.querySelector('input, .bom-row-sub') || !td.textContent.trim()) return;
+    td.style.fontSize = '';
+    td.style.whiteSpace = narrow ? 'normal' : 'nowrap';
+    if (narrow) return; // موبایل: اندازهٔ CSS (۰٫۵rem) و شکستن خط، برای خوانایی کامل
+    const cs = getComputedStyle(td);
+    const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const avail = td.clientWidth - padding - 2;
+    if (avail < 10) return;
+    range.selectNodeContents(td);
+    const w = range.getBoundingClientRect().width;
+    if (!w) return;
+    const base = parseFloat(cs.fontSize) || 12;
+    let size = Math.max(6.5, Math.min((base * avail) / w * 0.99, base * 1.2));
+    for (let pass = 0; pass < 6; pass += 1) {
+      td.style.fontSize = `${Math.floor(size * 100) / 100}px`;
+      range.selectNodeContents(td);
+      if (range.getBoundingClientRect().width <= avail) return;
+      size *= 0.94;
+      if (size <= 6.5) {
+        td.style.fontSize = '6.5px';
+        return;
+      }
+    }
+  });
+}
+
 // برچسب نوار عمودی: اگر گروه فقط یک ردیف دارد، متن بلندتر از ارتفاع ردیف می‌شود و
 // ردیف را بلند می‌کند؛ این‌جا فونت همان برچسب تا جا شدن در ارتفاع طبیعی ردیف کوچک می‌شود.
 function fitBandLabels() {
@@ -1270,6 +1319,7 @@ function scheduleFitMoneyCells() {
   const refit = () => {
     fitMoneyCells();
     fitUnitText();
+    fitNameText();
     fitBandLabels();
   };
   requestAnimationFrame(() => {

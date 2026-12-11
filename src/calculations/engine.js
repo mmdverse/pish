@@ -243,6 +243,7 @@ export const INSTALL_ROWS = [
   { row: 154, name: "نصب مکانیکال", category: "اجرت‌ها" },
   { row: 155, name: "نصب الکتریکال", category: "اجرت‌ها" },
   { row: 157, name: "اجرت نصب کارگاهی", category: "کارگاهی" },
+  { row: 145, name: "خرابی کارگاهی", category: "کارگاهی" },
   { row: 159, name: "نصب دال بتنی", category: "اجرت موارد خاص" },
   { row: 160, name: "نصب سکوی کف چاه", category: "اجرت موارد خاص" },
   { row: 161, name: "حفاظ قاب وزنه و نرده روی کابین", category: "اجرت موارد خاص" },
@@ -342,8 +343,9 @@ export function evaluateSheet(rawInputs, settings = {}) {
 export function calculateInvoice(rawInputs, settings = {}) {
   const { get, priceInfo } = createModel(rawInputs, settings);
 
+  // «خرابی کارگاهی» (۱۴۵) از فهرست اقلام حذف شده و به گروه «کارگاهی» بخش اجرت‌ها رفته است.
   const items = itemMeta
-    .filter((meta) => meta.row <= 147)
+    .filter((meta) => meta.row <= 147 && meta.row !== 145)
     .map((meta) => {
       const qty = num(get(`H${meta.row}`), 0);
       const unitPrice = num(get(`F${meta.row}`), 0);
@@ -358,6 +360,17 @@ export function calculateInvoice(rawInputs, settings = {}) {
         total
       };
     });
+
+  const blankRows = [146, 147, 148].map((row) => ({
+    row,
+    category: "اجناس اضافی",
+    name: "",
+    qty: 0,
+    unit: "",
+    unitPrice: 0,
+    total: 0,
+    blank: true
+  }));
 
   const installItems = INSTALL_ROWS.map((row) => ({
     row: row.row,
@@ -530,7 +543,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
       counterweightStatusValue: spec.B30,
       panelPowerValue: spec.U11
     },
-    items,
+    items: [...items, ...blankRows],
     installItems,
     priceInfo,
     paymentPlan,
