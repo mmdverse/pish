@@ -102,6 +102,8 @@ html, body {
 .nav-tabs {
   display: flex;
   gap: 0.5rem;
+  /* ?v=180 — دکمهٔ «جدول قیمت‌ها» در موبایل دو خطی می‌شود؛ همهٔ دکمه‌ها هم‌ارتفاع بمانند */
+  align-items: stretch;
 }
 
 .nav-btn {
@@ -5910,3 +5912,11 @@ body:not(.light-mode) .bom-fixed-head {
   .stage-table .col-name { width: 31.4%; }
 }
 
+
+/* ===== ?v=180 — «جدول قیمت‌ها» در موبایل یک‌خطی جا شود (فاصلهٔ داخلی دکمه‌ها کمی کمتر) ===== */
+@media (max-width: 560px) {
+  .nav-tabs .footer-icon-btn {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+}
