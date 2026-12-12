@@ -5890,3 +5890,23 @@ body:not(.light-mode) .bom-fixed-head {
   margin-top: 0;
   margin-bottom: 0;
 }
+
+/* ===== ?v=179 — ستون «شرح» در دسکتاپ ناپدید شده بود =====
+   عرض ستون‌ها در دسکتاپ با پیکسل ثابت بود (طراحی‌شده برای جدول تمام‌عرض ~۱۳۰۰px).
+   حالا که جدول‌ها داخل ستون ~۹۰۰ پیکسلی صفحهٔ پیش‌فاکتور هستند، مجموع آن عرض‌ها از عرض
+   جدول بیشتر می‌شد و سهم ستون «شرح» به ~۱ پیکسل می‌رسید. همان اعداد به درصد تبدیل شدند تا
+   در هر عرضی دقیقاً همان نسبت قبلی حفظ شود و «شرح» همیشه سهم باقی‌مانده را بگیرد. */
+@media (min-width: 1180px) {
+  .bom-table .col-no { width: 3.2%; }
+  .bom-table .col-qty { width: 7.4%; }
+  .bom-table .col-unit { width: 5.8%; }
+  .bom-table .col-price { width: 11.1%; }
+  .bom-table .col-total { width: 12.6%; }
+  .bom-table .col-note { width: 22%; }
+  .bom-table .col-work { width: 3.5%; }
+  .bom-table .col-name { width: 31.4%; }
+
+  .stage-table .col-note { width: 26%; }
+  .stage-table .col-name { width: 31.4%; }
+}
+

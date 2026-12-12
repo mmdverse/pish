@@ -952,7 +952,10 @@ function blankCalcNumbers() {
     host.querySelectorAll('.c-qty, .c-price, .c-total').forEach((cell) => {
       const input = cell.querySelector('input');
       if (input) {
-        if (ready) {
+        // ?v=179 — قیمت واحد به ظرفیت/موقعیت وابسته نیست؛ از ابتدا نمایش داده می‌شود و
+        // قابل ویرایش است. فقط تعداد و قیمت کل تا کامل‌شدن فرم خالی/قفل می‌مانند.
+        const keepPrice = cell.classList.contains('c-price') && input.hasAttribute('data-override-cell');
+        if (ready || keepPrice) {
           input.disabled = false;
           input.removeAttribute('placeholder');
         } else {
@@ -962,7 +965,7 @@ function blankCalcNumbers() {
         }
         return;
       }
-      if (!ready) cell.textContent = '—';
+      if (!ready && !cell.classList.contains('c-price')) cell.textContent = '—';
     });
     if (!ready) {
       host.querySelectorAll('.bom-row-sub').forEach((el) => {
@@ -1906,29 +1909,6 @@ function renderPriceTables() {
     <div class="cell-grid">${rows}</div>`;
   };
 
-  const result = lastResult;
-  const unitRows = result
-    ? [...result.items, ...result.installItems].filter((it) => it && it.name).map((it, index) => {
-        const cell = `F${it.row}`;
-        const stored = (settings.priceOverrides || {})[cell];
-        const value = stored !== undefined && stored !== null && stored !== '' ? stored : it.unitPrice;
-        const isFormula = sheetGraph[cell] !== undefined;
-        const hint = isFormula
-          ? 'قیمت این قلم در اکسل فرمولی است؛ عددی که اینجا بنویسید جای فرمول می‌نشیند.'
-          : '';
-        return `<tr>
-            <td>${toFa(index + 1)}</td>
-            <td>${it.category}</td>
-            <td>${it.name}</td>
-            <td>${formReady() ? toFa(it.qty) : '—'}</td>
-            <td>${it.unit}</td>
-            <td>
-              <input class="bom-input price-row-input" data-price-row="${cell}" inputmode="numeric"${hint ? ` title="${hint}"` : ''} value="${formatMoney(value)}">
-            </td>
-          </tr>`;
-      }).join('')
-    : '';
-
   container.innerHTML = `
     <h4>شاسی کابین و شاسی طبقه (تومان)</h4>
     <div class="cell-grid">
@@ -1937,14 +1917,6 @@ function renderPriceTables() {
     </div>
     ${PRICE_CATALOGS.map(catalogBlock).join('')}
     ${MODEL_PRICE_GROUPS.map(modelBlock).join('')}
-
-    <h4 class="price-unit-title">قیمت واحد اقلام و اجرت‌ها (تومان)</h4>
-    <table class="bom-table price-table">
-      <thead>
-        <tr><th>ردیف</th><th>دسته</th><th>شرح</th><th>تعداد</th><th>واحد</th><th>قیمت واحد (تومان)</th></tr>
-      </thead>
-      <tbody>${unitRows}</tbody>
-    </table>
   `;
   bindPriceRowInputs();
 }
@@ -2311,7 +2283,7 @@ if (bomTable) {
       const qtyEl = row.querySelector('[data-override-cell^="H"]');
       const priceEl = row.querySelector('[data-override-cell^="F"]');
       const totalCell = row.querySelector('td.c-total');
-      if (qtyEl && priceEl && totalCell && !totalCell.querySelector('input')) {
+      if (formReady() && qtyEl && priceEl && totalCell && !totalCell.querySelector('input')) {
         const q = parseMoney(qtyEl.value) || 0;
         const pr = parseMoney(priceEl.value) || 0;
         totalCell.textContent = fmt(Math.round(q * pr));
