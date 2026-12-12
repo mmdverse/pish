@@ -663,6 +663,9 @@ function renderForm() {
         container.querySelectorAll('[data-std-note]').forEach((n) => n.classList.toggle('hidden', el.value !== 'اضافه شود'));
       }
       updateCalculation();
+      // ?v=177 — اندازه‌گیری متن را به فریم بعد می‌بریم؛ وگرنه همین‌جا layout اجباری
+      // روی کل صفحه (جدول ۱۴۳ ردیفی) اجرا می‌شد و تایپ را قفل می‌کرد.
+      requestAnimationFrame(() => fitCellText(el));
     });
     if (el.tagName === 'SELECT') syncPicked(el);
   });
@@ -868,7 +871,9 @@ function setText(id, value) {
 function updateSectionSummaries() {
   SECTIONS.forEach((section) => {
     const el = document.querySelector(`[data-sum="${section.id}"]`);
-    if (el) el.textContent = section.summary();
+    if (!el) return;
+    const text = section.summary();
+    if (el.textContent !== text) el.textContent = text;
   });
 }
 
@@ -897,6 +902,41 @@ if (bomCompactQuery.addEventListener) {
 }
 
 // ?v=176 — ریز قیمت‌ها به صفحهٔ پیش‌فاکتور منتقل شده‌اند؛ پس شرط رندر، دیده‌شدن تب پیش‌فاکتور است.
+let bomRenderTimer = 0;
+let bomRenderSignature = '';
+let lastSummaryHtml = '';
+
+// امضای دادهٔ مؤثر در جدول‌ها؛ اگر عوض نشده باشد رندر لازم نیست.
+function bomSignature() {
+  const res = lastResult;
+  if (!res) return '';
+  const pack = (list) =>
+    (list || []).map((it) => [it.qty, it.unitPrice, it.total, it.name, it.unit].join('~')).join(',');
+  return [
+    pack(res.items),
+    pack(res.installItems),
+    (res.stages || []).map((st) => st.total).join(','),
+    formReady() ? 1 : 0,
+    uiRates.partsProfit,
+    uiRates.installProfit,
+    JSON.stringify(currentInputs.notes || {}),
+    JSON.stringify(currentInputs.extraItems || {}),
+    JSON.stringify(currentInputs.workshopQty || {})
+  ].join('|');
+}
+
+function scheduleBomRender(delay = 220) {
+  if (bomRenderTimer) clearTimeout(bomRenderTimer);
+  bomRenderTimer = setTimeout(() => {
+    bomRenderTimer = 0;
+    const sig = bomSignature();
+    if (sig === bomRenderSignature && document.querySelector('#bom-items tbody tr')) return;
+    bomRenderSignature = sig;
+    renderBomItems();
+    renderBomStages();
+  }, delay);
+}
+
 function bomTabVisible() {
   const panel = document.getElementById('tab-invoice');
   const calc = document.getElementById('bom-panel-calc');
@@ -1159,6 +1199,7 @@ function renderBomItems() {
   blankCalcNumbers();
   renderBomStages();
   syncStickyHeaderOffset();
+  bomRenderSignature = bomSignature();
   fitMoneyCells();
   fitUnitText();
   fitNameText();
@@ -1184,48 +1225,49 @@ function measureFitSize(cell, range) {
 // (سطرهای معمولی و سطرهای ویژهٔ مالیات/جمع به‌صورت جدا اندازه‌گیری می‌شوند)
 function fitMoneyCells() {
   const SPECIAL = 'tr.bom-row-tax, tr.bom-row-total, tr.bom-row-note, tr.bom-row-final';
-  const range = document.createRange();
-  const buckets = new Map();
-
-  document.querySelectorAll('#bom-items td.c-total, #bom-items td.c-price, .stage-table td.c-total, .stage-table td.c-price, .bom-cost .cost-value').forEach((cell) => {
-    if (cell.querySelector('input')) return;
-    const group = cell.classList.contains('c-total') ? 'total' : cell.classList.contains('c-price') ? 'price' : 'cost';
-    const row = cell.closest('tr');
-    const special = row && row.matches(SPECIAL) ? 's' : 'n';
-    const key = `${group}|${special}`;
-    if (!buckets.has(key)) buckets.set(key, []);
-    buckets.get(key).push(cell);
-  });
-
-  buckets.forEach((cells) => {
-    for (let pass = 0; pass < 6; pass += 1) {
-      const size = Math.min(...cells.map((c) => measureFitSize(c, range)));
-      cells.forEach((c) => {
-        c.style.fontSize = `${Math.floor(size * 100) / 100}px`;
-      });
-      const overflowing = cells.some((c) => {
-        const cs = getComputedStyle(c);
-        const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-        range.selectNodeContents(c);
-        return range.getBoundingClientRect().width > c.clientWidth - padding;
-      });
-      if (!overflowing) return;
-    }
-  });
-
-  // آخرین پاس: اگر با اندازهٔ یکسانِ ستون جایی سرریز ماند، فقط همان خانه کمی کوچک‌تر شود
-  document.querySelectorAll('#bom-items td.c-total, #bom-items td.c-price, .stage-table td.c-total, .stage-table td.c-price, .bom-cost .cost-value').forEach((cell) => {
-    if (cell.querySelector('input')) return;
-    for (let pass = 0; pass < 4; pass += 1) {
+  const cells = [];
+  document
+    .querySelectorAll(
+      '#bom-items td.c-total, #bom-items td.c-price, .stage-table td.c-total, .stage-table td.c-price, .bom-cost .cost-value'
+    )
+    .forEach((cell) => {
+      if (cell.querySelector('input')) return;
+      const text = cell.textContent.trim();
+      if (!text) return;
       const cs = getComputedStyle(cell);
       const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      range.selectNodeContents(cell);
-      const textWidth = range.getBoundingClientRect().width;
-      const available = cell.clientWidth - padding;
-      if (!textWidth || textWidth <= available) return;
-      const current = parseFloat(cs.fontSize) || 12;
-      cell.style.fontSize = `${Math.max(5, Math.floor(current * (available / textWidth) * 0.97 * 100) / 100)}px`;
-    }
+      const group = cell.classList.contains('c-total')
+        ? 'total'
+        : cell.classList.contains('c-price')
+          ? 'price'
+          : 'cost';
+      const row = cell.closest('tr');
+      const special = row && row.matches(SPECIAL) ? 's' : 'n';
+      cells.push({
+        cell,
+        text,
+        avail: cell.clientWidth - padding,
+        base: parseFloat(cs.fontSize) || 12,
+        key: `${group}|${special}`,
+        weight: cs.fontWeight,
+        family: cs.fontFamily
+      });
+    });
+  // ?v=177 — اندازه‌گیری با canvas (بدون layout) و یک پاس نوشتن
+  const buckets = new Map();
+  cells.forEach((c) => {
+    const w = measureTextWidth(c.text, `${c.weight} ${c.base}px ${c.family}`);
+    c.fit = w && c.avail > 0 ? Math.min(c.base, (c.base * c.avail) / w * 0.985) : c.base;
+    if (!buckets.has(c.key)) buckets.set(c.key, []);
+    buckets.get(c.key).push(c);
+  });
+  const uniform = new Map();
+  buckets.forEach((list, key) => {
+    uniform.set(key, Math.max(5, Math.min.apply(null, list.map((c) => c.fit))));
+  });
+  cells.forEach((c) => {
+    const size = Math.max(5, Math.min(uniform.get(c.key), c.fit));
+    c.cell.style.fontSize = `${Math.floor(size * 100) / 100}px`;
   });
 }
 
@@ -1235,47 +1277,37 @@ function fitNameText() {
   if (typeof document === 'undefined') return;
   const list = document.querySelectorAll('#bom-items tbody td.c-name, .stage-table tbody td.c-name');
   if (!list.length) return;
-  const range = document.createRange();
+  // ?v=177 — اول همهٔ اندازه‌ها خوانده می‌شود (یک layout) و بعد فقط font-size نوشته می‌شود.
+  // قبلاً برای هر خانه «نوشتن → خواندن → اندازه‌گیری Range» تکرار می‌شد و در موبایل
+  // صدها layout اجباری می‌ساخت (۴۰۰ms+). عرض خانه در table-layout:fixed به فونت وابسته نیست.
+  const items = [];
   list.forEach((td) => {
-    if (td.querySelector('input') || !td.textContent.trim()) return;
+    if (td.querySelector('input')) return;
     const subEl = td.querySelector('.bom-row-sub');
-    if (subEl) {
-      // ردیف‌های سود/جمع: برچسب باید یک‌خطی بماند و خط دوم («جمع: …») زیرش کامل دیده شود
-      const label = (td.childNodes[0] && td.childNodes[0].textContent ? td.childNodes[0].textContent : '').trim();
-      if (!label) return;
-      td.style.fontSize = '';
-      const csSub = getComputedStyle(td);
-      const padSub = (parseFloat(csSub.paddingLeft) || 0) + (parseFloat(csSub.paddingRight) || 0);
-      const availSub = td.clientWidth - padSub - 2;
-      if (availSub < 8) return;
-      const baseSub = parseFloat(csSub.fontSize) || 12;
-      const wSub = measureTextWidth(label, `${csSub.fontWeight} ${baseSub}px ${csSub.fontFamily}`);
-      if (!wSub || wSub <= availSub) return;
-      const sizeSub = Math.max(5.5, Math.floor(baseSub * (availSub / wSub) * 0.97 * 100) / 100);
-      td.style.fontSize = `${sizeSub}px`;
-      return;
-    }
-    td.style.fontSize = '';
-    td.style.whiteSpace = 'nowrap';
+    const text = subEl
+      ? (td.childNodes[0] && td.childNodes[0].textContent ? td.childNodes[0].textContent : '').trim()
+      : td.textContent.trim();
+    if (!text) return;
     const cs = getComputedStyle(td);
     const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-    const avail = td.clientWidth - padding - 2;
-    if (avail < 8) return;
-    range.selectNodeContents(td);
-    const w = range.getBoundingClientRect().width;
-    if (!w) return;
-    const base = parseFloat(cs.fontSize) || 12;
-    let size = Math.max(5, Math.min((base * avail) / w * 0.99, base * 1.2));
-    for (let pass = 0; pass < 8; pass += 1) {
-      td.style.fontSize = `${Math.floor(size * 100) / 100}px`;
-      range.selectNodeContents(td);
-      if (range.getBoundingClientRect().width <= avail) return;
-      size *= 0.94;
-      if (size <= 5) {
-        td.style.fontSize = '5px';
-        return;
-      }
-    }
+    items.push({
+      td,
+      text,
+      sub: !!subEl,
+      avail: td.clientWidth - padding - 2,
+      base: parseFloat(cs.fontSize) || 12,
+      weight: cs.fontWeight,
+      family: cs.fontFamily
+    });
+  });
+  items.forEach((it) => {
+    if (!it.sub) it.td.style.whiteSpace = 'nowrap';
+    if (it.avail < 8) return;
+    const w = measureTextWidth(it.text, `${it.weight} ${it.base}px ${it.family}`);
+    if (!w || w <= it.avail) return;
+    const factor = it.sub ? 0.97 : 0.98;
+    const size = Math.max(it.sub ? 5.5 : 5, Math.floor(it.base * (it.avail / w) * factor * 100) / 100);
+    it.td.style.fontSize = `${size}px`;
   });
 }
 
@@ -1425,25 +1457,33 @@ function fitBandLabels() {
 // واحد/تعداد متنی (مثل «کیلوگرم» یا «درصد») هرگز در دو خط نشکند و از خانه بیرون نزند
 function fitUnitText() {
   if (typeof document === 'undefined') return;
-  const range = document.createRange();
+  const cells = [];
   document
     .querySelectorAll(
       '#bom-items tbody td.c-unit, .stage-table tbody td.c-unit, #bom-items tbody td.c-qty, .stage-table tbody td.c-qty, #bom-items tbody td.c-no, .stage-table tbody td.c-no'
     )
     .forEach((cell) => {
       if (cell.querySelector('input, select, button')) return;
-      cell.style.fontSize = '';
+      const text = cell.textContent.trim();
+      if (!text) return;
       const cs = getComputedStyle(cell);
       const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      const avail = cell.clientWidth - Math.min(padding, cell.clientWidth * 0.25) - 1;
-      if (avail < 5) return;
-      range.selectNodeContents(cell);
-      const w = range.getBoundingClientRect().width;
-      if (!w || w <= avail) return;
-      const base = parseFloat(cs.fontSize) || 10;
-      const size = Math.max(4.6, Math.floor(base * (avail / w) * 0.93 * 100) / 100);
-      cell.style.fontSize = `${size}px`;
+      cells.push({
+        cell,
+        text,
+        avail: cell.clientWidth - Math.min(padding, cell.clientWidth * 0.25) - 1,
+        base: parseFloat(cs.fontSize) || 10,
+        weight: cs.fontWeight,
+        family: cs.fontFamily
+      });
     });
+  cells.forEach((c) => {
+    if (c.avail < 5) return;
+    const w = measureTextWidth(c.text, `${c.weight} ${c.base}px ${c.family}`);
+    if (!w || w <= c.avail) return;
+    const size = Math.max(4.6, Math.floor(c.base * (c.avail / w) * 0.93 * 100) / 100);
+    c.cell.style.fontSize = `${size}px`;
+  });
 }
 
 // چند بار پس از رندر دوباره اندازه‌گیری شود تا اعداد همیشه دقیقاً جا شوند
@@ -1669,8 +1709,9 @@ function updateCalculation() {
   syncPriceFields();
 
   const summaryEl = document.getElementById('live-summary');
-  if (summaryEl && !formReady()) {
-    summaryEl.innerHTML = `
+  let summaryHtml = '';
+  if (!formReady()) {
+    summaryHtml = `
       <div class="summary-row"><span>طول مسیر / ریل:</span><span>—</span></div>
       <div class="summary-row"><span>جمع کل قطعات:</span><span>—</span></div>
       <div class="summary-row"><span>سود قطعات:</span><span>—</span></div>
@@ -1683,8 +1724,8 @@ function updateCalculation() {
       </div>
       <div class="summary-hint">برای محاسبه، «موقعیت»، «ظرفیت»، «تعداد توقف» و «کف تا کف» را وارد کنید.</div>
     `;
-  } else if (summaryEl) {
-    summaryEl.innerHTML = `
+  } else {
+    summaryHtml = `
       <div class="summary-row"><span>طول مسیر / ریل:</span><span>${toFa(roundDisplay(m.railLength))} متر</span></div>
       <div class="summary-row"><span>جمع کل قطعات:</span><span>${fmt(s.partsSubtotal)} تومان</span></div>
       <div class="summary-row"><span>سود قطعات (${Math.round((settings.rates?.partsProfit ?? 0.15) * 100)}%):</span><span>${fmt(s.partsProfit)} تومان</span></div>
@@ -1697,14 +1738,35 @@ function updateCalculation() {
       </div>
     `;
   }
+  // ?v=177 — اگر خلاصه عوض نشده، دست به DOM نمی‌زنیم؛ وگرنه تایپ نام مشتری کل صفحهٔ
+  // ۹۰۰۰ پیکسلی (جدول ۱۴۳ ردیفی) را بی‌دلیل دوباره layout می‌کرد.
+  if (summaryEl && summaryHtml !== lastSummaryHtml) {
+    summaryEl.innerHTML = summaryHtml;
+    lastSummaryHtml = summaryHtml;
+  }
 
-  renderBomItems();
-  renderBomStages();
+  // ?v=177 — رندر جدول‌های ریز قیمت‌ها دیگر با هر کلید انجام نمی‌شود (تایپ نام مشتری کل
+  // جدول ۱۴۳ ردیفی را از نو می‌ساخت و صفحه هنگ می‌کرد). حالا با تأخیر کوتاه و فقط وقتی
+  // دادهٔ جدول واقعاً عوض شده باشد.
+  scheduleBomRender();
 
   updateSectionSummaries();
-  markFillerCells();
   syncAllPicked();
-  fitAllCellText();
+  scheduleFormFit();
+}
+
+// ?v=177 — اندازه‌گیری متن همهٔ خانه‌های فرم و بازچینش «خانهٔ آخر» در هر کلید لازم نیست
+// (getComputedStyle و اندازه‌گیری Range روی کل فرم، تایپ را کند می‌کرد).
+let formFitTimer = 0;
+function scheduleFormFit(delay = 160) {
+  if (formFitTimer) clearTimeout(formFitTimer);
+  formFitTimer = setTimeout(() => {
+    formFitTimer = 0;
+    requestAnimationFrame(() => {
+      markFillerCells();
+      fitAllCellText();
+    });
+  }, delay);
 }
 
 function renderSettings() {
@@ -2480,3 +2542,4 @@ if (themeBtn) {
     applyTheme(nextLight);
   };
 }
+
