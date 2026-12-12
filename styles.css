@@ -5877,3 +5877,16 @@ body:not(.light-mode) .bom-fixed-head {
   white-space: nowrap;
   font-weight: 700;
 }
+
+/* ===== ?v=178 — فاصلهٔ یکدست بین فرم، نوار درصدها و کارت «محاسبهٔ کامل» =====
+   قبلاً margin-top نوار درصدها و margin-bottom کارت‌ها روی gap ستون فرم سوار می‌شد و
+   فاصله‌ها نامتوازن می‌شد (۹.۶+۸.۸ بالا و ۹.۶+۳۰.۴ پایین). حالا فقط gap ستون فاصله می‌دهد. */
+.form-col > .rates-card {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.form-col > #bom-panel-calc > .card {
+  margin-top: 0;
+  margin-bottom: 0;
+}
