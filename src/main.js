@@ -896,10 +896,12 @@ if (bomCompactQuery.addEventListener) {
   bomCompactQuery.addEventListener('change', () => updateCalculation());
 }
 
+// ?v=176 — ریز قیمت‌ها به صفحهٔ پیش‌فاکتور منتقل شده‌اند؛ پس شرط رندر، دیده‌شدن تب پیش‌فاکتور است.
 function bomTabVisible() {
-  const panel = document.getElementById('tab-bom');
+  const panel = document.getElementById('tab-invoice');
   const calc = document.getElementById('bom-panel-calc');
-  return !!panel && !panel.classList.contains('hidden') && !!calc && !calc.classList.contains('hidden');
+  if (!panel || panel.classList.contains('hidden')) return false;
+  return !calc || !calc.classList.contains('hidden');
 }
 
 function blankCalcNumbers() {
@@ -2134,8 +2136,10 @@ function switchBomTab(name) {
   document.querySelectorAll('.bom-tab').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.bomTab === name);
   });
-  document.getElementById('bom-panel-calc').classList.toggle('hidden', name !== 'calc');
-  document.getElementById('bom-panel-prices').classList.toggle('hidden', name !== 'prices');
+  const calcPanel = document.getElementById('bom-panel-calc');
+  const pricesPanel = document.getElementById('bom-panel-prices');
+  if (calcPanel) calcPanel.classList.toggle('hidden', name !== 'calc');
+  if (pricesPanel) pricesPanel.classList.toggle('hidden', name !== 'prices');
   if (name === 'prices') renderPriceTables();
   if (name === 'calc') {
     renderBomItems();
@@ -2155,10 +2159,17 @@ function switchTab(tabId) {
   document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
   document.getElementById(tabId).classList.remove('hidden');
   if (tabId === 'tab-archive') renderArchive();
+  if (tabId === 'tab-invoice') {
+    renderBomItems();
+    renderBomStages();
+    requestAnimationFrame(fitBomInputs);
+    requestAnimationFrame(syncStickyHeaderOffset);
+  }
   if (tabId === 'tab-bom') {
     renderBomItems();
     renderBomStages();
     renderPriceTables();
+    syncStickyHeaderOffset();
     requestAnimationFrame(fitBomInputs);
     setTimeout(fitBomInputs, 150);
   }
