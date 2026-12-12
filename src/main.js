@@ -1156,6 +1156,7 @@ function renderBomItems() {
 
   blankCalcNumbers();
   renderBomStages();
+  syncStickyHeaderOffset();
   fitMoneyCells();
   fitUnitText();
   fitNameText();
@@ -1274,6 +1275,116 @@ function fitNameText() {
       }
     }
   });
+}
+
+// ارتفاع نوار بالای صفحه را به‌عنوان فاصلهٔ سرستون چسبان تنظیم می‌کند
+function syncStickyHeaderOffset() {
+  if (typeof document === 'undefined') return;
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  const h = Math.round(bar.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--bom-sticky-top', `${h}px`);
+  buildHeaderBars();
+}
+
+// ?v=174 — «سرستون شناور»: در کروم لایه‌های ترکیبیِ ردیف‌ها روی خانه‌های چسبانِ
+// thead رنگ می‌شدند و متن ردیف روی سرستون دیده می‌شد. برای همین یک کپی سبک از
+// سرستون ساخته می‌شود و به‌صورت fixed، دقیقاً روی همان سرستونِ چسبان می‌نشیند.
+let headerBars = [];
+let headerBarFrame = 0;
+
+function topbarBottom() {
+  const bar = document.querySelector('.topbar');
+  return bar ? Math.round(bar.getBoundingClientRect().bottom) : 0;
+}
+
+function buildHeaderBars() {
+  if (typeof document === 'undefined' || !document.body) return;
+  headerBars.forEach((state) => state.bar.remove());
+  headerBars = [];
+  document.querySelectorAll('table.bom-table').forEach((table) => {
+    const thead = table.querySelector('thead');
+    if (!thead) return;
+    const ths = Array.from(thead.querySelectorAll('th'));
+    if (!ths.length) return;
+    if (!ths[0].getBoundingClientRect().width) return; // تب هنوز دیده نمی‌شود
+    const bar = document.createElement('div');
+    bar.className = 'bom-fixed-head';
+    bar.setAttribute('aria-hidden', 'true');
+    const row = document.createElement('div');
+    row.className = 'bom-fixed-head-row';
+    const cells = ths.map((th) => {
+      const cs = getComputedStyle(th);
+      const cell = document.createElement('div');
+      cell.className = 'bom-fixed-head-cell';
+      cell.style.background = cs.backgroundColor;
+      cell.style.color = cs.color;
+      cell.style.fontSize = cs.fontSize;
+      cell.style.fontWeight = cs.fontWeight;
+      cell.style.fontFamily = cs.fontFamily;
+      cell.style.textAlign = cs.textAlign;
+      cell.textContent = th.textContent.trim();
+      row.appendChild(cell);
+      return cell;
+    });
+    bar.appendChild(row);
+    document.body.appendChild(bar);
+    headerBars.push({ table, bar, row, ths, cells, widthKey: 0 });
+  });
+  syncHeaderBars();
+}
+
+function syncHeaderBars() {
+  if (!headerBars.length) return;
+  // جدول‌ها با هر بار محاسبه از نو ساخته می‌شوند؛ اگر ارجاع‌ها کهنه شده‌اند، نوارها را بازسازی کن
+  if (headerBars.some((state) => !state.table.isConnected)) {
+    buildHeaderBars();
+    return;
+  }
+  const top = topbarBottom();
+  const viewH = window.innerHeight || 0;
+  const direction = getComputedStyle(document.body).direction;
+  headerBars.forEach((state) => {
+    const tableRect = state.table.getBoundingClientRect();
+    const headRect = state.ths[0].getBoundingClientRect();
+    const visible =
+      headRect.height > 0 &&
+      headRect.top <= top + 0.5 &&
+      tableRect.top < viewH &&
+      tableRect.bottom > top + headRect.height;
+    if (!visible) {
+      state.bar.style.display = 'none';
+      return;
+    }
+    state.bar.style.display = 'block';
+    state.bar.style.top = `${top}px`;
+    state.bar.style.left = `${Math.round(tableRect.left)}px`;
+    state.bar.style.width = `${Math.round(tableRect.width)}px`;
+    state.bar.style.height = `${Math.round(headRect.height)}px`;
+    state.bar.style.direction = direction;
+    const key = Math.round(tableRect.width);
+    if (state.widthKey !== key) {
+      state.widthKey = key;
+      const widths = state.ths.map((th) => th.getBoundingClientRect().width);
+      state.cells.forEach((cell, i) => {
+        cell.style.flex = `0 0 ${widths[i]}px`;
+        cell.style.width = `${widths[i]}px`;
+      });
+    }
+  });
+}
+
+function scheduleHeaderBars() {
+  if (headerBarFrame) return;
+  headerBarFrame = requestAnimationFrame(() => {
+    headerBarFrame = 0;
+    syncHeaderBars();
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('scroll', scheduleHeaderBars, { passive: true });
+  window.addEventListener('resize', scheduleHeaderBars);
 }
 
 // برچسب نوار عمودی: اگر گروه فقط یک ردیف دارد، متن بلندتر از ارتفاع ردیف می‌شود و
@@ -2345,6 +2456,7 @@ function applyTheme(isLight) {
   document.documentElement.classList.toggle('light-mode', isLight);
   document.body.classList.toggle('light-mode', isLight);
   if (themeIcon) themeIcon.className = isLight ? 'ri-moon-line' : 'ri-sun-line';
+  buildHeaderBars(); // رنگ‌های نوار سرستون از تم گرفته می‌شوند
 }
 applyTheme(localStorage.getItem('camac_theme') !== 'dark');
 if (themeBtn) {
