@@ -577,11 +577,16 @@ const SECTIONS = [
 function renderLayoutBar() {
   const bar = document.getElementById('layout-bar');
   if (!bar) return;
+  // ?v=184 — قیمت کل همیشه در نوار بالا (سمت چپ نوار چیدمان) دیده می‌شود
   bar.innerHTML = LAYOUTS.map((l) => `
     <button type="button" class="layout-btn ${currentLayout === l.id ? 'active' : ''}" data-layout="${l.id}" title="${l.label}">
       <i class="${l.icon}"></i><span>${l.label}</span>
     </button>
-  `).join('');
+  `).join('') + `
+    <span class="layout-total" id="layout-total" title="قیمت پیشنهادی نهایی کاماک">
+      <span class="lt-label">قیمت کل:</span><b class="lt-value" id="layout-total-value">—</b><span class="lt-unit">تومان</span>
+    </span>
+  `;
   bar.querySelectorAll('[data-layout]').forEach((btn) => {
     btn.onclick = () => {
       const anchorY = window.scrollY;
@@ -1845,6 +1850,9 @@ function updateCalculation() {
       </div>
     `;
   }
+  const layoutTotalEl = document.getElementById('layout-total-value');
+  if (layoutTotalEl) layoutTotalEl.textContent = formReady() ? fmt(s.grandTotal) : '—';
+
   // ?v=177 — اگر خلاصه عوض نشده، دست به DOM نمی‌زنیم؛ وگرنه تایپ نام مشتری کل صفحهٔ
   // ۹۰۰۰ پیکسلی (جدول ۱۴۳ ردیفی) را بی‌دلیل دوباره layout می‌کرد.
   if (summaryEl && summaryHtml !== lastSummaryHtml) {
