@@ -6364,3 +6364,155 @@ body.light-mode .layout-total {
     padding: 0 0.6rem 0 0.35rem;
   }
 }
+
+/* ===== ?v=187 — اخطارها بدون کارت (فهرست ساده) + چشمک‌زدن فیلد به‌جای پرش ===== */
+.warnings-card,
+.warnings-card.hidden {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 0.85rem;
+  box-shadow: none;
+}
+
+.warn-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.2rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--camac-yellow);
+}
+
+.warn-head i {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.warn-count {
+  background: var(--camac-yellow);
+  color: #241c00;
+  border-radius: 999px;
+  padding: 0 0.38rem;
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.warn-hint {
+  display: none;
+}
+
+.warn-list {
+  list-style: none;
+  display: grid;
+  gap: 0.14rem;
+}
+
+.warn-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  text-align: start;
+  font-family: inherit;
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: #e3e8ec;
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0.06rem 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.warn-item::before {
+  content: '\2022';
+  color: var(--camac-yellow);
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.warn-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.warn-item b {
+  color: #ffd166;
+  font-weight: 700;
+}
+
+.warn-item:hover,
+.warn-item:focus-visible {
+  color: #ffffff;
+  outline: none;
+}
+
+.warn-item:hover .warn-text,
+.warn-item:focus-visible .warn-text {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+body.light-mode .warn-head {
+  color: #8a6100;
+}
+
+body.light-mode .warn-item {
+  color: #2b2f33;
+}
+
+body.light-mode .warn-item b {
+  color: #8a6100;
+}
+
+body.light-mode .warn-item:hover,
+body.light-mode .warn-item:focus-visible {
+  color: #000000;
+}
+
+/* چشمک‌زدن فیلد مربوطه (سه بار) — بدون اسکرول و پرش */
+@keyframes warnCellBlink {
+  0%, 100% { background-color: rgba(36, 39, 43, 0.96); box-shadow: inset 0 0 0 1px rgba(245, 179, 1, 0.5); }
+  12%, 50% { background-color: rgba(245, 179, 1, 0.45); box-shadow: inset 0 0 0 2px var(--camac-yellow); }
+  30%, 70% { background-color: rgba(36, 39, 43, 0.96); box-shadow: inset 0 0 0 1px rgba(245, 179, 1, 0.5); }
+}
+
+@keyframes warnCellBlinkLight {
+  0%, 100% { background-color: #ffffff; box-shadow: inset 0 0 0 1px rgba(217, 165, 32, 0.75); }
+  12%, 50% { background-color: #ffe9a8; box-shadow: inset 0 0 0 2px #d9a520; }
+  30%, 70% { background-color: #ffffff; box-shadow: inset 0 0 0 1px rgba(217, 165, 32, 0.75); }
+}
+
+.cell.warn-flash {
+  animation: warnCellBlink 1.8s ease-in-out 1;
+}
+
+body.light-mode .cell.warn-flash {
+  animation-name: warnCellBlinkLight;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.warn-flash {
+    animation-duration: 0.01s;
+    animation-iteration-count: 1;
+  }
+}
+
+/* ?v=187 — در حالت روز هم هیچ کادر/پس‌زمینه‌ای برای فهرست اخطارها نباشد */
+body.light-mode .warnings-card {
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+body.light-mode .warnings-card.hidden {
+  display: none;
+}

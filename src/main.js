@@ -1715,33 +1715,18 @@ function renderBomStages() {
   scheduleFitMoneyCells();
 }
 
-// ?v=182 — اخطارها: کارت بالای فرم (بین انتخاب چیدمان و فرم) + نشانگر روی فیلد مربوطه
+// ?v=187 — اخطارها: فهرست سادهٔ بدون کارت (بین انتخاب چیدمان و فرم) + چشمک‌زدن فیلد مربوطه
 let lastWarningsKey = '';
 
-function jumpToField(fieldKey) {
+// بدون پرش و اسکرول: فقط فیلد مربوطه چند بار چشمک می‌زند
+function blinkField(fieldKey) {
   const el = document.querySelector(`.sections-grid [data-field="${fieldKey}"]`);
   if (!el) return;
   const cell = el.closest('.cell') || el;
-  const top = cell.getBoundingClientRect().top + window.scrollY - 96;
-  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   cell.classList.remove('warn-flash');
   void cell.offsetWidth;
   cell.classList.add('warn-flash');
-  setTimeout(() => cell.classList.remove('warn-flash'), 1600);
-  try { el.focus({ preventScroll: true }); } catch (err) { /* بی‌اهمیت */ }
-}
-
-function flashWarningRow(cellKey) {
-  const card = document.getElementById('warnings-card');
-  if (!card || card.classList.contains('hidden')) return;
-  const top = card.getBoundingClientRect().top + window.scrollY - 96;
-  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-  const row = card.querySelector(`[data-warn-cell="${cellKey}"]`);
-  if (!row) return;
-  row.classList.remove('warn-item-flash');
-  void row.offsetWidth;
-  row.classList.add('warn-item-flash');
-  setTimeout(() => row.classList.remove('warn-item-flash'), 1600);
+  setTimeout(() => cell.classList.remove('warn-flash'), 1900);
 }
 
 function markWarningFields(items) {
@@ -1762,12 +1747,12 @@ function markWarningFields(items) {
     dot.type = 'button';
     dot.className = 'warn-field-dot';
     dot.textContent = '!';
-    dot.title = `${w.label}: ${w.text} — مشاهدهٔ اخطار`;
+    dot.title = `${w.label}: ${w.text}`;
     dot.setAttribute('aria-label', `اخطار ${w.label}: ${w.text}`);
     dot.addEventListener('click', (ev) => {
       ev.preventDefault();
       ev.stopPropagation();
-      flashWarningRow(w.cell);
+      blinkField(w.target);
     });
     (labelEl || cell).appendChild(dot);
   });
@@ -1795,19 +1780,16 @@ function renderWarnings() {
       <i class="ri-alert-line" aria-hidden="true"></i>
       <span class="warn-title">اخطارها</span>
       <span class="warn-count">${toFa(items.length)}</span>
-      <span class="warn-hint">برای رفتن به فیلد مربوطه کلیک کنید</span>
     </div>
     <ul class="warn-list">
       ${items.map((w) => `<li>
         <button type="button" class="warn-item" data-warn-target="${escapeHtml(w.target)}" data-warn-cell="${escapeHtml(w.cell)}">
-          <span class="warn-dot-inline" aria-hidden="true">!</span>
           <span class="warn-text"><b>${escapeHtml(w.label)}:</b> ${escapeHtml(w.text)}</span>
-          <i class="ri-corner-up-left-line warn-go" aria-hidden="true"></i>
         </button>
       </li>`).join('')}
     </ul>`;
   card.querySelectorAll('.warn-item').forEach((btn) => {
-    btn.addEventListener('click', () => jumpToField(btn.dataset.warnTarget));
+    btn.addEventListener('click', () => blinkField(btn.dataset.warnTarget));
   });
   markWarningFields(items);
 }
