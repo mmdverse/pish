@@ -6300,3 +6300,67 @@ body.light-mode .layout-total .lt-value {
     padding: 0.14rem 0.7rem;
   }
 }
+
+/* ===== ?v=186 — «قیمت کل» همیشه چسبیده به انتهای نوار انتخاب چیدمان ===== */
+.layout-bar {
+  --bar-pad-y: 0.45rem;
+  padding-left: 0;
+}
+
+.layout-total {
+  /* در RTL فضای آزاد به سمت راستِ نشانگر می‌رود تا خودش به لبهٔ چپ نوار بچسبد */
+  margin-right: auto;
+  margin-left: 0;
+  margin-block: calc(1px - var(--bar-pad-y));
+  align-self: stretch;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 11px 0 0 11px;
+  padding: 0 1.15rem 0 0.5rem;
+  /* هاله از لبهٔ نوار (چسبیده) پررنگ است و به سمت دکمه‌ها محو می‌شود */
+  background:
+    linear-gradient(
+      90deg,
+      rgba(34, 197, 94, 0.46) 0%,
+      rgba(34, 197, 94, 0.34) 24%,
+      rgba(34, 197, 94, 0.12) 70%,
+      rgba(34, 197, 94, 0) 100%
+    );
+}
+
+body.light-mode .layout-total {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(22, 163, 74, 0.34) 0%,
+      rgba(22, 163, 74, 0.24) 24%,
+      rgba(22, 163, 74, 0.09) 70%,
+      rgba(22, 163, 74, 0) 100%
+    );
+}
+
+/* برق نوری هم از همان سمت لبه شروع شود */
+.layout-total::after {
+  background: linear-gradient(
+    100deg,
+    rgba(134, 239, 172, 0.3) 0%,
+    rgba(134, 239, 172, 0.16) 26%,
+    rgba(134, 239, 172, 0) 62%
+  );
+}
+
+@media (max-width: 480px) {
+  .layout-bar {
+    --bar-pad-y: 0.3rem;
+  }
+  .layout-total {
+    padding: 0 0.9rem 0 0.4rem;
+    border-radius: 9px 0 0 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .layout-total {
+    padding: 0 0.6rem 0 0.35rem;
+  }
+}
