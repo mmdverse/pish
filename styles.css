@@ -6155,60 +6155,139 @@ body.light-mode .bom-table .bom-input.bom-work.is-mirror {
   color: #7b838c;
 }
 
-/* ===== ?v=184 — قیمت کل در نوار چیدمان (بالای فرم) ===== */
+/* ===== ?v=185 — «قیمت کل» در نوار چیدمان: سبز، بدون کادر، هالهٔ محوشوندهٔ زنده ===== */
 .layout-total {
+  position: relative;
   margin-left: auto;
   display: inline-flex;
   align-items: baseline;
-  gap: 0.28rem;
+  gap: 0.3rem;
   min-width: 0;
   max-width: 100%;
-  padding: 0.18rem 0.5rem;
-  border-radius: 9px;
-  background: rgba(255, 194, 14, 0.14);
-  border: 1px solid rgba(255, 194, 14, 0.45);
-  color: #ffd166;
+  padding: 0.22rem 1.35rem;
+  border: none;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(34, 197, 94, 0) 0%,
+      rgba(34, 197, 94, 0.14) 14%,
+      rgba(34, 197, 94, 0.42) 50%,
+      rgba(34, 197, 94, 0.14) 86%,
+      rgba(34, 197, 94, 0) 100%
+    );
+  color: #a7f3c6;
   font-size: 0.68rem;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.55;
   white-space: nowrap;
   overflow: hidden;
+  animation: layoutTotalBreath 3.6s ease-in-out infinite;
+}
+
+/* برق نوری که آرام از روی عدد رد می‌شود (حس زنده بودن) */
+.layout-total::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    100deg,
+    rgba(74, 222, 128, 0) 32%,
+    rgba(134, 239, 172, 0.26) 50%,
+    rgba(74, 222, 128, 0) 68%
+  );
+  transform: translateX(-140%);
+  animation: layoutTotalSheen 5.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.layout-total .lt-label,
+.layout-total .lt-value,
+.layout-total .lt-unit {
+  position: relative;
+  z-index: 1;
 }
 
 .layout-total .lt-label {
   font-weight: 600;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .layout-total .lt-value {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  color: var(--camac-yellow);
+  letter-spacing: 0.01em;
+  color: #4ade80;
   font-variant-numeric: tabular-nums;
+  animation: layoutTotalValueGlow 3.6s ease-in-out infinite;
 }
 
 .layout-total .lt-unit {
   font-size: 0.62rem;
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
+@keyframes layoutTotalBreath {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.16); }
+}
+
+@keyframes layoutTotalValueGlow {
+  0%, 100% { text-shadow: 0 0 0 rgba(74, 222, 128, 0); }
+  50% { text-shadow: 0 0 10px rgba(74, 222, 128, 0.55); }
+}
+
+@keyframes layoutTotalSheen {
+  0% { transform: translateX(-140%); }
+  60%, 100% { transform: translateX(140%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-total,
+  .layout-total::after,
+  .layout-total .lt-value {
+    animation: none;
+  }
+}
+
+/* حالت روز */
 body.light-mode .layout-total {
-  background: #fff4d1;
-  border-color: #e6b52a;
-  color: #7a5a00;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(22, 163, 74, 0) 0%,
+      rgba(22, 163, 74, 0.1) 14%,
+      rgba(22, 163, 74, 0.28) 50%,
+      rgba(22, 163, 74, 0.1) 86%,
+      rgba(22, 163, 74, 0) 100%
+    );
+  color: #166534;
+}
+
+body.light-mode .layout-total::after {
+  background: linear-gradient(
+    100deg,
+    rgba(34, 197, 94, 0) 32%,
+    rgba(187, 247, 208, 0.75) 50%,
+    rgba(34, 197, 94, 0) 68%
+  );
 }
 
 body.light-mode .layout-total .lt-value {
-  color: #8a6100;
+  color: #15803d;
+  animation: none;
+  text-shadow: none;
 }
 
 @media (max-width: 480px) {
   .layout-total {
-    padding: 0.14rem 0.4rem;
-    gap: 0.2rem;
+    padding: 0.16rem 0.95rem;
+    gap: 0.22rem;
   }
   .layout-total .lt-value {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
   }
 }
 
@@ -6216,5 +6295,8 @@ body.light-mode .layout-total .lt-value {
   .layout-total .lt-label,
   .layout-total .lt-unit {
     display: none;
+  }
+  .layout-total {
+    padding: 0.14rem 0.7rem;
   }
 }
