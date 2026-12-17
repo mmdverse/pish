@@ -9,6 +9,24 @@ export function loadSettings() {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return base;
     const parsed = JSON.parse(raw);
+    // ?v=181 — اکسل قیمت‌ها آپدیت شده (نسخهٔ ۳). اگر تنظیمات ذخیره‌شده از نسخهٔ قدیمی است،
+    // قیمت‌های پیش‌فرض جدید جای قیمت‌های قدیمی می‌نشینند و فقط ترجیحات کاربر حفظ می‌شود
+    // (وگرنه قیمت‌های قدیمیِ ذخیره‌شده روی مرورگر کاربر باقی می‌ماند).
+    if ((parsed.version ?? 1) !== base.version) {
+      return {
+        ...base,
+        company: { ...base.company, ...(parsed.company || {}) },
+        rates: { ...base.rates, ...(parsed.rates || {}) },
+        parameters: { ...base.parameters, ...(parsed.parameters || {}) },
+        options: { ...base.options, ...(parsed.options || {}) },
+        defaults: { ...base.defaults, ...(parsed.defaults || {}) },
+        formDefaults: {
+          fields: { ...base.formDefaults.fields, ...((parsed.formDefaults || {}).fields || {}) },
+          overrides: { ...base.formDefaults.overrides, ...((parsed.formDefaults || {}).overrides || {}) }
+        },
+        priceOverrides: { ...base.priceOverrides, ...(parsed.priceOverrides || {}) }
+      };
+    }
     return {
       ...base,
       ...parsed,

@@ -8,12 +8,12 @@ priceCatalog.forEach((entry) => {
 
 const mainPriceDefaults = {
   E14: 305000000,
-  E19: 350000000,
-  E20: 47550000,
-  E21: 76450000,
+  E19: 380000000,
+  E20: 50350000,
+  E21: 76430000,
   E23: 45000000,
   E24: 4500000,
-  E27: 139000000
+  E27: 158000000
 };
 Object.entries(mainPriceDefaults).forEach(([cell, value]) => {
   unitPrices[cell] = value;
@@ -32,7 +32,7 @@ const buildCatalog = (keys, value) => {
 };
 
 export const DEFAULT_SETTINGS = {
-  version: 2,
+  version: 3,
   company: {
     name: "شرکت آسانسور پارا اعتماد اوج آسانبر (کاماک)",
     website: "www.camaclift.ir",
@@ -69,8 +69,8 @@ export const DEFAULT_SETTINGS = {
   cabinDoorPrices: buildCatalog(DEFAULT_OPTIONS.doorType, mainPriceDefaults.E21),
   controllerPrices: buildCatalog(DEFAULT_OPTIONS.controllerBrand, mainPriceDefaults.E27),
   travelCablePrices: {
-    "گلشنی": 1200000,
-    "MKS": 1100000,
+    "گلشنی": 1250000,
+    "MKS": 1550000,
     "ردکاوی": 950000,
     "دت وایلر": 1300000,
     "زر کابل": 1200000

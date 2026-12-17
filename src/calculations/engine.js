@@ -417,6 +417,9 @@ export function calculateInvoice(rawInputs, settings = {}) {
   if (typeof cardWarning === "string" && cardWarning !== "-") warnings.push(`تابلو فرمان: ${cardWarning}`);
   const panelWarning = get("B28");
   if (typeof panelWarning === "string" && panelWarning !== "-") warnings.push(`شاسی: ${panelWarning}`);
+  // ?v=181 — اخطار جدید اکسل (B13): روملس + جانمایی بغل + ظرفیت بیش از ۸
+  const romlessWarning = get("B13");
+  if (typeof romlessWarning === "string" && romlessWarning !== "-") warnings.push(`روملس: ${romlessWarning}`);
   const itemByRow = new Map(items.map((it) => [it.row, it]));
   const installByRow = new Map(installItems.map((it) => [it.row, it]));
 
@@ -510,7 +513,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
 
   const specCells = [
     "E11", "F11", "F30", "E16", "E17", "R26", "U28", "S26", "T26",
-    "B14", "B16", "R24", "R28", "B30", "U11", "S12", "B25", "B26", "B28", "B31", "B32"
+    "B14", "B13", "B16", "R24", "R28", "B30", "U11", "S12", "B25", "B26", "B28", "B31", "B32"
   ];
   const spec = {};
   specCells.forEach((ref) => {
