@@ -65,6 +65,18 @@ export const DEFAULT_INPUTS = {
   manualOverrides: {}
 };
 
+// ?v=182 — اخطارهای شیت اکسل (ستون B) و فیلد فرمی که هر کدام به آن مربوط است.
+// `target` همان data-field فرم است تا با کلیک روی اخطار، مستقیم به همان فیلد برویم.
+export const WARNING_SPECS = [
+  { cell: "B32", label: "نوع ریل", target: "railSpec" },
+  { cell: "B31", label: "زنجیر جبران", target: "compChain" },
+  { cell: "B26", label: "بافر", target: "bufferType" },
+  { cell: "B16", label: "موتور", target: "E16" },
+  { cell: "B25", label: "تابلو فرمان", target: "motorBrand" },
+  { cell: "B28", label: "شاسی", target: "cabinDoorsCount" },
+  { cell: "B13", label: "روملس", target: "elevatorType" }
+];
+
 const INPUT_CELLS = {
   customerName: "E4",
   location: "E5",
@@ -404,22 +416,16 @@ export function calculateInvoice(rawInputs, settings = {}) {
     { key: "step6", label: "تسویه نهایی", value: num(get("AH10"), 0) }
   ];
 
-  const warnings = [];
-  const railWarning = get("B32");
-  if (typeof railWarning === "string" && railWarning !== "-") warnings.push(`نوع ریل: ${railWarning}`);
-  const chainWarning = get("B31");
-  if (typeof chainWarning === "string" && chainWarning !== "-") warnings.push(`زنجیر جبران: ${chainWarning}`);
-  const bufferWarning = get("B26");
-  if (typeof bufferWarning === "string" && bufferWarning !== "-") warnings.push(`بافر: ${bufferWarning}`);
-  const motorWarning = get("B16");
-  if (typeof motorWarning === "string" && motorWarning !== "-") warnings.push(`موتور: ${motorWarning}`);
-  const cardWarning = get("B25");
-  if (typeof cardWarning === "string" && cardWarning !== "-") warnings.push(`تابلو فرمان: ${cardWarning}`);
-  const panelWarning = get("B28");
-  if (typeof panelWarning === "string" && panelWarning !== "-") warnings.push(`شاسی: ${panelWarning}`);
-  // ?v=181 — اخطار جدید اکسل (B13): روملس + جانمایی بغل + ظرفیت بیش از ۸
-  const romlessWarning = get("B13");
-  if (typeof romlessWarning === "string" && romlessWarning !== "-") warnings.push(`روملس: ${romlessWarning}`);
+  // ?v=182 — هر اخطار اکسل به همراه فیلد فرمی که کاربر باید برای رفع آن بررسی کند
+  const warningItems = [];
+  WARNING_SPECS.forEach((spec) => {
+    const value = get(spec.cell);
+    if (typeof value !== "string") return;
+    const text = value.trim();
+    if (!text || text === "-") return;
+    warningItems.push({ cell: spec.cell, label: spec.label, target: spec.target, text });
+  });
+  const warnings = warningItems.map((w) => `${w.label}: ${w.text}`);
   const itemByRow = new Map(items.map((it) => [it.row, it]));
   const installByRow = new Map(installItems.map((it) => [it.row, it]));
 
@@ -556,6 +562,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
     priceInfo,
     paymentPlan,
     warnings,
+    warningItems,
     summary: {
       partsSubtotal,
       partsProfit,

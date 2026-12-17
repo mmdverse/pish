@@ -30,6 +30,18 @@ export function exportInvoiceToExcel(invoice) {
     ['جمع کل نهایی (گردکردن جمع هر بخش)', result.summary.grandTotal],
     ['جمع تخت اکسل (برای مقایسه)', result.summary.flatGrandTotal]
   ];
+
+  // ?v=182 — اخطارهای محاسبه در خروجی اکسل (در PDF چاپ نمی‌شوند)
+  const warningLines = Array.isArray(result.warningItems) && result.warningItems.length
+    ? result.warningItems.map((w) => `${w.label}: ${w.text}`)
+    : (Array.isArray(result.warnings) ? result.warnings : []);
+  summaryRows.push([]);
+  if (warningLines.length) {
+    summaryRows.push([`اخطارها (${warningLines.length} مورد)`, 'شرح اخطار']);
+    warningLines.forEach((line, i) => summaryRows.push([`${i + 1}. ${line}`, '']));
+  } else {
+    summaryRows.push(['اخطارها', 'موردی وجود ندارد']);
+  }
   const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
   XLSX.utils.book_append_sheet(wb, wsSummary, 'خلاصه پیش‌فاکتور');
 

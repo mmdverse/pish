@@ -5920,3 +5920,227 @@ body:not(.light-mode) .bom-fixed-head {
     padding-right: 0.3rem;
   }
 }
+
+/* ===== ?v=182 — کارت اخطارها (بین انتخاب چیدمان و فرم) ===== */
+.warnings-card {
+  margin-bottom: 0.9rem;
+  padding: 0.55rem 0.7rem 0.6rem;
+  border-radius: 12px;
+  background: rgba(245, 179, 1, 0.1);
+  border: 1px solid rgba(245, 179, 1, 0.45);
+}
+
+.warnings-card.hidden {
+  display: none;
+}
+
+.warn-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffd166;
+  flex-wrap: wrap;
+}
+
+.warn-head i {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.warn-count {
+  background: var(--camac-yellow);
+  color: #241c00;
+  border-radius: 999px;
+  padding: 0 0.4rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.warn-hint {
+  margin-inline-start: auto;
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: rgba(255, 209, 102, 0.72);
+}
+
+.warn-list {
+  list-style: none;
+  display: grid;
+  gap: 0.28rem;
+}
+
+.warn-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  text-align: start;
+  font-family: inherit;
+  font-size: 0.71rem;
+  line-height: 1.5;
+  color: #eef1f4;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 179, 1, 0.28);
+  border-radius: 8px;
+  padding: 0.3rem 0.45rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.warn-item:hover,
+.warn-item:focus-visible {
+  background: rgba(245, 179, 1, 0.18);
+  border-color: rgba(245, 179, 1, 0.6);
+  outline: none;
+}
+
+.warn-item b {
+  color: #ffd166;
+  font-weight: 700;
+}
+
+.warn-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.warn-dot-inline {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: var(--camac-yellow);
+  color: #241c00;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 14px;
+  text-align: center;
+}
+
+.warn-go {
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
+  font-size: 0.75rem;
+  color: var(--camac-yellow);
+}
+
+.warn-item-flash {
+  background: rgba(245, 179, 1, 0.34) !important;
+  border-color: var(--camac-yellow) !important;
+}
+
+/* نشانگر کوچک کنار فیلد مربوطه */
+.cell.warn-field {
+  box-shadow: inset 0 0 0 1px rgba(245, 179, 1, 0.5);
+}
+
+/* نشانگر کنار خود عنوان فیلد (نه انتهای سلول) */
+.cell.warn-field .cell-label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  color: #ffd166;
+}
+
+body.light-mode .cell.warn-field .cell-label {
+  color: #8a6100;
+}
+
+.warn-field-dot {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--camac-yellow);
+  color: #241c00;
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(245, 179, 1, 0.22);
+}
+
+.warn-field-dot:hover {
+  background: #ffd44d;
+}
+
+@keyframes warnCellFlash {
+  0%, 100% { background-color: rgba(36, 39, 43, 0.96); }
+  30% { background-color: rgba(245, 179, 1, 0.4); }
+}
+
+.cell.warn-flash {
+  animation: warnCellFlash 1.5s ease-in-out 1;
+}
+
+/* حالت روز */
+body.light-mode .warnings-card {
+  background: #fff8e6;
+  border-color: #f0c14b;
+}
+
+body.light-mode .warn-head {
+  color: #8a6100;
+}
+
+body.light-mode .warn-hint {
+  color: rgba(138, 97, 0, 0.75);
+}
+
+body.light-mode .warn-item {
+  background: #ffffff;
+  border-color: #f2d79a;
+  color: #2b2f33;
+}
+
+body.light-mode .warn-item:hover,
+body.light-mode .warn-item:focus-visible {
+  background: #fff2cf;
+  border-color: #d9a520;
+}
+
+body.light-mode .warn-item b {
+  color: #8a6100;
+}
+
+body.light-mode .cell.warn-field {
+  box-shadow: inset 0 0 0 1px rgba(217, 165, 32, 0.75);
+}
+
+body.light-mode .cell.warn-flash {
+  animation-name: warnCellFlashLight;
+}
+
+@keyframes warnCellFlashLight {
+  0%, 100% { background-color: #ffffff; }
+  30% { background-color: #fff0c2; }
+}
+
+@media (max-width: 480px) {
+  .warnings-card {
+    padding: 0.45rem 0.5rem 0.5rem;
+  }
+  .warn-head {
+    font-size: 0.76rem;
+  }
+  .warn-hint {
+    display: none;
+  }
+  .warn-item {
+    font-size: 0.68rem;
+    padding: 0.28rem 0.4rem;
+  }
+}
