@@ -6144,3 +6144,13 @@ body.light-mode .cell.warn-flash {
     padding: 0.28rem 0.4rem;
   }
 }
+
+/* ===== ?v=183 — ستون «کارگاهی»: مقدار پیش‌فرض اکسل کارفرما (آینه/ثابت) ===== */
+.bom-table .bom-input.bom-work.is-mirror {
+  color: #9aa2ab;
+  font-style: normal;
+}
+
+body.light-mode .bom-table .bom-input.bom-work.is-mirror {
+  color: #7b838c;
+}

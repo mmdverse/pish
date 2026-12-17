@@ -5,6 +5,7 @@ import { generateInvoicePDF } from './pdf/generator.js';
 import { initFooterFlame } from './components/footerFlame.js';
 import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from './core/options.js';
 import { MODEL_PRICE_GROUPS, modelPriceValue } from './core/modelPrices.js';
+import { workshopValue } from './core/workshopMirror.js';
 import sheetGraph from './calculations/sheetGraph.js';
 
 // ستون‌های «توضیحات» (C) و «کارگاهی» (B) شیت اکسل، برای ردیف‌های ۳۵ تا ۱۷۹
@@ -1012,10 +1013,14 @@ function renderBomItems() {
     const shown = String(value || '');
     return `<td class="c-note"><input class="bom-input bom-note" data-note-cell="${cell}" value="${escapeHtml(shown)}" title="${escapeHtml(shown)}"><button type="button" class="note-btn${shown ? ' has-note' : ''}" data-note-edit="${cell}" aria-label="ویرایش توضیحات">${shown ? '✎' : '+'}</button></td>`;
   };
-  // «کارگاهی» همیشه دستی و خالی شروع می‌شود (هیچ پیش‌فرض یا آینه‌ای ندارد)
-  const workshopCell = (cell) => {
-    const value = (currentInputs.workshopQty && currentInputs.workshopQty[cell]) ?? SHEET_WORKSHOP[cell] ?? '';
-    return `<td class="c-work"><input class="bom-input bom-work" data-work-cell="${cell}" inputmode="decimal" value="${value}"></td>`;
+  // ?v=183 — «کارگاهی»: پیش‌فرض آینهٔ فایل کارفرما (ردیف‌های برقی = تعداد، چند ردیف عدد ثابت)
+  // و در هر حال قابل ویرایش دستی؛ مقدار دستیِ کاربر بر پیش‌فرض اولویت دارد.
+  const workshopCell = (cell, qty) => {
+    const userMap = currentInputs.workshopQty || {};
+    const hasUser = userMap[cell] !== undefined && userMap[cell] !== null && userMap[cell] !== '';
+    const value = hasUser ? userMap[cell] : workshopValue(Number(cell.slice(1)), qty, userMap);
+    const mirror = !hasUser && value !== '';
+    return `<td class="c-work"><input class="bom-input bom-work${mirror ? ' is-mirror' : ''}" data-work-cell="${cell}" inputmode="decimal" value="${value}"${mirror ? ' title="پیش‌فرض از اکسل کارفرما (قابل ویرایش)"' : ''}></td>`;
   };
   const emptyExtra = '<td class="c-note"></td><td class="c-work"></td>';
   const itemCells = (n, it) => {
@@ -1028,7 +1033,7 @@ function renderBomItems() {
         ? `<td class="c-price">${fmt(it.unitPrice)}</td>`
         : `<td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>`;
     const note =
-      it.row === undefined || it.row === null ? emptyExtra : noteCell(`C${it.row}`) + workshopCell(`B${it.row}`);
+      it.row === undefined || it.row === null ? emptyExtra : noteCell(`C${it.row}`) + workshopCell(`B${it.row}`, it.qty);
     return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit">${it.unit}</td>${priceCell}<td class="c-total">${fmt(it.total)}</td>${note}`;
   };
   const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>${emptyExtra}`;
@@ -1043,7 +1048,7 @@ function renderBomItems() {
       <td class="c-unit"><input class="bom-input bom-extra-unit" data-extra-unit="${it.row}" value="${escapeHtml(extra.unit || '')}" placeholder="واحد…"></td>
       <td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${it.unitPrice ? formatMoney(it.unitPrice) : ''}"></td>
       <td class="c-total" data-extra-total="${it.row}">${fmt(it.total)}</td>
-      ${noteCell(`C${it.row}`)}${workshopCell(`B${it.row}`)}`;
+      ${noteCell(`C${it.row}`)}${workshopCell(`B${it.row}`, it.qty)}`;
   };
   const pushItemRow = (it) => {
     no += 1;
@@ -2359,8 +2364,18 @@ if (bomTable) {
       const key = workEl.dataset.workCell;
       currentInputs.workshopQty = currentInputs.workshopQty || {};
       const raw = workEl.value.trim();
-      if (raw === '') delete currentInputs.workshopQty[key];
-      else currentInputs.workshopQty[key] = parseMoney(raw) ?? raw;
+      if (raw === '') {
+        delete currentInputs.workshopQty[key];
+        // ?v=183 — با خالی‌کردن خانه، مقدار پیش‌فرض اکسل (آینه/ثابت) برمی‌گردد
+        const qtyEl = workEl.closest('tr')?.querySelector('[data-override-cell^="H"]');
+        const qty = qtyEl ? parseMoney(qtyEl.value) : undefined;
+        const fallback = workshopValue(Number(key.slice(1)), qty, {});
+        workEl.value = fallback === '' ? '' : fallback;
+        workEl.classList.toggle('is-mirror', fallback !== '');
+      } else {
+        currentInputs.workshopQty[key] = parseMoney(raw) ?? raw;
+        workEl.classList.remove('is-mirror');
+      }
       return;
     }
     const el = event.target.closest('[data-override-cell]');
