@@ -6607,3 +6607,27 @@ body.light-mode .bom-table .c-note-split .bom-note-part {
     padding: 0.04rem 0.1rem;
   }
 }
+
+/* ===== ?v=191 — فضای بیشتر برای متن در ستون‌های توضیحات/کارگاهی (موبایل) ===== */
+@media (max-width: 560px) {
+  .bom-table td.c-work,
+  .bom-table td.c-note {
+    padding-inline: 0.06rem;
+  }
+
+  .bom-table .c-work .bom-input {
+    padding-inline: 0;
+  }
+}
+
+/* ?v=191 — توزیع بهتر عرض ستون‌ها در موبایل: کارگاهی به‌قدر کافی جا داشته باشد */
+@media (max-width: 560px) {
+  .bom-table th.c-name,
+  .bom-table td.c-name { width: 21.5%; }
+
+  .bom-table th.c-note,
+  .bom-table td.c-note { width: 21.5%; }
+
+  .bom-table th.c-work,
+  .bom-table td.c-work { width: 7.6%; }
+}

@@ -403,8 +403,14 @@ function fitCellText(el) {
   const cs = getComputedStyle(el);
   el.style.fontSize = '';
   const base = parseFloat(getComputedStyle(el).fontSize) || 12;
-  const avail = el.clientWidth - (el.tagName === 'SELECT' ? 18 : 10);
-  if (avail < 24) return;
+  // ?v=191 — خانه‌های «توضیحات» باریک‌اند؛ برای آن‌ها فونت تا وقتی کل جمله جا شود کوچک می‌شود
+  const isNoteField =
+    el.classList.contains('bom-note') ||
+    el.classList.contains('bom-note-part') ||
+    el.classList.contains('bom-work');
+  const pad = el.tagName === 'SELECT' ? 18 : isNoteField ? 6 : 10;
+  const avail = el.clientWidth - pad;
+  if (avail < (isNoteField ? 8 : 24)) return;
   let text = '';
   if (el.tagName === 'SELECT') {
     const opt = el.options[el.selectedIndex];
@@ -415,13 +421,20 @@ function fitCellText(el) {
   if (!text) return;
   if (el.tagName === 'SELECT') el.title = text;
   const fontOf = (px) => `${cs.fontWeight} ${px}px ${cs.fontFamily}`;
+  const minSize = isNoteField ? 4 : 7;
   let size = base;
-  while (size > 7 && measureTextWidth(text, fontOf(size)) > avail) {
-    size -= 0.4;
+  while (size > minSize && measureTextWidth(text, fontOf(size)) > avail) {
+    size -= 0.3;
   }
   if (size < base - 0.01) {
     el.style.fontSize = `${size}px`;
     if (el.tagName === 'SELECT') el.style.paddingInline = '1px';
+  }
+  // ?v=191 — تصحیح نهایی با اندازه‌گیری واقعی مرورگر (اندازه‌گیری متنی کمی دست‌کم می‌گیرد)
+  if (el.tagName !== 'SELECT' && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
+    const ratio = el.clientWidth / el.scrollWidth;
+    const fitted = Math.max(minSize, size * ratio * 0.97);
+    if (fitted < size - 0.05) el.style.fontSize = `${fitted}px`;
   }
 }
 
@@ -1235,6 +1248,8 @@ function renderBomItems() {
   renderBomStages();
   syncStickyHeaderOffset();
   bomRenderSignature = bomSignature();
+  // ?v=191 — اندازه‌گیری/کوچک‌کردن فونت ستون‌های «توضیحات» و «کارگاهی» بعد از هر رندر
+  requestAnimationFrame(fitBomInputs);
   fitMoneyCells();
   fitUnitText();
   fitNameText();
@@ -1541,7 +1556,7 @@ function scheduleFitMoneyCells() {
 
 // پس از بارگذاری فونت و تغییر اندازهٔ پنجره دوباره اندازه‌گیری شود
 if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => { fitMoneyCells(); fitUnitText(); }).catch(() => {});
+  document.fonts.ready.then(() => { fitMoneyCells(); fitUnitText(); fitBomInputs(); }).catch(() => {});
   if (typeof document.fonts.addEventListener === 'function') {
     document.fonts.addEventListener('loadingdone', () => { fitMoneyCells(); fitUnitText(); });
   }
@@ -1554,6 +1569,7 @@ if (typeof window !== 'undefined') {
     fitTimer = setTimeout(() => {
       fitMoneyCells();
       fitUnitText();
+      fitBomInputs();
     }, 150);
   });
 }
@@ -2367,6 +2383,7 @@ if (bomTable) {
       currentInputs.noteLabels = currentInputs.noteLabels || {};
       if (noteLabelEl.value.trim() === '') delete currentInputs.noteLabels[key];
       else currentInputs.noteLabels[key] = noteLabelEl.value;
+      requestAnimationFrame(() => fitCellText(noteLabelEl));
       return;
     }
     const noteEl = event.target.closest('[data-note-cell]');
@@ -2384,6 +2401,7 @@ if (bomTable) {
         currentInputs.notes[key] = noteEl.value;
         noteEl.classList.remove('is-auto');
       }
+      requestAnimationFrame(() => fitCellText(noteEl));
       return;
     }
     const workEl = event.target.closest('[data-work-cell]');
