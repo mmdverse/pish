@@ -88,6 +88,9 @@ const SHEET_NOTE_STATIC = {
   177: "فقط دستمزد-قرارداد تفکیکی"
 };
 
+// ?v=189 — برچسب‌های ستون D اکسل برای ردیف‌های وزنه (D79/D80)
+const SHEET_NOTE_LABELS = { 79: "وزن کابین:", 80: "وزن کارسلیگ:" };
+
 // سلول‌هایی از ستون C که در اکسل فرمول دارند و باید زنده محاسبه شوند
 const SHEET_NOTE_CELLS = [61, 62, 64, 79, 80, 151];
 
@@ -452,12 +455,15 @@ export function calculateInvoice(rawInputs, settings = {}) {
     warningItems.push({ cell: spec.cell, label: spec.label, target: spec.target, text });
   });
   const warnings = warningItems.map((w) => `${w.label}: ${w.text}`);
-  // ?v=188 — ستون «توضیحات» (C) شیت اکسل: یادداشت‌های ثابت کارفرما + سلول‌های فرمولی
+  // ?v=189 — ستون «توضیحات» (C) شیت اکسل: یادداشت‌های ثابت کارفرما + سلول‌های فرمولی
   // (وزن کابین C79، وزن کارسلیگ C80، کارسلینگ C61/C62، سیم بکسل کنفی C64، ریل کنج C151)
+  // برای ردیف‌های وزنه، برچسب ستون D اکسل («وزن کابین:») هم کنار عدد می‌آید تا مثل خود اکسل خوانده شود.
   const sheetNotes = { ...SHEET_NOTE_STATIC };
   SHEET_NOTE_CELLS.forEach((row) => {
     const text = sheetNoteText(get(`C${row}`));
-    if (text !== "") sheetNotes[row] = text;
+    if (text === "") return;
+    const label = SHEET_NOTE_LABELS[row];
+    sheetNotes[row] = label ? `${label} ${text}` : text;
   });
 
   const itemByRow = new Map(items.map((it) => [it.row, it]));

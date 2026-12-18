@@ -6525,3 +6525,27 @@ body.light-mode .warnings-card.hidden {
 body.light-mode .bom-table .bom-input.bom-note.is-auto {
   color: #7b838c;
 }
+
+/* ===== ?v=189 — توضیحات خودکار مثل سلول اکسل: متن ثابت، بدون کادر ورودی ===== */
+.bom-table .bom-note-static {
+  display: block;
+  padding: 0.08rem 0.2rem;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #9aa2ab;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.light-mode .bom-table .bom-note-static {
+  color: #7b838c;
+}
+
+@media (max-width: 480px) {
+  .bom-table .bom-note-static {
+    font-size: 0.62rem;
+    padding: 0.05rem 0.1rem;
+  }
+}

@@ -1020,8 +1020,12 @@ function renderBomItems() {
     const row = cell ? Number(String(cell).slice(1)) : null;
     const auto = (row && lastResult && lastResult.sheetNotes && lastResult.sheetNotes[row]) || SHEET_NOTES[cell] || '';
     const shown = String(hasUser ? userValue : auto || '');
-    const autoCls = !hasUser && shown ? ' is-auto' : '';
-    return `<td class="c-note"><input class="bom-input bom-note${autoCls}" data-note-cell="${cell}" value="${escapeHtml(shown)}" title="${escapeHtml(shown)}"><button type="button" class="note-btn${shown ? ' has-note' : ''}" data-note-edit="${cell}" aria-label="ویرایش توضیحات">${shown ? '✎' : '+'}</button></td>`;
+    // ?v=189 — مقدار خودکار (مثل سلول‌های ستون C اکسل) به‌صورت متن ثابت نمایش داده می‌شود،
+    // نه کادر ورودی؛ با دکمهٔ ✎ هر وقت لازم شد می‌توان دستی جایگزینش کرد.
+    const valueHtml = !hasUser && shown
+      ? `<span class="bom-note-static" title="${escapeHtml(shown)}">${escapeHtml(shown)}</span>`
+      : `<input class="bom-input bom-note" data-note-cell="${cell}" value="${escapeHtml(shown)}" title="${escapeHtml(shown)}">`;
+    return `<td class="c-note">${valueHtml}<button type="button" class="note-btn${shown ? ' has-note' : ''}" data-note-edit="${cell}" aria-label="ویرایش توضیحات">${shown ? '✎' : '+'}</button></td>`;
   };
   // ?v=183 — «کارگاهی»: پیش‌فرض آینهٔ فایل کارفرما (ردیف‌های برقی = تعداد، چند ردیف عدد ثابت)
   // و در هر حال قابل ویرایش دستی؛ مقدار دستیِ کاربر بر پیش‌فرض اولویت دارد.
