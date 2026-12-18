@@ -6692,40 +6692,19 @@ body.light-mode .warn-ack:focus-visible {
   }
 }
 
-/* ===== ?v=195 — خط ضخیم دور هر بخش، روی همان خطوط موجود جدول (بدون لایه/خط اضافه) =====
-   تم روز: مشکی — تم شب: زرد کاماک.
-   ضخامت با border بالا/پایینِ همان خانه‌ها زیاد می‌شود و خط‌های عمودیِ طرفین با
-   background-image روی خودِ خانه کشیده می‌شوند؛ بنابراین هیچ ستونی باریک نمی‌شود
-   و جدول هم اسکرول افقی نمی‌گیرد.
-   نور ملایم: متغیر رجیسترشدهٔ --group-line آرام بین دو رنگ روشن/تیره نفس می‌کشد. */
-@property --group-line {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #ffc20e;
-}
-
+/* ===== ?v=196 — خط ضخیم دور هر بخش، روی همان خطوط موجود جدول =====
+   تم روز: مشکی پررنگ — تم شب: زرد کاماک. بدون لایهٔ اضافه و بدون تغییر عرض ستون‌ها.
+   نکته: انیمیشن «نفس‌کشیدن رنگ» حذف شد؛ چون خط‌ها وسط پالس خاکستری دیده می‌شدند و ناهموار به نظر می‌رسیدند.
+   حالا رنگ ثابت و یکدست است و همهٔ چهار لبه یک ضخامت دارند. */
 .bom-table {
   --group-line: #ffc20e;
-  --group-line-soft: #ffe07a;
-  animation: bomLinePulse 5.5s ease-in-out infinite;
 }
 
 body.light-mode .bom-table {
-  --group-line: #111111;
-  --group-line-soft: #555555;
-  animation-name: bomLinePulseDay;
+  --group-line: #000000;
 }
 
-@keyframes bomLinePulse {
-  0%, 100% { --group-line: #ffc20e; }
-  50% { --group-line: #ffe07a; }
-}
-
-@keyframes bomLinePulseDay {
-  0%, 100% { --group-line: #111111; }
-  50% { --group-line: #555555; }
-}
-
+/* خط بالا و پایینِ بخش‌ها */
 .bom-table tbody tr.bom-group-first > td {
   border-top: 3px solid var(--group-line);
 }
@@ -6734,8 +6713,8 @@ body.light-mode .bom-table {
   border-bottom: 3px solid var(--group-line);
 }
 
-/* طرفین بخش: نوار ۳px روی لبهٔ همان خانه (بدون تغییر عرض، پس هیچ ستونی باریک نمی‌شود).
-   یک پیکسل هم روی خط بالای خانه‌ها کشیده می‌شود تا نوار بین ردیف‌ها بریده نشود. */
+/* خط چپ و راستِ بخش‌ها: نوار روی لبهٔ خانه (۳px، از ۱px بیرونِ خانه تا روی خط خودِ جدول)
+   تا نه خط دوم دیده شود و نه بین ردیف‌ها بریده شود. */
 .bom-table tbody tr.bom-group-row > td:first-child::after,
 .bom-table tbody tr.bom-group-row > td:last-child::after {
   content: '';
@@ -6747,11 +6726,11 @@ body.light-mode .bom-table {
 }
 
 .bom-table tbody tr.bom-group-row > td:first-child::after {
-  inset-inline-start: 0;
+  inset-inline-start: -1px;
 }
 
 .bom-table tbody tr.bom-group-row > td:last-child::after {
-  inset-inline-end: 0;
+  inset-inline-end: -1px;
 }
 
 .bom-table tbody tr.bom-group-row > td:first-child:not(.c-band),
@@ -6761,19 +6740,13 @@ body.light-mode .bom-table {
 
 @media (max-width: 560px) {
   .bom-table tbody tr.bom-group-first > td {
-    border-top-width: 2px;
+    border-top-width: 2.5px;
   }
   .bom-table tbody tr.bom-group-last > td {
-    border-bottom-width: 2px;
+    border-bottom-width: 2.5px;
   }
   .bom-table tbody tr.bom-group-row > td:first-child::after,
   .bom-table tbody tr.bom-group-row > td:last-child::after {
-    width: 2px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bom-table {
-    animation: none;
+    width: 2.5px;
   }
 }
