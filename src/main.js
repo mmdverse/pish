@@ -438,29 +438,8 @@ function fitCellText(el) {
   }
 }
 
-// ?v=194 — اگر جدول افقی اسکرول شد، کادرها هم با آن جابه‌جا شوند
-const ringScrollHosts = new WeakSet();
-function scrollerHookFor(host) {
-  const scroller = host.querySelector('.bom-ring-host');
-  if (!scroller || ringScrollHosts.has(scroller)) return;
-  ringScrollHosts.add(scroller);
-  scroller.addEventListener('scroll', () => queueBomRingPaint(), { passive: true });
-}
-
-let bomRingPaintFrame = 0;
-
-// ?v=193 — بعد از هر تغییر ارتفاع ردیف (کوچک شدن فونت متن‌ها) کادر بخش‌ها دوباره اندازه‌گیری شود
-function queueBomRingPaint() {
-  if (typeof requestAnimationFrame !== 'function' || bomRingPaintFrame) return;
-  bomRingPaintFrame = requestAnimationFrame(() => {
-    bomRingPaintFrame = 0;
-    paintBomRings();
-  });
-}
-
 function fitBomInputs() {
   document.querySelectorAll('.bom-table .bom-input').forEach(fitCellText);
-  queueBomRingPaint();
 }
 
 function fitAllCellText() {
@@ -1026,70 +1005,6 @@ function blankCalcNumbers() {
   });
 }
 
-// ?v=193 — کادر ضخیم دور هر بخش جدول «محاسبهٔ کامل» (خط مشکی در تم روز، زرد در تم شب)
-// با یک نور ملایم که آرام دور کادر می‌چرخد. کادرها یک لایهٔ مطلق روی جدول‌اند (pointer-events: none)
-// تا ساختار خودِ جدول/اسکرول دست نخورد؛ فقط از روی ردیف‌ها اندازه‌گیری می‌شوند.
-let bomRingTimer = 0;
-
-function paintBomRings() {
-  const host = document.getElementById('bom-items');
-  if (!host) return;
-  const scroller = host.querySelector('.bom-ring-host');
-  const layer = host.querySelector('.bom-rings');
-  const table = scroller && scroller.querySelector('.bom-table');
-  if (!layer || !table || !table.tBodies || !table.tBodies[0]) return;
-  layer.textContent = '';
-  const sr = host.getBoundingClientRect();
-  const tr = table.getBoundingClientRect();
-  if (!tr.width || !tr.height) return; // تب پنهان است
-  // کادر کمی بیرون‌تر از لبهٔ جدول رسم می‌شود (داخل پدینگ همان قاب اسکرول)،
-  // تا خط روی نوار زرد دسته‌بندی و روی ورودی‌های ستون «کارگاهی» نیفتد.
-  const RING_OUTSET = 3;
-  const left = tr.left - sr.left + scroller.scrollLeft - RING_OUTSET;
-  const width = tr.width + RING_OUTSET * 2;
-  // گروه‌ها = ردیف‌های پشت‌سرهم بین ردیف‌های فاصله (bom-spacer)
-  const groups = [];
-  let current = [];
-  Array.from(table.tBodies[0].rows).forEach((row) => {
-    if (row.classList.contains('bom-spacer')) {
-      if (current.length) groups.push(current);
-      current = [];
-      return;
-    }
-    current.push(row);
-  });
-  if (current.length) groups.push(current);
-  const frag = document.createDocumentFragment();
-  groups.forEach((rows, index) => {
-    const first = rows[0].getBoundingClientRect();
-    const last = rows[rows.length - 1].getBoundingClientRect();
-    const height = last.bottom - first.top;
-    if (!first.height || height < 6) return;
-    const ring = document.createElement('span');
-    ring.className = 'bom-ring';
-    ring.style.top = `${Math.round(first.top - sr.top - RING_OUTSET)}px`;
-    ring.style.left = `${Math.round(left)}px`;
-    ring.style.width = `${Math.round(width)}px`;
-    ring.style.height = `${Math.round(height + RING_OUTSET * 2)}px`;
-    // شروع نور با فاصلهٔ مساوی، تا همهٔ کادرها هم‌زمان برق نزنند
-    ring.style.setProperty('--ring-delay', `${(-1.4 * index).toFixed(2)}s`);
-    const spark = document.createElement('span');
-    spark.className = 'bom-ring-spark';
-    ring.appendChild(spark);
-    frag.appendChild(ring);
-  });
-  layer.appendChild(frag);
-}
-
-function scheduleBomRings() {
-  if (typeof requestAnimationFrame !== 'function') return;
-  const run = () => paintBomRings();
-  requestAnimationFrame(run);
-  clearTimeout(bomRingTimer);
-  bomRingTimer = setTimeout(run, 260);
-  setTimeout(run, 900);
-}
-
 function renderBomItems() {
   const host = document.getElementById('bom-items');
   if (!host || !bomTabVisible()) return;
@@ -1243,7 +1158,9 @@ function renderBomItems() {
     for (let k = i; k < j; k += 1) {
       const bandCell =
         k === i ? `<td class="c-band" rowspan="${span}"><span>${rows[i].band || '—'}</span></td>` : '';
-      bodyRows.push(`<tr class="${rows[k].cls}">${bandCell}${rows[k].cells}</tr>`);
+      // ?v=195 — کلاس‌های مرزِ بخش: خط ضخیم روی همان خطوط موجود جدول کشیده می‌شود
+      const groupCls = `bom-group-row${k === i ? ' bom-group-first' : ''}${k === j - 1 ? ' bom-group-last' : ''}`;
+      bodyRows.push(`<tr class="${rows[k].cls}${rows[k].cls ? ' ' : ''}${groupCls}">${bandCell}${rows[k].cells}</tr>`);
     }
     if (j < rows.length) bodyRows.push(`<tr class="bom-spacer"><td colspan="10"></td></tr>`);
     i = j;
@@ -1288,10 +1205,7 @@ function renderBomItems() {
         </table>
       </div>
     </div>
-    <div class="bom-rings" aria-hidden="true"></div>
     ${costCard}`;
-
-  if (typeof scrollerHookFor === 'function') scrollerHookFor(host);
 
   const paintLiveTotals = () => {
     // while the user types in a tax box the whole table is not re-rendered,
@@ -1337,12 +1251,7 @@ function renderBomItems() {
   syncStickyHeaderOffset();
   bomRenderSignature = bomSignature();
   // ?v=191 — اندازه‌گیری/کوچک‌کردن فونت ستون‌های «توضیحات» و «کارگاهی» بعد از هر رندر
-  requestAnimationFrame(() => {
-    fitBomInputs();
-    paintBomRings();
-  });
-  // ?v=193 — کادر بخش‌ها (بعد از جاافتادن فونت‌ها/ارتفاع ردیف‌ها هم دوباره اندازه‌گیری شود)
-  scheduleBomRings();
+  requestAnimationFrame(fitBomInputs);
   fitMoneyCells();
   fitUnitText();
   fitNameText();
@@ -1649,12 +1558,7 @@ function scheduleFitMoneyCells() {
 
 // پس از بارگذاری فونت و تغییر اندازهٔ پنجره دوباره اندازه‌گیری شود
 if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => {
-    fitMoneyCells();
-    fitUnitText();
-    fitBomInputs();
-    scheduleBomRings();
-  }).catch(() => {});
+  document.fonts.ready.then(() => { fitMoneyCells(); fitUnitText(); fitBomInputs(); }).catch(() => {});
   if (typeof document.fonts.addEventListener === 'function') {
     document.fonts.addEventListener('loadingdone', () => { fitMoneyCells(); fitUnitText(); });
   }
@@ -1668,7 +1572,6 @@ if (typeof window !== 'undefined') {
       fitMoneyCells();
       fitUnitText();
       fitBomInputs();
-      paintBomRings();
     }, 150);
   });
 }

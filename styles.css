@@ -6692,95 +6692,88 @@ body.light-mode .warn-ack:focus-visible {
   }
 }
 
-/* ===== ?v=193 — کادر ضخیم و نورِ گردانِ ملایم دور هر بخش جدول «محاسبهٔ کامل» ===== */
-.bom-ring-host {
-  position: relative;
-  overflow-x: auto;
+/* ===== ?v=195 — خط ضخیم دور هر بخش، روی همان خطوط موجود جدول (بدون لایه/خط اضافه) =====
+   تم روز: مشکی — تم شب: زرد کاماک.
+   ضخامت با border بالا/پایینِ همان خانه‌ها زیاد می‌شود و خط‌های عمودیِ طرفین با
+   background-image روی خودِ خانه کشیده می‌شوند؛ بنابراین هیچ ستونی باریک نمی‌شود
+   و جدول هم اسکرول افقی نمی‌گیرد.
+   نور ملایم: متغیر رجیسترشدهٔ --group-line آرام بین دو رنگ روشن/تیره نفس می‌کشد. */
+@property --group-line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffc20e;
 }
 
-/* لایهٔ کادر بخش‌ها بیرون از قاب کلیپ‌شدهٔ .bom-stage است تا خط کمی بیرون لبهٔ جدول بیفتد */
-#bom-items {
-  position: relative;
+.bom-table {
+  --group-line: #ffc20e;
+  --group-line-soft: #ffe07a;
+  animation: bomLinePulse 5.5s ease-in-out infinite;
 }
 
-.bom-rings {
+body.light-mode .bom-table {
+  --group-line: #111111;
+  --group-line-soft: #555555;
+  animation-name: bomLinePulseDay;
+}
+
+@keyframes bomLinePulse {
+  0%, 100% { --group-line: #ffc20e; }
+  50% { --group-line: #ffe07a; }
+}
+
+@keyframes bomLinePulseDay {
+  0%, 100% { --group-line: #111111; }
+  50% { --group-line: #555555; }
+}
+
+.bom-table tbody tr.bom-group-first > td {
+  border-top: 3px solid var(--group-line);
+}
+
+.bom-table tbody tr.bom-group-last > td {
+  border-bottom: 3px solid var(--group-line);
+}
+
+/* طرفین بخش: نوار ۳px روی لبهٔ همان خانه (بدون تغییر عرض، پس هیچ ستونی باریک نمی‌شود).
+   یک پیکسل هم روی خط بالای خانه‌ها کشیده می‌شود تا نوار بین ردیف‌ها بریده نشود. */
+.bom-table tbody tr.bom-group-row > td:first-child::after,
+.bom-table tbody tr.bom-group-row > td:last-child::after {
+  content: '';
   position: absolute;
-  inset: 0;
-  overflow: visible;
-  z-index: 5; /* بالاتر از نوار زرد چسبان دسته‌بندی (z-index: 3) ولی زیر هدر چسبان (40) */
+  inset-block: -1px;
+  width: 3px;
+  background: var(--group-line);
   pointer-events: none;
 }
 
-.bom-ring {
-  --ring-thickness: 2.5px;
-  position: absolute;
-  border-radius: 0;
-  padding: var(--ring-thickness);
-  background: var(--bom-ring-line);
-  overflow: hidden;
-  /* فقط نوارِ دورِ کادر رنگ می‌گیرد؛ داخل کادر شفاف می‌ماند */
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0.9;
+.bom-table tbody tr.bom-group-row > td:first-child::after {
+  inset-inline-start: 0;
 }
 
-.bom-ring-spark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 170%;
-  aspect-ratio: 1 / 1;
-  transform: translate(-50%, -50%);
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 22deg,
-    var(--bom-ring-spark) 44deg,
-    transparent 66deg,
-    transparent 202deg,
-    var(--bom-ring-spark) 224deg,
-    transparent 246deg
-  );
-  animation: bomRingSweep 7.5s linear infinite;
-  animation-delay: var(--ring-delay, 0s);
-  opacity: 0.55;
+.bom-table tbody tr.bom-group-row > td:last-child::after {
+  inset-inline-end: 0;
 }
 
-/* تم شب (پیش‌فرض): خط زرد کاماک */
-:root,
-body {
-  --bom-ring-line: rgba(255, 194, 14, 0.55);
-  --bom-ring-spark: rgba(255, 235, 150, 0.95);
-}
-
-/* تم روز: خط مشکی با نور طلایی که آرام روی آن می‌لغزد */
-body.light-mode {
-  --bom-ring-line: rgba(18, 18, 18, 0.8);
-  --bom-ring-spark: rgba(255, 197, 22, 0.95);
-}
-
-body.light-mode .bom-ring {
-  opacity: 1;
-}
-
-@keyframes bomRingSweep {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+.bom-table tbody tr.bom-group-row > td:first-child:not(.c-band),
+.bom-table tbody tr.bom-group-row > td:last-child {
+  position: relative;
 }
 
 @media (max-width: 560px) {
-  .bom-ring {
-    --ring-thickness: 2px;
+  .bom-table tbody tr.bom-group-first > td {
+    border-top-width: 2px;
   }
-  .bom-ring-spark {
-    opacity: 0.5;
+  .bom-table tbody tr.bom-group-last > td {
+    border-bottom-width: 2px;
+  }
+  .bom-table tbody tr.bom-group-row > td:first-child::after,
+  .bom-table tbody tr.bom-group-row > td:last-child::after {
+    width: 2px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bom-ring-spark {
+  .bom-table {
     animation: none;
-    opacity: 0.22;
   }
 }
