@@ -7,7 +7,13 @@ function sheetExtraCols(row, qty, inputs, result) {
   const workshop = workshopValue(row, qty, inputs.workshopQty || {});
   const userNote = (inputs.notes && inputs.notes[`C${row}`]) || '';
   const autoNote = (result && result.sheetNotes && result.sheetNotes[row]) || '';
-  return [workshop === '' ? '' : workshop, userNote || autoNote];
+  const userLabel = (inputs.noteLabels && inputs.noteLabels[`C${row}`]) || '';
+  const autoLabel = (result && result.noteLabels && result.noteLabels[row]) || '';
+  const label = userLabel || autoLabel;
+  const noteText = userNote || autoNote;
+  // ردیف‌های وزنه: در اکسل عنوان در ستون D و مقدار در ستون C است؛ اینجا کنار هم می‌آیند
+  const note = label ? `${label} ${noteText}`.trim() : noteText;
+  return [workshop === '' ? '' : workshop, note];
 }
 
 export function exportInvoiceToExcel(invoice) {

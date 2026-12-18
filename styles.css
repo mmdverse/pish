@@ -6549,3 +6549,61 @@ body.light-mode .bom-table .bom-note-static {
     padding: 0.05rem 0.1rem;
   }
 }
+
+/* ===== ?v=190 — دو سلول جدا در ستون توضیحات ردیف‌های وزنه (عنوان | مقدار) مثل اکسل ===== */
+.bom-table .c-note-split {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  padding: 1px 2px;
+  background: transparent;
+}
+
+.bom-table .c-note-split .bom-note-part {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0.05rem 0.2rem;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-radius: 3px;
+  background: #ffffff;
+  color: #111111;
+  font-family: inherit;
+  font-size: 0.62rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.bom-table .c-note-split .bom-note-part-label {
+  flex: 1.35 1 0;
+}
+
+.bom-table .c-note-split .bom-note-part-value {
+  font-weight: 700;
+}
+
+.bom-table .c-note-split .bom-note-part:focus {
+  outline: none;
+  border-color: var(--camac-yellow);
+  box-shadow: 0 0 0 1px var(--camac-yellow);
+}
+
+body.light-mode .bom-table .c-note-split .bom-note-part {
+  background: #ffffff;
+  color: #111111;
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+@media (max-width: 480px) {
+  .bom-table .c-note-split {
+    gap: 1px;
+    padding: 1px;
+  }
+  .bom-table .c-note-split .bom-note-part {
+    font-size: 0.52rem;
+    padding: 0.04rem 0.1rem;
+  }
+}

@@ -1014,12 +1014,23 @@ function renderBomItems() {
   const overridden = currentInputs.manualOverrides || {};
   const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
   // ?v=188 — «توضیحات» مثل اکسل: یادداشت‌های ثابت و فرمولی ستون C به‌صورت خودکار (محو و قابل ویرایش)
+  // ?v=190 — ردیف‌های وزنه: داخل ستون توضیحات دو سلول مثل اکسل (عنوان | مقدار) که هر دو دستی قابل تغییرند
+  const SPLIT_NOTE_ROWS = new Set([79, 80]);
   const noteCell = (cell) => {
     const userValue = currentInputs.notes && currentInputs.notes[cell];
     const hasUser = userValue !== undefined && userValue !== null && userValue !== '';
     const row = cell ? Number(String(cell).slice(1)) : null;
     const auto = (row && lastResult && lastResult.sheetNotes && lastResult.sheetNotes[row]) || SHEET_NOTES[cell] || '';
     const shown = String(hasUser ? userValue : auto || '');
+    if (row && SPLIT_NOTE_ROWS.has(row)) {
+      const userLabel = currentInputs.noteLabels && currentInputs.noteLabels[cell];
+      const autoLabel = (lastResult && lastResult.noteLabels && lastResult.noteLabels[row]) || '';
+      const labelText = String(userLabel !== undefined && userLabel !== null ? userLabel : autoLabel);
+      return `<td class="c-note"><div class="c-note-split">
+        <input class="bom-input bom-note-part bom-note-part-label" data-note-label-cell="${cell}" value="${escapeHtml(labelText)}" title="${escapeHtml(labelText)}" aria-label="عنوان توضیحات">
+        <input class="bom-input bom-note-part bom-note-part-value" data-note-cell="${cell}" value="${escapeHtml(shown)}" title="${escapeHtml(shown)}" aria-label="مقدار توضیحات">
+      </div></td>`;
+    }
     // ?v=189 — مقدار خودکار (مثل سلول‌های ستون C اکسل) به‌صورت متن ثابت نمایش داده می‌شود،
     // نه کادر ورودی؛ با دکمهٔ ✎ هر وقت لازم شد می‌توان دستی جایگزینش کرد.
     const valueHtml = !hasUser && shown
@@ -2348,6 +2359,14 @@ if (bomTable) {
       const key = unitEl.dataset.extraUnit;
       currentInputs.extraItems = currentInputs.extraItems || {};
       currentInputs.extraItems[key] = { ...(currentInputs.extraItems[key] || {}), unit: unitEl.value };
+      return;
+    }
+    const noteLabelEl = event.target.closest('[data-note-label-cell]');
+    if (noteLabelEl) {
+      const key = noteLabelEl.dataset.noteLabelCell;
+      currentInputs.noteLabels = currentInputs.noteLabels || {};
+      if (noteLabelEl.value.trim() === '') delete currentInputs.noteLabels[key];
+      else currentInputs.noteLabels[key] = noteLabelEl.value;
       return;
     }
     const noteEl = event.target.closest('[data-note-cell]');

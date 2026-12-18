@@ -88,7 +88,7 @@ const SHEET_NOTE_STATIC = {
   177: "فقط دستمزد-قرارداد تفکیکی"
 };
 
-// ?v=189 — برچسب‌های ستون D اکسل برای ردیف‌های وزنه (D79/D80)
+// ?v=190 — برچسب‌های ستون D اکسل برای ردیف‌های وزنه (D79/D80)؛ در جدول به‌صورت سلول جدا نمایش داده می‌شوند
 const SHEET_NOTE_LABELS = { 79: "وزن کابین:", 80: "وزن کارسلیگ:" };
 
 // سلول‌هایی از ستون C که در اکسل فرمول دارند و باید زنده محاسبه شوند
@@ -461,10 +461,10 @@ export function calculateInvoice(rawInputs, settings = {}) {
   const sheetNotes = { ...SHEET_NOTE_STATIC };
   SHEET_NOTE_CELLS.forEach((row) => {
     const text = sheetNoteText(get(`C${row}`));
-    if (text === "") return;
-    const label = SHEET_NOTE_LABELS[row];
-    sheetNotes[row] = label ? `${label} ${text}` : text;
+    if (text !== "") sheetNotes[row] = text;
   });
+  // ?v=190 —عنوان (ستون D اکسل) از مقدار (ستون C) جدا می‌شود تا مثل اکسل دو سلول جدا باشد
+  const noteLabels = { ...SHEET_NOTE_LABELS };
 
   const itemByRow = new Map(items.map((it) => [it.row, it]));
   const installByRow = new Map(installItems.map((it) => [it.row, it]));
@@ -604,6 +604,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
     warnings,
     warningItems,
     sheetNotes,
+    noteLabels,
     summary: {
       partsSubtotal,
       partsProfit,
