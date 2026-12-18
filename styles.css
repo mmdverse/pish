@@ -6698,17 +6698,23 @@ body.light-mode .warn-ack:focus-visible {
   overflow-x: auto;
 }
 
+/* لایهٔ کادر بخش‌ها بیرون از قاب کلیپ‌شدهٔ .bom-stage است تا خط کمی بیرون لبهٔ جدول بیفتد */
+#bom-items {
+  position: relative;
+}
+
 .bom-rings {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  overflow: visible;
+  z-index: 5; /* بالاتر از نوار زرد چسبان دسته‌بندی (z-index: 3) ولی زیر هدر چسبان (40) */
   pointer-events: none;
 }
 
 .bom-ring {
   --ring-thickness: 2.5px;
   position: absolute;
-  border-radius: 10px;
+  border-radius: 0;
   padding: var(--ring-thickness);
   background: var(--bom-ring-line);
   overflow: hidden;
@@ -6766,7 +6772,6 @@ body.light-mode .bom-ring {
 @media (max-width: 560px) {
   .bom-ring {
     --ring-thickness: 2px;
-    border-radius: 8px;
   }
   .bom-ring-spark {
     opacity: 0.5;

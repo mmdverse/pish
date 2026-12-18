@@ -438,6 +438,15 @@ function fitCellText(el) {
   }
 }
 
+// ?v=194 — اگر جدول افقی اسکرول شد، کادرها هم با آن جابه‌جا شوند
+const ringScrollHosts = new WeakSet();
+function scrollerHookFor(host) {
+  const scroller = host.querySelector('.bom-ring-host');
+  if (!scroller || ringScrollHosts.has(scroller)) return;
+  ringScrollHosts.add(scroller);
+  scroller.addEventListener('scroll', () => queueBomRingPaint(), { passive: true });
+}
+
 let bomRingPaintFrame = 0;
 
 // ?v=193 — بعد از هر تغییر ارتفاع ردیف (کوچک شدن فونت متن‌ها) کادر بخش‌ها دوباره اندازه‌گیری شود
@@ -1026,15 +1035,18 @@ function paintBomRings() {
   const host = document.getElementById('bom-items');
   if (!host) return;
   const scroller = host.querySelector('.bom-ring-host');
-  const layer = scroller && scroller.querySelector('.bom-rings');
+  const layer = host.querySelector('.bom-rings');
   const table = scroller && scroller.querySelector('.bom-table');
   if (!layer || !table || !table.tBodies || !table.tBodies[0]) return;
   layer.textContent = '';
-  const sr = scroller.getBoundingClientRect();
+  const sr = host.getBoundingClientRect();
   const tr = table.getBoundingClientRect();
   if (!tr.width || !tr.height) return; // تب پنهان است
-  const left = tr.left - sr.left + scroller.scrollLeft;
-  const width = tr.width;
+  // کادر کمی بیرون‌تر از لبهٔ جدول رسم می‌شود (داخل پدینگ همان قاب اسکرول)،
+  // تا خط روی نوار زرد دسته‌بندی و روی ورودی‌های ستون «کارگاهی» نیفتد.
+  const RING_OUTSET = 3;
+  const left = tr.left - sr.left + scroller.scrollLeft - RING_OUTSET;
+  const width = tr.width + RING_OUTSET * 2;
   // گروه‌ها = ردیف‌های پشت‌سرهم بین ردیف‌های فاصله (bom-spacer)
   const groups = [];
   let current = [];
@@ -1055,10 +1067,10 @@ function paintBomRings() {
     if (!first.height || height < 6) return;
     const ring = document.createElement('span');
     ring.className = 'bom-ring';
-    ring.style.top = `${Math.round(first.top - sr.top + scroller.scrollTop)}px`;
+    ring.style.top = `${Math.round(first.top - sr.top - RING_OUTSET)}px`;
     ring.style.left = `${Math.round(left)}px`;
     ring.style.width = `${Math.round(width)}px`;
-    ring.style.height = `${Math.round(height)}px`;
+    ring.style.height = `${Math.round(height + RING_OUTSET * 2)}px`;
     // شروع نور با فاصلهٔ مساوی، تا همهٔ کادرها هم‌زمان برق نزنند
     ring.style.setProperty('--ring-delay', `${(-1.4 * index).toFixed(2)}s`);
     const spark = document.createElement('span');
@@ -1274,10 +1286,12 @@ function renderBomItems() {
           </thead>
           <tbody>${bodyRows.join('')}</tbody>
         </table>
-        <div class="bom-rings" aria-hidden="true"></div>
       </div>
     </div>
+    <div class="bom-rings" aria-hidden="true"></div>
     ${costCard}`;
+
+  if (typeof scrollerHookFor === 'function') scrollerHookFor(host);
 
   const paintLiveTotals = () => {
     // while the user types in a tax box the whole table is not re-rendered,
