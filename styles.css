@@ -6692,11 +6692,16 @@ body.light-mode .warn-ack:focus-visible {
   }
 }
 
-/* ===== ?v=197 — کادر بخش‌ها: یک مستطیل دقیقاً روی جعبهٔ جدول =====
-   قبلاً خط بالا/پایین با border خانه‌ها و خط چپ/راست با نوار ::after کشیده می‌شد و همین
-   باعث می‌شد گوشه‌ها و لبه‌ها هم‌تراز نباشند. حالا هر بخش یک مستطیل واحد است که مو‌به‌مو
-   روی جعبهٔ خودِ جدول می‌نشیند: هر چهار لبه یک ضخامت، گوشه‌ها ۹۰ درجهٔ دقیق، بدون خط دوم.
-   تم روز: مشکی — تم شب: زرد کاماک. بدون هیچ اثری روی عرض ستون‌ها. */
+/* ===== ?v=199 — کادر نازک‌تر + نورِ گردانِ واضح دور هر بخش =====
+   کادرها یک مستطیل واحد و دقیقاً هم‌تراز با جعبهٔ جدول‌اند (مثل ?v=197) ولی نازک‌تر: ۲px دسکتاپ / ۱٫۵px موبایل.
+   نور: یک قوسِ روشن که آرام دور کادر می‌گردد (conic-gradient + @property) و با ماسک، فقط روی نوارِ کادر دیده می‌شود.
+   تم روز: خط مشکی + نور طلایی | تم شب: خط زرد + نور تقریباً سفید. */
+@property --ring-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 :root {
   --group-line: #ffd24a;
 }
@@ -6717,24 +6722,50 @@ body.light-mode {
 }
 
 .bom-ring {
+  --ring-w: 2px;
+  --ring-spark: #fffbe0;
   position: absolute;
   box-sizing: border-box;
-  border: 3px solid var(--group-line);
+  padding: var(--ring-w);
   border-radius: 0;
+  background-image:
+    conic-gradient(
+      from var(--ring-angle),
+      transparent 0deg,
+      var(--ring-spark) 34deg,
+      transparent 96deg,
+      transparent 180deg,
+      var(--ring-spark) 214deg,
+      transparent 276deg
+    ),
+    linear-gradient(var(--group-line), var(--group-line));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: ringSweep 3s linear infinite;
+  animation-delay: calc(var(--ring-i, 0) * -0.4s);
   pointer-events: none;
+}
+
+body.light-mode .bom-ring {
+  --ring-spark: #ffb300;
+}
+
+@keyframes ringSweep {
+  to {
+    --ring-angle: 360deg;
+  }
 }
 
 @media (max-width: 560px) {
   .bom-ring {
-    border-width: 2.5px;
+    --ring-w: 1.5px;
   }
 }
 
-/* ===== ?v=198 — موبایل باریک: اعداد بلند «قیمت واحد/قیمت کل» کامل دیده شوند ===== */
-@media (max-width: 560px) {
-  .bom-table .c-price .bom-input,
-  .bom-table .c-total .bom-input,
-  .bom-table .c-qty .bom-input {
-    padding-inline: 0.04rem;
+@media (prefers-reduced-motion: reduce) {
+  .bom-ring {
+    animation: none;
   }
 }

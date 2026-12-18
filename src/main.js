@@ -1049,7 +1049,7 @@ function paintBomRings() {
   });
   if (current.length) groups.push(current);
   const frag = document.createDocumentFragment();
-  groups.forEach((rows) => {
+  groups.forEach((rows, index) => {
     const first = rows[0].getBoundingClientRect();
     const last = rows[rows.length - 1].getBoundingClientRect();
     const height = last.bottom - first.top;
@@ -1060,6 +1060,8 @@ function paintBomRings() {
     ring.style.left = `${Math.round(left)}px`;
     ring.style.width = `${Math.round(width)}px`;
     ring.style.height = `${Math.round(height)}px`;
+    // ?v=199 — هر کادر با تأخیر کمی متفاوت نور می‌اندازد تا همه با هم برق نزنند
+    ring.style.setProperty('--ring-i', String(index));
     frag.appendChild(ring);
   });
   layer.appendChild(frag);
