@@ -6691,3 +6691,91 @@ body.light-mode .warn-ack:focus-visible {
     padding: 0.02rem 0.36rem;
   }
 }
+
+/* ===== ?v=193 — کادر ضخیم و نورِ گردانِ ملایم دور هر بخش جدول «محاسبهٔ کامل» ===== */
+.bom-ring-host {
+  position: relative;
+  overflow-x: auto;
+}
+
+.bom-rings {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bom-ring {
+  --ring-thickness: 2.5px;
+  position: absolute;
+  border-radius: 10px;
+  padding: var(--ring-thickness);
+  background: var(--bom-ring-line);
+  overflow: hidden;
+  /* فقط نوارِ دورِ کادر رنگ می‌گیرد؛ داخل کادر شفاف می‌ماند */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.9;
+}
+
+.bom-ring-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 22deg,
+    var(--bom-ring-spark) 44deg,
+    transparent 66deg,
+    transparent 202deg,
+    var(--bom-ring-spark) 224deg,
+    transparent 246deg
+  );
+  animation: bomRingSweep 7.5s linear infinite;
+  animation-delay: var(--ring-delay, 0s);
+  opacity: 0.55;
+}
+
+/* تم شب (پیش‌فرض): خط زرد کاماک */
+:root,
+body {
+  --bom-ring-line: rgba(255, 194, 14, 0.55);
+  --bom-ring-spark: rgba(255, 235, 150, 0.95);
+}
+
+/* تم روز: خط مشکی با نور طلایی که آرام روی آن می‌لغزد */
+body.light-mode {
+  --bom-ring-line: rgba(18, 18, 18, 0.8);
+  --bom-ring-spark: rgba(255, 197, 22, 0.95);
+}
+
+body.light-mode .bom-ring {
+  opacity: 1;
+}
+
+@keyframes bomRingSweep {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (max-width: 560px) {
+  .bom-ring {
+    --ring-thickness: 2px;
+    border-radius: 8px;
+  }
+  .bom-ring-spark {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bom-ring-spark {
+    animation: none;
+    opacity: 0.22;
+  }
+}
