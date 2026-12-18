@@ -6631,3 +6631,63 @@ body.light-mode .bom-table .c-note-split .bom-note-part {
   .bom-table th.c-work,
   .bom-table td.c-work { width: 7.6%; }
 }
+
+/* ===== ?v=192 — دکمهٔ سبز «چک شد» جلوی اخطار شاسی؛ با کلیک، اخطار محو می‌شود ===== */
+.warn-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.warn-row .warn-item {
+  width: auto;
+  flex: 1 1 auto;
+}
+
+.warn-ack {
+  flex: 0 0 auto;
+  align-self: center;
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.55;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 999px;
+  padding: 0.02rem 0.45rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.warn-ack:hover,
+.warn-ack:focus-visible {
+  background: #22c55e;
+  color: #04240f;
+  border-color: #22c55e;
+  outline: none;
+}
+
+body.light-mode .warn-ack {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.08);
+  border-color: rgba(22, 163, 74, 0.5);
+}
+
+body.light-mode .warn-ack:hover,
+body.light-mode .warn-ack:focus-visible {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+
+@media (max-width: 560px) {
+  .warn-row {
+    gap: 0.3rem;
+  }
+  .warn-ack {
+    font-size: 0.6rem;
+    padding: 0.02rem 0.36rem;
+  }
+}

@@ -1794,11 +1794,39 @@ function markWarningFields(items) {
   });
 }
 
+// ?v=192 — دکمهٔ سبز «چک شد» کنار اخطار شاسی (B28): با کلیک، اخطار از فهرست محو می‌شود
+// و تا وقتی مقدار همان فیلد تغییر نکند برنمی‌گردد (تغییر مقدار = بررسی دوباره).
+const ACKABLE_WARNINGS = new Set(['B28']);
+const ackedWarnings = new Map(); // cell -> امضای مقدار فیلد در لحظهٔ «چک شد»
+
+function warnSignature(w) {
+  const value = currentInputs ? currentInputs[w.target] : null;
+  return `${w.cell}|${String(value === null || value === undefined ? '' : value)}|${w.text}`;
+}
+
+// «چک شد»های منقضی (فیلدشان عوض شده) پاک می‌شوند و بقیه از فهرست حذف می‌شوند
+function visibleWarnings(items) {
+  const sigByCell = new Map(items.map((w) => [w.cell, warnSignature(w)]));
+  [...ackedWarnings.keys()].forEach((cell) => {
+    if (sigByCell.get(cell) !== ackedWarnings.get(cell)) ackedWarnings.delete(cell);
+  });
+  return items.filter((w) => !ackedWarnings.has(w.cell));
+}
+
+function acknowledgeWarning(cell) {
+  const items = (lastResult && lastResult.warningItems) || [];
+  const found = items.find((w) => w.cell === cell);
+  if (!found) return;
+  ackedWarnings.set(cell, warnSignature(found));
+  lastWarningsKey = '';
+  renderWarnings();
+}
+
 function renderWarnings() {
   const card = document.getElementById('warnings-card');
   if (!card) return;
-  const items = (lastResult && lastResult.warningItems) || [];
-  const key = items.map((w) => `${w.cell}|${w.text}`).join('~');
+  const items = visibleWarnings((lastResult && lastResult.warningItems) || []);
+  const key = items.map((w) => `${w.cell}|${w.text}`).join('~') + '#' + ackedWarnings.size;
   if (key === lastWarningsKey) {
     markWarningFields(items);
     return;
@@ -1818,7 +1846,8 @@ function renderWarnings() {
       <span class="warn-count">${toFa(items.length)}</span>
     </div>
     <ul class="warn-list">
-      ${items.map((w) => `<li>
+      ${items.map((w) => `<li class="warn-row">
+        ${ACKABLE_WARNINGS.has(w.cell) ? `<button type="button" class="warn-ack" data-warn-ack="${escapeHtml(w.cell)}" title="این اخطار بررسی شد">چک شد</button>` : ''}
         <button type="button" class="warn-item" data-warn-target="${escapeHtml(w.target)}" data-warn-cell="${escapeHtml(w.cell)}">
           <span class="warn-text"><b>${escapeHtml(w.label)}:</b> ${escapeHtml(w.text)}</span>
         </button>
@@ -1826,6 +1855,13 @@ function renderWarnings() {
     </ul>`;
   card.querySelectorAll('.warn-item').forEach((btn) => {
     btn.addEventListener('click', () => blinkField(btn.dataset.warnTarget));
+  });
+  card.querySelectorAll('.warn-ack').forEach((btn) => {
+    btn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      acknowledgeWarning(btn.dataset.warnAck);
+    });
   });
   markWarningFields(items);
 }
