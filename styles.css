@@ -6516,3 +6516,12 @@ body.light-mode .warnings-card {
 body.light-mode .warnings-card.hidden {
   display: none;
 }
+
+/* ===== ?v=188 — توضیحات خودکار (ستون C اکسل): محو، مثل آینه، ولی قابل ویرایش ===== */
+.bom-table .bom-input.bom-note.is-auto {
+  color: #9aa2ab;
+}
+
+body.light-mode .bom-table .bom-input.bom-note.is-auto {
+  color: #7b838c;
+}

@@ -2,11 +2,12 @@
 import { workshopValue } from '../core/workshopMirror.js';
 
 // ?v=183 — مقادیر دستی/پیش‌فرض ستون‌های «کارگاهی» (B) و «توضیحات» (C) برای هر ردیف
-function sheetExtraCols(row, qty, inputs) {
+function sheetExtraCols(row, qty, inputs, result) {
   if (row === undefined || row === null) return ['', ''];
   const workshop = workshopValue(row, qty, inputs.workshopQty || {});
-  const note = (inputs.notes && inputs.notes[`C${row}`]) || '';
-  return [workshop === '' ? '' : workshop, note];
+  const userNote = (inputs.notes && inputs.notes[`C${row}`]) || '';
+  const autoNote = (result && result.sheetNotes && result.sheetNotes[row]) || '';
+  return [workshop === '' ? '' : workshop, userNote || autoNote];
 }
 
 export function exportInvoiceToExcel(invoice) {
@@ -60,7 +61,7 @@ export function exportInvoiceToExcel(invoice) {
   ];
   let idx = 1;
   for (const it of [...result.items, ...result.installItems]) {
-    itemRows.push([idx++, it.category, it.name, it.qty, it.unit, it.unitPrice, it.total, ...sheetExtraCols(it.row, it.qty, inputs)]);
+    itemRows.push([idx++, it.category, it.name, it.qty, it.unit, it.unitPrice, it.total, ...sheetExtraCols(it.row, it.qty, inputs, result)]);
   }
   const wsItems = XLSX.utils.aoa_to_sheet(itemRows);
   XLSX.utils.book_append_sheet(wb, wsItems, 'ریز قطعات و اجرت‌ها');
@@ -72,13 +73,13 @@ export function exportInvoiceToExcel(invoice) {
     stageRows.push(['ردیف', 'دسته‌بندی', 'شرح', 'تعداد', 'واحد', 'قیمت واحد (تومان)', 'قیمت کل (تومان)', 'کارگاهی', 'توضیحات']);
     let rowNo = 1;
     stage.items.forEach((it) => {
-      stageRows.push([rowNo++, it.category, it.name, it.qty, it.unit, it.unitPrice, it.total, ...sheetExtraCols(it.row, it.qty, inputs)]);
+      stageRows.push([rowNo++, it.category, it.name, it.qty, it.unit, it.unitPrice, it.total, ...sheetExtraCols(it.row, it.qty, inputs, result)]);
     });
     if (stage.profit) {
       stageRows.push(['', '', `سود شرکت (${Math.round((stage.profit.rate || 0) * 100)}٪)`, '', '', '', stage.profit.amount]);
     }
     stage.installs.forEach((it) => {
-      stageRows.push([rowNo++, 'اجرت‌ها', it.name, it.qty, it.unit, it.unitPrice, it.total, ...sheetExtraCols(it.row, it.qty, inputs)]);
+      stageRows.push([rowNo++, 'اجرت‌ها', it.name, it.qty, it.unit, it.unitPrice, it.total, ...sheetExtraCols(it.row, it.qty, inputs, result)]);
     });
     if (stage.installProfit) {
       stageRows.push(['', '', `سود نصب (${Math.round((stage.installProfit.rate || 0) * 100)}٪)`, '', '', '', stage.installProfit.amount]);

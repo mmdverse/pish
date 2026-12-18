@@ -1013,10 +1013,15 @@ function renderBomItems() {
   let no = 0;
   const overridden = currentInputs.manualOverrides || {};
   const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
+  // ?v=188 — «توضیحات» مثل اکسل: یادداشت‌های ثابت و فرمولی ستون C به‌صورت خودکار (محو و قابل ویرایش)
   const noteCell = (cell) => {
-    const value = (currentInputs.notes && currentInputs.notes[cell]) ?? SHEET_NOTES[cell] ?? '';
-    const shown = String(value || '');
-    return `<td class="c-note"><input class="bom-input bom-note" data-note-cell="${cell}" value="${escapeHtml(shown)}" title="${escapeHtml(shown)}"><button type="button" class="note-btn${shown ? ' has-note' : ''}" data-note-edit="${cell}" aria-label="ویرایش توضیحات">${shown ? '✎' : '+'}</button></td>`;
+    const userValue = currentInputs.notes && currentInputs.notes[cell];
+    const hasUser = userValue !== undefined && userValue !== null && userValue !== '';
+    const row = cell ? Number(String(cell).slice(1)) : null;
+    const auto = (row && lastResult && lastResult.sheetNotes && lastResult.sheetNotes[row]) || SHEET_NOTES[cell] || '';
+    const shown = String(hasUser ? userValue : auto || '');
+    const autoCls = !hasUser && shown ? ' is-auto' : '';
+    return `<td class="c-note"><input class="bom-input bom-note${autoCls}" data-note-cell="${cell}" value="${escapeHtml(shown)}" title="${escapeHtml(shown)}"><button type="button" class="note-btn${shown ? ' has-note' : ''}" data-note-edit="${cell}" aria-label="ویرایش توضیحات">${shown ? '✎' : '+'}</button></td>`;
   };
   // ?v=183 — «کارگاهی»: پیش‌فرض آینهٔ فایل کارفرما (ردیف‌های برقی = تعداد، چند ردیف عدد ثابت)
   // و در هر حال قابل ویرایش دستی؛ مقدار دستیِ کاربر بر پیش‌فرض اولویت دارد.
@@ -2345,8 +2350,17 @@ if (bomTable) {
     if (noteEl) {
       const key = noteEl.dataset.noteCell;
       currentInputs.notes = currentInputs.notes || {};
-      if (noteEl.value.trim() === '') delete currentInputs.notes[key];
-      else currentInputs.notes[key] = noteEl.value;
+      if (noteEl.value.trim() === '') {
+        delete currentInputs.notes[key];
+        // ?v=188 — با خالی‌کردن، توضیح خودکار همان ردیف برمی‌گردد
+        const row = key ? Number(String(key).slice(1)) : null;
+        const auto = (row && lastResult && lastResult.sheetNotes && lastResult.sheetNotes[row]) || '';
+        noteEl.value = auto;
+        noteEl.classList.toggle('is-auto', auto !== '');
+      } else {
+        currentInputs.notes[key] = noteEl.value;
+        noteEl.classList.remove('is-auto');
+      }
       return;
     }
     const workEl = event.target.closest('[data-work-cell]');

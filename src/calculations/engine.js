@@ -77,6 +77,32 @@ export const WARNING_SPECS = [
   { cell: "B13", label: "روملس", target: "elevatorType" }
 ];
 
+// ?v=188 — توضیحات ثابت ستون C در فایل کارفرما (ردیف‌های ۶۸، ۷۴، ۱۱۶، ۱۵۷، ۱۷۳، ۱۷۵، ۱۷۷)
+const SHEET_NOTE_STATIC = {
+  68: "سیم بکسل کنفی ساخت چین",
+  74: "14500پرشیا",
+  116: "ناسیس",
+  157: "3 توقف راه اندازی و 10 تومان مکانیک",
+  173: "بین 4 الی 5 درصد",
+  175: "فقط اجناس-قرارداد تفکیکی",
+  177: "فقط دستمزد-قرارداد تفکیکی"
+};
+
+// سلول‌هایی از ستون C که در اکسل فرمول دارند و باید زنده محاسبه شوند
+const SHEET_NOTE_CELLS = [61, 62, 64, 79, 80, 151];
+
+// قالب نمایش ستون C در اکسل: صفر به‌صورت «-» و عدد بدون اعشار اضافه
+function sheetNoteText(value) {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "number") {
+    if (!Number.isFinite(value) || value === 0) return "-";
+    return String(Math.round(value * 100) / 100);
+  }
+  const text = String(value).trim();
+  if (!text) return "";
+  return text === "0" ? "-" : text;
+}
+
 const INPUT_CELLS = {
   customerName: "E4",
   location: "E5",
@@ -426,6 +452,14 @@ export function calculateInvoice(rawInputs, settings = {}) {
     warningItems.push({ cell: spec.cell, label: spec.label, target: spec.target, text });
   });
   const warnings = warningItems.map((w) => `${w.label}: ${w.text}`);
+  // ?v=188 — ستون «توضیحات» (C) شیت اکسل: یادداشت‌های ثابت کارفرما + سلول‌های فرمولی
+  // (وزن کابین C79، وزن کارسلیگ C80، کارسلینگ C61/C62، سیم بکسل کنفی C64، ریل کنج C151)
+  const sheetNotes = { ...SHEET_NOTE_STATIC };
+  SHEET_NOTE_CELLS.forEach((row) => {
+    const text = sheetNoteText(get(`C${row}`));
+    if (text !== "") sheetNotes[row] = text;
+  });
+
   const itemByRow = new Map(items.map((it) => [it.row, it]));
   const installByRow = new Map(installItems.map((it) => [it.row, it]));
 
@@ -563,6 +597,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
     paymentPlan,
     warnings,
     warningItems,
+    sheetNotes,
     summary: {
       partsSubtotal,
       partsProfit,
