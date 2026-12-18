@@ -6729,3 +6729,12 @@ body.light-mode {
     border-width: 2.5px;
   }
 }
+
+/* ===== ?v=198 — موبایل باریک: اعداد بلند «قیمت واحد/قیمت کل» کامل دیده شوند ===== */
+@media (max-width: 560px) {
+  .bom-table .c-price .bom-input,
+  .bom-table .c-total .bom-input,
+  .bom-table .c-qty .bom-input {
+    padding-inline: 0.04rem;
+  }
+}

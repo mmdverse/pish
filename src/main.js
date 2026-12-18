@@ -408,9 +408,11 @@ function fitCellText(el) {
     el.classList.contains('bom-note') ||
     el.classList.contains('bom-note-part') ||
     el.classList.contains('bom-work');
-  const pad = el.tagName === 'SELECT' ? 18 : isNoteField ? 6 : 10;
+  // ?v=198 — خانه‌های عددی باریک (۳۲۰px) قبلاً با آستانهٔ ۲۴px کلاً رد می‌شدند و متن بریده می‌ماند
+  const isMoneyEarly = !!el.closest('.c-price, .c-total, .c-qty');
+  const pad = el.tagName === 'SELECT' ? 18 : isNoteField || isMoneyEarly ? 6 : 10;
   const avail = el.clientWidth - pad;
-  if (avail < (isNoteField ? 8 : 24)) return;
+  if (avail < (isNoteField || isMoneyEarly ? 8 : 24)) return;
   let text = '';
   if (el.tagName === 'SELECT') {
     const opt = el.options[el.selectedIndex];
@@ -421,7 +423,10 @@ function fitCellText(el) {
   if (!text) return;
   if (el.tagName === 'SELECT') el.title = text;
   const fontOf = (px) => `${cs.fontWeight} ${px}px ${cs.fontFamily}`;
-  const minSize = isNoteField ? 4 : 7;
+  // ?v=198 — اعداد بلند «قیمت واحد/قیمت کل» در موبایل‌های باریک (۳۲۰/۳۶۰) نباید بریده شوند،
+  // پس کف کوچک‌شدن فونت برای خانه‌های عددی از ۷ به ۵٫۵ کم شد (مقدارها تغییری نمی‌کنند).
+  const isMoneyField = !!el.closest('.c-price, .c-total, .c-qty');
+  const minSize = isNoteField ? 4 : isMoneyField ? 5.5 : 7;
   let size = base;
   while (size > minSize && measureTextWidth(text, fontOf(size)) > avail) {
     size -= 0.3;
