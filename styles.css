@@ -6692,61 +6692,40 @@ body.light-mode .warn-ack:focus-visible {
   }
 }
 
-/* ===== ?v=196 — خط ضخیم دور هر بخش، روی همان خطوط موجود جدول =====
-   تم روز: مشکی پررنگ — تم شب: زرد کاماک. بدون لایهٔ اضافه و بدون تغییر عرض ستون‌ها.
-   نکته: انیمیشن «نفس‌کشیدن رنگ» حذف شد؛ چون خط‌ها وسط پالس خاکستری دیده می‌شدند و ناهموار به نظر می‌رسیدند.
-   حالا رنگ ثابت و یکدست است و همهٔ چهار لبه یک ضخامت دارند. */
-.bom-table {
-  --group-line: #ffc20e;
+/* ===== ?v=197 — کادر بخش‌ها: یک مستطیل دقیقاً روی جعبهٔ جدول =====
+   قبلاً خط بالا/پایین با border خانه‌ها و خط چپ/راست با نوار ::after کشیده می‌شد و همین
+   باعث می‌شد گوشه‌ها و لبه‌ها هم‌تراز نباشند. حالا هر بخش یک مستطیل واحد است که مو‌به‌مو
+   روی جعبهٔ خودِ جدول می‌نشیند: هر چهار لبه یک ضخامت، گوشه‌ها ۹۰ درجهٔ دقیق، بدون خط دوم.
+   تم روز: مشکی — تم شب: زرد کاماک. بدون هیچ اثری روی عرض ستون‌ها. */
+:root {
+  --group-line: #ffd24a;
 }
 
-body.light-mode .bom-table {
+body.light-mode {
   --group-line: #000000;
 }
 
-/* خط بالا و پایینِ بخش‌ها */
-.bom-table tbody tr.bom-group-first > td {
-  border-top: 3px solid var(--group-line);
-}
-
-.bom-table tbody tr.bom-group-last > td {
-  border-bottom: 3px solid var(--group-line);
-}
-
-/* خط چپ و راستِ بخش‌ها: نوار روی لبهٔ خانه (۳px، از ۱px بیرونِ خانه تا روی خط خودِ جدول)
-   تا نه خط دوم دیده شود و نه بین ردیف‌ها بریده شود. */
-.bom-table tbody tr.bom-group-row > td:first-child::after,
-.bom-table tbody tr.bom-group-row > td:last-child::after {
-  content: '';
-  position: absolute;
-  inset-block: -1px;
-  width: 3px;
-  background: var(--group-line);
-  pointer-events: none;
-}
-
-.bom-table tbody tr.bom-group-row > td:first-child::after {
-  inset-inline-start: -1px;
-}
-
-.bom-table tbody tr.bom-group-row > td:last-child::after {
-  inset-inline-end: -1px;
-}
-
-.bom-table tbody tr.bom-group-row > td:first-child:not(.c-band),
-.bom-table tbody tr.bom-group-row > td:last-child {
+#bom-items {
   position: relative;
 }
 
+.bom-rings {
+  position: absolute;
+  inset: 0;
+  z-index: 5; /* بالاتر از نوار زرد چسبان (۳) و زیر هدر چسبان (۴۰) */
+  pointer-events: none;
+}
+
+.bom-ring {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid var(--group-line);
+  border-radius: 0;
+  pointer-events: none;
+}
+
 @media (max-width: 560px) {
-  .bom-table tbody tr.bom-group-first > td {
-    border-top-width: 2.5px;
-  }
-  .bom-table tbody tr.bom-group-last > td {
-    border-bottom-width: 2.5px;
-  }
-  .bom-table tbody tr.bom-group-row > td:first-child::after,
-  .bom-table tbody tr.bom-group-row > td:last-child::after {
-    width: 2.5px;
+  .bom-ring {
+    border-width: 2.5px;
   }
 }

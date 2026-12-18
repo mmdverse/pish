@@ -440,6 +440,7 @@ function fitCellText(el) {
 
 function fitBomInputs() {
   document.querySelectorAll('.bom-table .bom-input').forEach(fitCellText);
+  queueRingPaint();
 }
 
 function fitAllCellText() {
@@ -1005,6 +1006,64 @@ function blankCalcNumbers() {
   });
 }
 
+// ?v=197 — کادر هر بخش: یک مستطیل دقیقاً روی جعبهٔ خودِ جدول (نه بیرون‌تر، نه تو‌رتر)
+// تا هر چهار لبه هم‌ضخامت باشند و گوشه‌ها مو‌به‌مو هم‌تراز در بیایند.
+const ringScrollHooked = new WeakSet();
+let ringFrame = 0;
+
+function queueRingPaint() {
+  if (typeof requestAnimationFrame !== 'function' || ringFrame) return;
+  ringFrame = requestAnimationFrame(() => {
+    ringFrame = 0;
+    paintBomRings();
+  });
+}
+
+function paintBomRings() {
+  const host = document.getElementById('bom-items');
+  if (!host) return;
+  const scroller = host.querySelector('.bom-ring-host');
+  const layer = host.querySelector('.bom-rings');
+  const table = scroller && scroller.querySelector('.bom-table');
+  if (!layer || !table || !table.tBodies || !table.tBodies[0]) return;
+  layer.textContent = '';
+  const hr = host.getBoundingClientRect();
+  const tr = table.getBoundingClientRect();
+  if (!tr.width || !tr.height) return; // تب پنهان است
+  const left = tr.left - hr.left + scroller.scrollLeft;
+  const width = tr.width;
+  const groups = [];
+  let current = [];
+  Array.from(table.tBodies[0].rows).forEach((row) => {
+    if (row.classList.contains('bom-spacer')) {
+      if (current.length) groups.push(current);
+      current = [];
+      return;
+    }
+    current.push(row);
+  });
+  if (current.length) groups.push(current);
+  const frag = document.createDocumentFragment();
+  groups.forEach((rows) => {
+    const first = rows[0].getBoundingClientRect();
+    const last = rows[rows.length - 1].getBoundingClientRect();
+    const height = last.bottom - first.top;
+    if (!first.height || height < 6) return;
+    const ring = document.createElement('span');
+    ring.className = 'bom-ring';
+    ring.style.top = `${Math.round(first.top - hr.top)}px`;
+    ring.style.left = `${Math.round(left)}px`;
+    ring.style.width = `${Math.round(width)}px`;
+    ring.style.height = `${Math.round(height)}px`;
+    frag.appendChild(ring);
+  });
+  layer.appendChild(frag);
+  if (!ringScrollHooked.has(scroller)) {
+    ringScrollHooked.add(scroller);
+    scroller.addEventListener('scroll', queueRingPaint, { passive: true });
+  }
+}
+
 function renderBomItems() {
   const host = document.getElementById('bom-items');
   if (!host || !bomTabVisible()) return;
@@ -1205,6 +1264,7 @@ function renderBomItems() {
         </table>
       </div>
     </div>
+    <div class="bom-rings" aria-hidden="true"></div>
     ${costCard}`;
 
   const paintLiveTotals = () => {
@@ -1251,7 +1311,13 @@ function renderBomItems() {
   syncStickyHeaderOffset();
   bomRenderSignature = bomSignature();
   // ?v=191 — اندازه‌گیری/کوچک‌کردن فونت ستون‌های «توضیحات» و «کارگاهی» بعد از هر رندر
-  requestAnimationFrame(fitBomInputs);
+  requestAnimationFrame(() => {
+    fitBomInputs();
+    paintBomRings();
+  });
+  // ?v=197 — بعد از جاافتادن فونت‌ها/ارتفاع ردیف‌ها کادرها دوباره اندازه‌گیری شوند
+  setTimeout(queueRingPaint, 260);
+  setTimeout(queueRingPaint, 900);
   fitMoneyCells();
   fitUnitText();
   fitNameText();
@@ -1558,7 +1624,12 @@ function scheduleFitMoneyCells() {
 
 // پس از بارگذاری فونت و تغییر اندازهٔ پنجره دوباره اندازه‌گیری شود
 if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => { fitMoneyCells(); fitUnitText(); fitBomInputs(); }).catch(() => {});
+  document.fonts.ready.then(() => {
+    fitMoneyCells();
+    fitUnitText();
+    fitBomInputs();
+    queueRingPaint();
+  }).catch(() => {});
   if (typeof document.fonts.addEventListener === 'function') {
     document.fonts.addEventListener('loadingdone', () => { fitMoneyCells(); fitUnitText(); });
   }
@@ -1572,6 +1643,7 @@ if (typeof window !== 'undefined') {
       fitMoneyCells();
       fitUnitText();
       fitBomInputs();
+      queueRingPaint();
     }, 150);
   });
 }
