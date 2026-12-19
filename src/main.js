@@ -2218,7 +2218,7 @@ function renderRailMotorBlock(result) {
   const valueRow = (row) => row.map((field) => `<td class="ex-value">${value(field.value)}</td>`).join('');
 
   const motorTable = `
-      <table class="excel-table ex-motor-table">
+      <table class="excel-table ex-motor-table ex-red-prices">
         <colgroup>
           <col class="ex-col-brand"><col class="ex-col-cap"><col class="ex-col-num"><col class="ex-col-type">
         </colgroup>
@@ -2278,7 +2278,7 @@ function renderPriceSheetTables(result) {
   const controllerBrand = opts.controllerBrand || currentInputs.controllerBrand || '';
 
   const steelTable = `
-      <table class="excel-table ex-steel-table">
+      <table class="excel-table ex-steel-table ex-red-prices">
         <colgroup>
           <col class="c-h"><col class="c-leaves"><col class="c-width"><col class="c-type">
           <col class="c-wage"><col class="c-glue"><col class="c-color"><col class="c-color">
@@ -2296,8 +2296,8 @@ function renderPriceSheetTables(result) {
             ${word('O16')}${word('N16')}
           </tr>
           <tr>
-            ${label('قیمت ورق استیل درب کابین:', 'ex-label', 2)}${value('R17', 'ex-value-span', 2)}
-            ${label('قیمت ورق استیل درب طبقه:', 'ex-label', 2)}${value('N17', 'ex-value-span', 2)}
+            ${label('قیمت ورق استیل درب کابین:', 'ex-label', 2)}${value('R17', 'ex-value-span ex-value-price', 2)}
+            ${label('قیمت ورق استیل درب طبقه:', 'ex-label', 2)}${value('N17', 'ex-value-span ex-value-price', 2)}
           </tr>
           <tr class="ex-row-labels">
             ${label('مسی', 'ex-label', 2)}${label('دودی', 'ex-label', 2)}${label('طلایی', 'ex-label', 2)}${label('نقره ای', 'ex-label', 2)}
@@ -2310,17 +2310,17 @@ function renderPriceSheetTables(result) {
           </tr>
           <tr>
             ${label('قیمت استیل درب کابین:', 'ex-label', 2)}
-            ${value('S20', 'ex-value-strong')}
-            ${value('R20', 'ex-value-alt')}
+            ${value('S20', 'ex-value-strong ex-value-price')}
+            ${value('R20', 'ex-value-alt ex-value-price')}
             ${label('قیمت استیل درب طبقه:', 'ex-label', 2)}
-            ${value('O20', 'ex-value-strong')}
-            ${value('N20', 'ex-value-alt')}
+            ${value('O20', 'ex-value-strong ex-value-price')}
+            ${value('N20', 'ex-value-alt ex-value-price')}
           </tr>
         </tbody>
       </table>`;
 
   const doorTable = `
-      <table class="excel-table ex-door-table">
+      <table class="excel-table ex-door-table ex-red-prices">
         <tbody>
           <tr><th class="ex-head" colspan="5">درب</th></tr>
           <tr class="ex-row-labels">
@@ -2339,7 +2339,7 @@ function renderPriceSheetTables(result) {
       </table>`;
 
   const cabinTable = `
-      <table class="excel-table ex-cabin-table">
+      <table class="excel-table ex-cabin-table ex-red-prices">
         <colgroup>
           <col class="c-model"><col class="c-cap"><col class="c-rail"><col class="c-cheight">
           <col class="c-ctype"><col class="c-light"><col class="c-color"><col class="c-color">
@@ -2361,7 +2361,7 @@ function renderPriceSheetTables(result) {
       </table>`;
 
   const controllerTable = `
-      <table class="excel-table ex-controller-table">
+      <table class="excel-table ex-controller-table ex-red-prices">
         <tbody>
           <tr><th class="ex-head" colspan="3">تابلو فرمان</th></tr>
           <tr class="ex-row-labels">${label('توان:')}${label('درایو:')}${label('نوع آسانسور:')}</tr>

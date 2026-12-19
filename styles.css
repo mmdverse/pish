@@ -7193,3 +7193,28 @@ body:not(.light-mode) .excel-table {
   .excel-table.ex-cabin-table td.ex-value,
   .excel-table.ex-cabin-table th.ex-label { font-size: 9px; }
 }
+
+
+/* ===== ?v=214 — همهٔ قیمت‌ها (به‌جز جدول ریل) با پس‌زمینهٔ قرمز و عدد مشکی ===== */
+.excel-table.ex-red-prices td.ex-price,
+.excel-table.ex-red-prices td.ex-total,
+.excel-table.ex-red-prices td.ex-value-price {
+  background: #ff4d4d;
+}
+
+.excel-table.ex-red-prices td.ex-price input,
+.excel-table.ex-red-prices td.ex-total input,
+.excel-table.ex-red-prices td.ex-value-price {
+  color: #111111;
+  font-weight: 800;
+}
+
+.excel-table.ex-red-prices td.ex-price input:focus,
+.excel-table.ex-red-prices td.ex-total input:focus {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 0 0 1px #111111;
+}
+
+.excel-table.ex-red-prices td.ex-value-price.ex-value-alt {
+  color: rgba(17, 17, 17, 0.72);
+}
