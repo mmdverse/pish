@@ -32,7 +32,7 @@ const buildCatalog = (keys, value) => {
 };
 
 export const DEFAULT_SETTINGS = {
-  version: 3,
+  version: 4,
   company: {
     name: "شرکت آسانسور پارا اعتماد اوج آسانبر (کاماک)",
     website: "www.camaclift.ir",

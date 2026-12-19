@@ -16,7 +16,8 @@ export const DEFAULT_INPUTS = {
   tallRoofDiff: 0,
   railInstalledByClient: "خیر",
   anchorType: "آهنکشی با دور باز",
-  railSpec: "T5T9",
+  railCabin: "T5",
+  railCw: "T9",
   railBrand: "چیلیک",
   bracketType: "براکت معمولی",
   landingDoorBrand: "یاران",
@@ -68,7 +69,7 @@ export const DEFAULT_INPUTS = {
 // ?v=182 — اخطارهای شیت اکسل (ستون B) و فیلد فرمی که هر کدام به آن مربوط است.
 // `target` همان data-field فرم است تا با کلیک روی اخطار، مستقیم به همان فیلد برویم.
 export const WARNING_SPECS = [
-  { cell: "B32", label: "نوع ریل", target: "railSpec" },
+  { cell: "B32", label: "نوع ریل", target: "railCabin" },
   { cell: "B31", label: "زنجیر جبران", target: "compChain" },
   { cell: "B26", label: "بافر", target: "bufferType" },
   { cell: "B16", label: "موتور", target: "E16" },
@@ -82,10 +83,10 @@ export const WARNING_SPECS = [
 const SHEET_NOTE_STATIC = {};
 
 // ?v=190 — برچسب‌های ستون D اکسل برای ردیف‌های وزنه (D79/D80)؛ در جدول به‌صورت سلول جدا نمایش داده می‌شوند
-const SHEET_NOTE_LABELS = { 79: "وزن کابین:", 80: "وزن کارسلیگ:" };
+const SHEET_NOTE_LABELS = { 81: "وزن کابین:", 82: "وزن کارسلیگ:" };
 
 // سلول‌های ستون C که باید زنده محاسبه شوند (فقط وزن کابین و وزن کارسلیگ)
-const SHEET_NOTE_CELLS = [79, 80];
+const SHEET_NOTE_CELLS = [81, 82];
 
 // قالب نمایش ستون C در اکسل: صفر به‌صورت «-» و عدد بدون اعشار اضافه
 function sheetNoteText(value) {
@@ -134,8 +135,9 @@ const INPUT_CELLS = {
   panelPower: "B27",
   drive: "D27",
   ups: "E28",
-  railBrand: "E29",
-  railSpec: "F29",
+  railBrand: "D29",
+  railCabin: "E29",
+  railCw: "F29",
   bracketType: "B29",
   counterweightOpening: "E30",
   compChain: "E31",
@@ -191,73 +193,73 @@ export function resolvePrices(inputs, settings = {}) {
 }
 
 const CATEGORY_ROWS = {
-  "ریل و متعلقات": [37, 48],
-  "درب": [52, 55],
-  "مکانیک": [57, 80],
-  "الکتریکال": [82, 132],
-  "حفاظ‌ها": [134, 136],
-  "کارگاهی": [138, 143],
-  "اجناس اضافی": [145, 147]
+  "ریل و متعلقات": [37, 50],
+  "درب": [54, 57],
+  "مکانیک": [59, 82],
+  "الکتریکال": [84, 134],
+  "حفاظ‌ها": [136, 138],
+  "کارگاهی": [140, 145],
+  "اجناس اضافی": [147, 149]
 };
 
 export const STAGES = [
   {
     key: "rail",
     title: "ریل و متعلقات",
-    itemRows: [37, 50],
-    profitRow: 210,
-    installRows: [151, 152],
-    installProfitRow: 215,
-    transportRow: 217,
-    totalCell: "B219"
+    itemRows: [37, 52],
+    profitRow: 214,
+    installRows: [153, 154],
+    installProfitRow: 219,
+    transportRow: 221,
+    totalCell: "B223"
   },
   {
     key: "door",
     title: "درب",
-    itemRows: [52, 55],
-    profitRow: 230,
-    installRows: [153],
-    installProfitRow: 234,
-    transportRow: 236,
-    totalCell: "B238"
+    itemRows: [54, 57],
+    profitRow: 234,
+    installRows: [155],
+    installProfitRow: 238,
+    transportRow: 240,
+    totalCell: "B242"
   },
   {
     key: "mechanical",
     title: "مکانیک",
-    itemRows: [57, 80],
-    profitRow: 269,
-    installRows: [154],
-    installProfitRow: 273,
-    transportRow: 275,
-    totalCell: "B277"
+    itemRows: [59, 82],
+    profitRow: 273,
+    installRows: [156],
+    installProfitRow: 277,
+    transportRow: 279,
+    totalCell: "B281"
   },
   {
     key: "electrical",
     title: "الکتریکال",
-    itemRows: [82, 132],
-    profitRow: 335,
-    installRows: [155],
-    installProfitRow: 339,
-    transportRow: 341,
-    totalCell: "B343"
+    itemRows: [84, 134],
+    profitRow: 339,
+    installRows: [157],
+    installProfitRow: 343,
+    transportRow: 345,
+    totalCell: "B347"
   },
   {
     key: "standard",
     title: "استاندارد و بیمه",
-    itemRows: [167, 167],
+    itemRows: [169, 169],
     profitRow: null,
     installRows: [],
     installProfitRow: null,
     transportRow: null,
-    totalCell: "B349"
+    totalCell: "B353"
   },
   {
     key: "special",
     title: "موارد خاص",
     itemCategories: ["حفاظ‌ها", "کارگاهی", "اجناس اضافی"],
-    installRows: [157, 159, 160, 161, 162, 169, 170, 171],
-    partsProfitRateCell: "H149",
-    installProfitRateCell: "H164"
+    installRows: [159, 161, 162, 163, 164, 171, 172, 173],
+    partsProfitRateCell: "H151",
+    installProfitRateCell: "H166"
   }
 ];
 
@@ -271,21 +273,21 @@ function ceilTo(value, step = CEIL_TO) {
 // اجرت موارد خاص ۱۵۹–۱۶۲ و اجرت اضافی ۱۶۹–۱۷۱ — ردیف‌های خالی اکسل (۱۵۶/۱۵۸/۱۶۳/۱۶۸)
 // به‌صورت جداکنندهٔ خودکار بین گروه‌ها ساخته می‌شوند.
 export const INSTALL_ROWS = [
-  { row: 151, name: "نصب آهنکشی و ریل", category: "اجرت‌ها" },
-  { row: 152, name: "کادر وزنه L یا U", category: "اجرت‌ها" },
-  { row: 153, name: "نصب درب", category: "اجرت‌ها" },
-  { row: 154, name: "نصب مکانیکال", category: "اجرت‌ها" },
-  { row: 155, name: "نصب الکتریکال", category: "اجرت‌ها" },
-  { row: 157, name: "اجرت نصب کارگاهی", category: "کارگاهی" },
-  { row: 145, name: "خرابی کارگاهی", category: "کارگاهی" },
-  { row: 159, name: "نصب دال بتنی", category: "اجرت موارد خاص" },
-  { row: 160, name: "نصب سکوی کف چاه", category: "اجرت موارد خاص" },
-  { row: 161, name: "حفاظ قاب وزنه و نرده روی کابین", category: "اجرت موارد خاص" },
-  { row: 162, name: "صفحات زیر درب", category: "اجرت موارد خاص" },
+  { row: 153, name: "نصب آهنکشی و ریل", category: "اجرت‌ها" },
+  { row: 154, name: "کادر وزنه L یا U", category: "اجرت‌ها" },
+  { row: 155, name: "نصب درب", category: "اجرت‌ها" },
+  { row: 156, name: "نصب مکانیکال", category: "اجرت‌ها" },
+  { row: 157, name: "نصب الکتریکال", category: "اجرت‌ها" },
+  { row: 159, name: "اجرت نصب کارگاهی", category: "کارگاهی" },
+  { row: 147, name: "خرابی کارگاهی", category: "کارگاهی" },
+  { row: 161, name: "نصب دال بتنی", category: "اجرت موارد خاص" },
+  { row: 162, name: "نصب سکوی کف چاه", category: "اجرت موارد خاص" },
+  { row: 163, name: "حفاظ قاب وزنه و نرده روی کابین", category: "اجرت موارد خاص" },
+  { row: 164, name: "صفحات زیر درب", category: "اجرت موارد خاص" },
   // ردیف‌های «اجرت اضافی» خالی و آمادهٔ ورود دستی‌اند (مثل ۱۴۶–۱۴۸)
-  { row: 169, name: "", category: "اجرت اضافی", blank: true },
-  { row: 170, name: "", category: "اجرت اضافی", blank: true },
-  { row: 171, name: "", category: "اجرت اضافی", blank: true }
+  { row: 171, name: "", category: "اجرت اضافی", blank: true },
+  { row: 172, name: "", category: "اجرت اضافی", blank: true },
+  { row: 173, name: "", category: "اجرت اضافی", blank: true }
 ];
 
 function num(value, fallback = 0) {
@@ -301,15 +303,15 @@ function buildLiterals(settings) {
     if (v !== null && v !== undefined && v !== "") literals[cell] = num(v);
   });
   const rates = (settings && settings.rates) || {};
-  if (rates.partsProfit !== undefined) literals.H149 = num(rates.partsProfit);
-  if (rates.installProfit !== undefined) literals.H164 = num(rates.installProfit);
-  if (rates.performanceTax !== undefined) literals.H173 = num(rates.performanceTax);
-  if (rates.vat !== undefined) literals.H175 = num(rates.vat);
-  if (rates.socialInsurance !== undefined) literals.H177 = num(rates.socialInsurance);
+  if (rates.partsProfit !== undefined) literals.H151 = num(rates.partsProfit);
+  if (rates.installProfit !== undefined) literals.H166 = num(rates.installProfit);
+  if (rates.performanceTax !== undefined) literals.H175 = num(rates.performanceTax);
+  if (rates.vat !== undefined) literals.H177 = num(rates.vat);
+  if (rates.socialInsurance !== undefined) literals.H179 = num(rates.socialInsurance);
   const params = (settings && settings.parameters) || {};
   if (params.advancePaymentRatio !== undefined) literals.B4 = num(params.advancePaymentRatio);
-  if (params.transportBase !== undefined) literals.F166 = num(params.transportBase);
-  if (params.standardAndInsurance !== undefined) literals.F167 = num(params.standardAndInsurance);
+  if (params.transportBase !== undefined) literals.F168 = num(params.transportBase);
+  if (params.standardAndInsurance !== undefined) literals.F169 = num(params.standardAndInsurance);
   return literals;
 }
 
@@ -327,8 +329,25 @@ function buildInputOverrides(inputs) {
   return overrides;
 }
 
+// ?v=200 — نوع ریل به دو فیلد مستقل (کابین/کادر وزنه) شکسته شد؛ فاکتورهای ذخیره‌شده
+// نسخهٔ قبل یک مقدار ترکیبی (T5T9/T5T16/T9T16) دارند که اینجا به دو فیلد تبدیل می‌شود.
+const LEGACY_RAIL_SPEC = {
+  T5T9: ["T5", "T9"],
+  T5T16: ["T5", "T16T90"],
+  T9T16: ["T9", "T16T90"]
+};
+
+export function migrateLegacyRail(inputs) {
+  if (!inputs) return inputs;
+  const hasNew = (inputs.railCabin !== undefined && inputs.railCabin !== "") || (inputs.railCw !== undefined && inputs.railCw !== "");
+  const legacy = inputs.railSpec;
+  if (hasNew || !legacy) return inputs;
+  const pair = LEGACY_RAIL_SPEC[String(legacy).replace(/\s+/g, "").toUpperCase()] || LEGACY_RAIL_SPEC.T5T9;
+  return { ...inputs, railCabin: pair[0], railCw: pair[1] };
+}
+
 export function createModel(rawInputs, settings = {}) {
-  const inputs = { ...DEFAULT_INPUTS, ...rawInputs };
+  const inputs = { ...DEFAULT_INPUTS, ...migrateLegacyRail(rawInputs) };
   const literals = buildLiterals(settings);
   const baseOverrides = buildInputOverrides(inputs);
 
@@ -352,11 +371,11 @@ export function createModel(rawInputs, settings = {}) {
   });
   const travelPrices = { ...DEFAULT_TRAVEL_PRICES, ...((settings && settings.travelCablePrices) || {}) };
   if (inputs.travelCableBrand && travelPrices[inputs.travelCableBrand] !== undefined) {
-    overrides.F87 = num(travelPrices[inputs.travelCableBrand]);
+    overrides.F89 = num(travelPrices[inputs.travelCableBrand]);
   }
   // سه ردیف «اجناس اضافی» (۱۴۶–۱۴۸) مثل اکسل فرمول دارند: قیمت کل = تعداد × قیمت واحد
   // و جمع اقلام (F149) تا ۱۴۸ ادامه دارد تا این سه ردیف هم در سود و جمع کل بیایند.
-  const formulas = { ...sheetGraph, E148: "H148*F148", F149: "SUM(E37:E148)" };
+  const formulas = { ...sheetGraph, E150: "H150*F150", F151: "SUM(E37:E150)" };
   const model = new SheetModel({ formulas, literals, overrides });
   const get = (ref) => {
     try {
@@ -383,7 +402,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
 
   // «خرابی کارگاهی» (۱۴۵) از فهرست اقلام حذف شده و به گروه «کارگاهی» بخش اجرت‌ها رفته است.
   const items = itemMeta
-    .filter((meta) => meta.row <= 147 && meta.row !== 145)
+    .filter((meta) => meta.row <= 149 && meta.row !== 147)
     .map((meta) => {
       const qty = num(get(`H${meta.row}`), 0);
       const unitPrice = num(get(`F${meta.row}`), 0);
@@ -399,7 +418,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
       };
     });
 
-  const blankRows = [146, 147, 148].map((row) => ({
+  const blankRows = [148, 149, 150].map((row) => ({
     row,
     category: "اجناس اضافی",
     name: "",
@@ -421,13 +440,13 @@ export function calculateInvoice(rawInputs, settings = {}) {
     total: num(get(`E${row.row}`), 0)
   }));
 
-  const partsSubtotal = num(get("F149"), 0);
-  const partsProfit = num(get("E149"), 0);
-  const installSubtotal = num(get("F164"), 0);
-  const installProfit = num(get("E164"), 0);
-  const transportCost = num(get("E166"), 0);
-  const stdCost = num(get("E167"), 0);
-  const flatGrandTotal = num(get("B179"), 0);
+  const partsSubtotal = num(get("F151"), 0);
+  const partsProfit = num(get("E151"), 0);
+  const installSubtotal = num(get("F166"), 0);
+  const installProfit = num(get("E166"), 0);
+  const transportCost = num(get("E168"), 0);
+  const stdCost = num(get("E169"), 0);
+  const flatGrandTotal = num(get("B181"), 0);
 
   const paymentPlan = [
     { key: "advance", label: "پیش‌پرداخت (نقد)", value: num(get("AH5"), 0) },
@@ -546,8 +565,8 @@ export function calculateInvoice(rawInputs, settings = {}) {
   });
 
   const specialStage = stages.find((stage) => stage.key === "special");
-  const excelBreakdownTotal = num(get("B351"), 0);
-  const breakdownTotal = num(get("B351"), 0) + (specialStage ? specialStage.total : 0);
+  const excelBreakdownTotal = num(get("B355"), 0);
+  const breakdownTotal = num(get("B355"), 0) + (specialStage ? specialStage.total : 0);
   const grandTotal = breakdownTotal;
 
   const specCells = [
@@ -608,16 +627,16 @@ export function calculateInvoice(rawInputs, settings = {}) {
       grandTotal,
       flatGrandTotal,
       breakdownTotal,
-      installCostProject: num(get("B184"), 0),
-      installCostWithStandard: num(get("B187"), 0),
-      perStop: num(get("B183"), 0),
-      perStopWithStandard: num(get("B186"), 0),
-      performanceTaxBase: num(get("F173"), 0),
-      vatBase: num(get("F175"), 0),
-      socialInsuranceBase: num(get("F177"), 0),
-      performanceTax: num(get("E173"), 0),
-      vat: num(get("E175"), 0),
-      socialInsurance: num(get("E177"), 0)
+      installCostProject: num(get("B186"), 0),
+      installCostWithStandard: num(get("B189"), 0),
+      perStop: num(get("B185"), 0),
+      perStopWithStandard: num(get("B188"), 0),
+      performanceTaxBase: num(get("F175"), 0),
+      vatBase: num(get("F177"), 0),
+      socialInsuranceBase: num(get("F179"), 0),
+      performanceTax: num(get("E175"), 0),
+      vat: num(get("E177"), 0),
+      socialInsurance: num(get("E179"), 0)
     }
   };
 }

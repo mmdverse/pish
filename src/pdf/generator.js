@@ -113,7 +113,7 @@ export async function generateInvoicePDF(invoice, onProgress = () => {}) {
       }
     } else if (p.key === '2') {
       drawRtlText(ctx, `${inputs.motorBrand} (${result.meta.motorPower})`, 460, 545, { font: '22px Vazirmatn, Tahoma', align: 'left' });
-      drawRtlText(ctx, `${inputs.railBrand} (${inputs.railSpec})`, 460, 608, { font: '22px Vazirmatn, Tahoma', align: 'left' });
+      drawRtlText(ctx, `${inputs.railBrand} (${inputs.railCabin || '-'} / ${inputs.railCw || '-'})`, 460, 608, { font: '22px Vazirmatn, Tahoma', align: 'left' });
       drawRtlText(ctx, `قطر ${toFaDigits(result.meta.ropeDiameter)} میلی‌متر`, 460, 890, { font: '22px Vazirmatn, Tahoma', align: 'left' });
     } else if (p.key === '3') {
       drawRtlText(ctx, inputs.controllerBrand, 460, 545, { font: '22px Vazirmatn, Tahoma', align: 'left' });

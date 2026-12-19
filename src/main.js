@@ -92,6 +92,22 @@ function buildInitialInputs() {
   return base;
 }
 
+// ?v=200 — فاکتورهای بایگانی‌شدهٔ نسخهٔ قبل یک «نوع ریل» ترکیبی دارند (T5T9/T5T16/T9T16)؛
+// هنگام بازگردانی به دو فیلد کابین/کادر وزنه تبدیل می‌شود.
+const LEGACY_RAIL_SPEC = {
+  T5T9: ['T5', 'T9'],
+  T5T16: ['T5', 'T16T90'],
+  T9T16: ['T9', 'T16T90']
+};
+
+function withLegacyRail(inputs) {
+  if (!inputs) return inputs;
+  const hasNew = (inputs.railCabin !== undefined && inputs.railCabin !== '') || (inputs.railCw !== undefined && inputs.railCw !== '');
+  if (hasNew || !inputs.railSpec) return inputs;
+  const pair = LEGACY_RAIL_SPEC[String(inputs.railSpec).replace(/\s+/g, '').toUpperCase()] || LEGACY_RAIL_SPEC.T5T9;
+  return { ...inputs, railCabin: pair[0], railCw: pair[1] };
+}
+
 function formReady() {
   return REQUIRED_FIELDS.every((key) => {
     const value = currentInputs[key];
@@ -217,13 +233,13 @@ function noteField(key, label, placeholder, extraClass = 'span-2') {
 }
 
 const PRICE_FIELD_ROWS = {
-  motorPrice: ['F57'],
-  cabinPrice: ['F61'],
-  landingDoorPrice: ['F52'],
-  cabinDoorPrice: ['F53'],
-  controllerPrice: ['F82'],
-  cabinPanelPrice: ['F84'],
-  landingPanelPrice: ['F85']
+  motorPrice: ['F59'],
+  cabinPrice: ['F63'],
+  landingDoorPrice: ['F54'],
+  cabinDoorPrice: ['F55'],
+  controllerPrice: ['F84'],
+  cabinPanelPrice: ['F86'],
+  landingPanelPrice: ['F87']
 };
 
 const PRICE_CATALOGS = [
@@ -246,7 +262,8 @@ const PRICE_DEPENDENCIES = {
 const PICKED_VALUES = {
   railInstalledByClient: ['بله'],
   anchorType: ['آهنکشی با دور بسته', 'فقط آهنکشی شده'],
-  railSpec: ['T5T16', 'T9T16'],
+  railCabin: ['T9', 'T16T90', 'T16T89'],
+  railCw: ['T16T90', 'T16T89'],
   railBrand: ['سوپر ساورا چین'],
   bracketType: ['براکت دوبل'],
   landingDoorBrand: ['سماتیک', 'سلکوم یاران'],
@@ -482,12 +499,13 @@ const SECTIONS = [
     id: 's3',
     icon: 'ri-route-line',
     title: '۳. آهنکشی و ریل',
-    summary: () => `${currentInputs.railSpec || '—'} • ${currentInputs.railBrand || '—'}`,
+    summary: () => `${currentInputs.railCabin || '—'} / ${currentInputs.railCw || '—'} • ${currentInputs.railBrand || '—'}`,
     body: () => `
       ${selectField('railInstalledByClient', 'نصب ریل توسط کارفرما انجام شده', 'yesNo')}
       ${selectField('anchorType', 'آهنکشی', 'anchorType')}
       ${overrideField('F11', 'طول محاسبه ریل (متر)')}
-      ${selectField('railSpec', 'نوع ریل', 'railSpec')}
+      ${selectField('railCabin', 'نوع ریل کابین', 'railCabin')}
+      ${selectField('railCw', 'نوع ریل کادر وزنه', 'railCw')}
       ${selectField('railBrand', 'برند ریل', 'railBrand')}
       ${selectField('bracketType', 'نوع براکت', 'bracketType')}`
   },
@@ -2336,7 +2354,7 @@ function hideArchiveBanner() {
 function viewArchivedInvoice(id) {
   const inv = loadInvoices().find((x) => x.id === id);
   if (!inv) return;
-  currentInputs = { ...buildInitialInputs(), ...structuredClone(inv.inputs) };
+  currentInputs = { ...buildInitialInputs(), ...withLegacyRail(structuredClone(inv.inputs)) };
   if (inv.settingsSnapshot) settings = structuredClone(inv.settingsSnapshot);
   syncUiRatesFromSettings();
   renderForm();

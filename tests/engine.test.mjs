@@ -125,7 +125,7 @@ test('شاسی طبقه ارتفاع بلند، ردیف اضافه و قیمت 
 
 test('نصب ریل توسط کارفرما، ریل و اجرت آهنکشی را صفر می‌کند', () => {
   const client = calculateInvoice({ ...DEFAULT_INPUTS, railInstalledByClient: 'بله' }, DEFAULT_SETTINGS);
-  const railT5 = client.items.find((i) => i.name === 'T5 ریل');
+  const railT5 = client.items.find((i) => i.name === 'ریل T5');
   assert.equal(railT5.qty, 0);
   assert.equal(client.meta.effectiveRailLength, 0);
   assert.ok(client.installItems[0].total === 0);
@@ -224,7 +224,7 @@ test('تعداد شیار و قطر بکسل بر اقلام وابسته اثر
   const baseRow = (r) => base.items.find((i) => i.row === r).qty;
   assert.equal(manual.spec.E16, 6);
   assert.equal(manual.spec.E17, 8);
-  assert.notEqual(row(68), baseRow(68));
+  assert.notEqual(row(70), baseRow(70));
 });
 
 test('ابعاد وزنه دستی روی وزن‌ها اثر می‌گذارد', () => {
@@ -235,7 +235,7 @@ test('ابعاد وزنه دستی روی وزن‌ها اثر می‌گذارد
   );
   assert.equal(base.spec.F30, 137);
   assert.equal(manual.spec.F30, 60);
-  const w = (res) => res.items.find((i) => i.row === 79).qty;
+  const w = (res) => res.items.find((i) => i.row === 81).qty;
   assert.notEqual(w(manual), w(base));
 });
 
@@ -274,7 +274,7 @@ test('جمع مبالغ تفکیک‌شده با گردکردن هر بخش مع
 
 test('بخش موارد خاص اقلام حفاظ/کارگاهی/اجناس اضافی و اجرت‌هایشان را جدا جمع می‌زند', () => {
   const rc = calculateInvoice(
-    { ...DEFAULT_INPUTS, manualOverrides: { H134: 2, H157: 1 } },
+    { ...DEFAULT_INPUTS, manualOverrides: { H136: 2, H159: 1 } },
     DEFAULT_SETTINGS
   );
   const special = rc.stages.find((s) => s.key === 'special');
@@ -321,9 +321,9 @@ test('قیمت براکت و لقمه از جدول استعلام خوانده 
   custom.unitPrices.CA2 = 400000;
   custom.unitPrices.CA8 = 12000;
   const normal = calculateInvoice({ ...DEFAULT_INPUTS, bracketType: 'براکت معمولی' }, custom);
-  assert.equal(normal.items.find((it) => it.row === 43).unitPrice, 100000);
+  assert.equal(normal.items.find((it) => it.row === 44).unitPrice, 100000);
   const heavy = calculateInvoice({ ...DEFAULT_INPUTS, bracketType: 'براکت غیر معمولی' }, custom);
-  assert.equal(heavy.items.find((it) => it.row === 43).unitPrice, 400000);
+  assert.equal(heavy.items.find((it) => it.row === 44).unitPrice, 400000);
 });
 
 test('قیمت ورق استیل درب‌ها از جدول استعلام خوانده می‌شود', () => {
@@ -333,48 +333,48 @@ test('قیمت ورق استیل درب‌ها از جدول استعلام خو
     { ...DEFAULT_INPUTS, landingDoorSteel: 'استیل دودی', doorWidth: 80, doorLeaves: 2 },
     custom
   );
-  const steel = result.items.find((it) => it.row === 54);
+  const steel = result.items.find((it) => it.row === 56);
   assert.ok(steel && steel.unitPrice > 0);
   const base = calculateInvoice(
     { ...DEFAULT_INPUTS, landingDoorSteel: 'استیل دودی', doorWidth: 80, doorLeaves: 2 },
     DEFAULT_SETTINGS
   );
-  assert.ok(steel.unitPrice > base.items.find((it) => it.row === 54).unitPrice);
+  assert.ok(steel.unitPrice > base.items.find((it) => it.row === 56).unitPrice);
 });
 
 test('قیمت فلکه هرزگرد گیرلس با تغییر ظرفیت از جدول خوانده می‌شود', () => {
   const custom = structuredClone(DEFAULT_SETTINGS);
   custom.unitPrices.CA10 = 30000000;
   const big = calculateInvoice({ ...DEFAULT_INPUTS, capacity: 10 }, custom);
-  assert.equal(big.items.find((it) => it.row === 78).unitPrice, 30000000);
+  assert.equal(big.items.find((it) => it.row === 80).unitPrice, 30000000);
   const small = calculateInvoice({ ...DEFAULT_INPUTS, capacity: 6 }, custom);
-  assert.equal(small.items.find((it) => it.row === 78).unitPrice, 17500000);
+  assert.equal(small.items.find((it) => it.row === 80).unitPrice, 17500000);
 });
 
 test('ویرایش قیمت واحد هر ردیف از جدول قیمت‌ها روی محاسبه اثر می‌گذارد', () => {
   const custom = structuredClone(DEFAULT_SETTINGS);
-  custom.priceOverrides = { F52: 60000000, F151: 90000000 };
+  custom.priceOverrides = { F54: 60000000, F153: 90000000 };
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, custom);
-  assert.equal(result.items.find((it) => it.row === 52).unitPrice, 60000000);
-  assert.equal(result.installItems.find((it) => it.row === 151).unitPrice, 90000000);
+  assert.equal(result.items.find((it) => it.row === 54).unitPrice, 60000000);
+  assert.equal(result.installItems.find((it) => it.row === 153).unitPrice, 90000000);
   assert.ok(result.summary.grandTotal > calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS).summary.grandTotal);
 });
 
 test('قیمت جدول تا وقتی دستی پاک نشود بر فرم مقدم است', () => {
   const custom = structuredClone(DEFAULT_SETTINGS);
-  custom.priceOverrides = { F52: 60000000 };
+  custom.priceOverrides = { F54: 60000000 };
   const withTable = calculateInvoice({ ...DEFAULT_INPUTS, landingDoorPrice: 50000000 }, custom);
-  assert.equal(withTable.items.find((it) => it.row === 52).unitPrice, 60000000);
+  assert.equal(withTable.items.find((it) => it.row === 54).unitPrice, 60000000);
   const cleared = structuredClone(DEFAULT_SETTINGS);
   const plain = calculateInvoice({ ...DEFAULT_INPUTS, landingDoorPrice: 50000000 }, cleared);
-  assert.equal(plain.items.find((it) => it.row === 52).unitPrice, 50000000);
+  assert.equal(plain.items.find((it) => it.row === 54).unitPrice, 50000000);
 });
 
 test('ویرایش دستی داخل بلوک‌ها بر جدول قیمت‌ها مقدم است', () => {
   const custom = structuredClone(DEFAULT_SETTINGS);
-  custom.priceOverrides = { F151: 90000000 };
-  const result = calculateInvoice({ ...DEFAULT_INPUTS, manualOverrides: { F151: 1000000 } }, custom);
-  assert.equal(result.installItems.find((it) => it.row === 151).unitPrice, 1000000);
+  custom.priceOverrides = { F153: 90000000 };
+  const result = calculateInvoice({ ...DEFAULT_INPUTS, manualOverrides: { F153: 1000000 } }, custom);
+  assert.equal(result.installItems.find((it) => it.row === 153).unitPrice, 1000000);
 });
 
 test('درصدهای مالیات روی «جمع سطرها» اثر می‌گذارند و در جمع تفکیک‌شده نمی‌آیند', () => {
