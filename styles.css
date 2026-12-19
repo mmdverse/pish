@@ -7114,7 +7114,19 @@ body:not(.light-mode) .excel-table {
 .price-toolbar {
   display: flex;
   justify-content: flex-start;
-  margin: 0 0 0.6rem;
+  max-width: 780px;
+  margin: 0.85rem 0 0;
+}
+
+@media (max-width: 560px) {
+  .price-toolbar {
+    justify-content: stretch;
+  }
+
+  .price-toolbar .btn {
+    flex: 1 1 auto;
+    height: 30px;
+  }
 }
 
 #price-tables .price-en-card {
