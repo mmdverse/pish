@@ -243,6 +243,7 @@ export const STAGES = [
   {
     key: "rail",
     title: "ریل و متعلقات",
+    titleEn: "Elevator Guide Rail",
     itemRows: [37, 52],
     profitRow: 214,
     installRows: [153, 154],
@@ -253,6 +254,7 @@ export const STAGES = [
   {
     key: "door",
     title: "درب",
+    titleEn: "Elevator Door Installation",
     itemRows: [54, 57],
     profitRow: 234,
     installRows: [155],
@@ -263,6 +265,7 @@ export const STAGES = [
   {
     key: "mechanical",
     title: "مکانیک",
+    titleEn: "Elevator Mechanical System",
     itemRows: [59, 82],
     profitRow: 273,
     installRows: [156],
@@ -273,6 +276,7 @@ export const STAGES = [
   {
     key: "electrical",
     title: "الکتریکال",
+    titleEn: "Elevator Electrical Equipment",
     itemRows: [84, 134],
     profitRow: 339,
     installRows: [157],
@@ -283,6 +287,7 @@ export const STAGES = [
   {
     key: "standard",
     title: "استاندارد و بیمه",
+    titleEn: "Safety Rules For The Construction And Installation Of Lifts",
     itemRows: [169, 169],
     profitRow: null,
     installRows: [],
@@ -557,6 +562,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
       return {
         key: stage.key,
         title: stage.title,
+        titleEn: stage.titleEn || "",
         items: stageItems,
         profit: { base: partsBase, rate: partsRate, amount: profitAmount, total: ceilTo(partsBase + profitAmount) },
         installs,
@@ -578,6 +584,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
     return {
       key: stage.key,
       title: stage.title,
+      titleEn: stage.titleEn || "",
       items: stageItems,
       profit: profitRow
         ? {

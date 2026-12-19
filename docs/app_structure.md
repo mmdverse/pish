@@ -1059,3 +1059,23 @@
 - **تست:** `node --test tests/` ۴۰/۴۰ سبز؛ در مرورگر: بدون خطای کنسول، هیچ خانه‌ای بریده نمی‌شود
   (۳۹۰px)، ویرایش `N24` و `O24` و قیمت موتور بعد از «ذخیره قیمت‌ها» + رفرش در `localStorage` می‌ماند
   (`unitPrices.O24`, `unitPrices.E14`, `motorPrices[…]`) و فیلد فرم «قیمت موتور» فوراً عوض می‌شود.
+
+### `?v=208` — کارت زرد سرتیتر انگلیسی بالای بخش‌های تفکیکی (صفحهٔ پیش‌فاکتور)
+
+- سرتیترهای انگلیسی دقیقاً از برگهٔ اکسل کارفرما (`Invoice-125.xlsx`، ستون B) برداشته شدند:
+  `B193 Elevator Guide Rail` · `B225 Elevator Door Installation` · `B244 Elevator Mechanical System` ·
+  `B283 Elevator Electrical Equipment` · `B349 Safety Rules For The Construction And Installation Of Lifts`.
+  (`B183 Elevator Installation Cost` سرتیتر بلوک جمع‌بندی هزینه بود، نه یک مرحله — استفاده نشد.)
+- در `src/calculations/engine.js` به هر مرحلهٔ `STAGES` فیلد `titleEn` اضافه شد و در خروجی
+  `result.stages` هم برگردانده می‌شود (کلید: rail / door / mechanical / electrical / standard).
+- در `renderBomStages` ابتدای هر `<section class="stage-block">` یک `<div class="stage-en-card">` آمد:
+  عنوان انگلیسی (با `direction: ltr`) در یک طرف و نام فارسی مرحلهٔ کوچک‌تر در طرف دیگر.
+- همان «انیمیشن نوری» نوار «قیمت کل» بالای صفحه روی این کارت‌ها تکرار شد:
+  `layoutTotalSheen` روی `::after` (برق سفید که از روی کارت رد می‌شود) + `stageCardBreath` (نفس کشیدن)
+  + `stageCardTitleGlow` روی متن؛ با `--en-delay` هر کارت ۰٫۹ ثانیه از قبلی عقب‌تر است تا هم‌زمان چشمک نزنند،
+  و در `prefers-reduced-motion` خاموش می‌شود.
+- ریسپانسیو: در دسکتاپ ارتفاع ۳۳px و عنوان تک‌خطی؛ در موبایل عنوان بلند
+  «Safety Rules For…» دوخطی می‌شود (بدون بریدگی؛ ۳۹۰px → ۴۶px و ۳۶۰px → ۶۰px ارتفاع کارت) و عرض کارت
+  دقیقاً هم‌عرض جدول مرحله است.
+- تست: ۴۰/۴۰ سبز، بدون خطای کنسول، ۵ کارت با تاخیرهای `-0.0s…-3.6s` و انیمیشن‌های فعال
+  (`stageCardBreath` / `layoutTotalSheen`).
