@@ -6828,7 +6828,7 @@ body.light-mode .bom-save-price-row .rate-save {
   }
 }
 
-/* ===== ?v=207 — بلوک‌های «عین اکسل» در تب جدول قیمت‌ها ===== */
+/* ===== ?v=210 — جدول‌های ریل و موتور در تب «جدول قیمت‌ها» با رنگ‌های پروژه (زرد/خاکستری/سفید) ===== */
 .excel-block {
   margin: 0 0 1.1rem;
   padding: 0;
@@ -6844,7 +6844,7 @@ body.light-mode .bom-save-price-row .rate-save {
   font-size: 0.82rem;
   font-weight: 700;
   color: #c8d3bd;
-  margin: 0 2px 0.4rem;
+  margin: 0 2px 0.45rem;
   letter-spacing: 0.2px;
 }
 
@@ -6856,87 +6856,120 @@ body.light-mode .bom-save-price-row .rate-save {
 }
 
 body.light-mode .excel-block-title { color: #3f4a33; }
-body.light-mode .excel-block-title span { color: #6f7a63; }
+body.light-mode .excel-block-title span { color: #8a8f96; }
 
 .excel-table {
+  --ex-head-bg: var(--camac-yellow);
+  --ex-head-fg: var(--camac-black);
+  --ex-label-bg: #f3f4f6;
+  --ex-value-bg: #ffffff;
+  --ex-price-bg: #ffffff;
+  --ex-line: #d7dbe0;
+  --ex-edge: #b7bdc5;
+  --ex-fg: #1f2328;
+  --ex-muted: #5b6370;
+  --ex-total-bg: rgba(255, 194, 14, 0.22);
+  --ex-total-fg: #8a5b00;
+
   width: 100%;
   max-width: 780px;
-  min-width: 430px;
   table-layout: fixed;
   border-collapse: collapse;
   border-spacing: 0;
-  background: #dee7d1;
+  background: var(--ex-value-bg);
+  color: var(--ex-fg);
   font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
   font-size: 12px;
   font-weight: 700;
-  color: #1a1a1a;
   line-height: 1.15;
 }
 
-/* ضخامت خطوط مثل اکسل: کادر بیرونی و جداکنندهٔ بخش‌ها ضخیم، شبکهٔ داخلی نازک */
+.excel-table + .excel-table {
+  margin-top: 1.15rem;
+}
+
+body:not(.light-mode) .excel-table {
+  --ex-label-bg: #3a4046;
+  --ex-value-bg: #262b31;
+  --ex-price-bg: #262b31;
+  --ex-line: rgba(255, 255, 255, 0.14);
+  --ex-edge: rgba(255, 255, 255, 0.3);
+  --ex-fg: #e8ecf1;
+  --ex-muted: #b8c0c9;
+  --ex-total-bg: rgba(255, 194, 14, 0.2);
+  --ex-total-fg: #ffd257;
+}
+
 .excel-table th,
 .excel-table td {
-  border: 1px solid #1f1f1f;
+  border: 1px solid var(--ex-line);
   padding: 2px 3px;
   text-align: center;
   vertical-align: middle;
-  height: 25px;
+  height: 26px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.excel-table tr > *:first-child { border-right-width: 2px; }
-.excel-table tr > *:last-child { border-left-width: 2px; }
-.excel-table tr:first-child > * { border-top-width: 2px; }
-.excel-table tr:last-child > * { border-bottom-width: 2px; }
+.excel-table tr > *:first-child { border-right: 2px solid var(--ex-edge); }
+.excel-table tr > *:last-child { border-left: 2px solid var(--ex-edge); }
+.excel-table tr:first-child > * { border-top: 2px solid var(--ex-edge); }
+.excel-table tr:last-child > * { border-bottom: 2px solid var(--ex-edge); }
 
 .excel-table th.ex-head {
-  background: #9bbb59;
-  color: #16210c;
-  font-weight: 700;
+  background: var(--ex-head-bg);
+  color: var(--ex-head-fg);
+  border-color: rgba(0, 0, 0, 0.16);
+  font-weight: 800;
   font-size: 12.5px;
-  border-color: #1f1f1f;
 }
 
 .excel-table th.ex-head-motor { font-size: 13px; }
 
 .excel-table th.ex-label,
 .excel-table td.ex-label {
-  background: #dee7d1;
-  color: #16210c;
+  background: var(--ex-label-bg);
+  color: var(--ex-fg);
   font-size: 11.5px;
 }
 
 .excel-table td.ex-value {
-  background: #eff3ea;
-  color: #111111;
+  background: var(--ex-value-bg);
+  color: var(--ex-fg);
   font-size: 12.5px;
   font-weight: 700;
 }
 
-.excel-table th.ex-model,
-.excel-table td.ex-model {
-  background: #9bbb59;
-  color: #16210c;
-  font-weight: 700;
+.excel-table th.ex-model {
+  background: var(--ex-label-bg);
+  color: var(--ex-fg);
+  font-weight: 800;
   font-size: 12px;
   letter-spacing: 0.3px;
 }
 
-.excel-table td.ex-price { background: #dee7d1; padding: 0; }
+.excel-table td.ex-price { background: var(--ex-price-bg); padding: 0; }
 
-.excel-table th.ex-total-label { background: #dee7d1; color: #111111; font-size: 12.5px; }
-.excel-table td.ex-total { background: #dee7d1; padding: 0; }
+.excel-table th.ex-total-label {
+  background: var(--ex-label-bg);
+  color: var(--ex-fg);
+  font-size: 12.5px;
+}
+
+.excel-table td.ex-total {
+  background: var(--ex-total-bg);
+  padding: 0;
+}
 
 .excel-table input.ex-input {
   width: 100%;
   height: 100%;
-  min-height: 23px;
+  min-height: 24px;
   border: 0;
   outline: 0;
   background: transparent;
-  color: inherit;
+  color: var(--ex-fg);
   font: inherit;
   font-weight: 700;
   font-size: 11.5px;
@@ -6947,45 +6980,38 @@ body.light-mode .excel-block-title span { color: #6f7a63; }
 }
 
 .excel-table input.ex-input:focus {
-  background: #fffbe6;
-  box-shadow: inset 0 0 0 1px #a67c00;
+  background: rgba(255, 194, 14, 0.28);
+  box-shadow: inset 0 0 0 1px var(--camac-yellow);
 }
 
 .excel-table input.ex-input-total {
-  color: #e01b1b;
-  font-size: 12.5px;
+  color: var(--ex-total-fg);
+  font-size: 13px;
   font-weight: 800;
 }
 
-.excel-table col.ex-col-brand { width: 16.5%; }
-.excel-table col.ex-col-cap { width: 11%; }
-.excel-table col.ex-col-num { width: 9.5%; }
-.excel-table col.ex-col-type { width: 12.5%; }
-.excel-table col.ex-col-model { width: 11.5%; }
-.excel-table col.ex-col-money { width: 13%; }
+.excel-table col.ex-col-brand { width: 28%; }
+.excel-table col.ex-col-cap { width: 22%; }
+.excel-table col.ex-col-num { width: 22%; }
+.excel-table col.ex-col-type { width: 28%; }
+.excel-table col.ex-col-model { width: 25%; }
+.excel-table col.ex-col-money { width: 25%; }
 
 @media (max-width: 560px) {
-  .excel-table { min-width: 0; width: 100%; font-size: 9px; }
+  .excel-table { font-size: 10px; }
   .excel-table th,
-  .excel-table td { height: 23px; padding: 1px 1px; }
-  .excel-table th.ex-head { font-size: 10px; white-space: normal; line-height: 1.05; }
+  .excel-table td { height: 24px; padding: 1px 1px; }
+  .excel-table th.ex-head { font-size: 10.5px; white-space: normal; line-height: 1.05; }
   .excel-table th.ex-head-motor { font-size: 11px; }
   .excel-table th.ex-label,
-  .excel-table td.ex-label { font-size: 8.5px; white-space: normal; line-height: 1.05; }
+  .excel-table td.ex-label { font-size: 9.5px; white-space: normal; line-height: 1.05; }
+  .excel-table td.ex-value { font-size: 10.5px; white-space: normal; line-height: 1.05; }
+  .excel-table th.ex-model { font-size: 10px; }
+  .excel-table input.ex-input { font-size: 10px; min-height: 22px; }
+  .excel-table input.ex-input-total { font-size: 11.5px; }
+  .excel-table th.ex-total-label { font-size: 10.5px; }
   .excel-block-title { font-size: 0.74rem; }
   .excel-block-title span { font-size: 0.6rem; }
-  .excel-table td.ex-value { font-size: 9.5px; white-space: normal; line-height: 1.05; }
-  .excel-table th.ex-model,
-  .excel-table td.ex-model { font-size: 10px; }
-  .excel-table input.ex-input { font-size: 8.5px; min-height: 21px; padding: 2px 1px; }
-  .excel-table input.ex-input-total { font-size: 10px; }
-  .excel-table th.ex-total-label { font-size: 10.5px; }
-  .excel-table col.ex-col-brand { width: 17%; }
-  .excel-table col.ex-col-cap { width: 10%; }
-  .excel-table col.ex-col-num { width: 8.5%; }
-  .excel-table col.ex-col-type { width: 11.5%; }
-  .excel-table col.ex-col-model { width: 12.5%; }
-  .excel-table col.ex-col-money { width: 13.5%; }
 }
 
 /* ===== ?v=208 — کارت زرد سرتیتر انگلیسی بخش‌های تفکیکی (مثل برگهٔ اکسل کارفرما) ===== */

@@ -2169,7 +2169,7 @@ function formDefaultsBlock() {
     <div id="form-defaults" class="defaults-list">${groups}</div>`;
 }
 
-// ?v=207 — بلوک «ریل و موتور» با ظاهر برگهٔ اکسل کارفرما (Price Analysis Of Important Parts)
+// ?v=210 — جدول‌های «ریل» و «موتور» با رنگ‌های پروژه (زرد/خاکستری/سفید)، موتور زیر ریل
 function renderRailMotorBlock(result) {
   const analysis = (result && result.priceAnalysis) || null;
   const railRows = analysis
@@ -2188,65 +2188,70 @@ function renderRailMotorBlock(result) {
   const motorBrand = String((analysis && analysis.motorBrand) || currentInputs.motorBrand || '');
   const motorPrice = analysis ? analysis.motorPrice : Number((settings.motorPrices || {})[motorBrand] || 0);
 
-  // ستون‌ها از راست به چپ: U، T، S، R (موتور) و سپس Q، P، O، N (ریل)
+  // ستون‌ها از راست به چپ: U، T، S، R (موتور) و Q، P، O، N (ریل)
   const rev = (list) => list.slice().reverse();
   // ?v=207 — خانه‌های بدون قیمت در اکسل خالی‌اند (مثلاً ستون M.F)
   const money = (value) => {
     const n = Number(value);
     return Number.isFinite(n) && n !== 0 ? formatMoney(n) : '';
   };
-  const railInput = (cell, value, extra = '') => `<input class="ex-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}" value="${money(value)}"${extra}>`;
-  const labelRow = (row) => row.map((field) => `<td class="ex-label">${field.label}</td>`).join('');
-  const valueRow = (row) => row.map((field) => `<td class="ex-value">${field.value === null || field.value === undefined ? '' : String(field.value)}</td>`).join('');
-  const railCells = (row, rowspan = 0) =>
-    rev(row.cells)
-      .map(({ cell, value }) => `<td class="ex-price${rowspan ? '' : ''}"${rowspan ? ` rowspan="${rowspan}"` : ''}>${railInput(cell, value)}</td>`)
-      .join('');
+  const value = (v) => (v === null || v === undefined ? '' : String(v));
+  const railInput = (cell, cellValue) =>
+    `<input class="ex-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}" value="${money(cellValue)}">`;
 
-  return `
-    <div class="excel-block" data-excel-block="rail-motor">
-      <div class="excel-block-title">ریل و موتور <span>Price Analysis Of Important Parts</span></div>
-      <table class="excel-table">
+  const railTable = `
+      <table class="excel-table ex-rail-table">
+        <colgroup><col class="ex-col-model"><col class="ex-col-money"><col class="ex-col-money"><col class="ex-col-money"></colgroup>
+        <tbody>
+          <tr>
+            <th class="ex-head">ریل</th>
+            <th class="ex-head">M.F</th>
+            <th class="ex-head">چیلیک</th>
+            <th class="ex-head">سوپرساورا چین</th>
+          </tr>
+          ${railRows
+            .map(
+              (row) => `<tr>
+            <th class="ex-model">${row.model}</th>
+            ${rev(row.cells)
+              .map(({ cell, value: cellValue }) => `<td class="ex-price">${railInput(cell, cellValue)}</td>`)
+              .join('')}
+          </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>`;
+
+  const labelRow = (row) => row.map((field) => `<td class="ex-label">${field.label}</td>`).join('');
+  const valueRow = (row) => row.map((field) => `<td class="ex-value">${value(field.value)}</td>`).join('');
+
+  const motorTable = `
+      <table class="excel-table ex-motor-table">
         <colgroup>
           <col class="ex-col-brand"><col class="ex-col-cap"><col class="ex-col-num"><col class="ex-col-type">
-          <col class="ex-col-model"><col class="ex-col-money"><col class="ex-col-money"><col class="ex-col-money">
         </colgroup>
         <tbody>
-          <tr class="ex-row-head">
-            <th class="ex-head ex-head-motor" colspan="4">موتور</th>
-            <th class="ex-head" rowspan="2">ریل</th>
-            <th class="ex-head" rowspan="2">M.F</th>
-            <th class="ex-head" rowspan="2">چیلیک</th>
-            <th class="ex-head" rowspan="2">سوپرساورا چین</th>
-          </tr>
+          <tr><th class="ex-head ex-head-motor" colspan="4">موتور</th></tr>
           <tr class="ex-row-labels">${labelRow(motorRows[0])}</tr>
-          <tr class="ex-row-values">
-            ${valueRow(motorRows[0])}
-            <td class="ex-model" rowspan="2">${railRows[0].model}</td>
-            ${railCells(railRows[0], 2)}
-          </tr>
+          <tr class="ex-row-values">${valueRow(motorRows[0])}</tr>
           <tr class="ex-row-labels">${labelRow(motorRows[1])}</tr>
-          <tr class="ex-row-values">
-            ${valueRow(motorRows[1])}
-            <td class="ex-model" rowspan="2">${railRows[1].model}</td>
-            ${railCells(railRows[1], 2)}
-          </tr>
+          <tr class="ex-row-values">${valueRow(motorRows[1])}</tr>
           <tr class="ex-row-labels">${labelRow(motorRows[2])}</tr>
-          <tr class="ex-row-values">
-            ${valueRow(motorRows[2])}
-            <td class="ex-model">${railRows[2].model}</td>
-            ${railCells(railRows[2])}
-          </tr>
-          <tr class="ex-row-price">
+          <tr class="ex-row-values">${valueRow(motorRows[2])}</tr>
+          <tr class="ex-row-total">
             <th class="ex-label ex-total-label" colspan="2">قیمت:</th>
             <td class="ex-total" colspan="2">
               <input class="ex-input ex-input-total" type="text" inputmode="numeric" data-money="1" data-price-setting="E14" data-catalog="motorPrices" data-catalog-key="${motorBrand}" value="${motorPrice ? formatMoney(motorPrice) : ''}">
             </td>
-            <td class="ex-model">${railRows[3].model}</td>
-            ${railCells(railRows[3])}
           </tr>
         </tbody>
-      </table>
+      </table>`;
+
+  return `
+    <div class="excel-block" data-excel-block="rail-motor">
+      <div class="excel-block-title">ریل و موتور <span>Price Analysis Of Important Parts</span></div>
+      ${railTable}
+      ${motorTable}
     </div>`;
 }
 
