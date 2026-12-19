@@ -2246,6 +2246,136 @@ function renderRailMotorBlock(result) {
     </div>`;
 }
 
+// ?v=213 — جدول‌های «استیل درب‌ها»، «درب»، «کابین» و «تابلو فرمان» به شکل برگهٔ اکسل (بدون عنوان انگلیسی)
+function renderPriceSheetTables(result) {
+  const vals = (result && result.priceAnalysis && result.priceAnalysis.values) || {};
+  const money = (v) => {
+    const n = Number(v);
+    return Number.isFinite(n) && n !== 0 ? formatMoney(n) : n === 0 ? '0' : '';
+  };
+  const text = (v) => (v === null || v === undefined ? '' : String(v));
+
+  // خانهٔ قیمت ویرایش‌پذیر: هم unitPrices و هم کاتالوگ همان برند/نوع را ذخیره می‌کند
+  const priceInput = (cell, catalog, catalogKey) => {
+    // اگر کلید کاتالوگ خالی باشد فقط unitPrices نوشته می‌شود (وگرنه کلید خالی در تنظیمات ذخیره می‌شد)
+    const extra = catalog && catalogKey
+      ? ` data-catalog="${catalog}" data-catalog-key="${escapeHtml(catalogKey)}"`
+      : '';
+    const value = vals[cell];
+    return `<input class="ex-input ex-input-price" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}"${extra} value="${value === null || value === undefined ? '' : formatMoney(value)}">`;
+  };
+  const value = (cell, extraClass = '', span = 0) =>
+    `<td class="ex-value${extraClass ? ` ${extraClass}` : ''}"${span > 1 ? ` colspan="${span}"` : ''}>${money(vals[cell])}</td>`;
+  const word = (cell, span = 0) =>
+    `<td class="ex-value"${span > 1 ? ` colspan="${span}"` : ''}>${text(vals[cell])}</td>`;
+  const label = (txt, cls = 'ex-label', span = 0) =>
+    `<td class="${cls}"${span > 1 ? ` colspan="${span}"` : ''}>${txt}</td>`;
+
+  const opts = (result && result.priceAnalysis && result.priceAnalysis.options) || {};
+  const cabinStyle = opts.cabinStyle || currentInputs.cabinStyle || '';
+  const landingBrand = opts.landingDoorBrand || currentInputs.landingDoorBrand || '';
+  const doorType = opts.doorType || currentInputs.doorType || '';
+  const controllerBrand = opts.controllerBrand || currentInputs.controllerBrand || '';
+
+  const steelTable = `
+      <table class="excel-table ex-steel-table">
+        <colgroup>
+          <col class="c-h"><col class="c-leaves"><col class="c-width"><col class="c-type">
+          <col class="c-wage"><col class="c-glue"><col class="c-color"><col class="c-color">
+        </colgroup>
+        <tbody>
+          <tr><th class="ex-head" colspan="8">استیل درب‌ها</th></tr>
+          <tr class="ex-row-labels">
+            ${label('ارتفاع:')}${label('تعداد لته:')}${label('عرض درب:')}${label('نوع درب:')}
+            ${label('دستمزد:')}${label('کرایه و چسب:')}${label('رنگ استیل کابین:')}${label('رنگ استیل طبقه:')}
+          </tr>
+          <tr class="ex-row-values">
+            ${value('U16')}${value('T16')}${value('S16')}${word('R16')}
+            <td class="ex-price">${priceInput('Q16')}</td>
+            <td class="ex-price">${priceInput('P16')}</td>
+            ${word('O16')}${word('N16')}
+          </tr>
+          <tr>
+            ${label('قیمت ورق استیل درب کابین:', 'ex-label', 2)}${value('R17', 'ex-value-span', 2)}
+            ${label('قیمت ورق استیل درب طبقه:', 'ex-label', 2)}${value('N17', 'ex-value-span', 2)}
+          </tr>
+          <tr class="ex-row-labels">
+            ${label('مسی', 'ex-label', 2)}${label('دودی', 'ex-label', 2)}${label('طلایی', 'ex-label', 2)}${label('نقره ای', 'ex-label', 2)}
+          </tr>
+          <tr>
+            <td class="ex-price" colspan="2">${priceInput('N19')}</td>
+            <td class="ex-price" colspan="2">${priceInput('P19')}</td>
+            <td class="ex-price" colspan="2">${priceInput('R19')}</td>
+            <td class="ex-price" colspan="2">${priceInput('T19')}</td>
+          </tr>
+          <tr>
+            ${label('قیمت استیل درب کابین:', 'ex-label', 2)}
+            ${value('S20', 'ex-value-strong')}
+            ${value('R20', 'ex-value-alt')}
+            ${label('قیمت استیل درب طبقه:', 'ex-label', 2)}
+            ${value('O20', 'ex-value-strong')}
+            ${value('N20', 'ex-value-alt')}
+          </tr>
+        </tbody>
+      </table>`;
+
+  const doorTable = `
+      <table class="excel-table ex-door-table">
+        <tbody>
+          <tr><th class="ex-head" colspan="5">درب</th></tr>
+          <tr class="ex-row-labels">
+            ${label('سازنده:')}${label('نوع درب:')}${label('عرض درب:')}${label('تعداد لته:')}${label('ارتفاع:')}
+          </tr>
+          <tr class="ex-row-values">
+            ${word('N11')}${word('O11')}${value('P11')}${value('Q11')}${value('R11')}
+          </tr>
+          <tr>
+            ${label('درب کابین:')}
+            <td class="ex-price">${priceInput('E21', 'cabinDoorPrices', doorType)}</td>
+            ${label('درب طبقه:')}
+            <td class="ex-price" colspan="2">${priceInput('E20', 'landingDoorPrices', landingBrand)}</td>
+          </tr>
+        </tbody>
+      </table>`;
+
+  const cabinTable = `
+      <table class="excel-table ex-cabin-table">
+        <colgroup>
+          <col class="c-model"><col class="c-cap"><col class="c-rail"><col class="c-cheight">
+          <col class="c-ctype"><col class="c-light"><col class="c-color"><col class="c-color">
+        </colgroup>
+        <tbody>
+          <tr><th class="ex-head" colspan="8">کابین</th></tr>
+          <tr class="ex-row-labels">
+            ${label('مدل:')}${label('ظرفیت:')}${label('نوع ریل:')}${label('ارتفاع کابین:')}
+            ${label('نوع کابین:')}${label('لاین نوری:')}${label('رنگ استیل:', 'ex-label', 2)}
+          </tr>
+          <tr class="ex-row-values">
+            ${word('U6')}${value('T6')}${word('S6')}${word('R6')}${word('Q6')}${word('P6')}${word('O6', 2)}
+          </tr>
+          <tr>
+            ${label('قیمت کابین:', 'ex-label', 4)}
+            <td class="ex-price" colspan="4">${priceInput('E19', 'cabinPrices', cabinStyle)}</td>
+          </tr>
+        </tbody>
+      </table>`;
+
+  const controllerTable = `
+      <table class="excel-table ex-controller-table">
+        <tbody>
+          <tr><th class="ex-head" colspan="3">تابلو فرمان</th></tr>
+          <tr class="ex-row-labels">${label('توان:')}${label('درایو:')}${label('نوع آسانسور:')}</tr>
+          <tr class="ex-row-values">${word('U11')}${word('T11')}${word('S11')}</tr>
+          <tr>
+            ${label('قیمت:')}
+            <td class="ex-price" colspan="2">${priceInput('E27', 'controllerPrices', controllerBrand)}</td>
+          </tr>
+        </tbody>
+      </table>`;
+
+  return steelTable + doorTable + cabinTable + controllerTable;
+}
+
 function renderPriceTables() {
   const container = document.getElementById('price-tables');
   if (!container) return;
@@ -2258,6 +2388,7 @@ function renderPriceTables() {
       <span class="stage-en-title">Price Analysis Of Important Parts</span>
     </div>
     ${renderRailMotorBlock(lastResult)}
+    ${renderPriceSheetTables(lastResult)}
   `;
   bindPriceRowInputs();
 }
@@ -2269,15 +2400,25 @@ function bindPriceRowInputs() {
 
   // ?v=207 — «قیمت موتور» در بلوک اکسل: علاوه بر کاتالوگ برند، قیمت همان پیش‌فاکتور را هم
   // به‌روز می‌کند تا عددِ نوشته‌شده بلافاصله روی محاسبه اثر بگذارد (مثل تغییر برند موتور).
+  // ?v=213 — همین رفتار برای کاتالوگ‌های کابین/درب‌ها/تابلو فرمان هم تکرار می‌شود
+  const CATALOG_FORM_FIELDS = {
+    motorPrices: 'motorPrice',
+    cabinPrices: 'cabinPrice',
+    landingDoorPrices: 'landingDoorPrice',
+    cabinDoorPrices: 'cabinDoorPrice',
+    controllerPrices: 'controllerPrice'
+  };
   container.addEventListener('change', (event) => {
-    const el = event.target.closest('[data-catalog="motorPrices"]');
+    const el = event.target.closest('[data-catalog]');
     if (!el) return;
     const value = parseMoney(el.value);
-    const brand = el.dataset.catalogKey;
-    if (value === null || !brand) return;
+    const key = el.dataset.catalogKey;
+    if (value === null || !key) return;
     el.value = formatMoney(value);
-    currentInputs.motorPrice = value;
-    const field = document.querySelector('[data-field="motorPrice"]');
+    const fieldKey = CATALOG_FORM_FIELDS[el.dataset.catalog];
+    if (!fieldKey) return;
+    currentInputs[fieldKey] = value;
+    const field = document.querySelector(`[data-field="${fieldKey}"]`);
     if (field) {
       field.value = formatMoney(value);
       field.closest('.cell')?.classList.add('is-manual');

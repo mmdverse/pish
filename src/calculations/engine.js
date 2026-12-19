@@ -84,6 +84,19 @@ export const PRICE_ANALYSIS_RAIL = {
 };
 
 // ردیف‌های برچسب/مقدار موتور؛ ترتیب از راست به چپ: U، T، S، R
+// ?v=213 — خانه‌های جدول‌های «استیل درب‌ها»، «درب»، «کابین» و «تابلو فرمان» (فقط مقدار، برای نمایش)
+export const PRICE_ANALYSIS_CELLS = [
+  // استیل درب‌ها
+  "U16", "T16", "S16", "R16", "Q16", "P16", "O16", "N16", "N17", "R17",
+  "N19", "P19", "R19", "T19", "O20", "N20", "S20", "R20",
+  // درب
+  "N11", "O11", "P11", "Q11", "R11", "E20", "E21",
+  // کابین
+  "U6", "T6", "S6", "R6", "Q6", "P6", "O6", "E19",
+  // تابلو فرمان
+  "U11", "T11", "S11", "E27"
+];
+
 export const PRICE_ANALYSIS_MOTOR = [
   [
     { label: "برند موتور:", cell: "U24" },
@@ -443,7 +456,7 @@ export function evaluateSheet(rawInputs, settings = {}) {
 }
 
 export function calculateInvoice(rawInputs, settings = {}) {
-  const { get, priceInfo } = createModel(rawInputs, settings);
+  const { inputs, get, priceInfo } = createModel(rawInputs, settings);
 
   // «خرابی کارگاهی» (۱۴۵) از فهرست اقلام حذف شده و به گروه «کارگاهی» بخش اجرت‌ها رفته است.
   const items = itemMeta
@@ -671,7 +684,20 @@ export function calculateInvoice(rawInputs, settings = {}) {
         row.map((field) => ({ label: field.label, cell: field.cell, value: get(field.cell) }))
       ),
       motorPrice: num(get("E14"), 0),
-      motorBrand: get("U24")
+      motorBrand: get("U24"),
+      // ?v=213 — گزینه‌های مؤثر (پیش‌فرض + فرم) برای کلید کاتالوگ هر جدول
+      options: {
+        // مقدار مؤثر (فرم خالی → پیش‌فرض‌ها): از خودِ شیت خوانده می‌شود تا با محاسبه یکی باشد
+        motorBrand: get("U24") || inputs.motorBrand || "",
+        cabinStyle: get("U6") || inputs.cabinStyle || "",
+        landingDoorBrand: get("N11") || inputs.landingDoorBrand || "",
+        doorType: get("O11") || inputs.doorType || "",
+        controllerBrand: inputs.controllerBrand || DEFAULT_INPUTS.controllerBrand || ""
+      },
+      values: PRICE_ANALYSIS_CELLS.reduce((acc, ref) => {
+        acc[ref] = get(ref);
+        return acc;
+      }, {})
     },
     items: [...items, ...blankRows],
     installItems,

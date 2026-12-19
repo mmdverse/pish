@@ -6939,6 +6939,8 @@ body:not(.light-mode) .excel-table {
   color: var(--ex-fg);
   font-size: 12.5px;
   font-weight: 700;
+  /* متن‌های لاتین مثل «7.5 KW» به‌هم نریزند */
+  unicode-bidi: plaintext;
 }
 
 .excel-table th.ex-model {
@@ -7133,4 +7135,61 @@ body:not(.light-mode) .excel-table {
   /* هم‌عرض و هم‌تراز با جدول‌های زیرش (۷۸۰px) */
   max-width: 780px;
   margin: 0 0 0.75rem;
+}
+
+/* ===== ?v=213 — جدول‌های استیل درب‌ها / درب / کابین / تابلو فرمان ===== */
+.excel-table.ex-steel-table { max-width: 780px; }
+.excel-table.ex-door-table { max-width: 620px; }
+.excel-table.ex-cabin-table { max-width: 780px; }
+.excel-table.ex-controller-table { max-width: 520px; }
+
+.excel-table td.ex-value-strong {
+  color: var(--ex-fg);
+  font-weight: 800;
+}
+
+.excel-table td.ex-value-alt {
+  color: var(--ex-muted);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.excel-table td.ex-value-span { font-size: 12.5px; }
+
+.excel-table input.ex-input-price {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 560px) {
+  .excel-table.ex-steel-table,
+  .excel-table.ex-door-table,
+  .excel-table.ex-cabin-table,
+  .excel-table.ex-controller-table { max-width: 100%; }
+
+  .excel-table td.ex-value-alt { font-size: 9px; }
+  .excel-table input.ex-input-price { font-size: 10px; }
+}
+
+/* عرض ستون‌ها تا اعداد در موبایل بریده نشوند */
+.excel-table.ex-steel-table col.c-h { width: 10%; }
+.excel-table.ex-steel-table col.c-leaves { width: 10%; }
+.excel-table.ex-steel-table col.c-width { width: 10%; }
+.excel-table.ex-steel-table col.c-type { width: 13%; }
+.excel-table.ex-steel-table col.c-wage { width: 15.5%; }
+.excel-table.ex-steel-table col.c-glue { width: 15.5%; }
+.excel-table.ex-steel-table col.c-color { width: 13%; }
+
+.excel-table.ex-cabin-table col.c-model { width: 16%; }
+.excel-table.ex-cabin-table col.c-cap { width: 10%; }
+.excel-table.ex-cabin-table col.c-rail { width: 11%; }
+.excel-table.ex-cabin-table col.c-cheight { width: 17%; }
+.excel-table.ex-cabin-table col.c-ctype { width: 12%; }
+.excel-table.ex-cabin-table col.c-light { width: 12%; }
+.excel-table.ex-cabin-table col.c-color { width: 11%; }
+
+@media (max-width: 560px) {
+  .excel-table.ex-steel-table input.ex-input-price { font-size: 9px; padding: 2px 0; }
+  .excel-table.ex-cabin-table td.ex-value,
+  .excel-table.ex-cabin-table th.ex-label { font-size: 9px; }
 }
