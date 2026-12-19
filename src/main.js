@@ -2943,10 +2943,12 @@ function persistSettings(message) {
   saveSettings(settings);
   syncRateBox();
   renderSettings();
-  renderPriceTables();
-  bindMoneyFormattingFor('price-tables');
   renderForm();
   updateCalculation();
+  // ?v=218 — اول محاسبه، بعد رندر جدول‌های قیمت؛ وگرنه جدول با نتیجهٔ قبلی
+  // دوباره ساخته می‌شد و قیمت تازه‌ذخیره‌شده تا سوییچ تب دیده نمی‌شد.
+  renderPriceTables();
+  bindMoneyFormattingFor('price-tables');
   alert(message);
 }
 
