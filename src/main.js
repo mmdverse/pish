@@ -1112,7 +1112,8 @@ function renderBomItems() {
   const mark = (cell) => (overridden[cell] !== undefined ? ' is-override' : '');
   // ?v=188 — «توضیحات» مثل اکسل: یادداشت‌های ثابت و فرمولی ستون C به‌صورت خودکار (محو و قابل ویرایش)
   // ?v=190 — ردیف‌های وزنه: داخل ستون توضیحات دو سلول مثل اکسل (عنوان | مقدار) که هر دو دستی قابل تغییرند
-  const SPLIT_NOTE_ROWS = new Set([79, 80]);
+  // ?v=201 — ردیف‌های وزن (بر اساس شماره‌گذاری فایل ۱۲۴: ۸۱ و ۸۲)
+  const SPLIT_NOTE_ROWS = new Set([81, 82]);
   const noteCell = (cell) => {
     const userValue = currentInputs.notes && currentInputs.notes[cell];
     const hasUser = userValue !== undefined && userValue !== null && userValue !== '';

@@ -83,9 +83,9 @@ export const WARNING_SPECS = [
 const SHEET_NOTE_STATIC = {};
 
 // ?v=190 — برچسب‌های ستون D اکسل برای ردیف‌های وزنه (D79/D80)؛ در جدول به‌صورت سلول جدا نمایش داده می‌شوند
-const SHEET_NOTE_LABELS = { 81: "وزن کابین:", 82: "وزن کارسلیگ:" };
+const SHEET_NOTE_LABELS = { 81: "وزن کابین:", 82: "وزن کارسلینگ:" };
 
-// سلول‌های ستون C که باید زنده محاسبه شوند (فقط وزن کابین و وزن کارسلیگ)
+// سلول‌های ستون C که باید زنده محاسبه شوند (فقط وزن کابین و وزن کارسلینگ)
 const SHEET_NOTE_CELLS = [81, 82];
 
 // قالب نمایش ستون C در اکسل: صفر به‌صورت «-» و عدد بدون اعشار اضافه
@@ -402,7 +402,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
 
   // «خرابی کارگاهی» (۱۴۵) از فهرست اقلام حذف شده و به گروه «کارگاهی» بخش اجرت‌ها رفته است.
   const items = itemMeta
-    .filter((meta) => meta.row <= 149 && meta.row !== 147)
+    .filter((meta) => meta.row <= 149 && meta.row !== 147 /* خرابی کارگاهی در ۱۲۴ */)
     .map((meta) => {
       const qty = num(get(`H${meta.row}`), 0);
       const unitPrice = num(get(`F${meta.row}`), 0);
@@ -468,7 +468,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
   });
   const warnings = warningItems.map((w) => `${w.label}: ${w.text}`);
   // ?v=189 — ستون «توضیحات» (C) شیت اکسل: یادداشت‌های ثابت کارفرما + سلول‌های فرمولی
-  // (وزن کابین C79، وزن کارسلیگ C80، کارسلینگ C61/C62، سیم بکسل کنفی C64، ریل کنج C151)
+  // (وزن کابین C81، وزن کارسلینگ C82، کارسلینگ C63/C64، سیم بکسل کنفی C66، ریل کنج C153)
   // برای ردیف‌های وزنه، برچسب ستون D اکسل («وزن کابین:») هم کنار عدد می‌آید تا مثل خود اکسل خوانده شود.
   const sheetNotes = { ...SHEET_NOTE_STATIC };
   SHEET_NOTE_CELLS.forEach((row) => {
@@ -498,7 +498,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
   const stages = STAGES.map((stage) => {
     if (stage.itemCategories) {
       const rows = itemMeta
-        .filter((meta) => meta.row <= 147 && stage.itemCategories.includes(meta.category))
+        .filter((meta) => meta.row <= 149 && stage.itemCategories.includes(meta.category))
         .map((meta) => meta.row);
       const stageItems = rows.map((row) => readRow(itemByRow, row));
       const installs = stage.installRows.map((row) => readRow(installByRow, row));
