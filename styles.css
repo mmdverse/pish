@@ -7195,26 +7195,34 @@ body:not(.light-mode) .excel-table {
 }
 
 
-/* ===== ?v=214 — همهٔ قیمت‌ها (به‌جز جدول ریل) با پس‌زمینهٔ قرمز و عدد مشکی ===== */
-.excel-table.ex-red-prices td.ex-price,
-.excel-table.ex-red-prices td.ex-total,
-.excel-table.ex-red-prices td.ex-value-price {
-  background: #ff4d4d;
-}
+/* ===== ?v=215 — مثل برگهٔ مشتری: فقط خودِ اعدادِ قرمز، بدون پس‌زمینه =====
+   در اکسل فقط این خانه‌ها فونت قرمز (FFFF0000) دارند: قیمت کابین (N7)،
+   قیمت درب کابین/طبقه و تابلو فرمان (Q12/N12/S12)، قیمت رنگ‌های استیل (N19:T19)،
+   قیمت استیل درب‌ها (N20:S20) و قیمت موتور (R29).
+   دستمزد/کرایهٔ استیل (Q16/P16)، قیمت ورق استیل (N17/R17) و کل جدول ریل مثل برگه مشکی می‌مانند. */
+#price-tables { --ex-red-fg: #e00000; }
+body:not(.light-mode) #price-tables { --ex-red-fg: #ff5f5f; }
 
-.excel-table.ex-red-prices td.ex-price input,
-.excel-table.ex-red-prices td.ex-total input,
-.excel-table.ex-red-prices td.ex-value-price {
-  color: #111111;
+#price-tables input[data-price-setting="E14"],
+#price-tables input[data-price-setting="E19"],
+#price-tables input[data-price-setting="E20"],
+#price-tables input[data-price-setting="E21"],
+#price-tables input[data-price-setting="E27"],
+#price-tables input[data-price-setting="N19"],
+#price-tables input[data-price-setting="P19"],
+#price-tables input[data-price-setting="R19"],
+#price-tables input[data-price-setting="T19"] {
+  color: var(--ex-red-fg);
   font-weight: 800;
 }
 
-.excel-table.ex-red-prices td.ex-price input:focus,
-.excel-table.ex-red-prices td.ex-total input:focus {
-  background: rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 0 0 1px #111111;
+#price-tables .excel-table td.ex-value-price {
+  color: var(--ex-red-fg);
+  font-weight: 800;
 }
 
-.excel-table.ex-red-prices td.ex-value-price.ex-value-alt {
-  color: rgba(17, 17, 17, 0.72);
+#price-tables .excel-table td.ex-value-price.ex-value-alt {
+  color: var(--ex-red-fg);
+  font-weight: 700;
+  opacity: 0.72;
 }
