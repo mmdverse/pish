@@ -118,6 +118,14 @@ export const PRICE_ANALYSIS_MOTOR = [
   ]
 ];
 
+// ?v=219 — ردیف‌های قیمت ریل (E37:F40 در اکسل) برای بررسی «قیمت خالی»
+export const RAIL_PRICE_ROWS = [
+  { row: 37, label: "ریل T5" },
+  { row: 38, label: "ریل T9" },
+  { row: 39, label: "ریل T16T90" },
+  { row: 40, label: "ریل T16T89" }
+];
+
 export const WARNING_SPECS = [
   { cell: "B32", label: "نوع ریل", target: "railCabin" },
   { cell: "B31", label: "زنجیر جبران", target: "compChain" },
@@ -565,6 +573,23 @@ export function calculateInvoice(rawInputs, settings = {}) {
     if (!text || text === "-") return;
     warningItems.push({ cell: spec.cell, label: spec.label, target: spec.target, text });
   });
+  // ?v=219 — اخطار «قیمت برند ریل ثبت نشده»: اگر ردیف ریلی تعداد دارد ولی قیمت واحدش صفر است
+  // (مثل برند M.F که ستونش در فایل اکسل کاملاً خالی است) هشدار می‌دهد تا پیش‌فاکتور با ریل صفر صادر نشود.
+  const railBrandText = String(get("D29") || inputs.railBrand || "").trim();
+  const unpricedRail = RAIL_PRICE_ROWS.filter(
+    (row) => num(get(`H${row.row}`), 0) > 0 && num(get(`F${row.row}`), 0) <= 0
+  );
+  let railPriceWarning = "";
+  if (unpricedRail.length) {
+    railPriceWarning = `قیمت ${unpricedRail.map((row) => row.label).join(" و ")} برای برند «${railBrandText || "انتخاب‌شده"}» در جدول قیمت‌ها خالی است؛ این ردیف‌ها با قیمت صفر در پیش‌فاکتور می‌آیند.`;
+    warningItems.push({
+      cell: "F37",
+      label: "قیمت ریل",
+      target: "railBrand",
+      text: railPriceWarning
+    });
+  }
+
   const warnings = warningItems.map((w) => `${w.label}: ${w.text}`);
   // ?v=189 — ستون «توضیحات» (C) شیت اکسل: یادداشت‌های ثابت کارفرما + سلول‌های فرمولی
   // (وزن کابین C81، وزن کارسلینگ C82، کارسلینگ C63/C64، سیم بکسل کنفی C66، ریل کنج C153)
@@ -751,6 +776,7 @@ export function calculateInvoice(rawInputs, settings = {}) {
     paymentPlan,
     warnings,
     warningItems,
+    railPriceWarning,
     sheetNotes,
     noteLabels,
     summary: {

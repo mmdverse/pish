@@ -2408,10 +2408,16 @@ function renderPriceTables() {
   if (focused && focused.closest && focused.closest('#price-tables')) return;
 
   // ?v=211 — عنوان اضافهٔ فارسی حذف شد؛ فقط کارت زرد انگلیسی (با همان انیمیشن نوری) بالای جدول‌ها
+  // ?v=219 — اگر برند ریل انتخاب‌شده قیمت نداشته باشد، همان‌جا بالای جدول ریل هم هشدار می‌دهیم
+  const railWarn = (lastResult && lastResult.railPriceWarning) || '';
   container.innerHTML = `
     <div class="stage-en-card price-en-card">
       <span class="stage-en-title">Price Analysis Of Important Parts</span>
     </div>
+    ${railWarn ? `<div class="price-warn" role="alert">
+      <i class="ri-alert-line" aria-hidden="true"></i>
+      <span>${escapeHtml(railWarn)} قیمت را در ستون همان برند بنویس و «ذخیره قیمت‌ها» را بزن.</span>
+    </div>` : ''}
     ${renderRailMotorBlock(lastResult)}
     ${renderPriceSheetTables(lastResult)}
   `;

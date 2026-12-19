@@ -7241,3 +7241,38 @@ body:not(.light-mode) #price-tables td.ex-price .ex-price-note { color: #ffd257;
 
 /* خانه‌های دارای یادداشت ارتفاع ثابت ۲۶px ندارند تا متن دیده شود */
 #price-tables td.ex-price:has(.ex-price-note) { height: auto; overflow: visible; padding-bottom: 2px; }
+
+/* ===== ?v=219 — هشدار «قیمت برند ریل ثبت نشده» بالای جدول‌های قیمت ===== */
+#price-tables .price-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  max-width: 780px;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(220, 120, 0, 0.45);
+  border-right: 4px solid #d97706;
+  border-radius: 8px;
+  background: rgba(255, 194, 14, 0.16);
+  color: #7a4a00;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+#price-tables .price-warn i {
+  font-size: 15px;
+  line-height: 1.2;
+  color: #d97706;
+}
+
+body:not(.light-mode) #price-tables .price-warn {
+  border-color: rgba(255, 194, 14, 0.4);
+  border-right-color: var(--camac-yellow);
+  background: rgba(255, 194, 14, 0.12);
+  color: #ffd257;
+}
+
+@media (max-width: 560px) {
+  #price-tables .price-warn { font-size: 10.5px; padding: 0.4rem 0.5rem; }
+}

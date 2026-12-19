@@ -462,3 +462,27 @@ test('ردیف سود هر بخش مانند اکسل پایه، درصد، سو
   assert.equal(Math.round(rail.profit.total), 229300000);
   assert.equal(Math.round(rail.total), 268400000);
 });
+
+// ?v=219 — ستون M.F در فایل اکسل خالی است؛ انتخاب آن نباید بی‌صدا ریل را صفر کند
+test('برند ریل بدون قیمت (M.F) اخطار می‌دهد و با پرکردن قیمت رفع می‌شود', () => {
+  const mf = calculateInvoice({ ...DEFAULT_INPUTS, railBrand: 'M.F' }, DEFAULT_SETTINGS);
+  assert.ok(mf.railPriceWarning.includes('M.F'));
+  assert.ok(mf.warningItems.some((w) => w.target === 'railBrand'));
+
+  const chilik = calculateInvoice({ ...DEFAULT_INPUTS, railBrand: 'چیلیک' }, DEFAULT_SETTINGS);
+  assert.equal(chilik.railPriceWarning, '');
+  assert.equal(chilik.warningItems.some((w) => w.target === 'railBrand'), false);
+
+  // نصب ریل توسط کارفرما → تعداد صفر است، پس اخطار لازم نیست
+  const client = calculateInvoice(
+    { ...DEFAULT_INPUTS, railBrand: 'M.F', railInstalledByClient: 'بله' },
+    DEFAULT_SETTINGS
+  );
+  assert.equal(client.railPriceWarning, '');
+
+  // ثبت قیمت ستون M.F در تنظیمات → اخطار برداشته می‌شود
+  const priced = structuredClone(DEFAULT_SETTINGS);
+  priced.unitPrices = { ...priced.unitPrices, P24: 20000000, P26: 40000000, P28: 60000000 };
+  const fixed = calculateInvoice({ ...DEFAULT_INPUTS, railBrand: 'M.F' }, priced);
+  assert.equal(fixed.railPriceWarning, '');
+});
