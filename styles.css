@@ -7109,3 +7109,16 @@ body:not(.light-mode) .excel-table {
     min-width: 0;
   }
 }
+
+/* ===== ?v=211 — تب «جدول قیمت‌ها» فقط با کارت زرد انگلیسی و دو جدول ریل/موتور ===== */
+.price-toolbar {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 0.6rem;
+}
+
+#price-tables .price-en-card {
+  /* هم‌عرض و هم‌تراز با جدول‌های زیرش (۷۸۰px) */
+  max-width: 780px;
+  margin: 0 0 0.75rem;
+}

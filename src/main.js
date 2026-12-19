@@ -4,7 +4,7 @@ import { exportInvoiceToExcel } from './excel/exporter.js';
 import { generateInvoicePDF } from './pdf/generator.js';
 import { initFooterFlame } from './components/footerFlame.js';
 import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from './core/options.js';
-import { MODEL_PRICE_GROUPS, modelPriceValue } from './core/modelPrices.js';
+import { modelPriceValue } from './core/modelPrices.js';
 import { workshopValue } from './core/workshopMirror.js';
 import sheetGraph from './calculations/sheetGraph.js';
 
@@ -244,14 +244,6 @@ const PRICE_FIELD_ROWS = {
   landingPanelPrice: ['F87']
 };
 
-const PRICE_CATALOGS = [
-  { key: 'motorPrices', optionsKey: 'motorBrand', title: 'قیمت موتورها بر اساس برند' },
-  { key: 'cabinPrices', optionsKey: 'cabinStyle', title: 'قیمت کابین‌ها بر اساس نوع کابین' },
-  { key: 'landingDoorPrices', optionsKey: 'landingDoorBrand', title: 'قیمت درب طبقه بر اساس برند' },
-  { key: 'cabinDoorPrices', optionsKey: 'doorType', title: 'قیمت درب کابین بر اساس نوع درب' },
-  { key: 'controllerPrices', optionsKey: 'controllerBrand', title: 'قیمت تابلو فرمان بر اساس برند' },
-  { key: 'travelCablePrices', optionsKey: 'travelCableBrand', title: 'قیمت تراول کابل بر اساس برند' }
-];
 
 const PRICE_DEPENDENCIES = {
   motorBrand: 'motor',
@@ -2249,7 +2241,6 @@ function renderRailMotorBlock(result) {
 
   return `
     <div class="excel-block" data-excel-block="rail-motor">
-      <div class="excel-block-title">ریل و موتور <span>Price Analysis Of Important Parts</span></div>
       ${railTable}
       ${motorTable}
     </div>`;
@@ -2261,44 +2252,12 @@ function renderPriceTables() {
   const focused = document.activeElement;
   if (focused && focused.closest && focused.closest('#price-tables')) return;
 
-  const priceCell = (cell, label, value, hint = '') => `
-      <div class="cell">
-        <span class="cell-label">${label}</span>
-        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}"${hint ? ` title="${hint}"` : ''} value="${formatMoney(value)}">
-      </div>`;
-
-  const catalogBlock = (group) => {
-    const rows = optionsOf(group.optionsKey).map((opt) => `
-      <div class="cell">
-        <span class="cell-label">${opt}</span>
-        <input class="cell-input" type="text" inputmode="numeric" data-money="1" data-catalog="${group.key}" data-catalog-key="${opt}" value="${formatMoney((settings[group.key] || {})[opt] ?? 0)}">
-      </div>`).join('');
-    return `<h4>${group.title}</h4>
-    <div class="cell-grid">${rows}</div>`;
-  };
-
-  const modelBlock = (group) => {
-    const rows = group.items
-      .map(([cell, label]) => priceCell(cell, label, modelPriceValue(cell, settings.unitPrices)))
-      .join('');
-    return `<h4>${group.title}</h4>
-    <div class="cell-grid">${rows}</div>`;
-  };
-
-  // ?v=207 — بلوک «ریل و موتور» مثل اکسل کارفرما جای جدول‌های تخت قبلی را می‌گیرد
-  const railGroupTitle = 'ریل — برند و نوع';
-  const restCatalogs = PRICE_CATALOGS.filter((group) => group.key !== 'motorPrices');
-  const restModels = MODEL_PRICE_GROUPS.filter((group) => group.title !== railGroupTitle);
-
+  // ?v=211 — عنوان اضافهٔ فارسی حذف شد؛ فقط کارت زرد انگلیسی (با همان انیمیشن نوری) بالای جدول‌ها
   container.innerHTML = `
-    ${renderRailMotorBlock(lastResult)}
-    <h4>شاسی کابین و شاسی طبقه (تومان)</h4>
-    <div class="cell-grid">
-      ${priceCell('E23', 'قیمت شاسی کابین', settings.unitPrices.E23 ?? 0)}
-      ${priceCell('E24', 'قیمت شاسی طبقه', settings.unitPrices.E24 ?? 0)}
+    <div class="stage-en-card price-en-card">
+      <span class="stage-en-title">Price Analysis Of Important Parts</span>
     </div>
-    ${restCatalogs.map(catalogBlock).join('')}
-    ${restModels.map(modelBlock).join('')}
+    ${renderRailMotorBlock(lastResult)}
   `;
   bindPriceRowInputs();
 }
