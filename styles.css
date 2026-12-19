@@ -4982,7 +4982,7 @@ body:not(.light-mode) .bom-cost .cost-value {
 
 /* پالایش پایانی بخش مراحل: فاصلهٔ بلوک‌ها، برچسب‌های خواناتر، نوار پایانی هم‌فاصله */
 .bom-stages .stage-block + .stage-block {
-  margin-top: 22px;
+  margin-top: 38px;
 }
 
 .stage-table td.c-band span {
@@ -4990,16 +4990,16 @@ body:not(.light-mode) .bom-cost .cost-value {
 }
 
 .bom-stages .stages-grand {
-  margin-top: 22px;
+  margin-top: 38px;
 }
 
 @media (max-width: 560px) {
   .bom-stages .stage-block + .stage-block {
-    margin-top: 16px;
+    margin-top: 26px;
   }
 
   .bom-stages .stages-grand {
-    margin-top: 16px;
+    margin-top: 26px;
   }
 
   .stage-table td.c-band span {
@@ -6994,8 +6994,7 @@ body.light-mode .excel-block-title span { color: #6f7a63; }
   overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  justify-content: space-between;
+  justify-content: center;
   margin: 0 0 0.45rem;
   padding: 0.34rem 0.85rem;
   background: linear-gradient(
@@ -7044,18 +7043,12 @@ body.light-mode .excel-block-title span { color: #6f7a63; }
   font-weight: 800;
   letter-spacing: 0.02em;
   color: #2f3338;
+  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   animation: stageCardTitleGlow 3.6s ease-in-out infinite;
   animation-delay: var(--en-delay, 0s);
-}
-
-.stage-en-fa {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: rgba(47, 51, 56, 0.78);
-  white-space: nowrap;
 }
 
 @keyframes stageCardBreath {
@@ -7079,10 +7072,8 @@ body.light-mode .excel-block-title span { color: #6f7a63; }
 @media (max-width: 560px) {
   .stage-en-card {
     padding: 0.28rem 0.55rem;
-    gap: 0.4rem;
     margin-bottom: 0.35rem;
   }
-  .stage-en-card { flex-wrap: wrap; }
   /* «Safety Rules For The Construction And Installation Of Lifts» در موبایل دوخطی می‌شود */
   .stage-en-title {
     font-size: 0.72rem;
@@ -7091,5 +7082,4 @@ body.light-mode .excel-block-title span { color: #6f7a63; }
     flex: 1 1 auto;
     min-width: 0;
   }
-  .stage-en-fa { font-size: 0.64rem; }
 }

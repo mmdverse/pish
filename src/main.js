@@ -1851,7 +1851,6 @@ function renderBomStages() {
     const enCard = stage.titleEn
       ? `<div class="stage-en-card" style="--en-delay: -${(index * 0.9).toFixed(1)}s">
           <span class="stage-en-title">${escapeHtml(stage.titleEn)}</span>
-          <span class="stage-en-fa">${escapeHtml(stage.title)}</span>
         </div>`
       : '';
 
