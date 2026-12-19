@@ -1,4 +1,4 @@
-import { calculateInvoice, DEFAULT_INPUTS } from './calculations/engine.js';
+import { calculateInvoice, DEFAULT_INPUTS, PRICE_ANALYSIS_RAIL } from './calculations/engine.js';
 import { loadSettings, saveSettings, resetSettings, loadInvoices, saveInvoice, deleteInvoice } from './storage/invoiceStore.js';
 import { exportInvoiceToExcel } from './excel/exporter.js';
 import { generateInvoicePDF } from './pdf/generator.js';
@@ -2161,6 +2161,87 @@ function formDefaultsBlock() {
     <div id="form-defaults" class="defaults-list">${groups}</div>`;
 }
 
+// ?v=207 — بلوک «ریل و موتور» با ظاهر برگهٔ اکسل کارفرما (Price Analysis Of Important Parts)
+function renderRailMotorBlock(result) {
+  const analysis = (result && result.priceAnalysis) || null;
+  const railRows = analysis
+    ? analysis.rail
+    : PRICE_ANALYSIS_RAIL.rows.map((row) => ({
+        model: row.model,
+        cells: row.cells.map((cell) => ({ cell, value: modelPriceValue(cell, settings.unitPrices) }))
+      }));
+  const motorRows = analysis
+    ? analysis.motor
+    : [
+        [{ label: 'برند موتور:', value: '' }, { label: 'ظرفیت:', value: '' }, { label: 'سرعت:', value: '' }, { label: 'نوع موتور:', value: '' }],
+        [{ label: 'قطر فلکه:', value: '' }, { label: 'توان:', value: '' }, { label: 'آمپر:', value: '' }, { label: 'تعداد شیار:', value: '' }],
+        [{ label: 'قطر سیم بکسل:', value: '' }, { label: 'نهایت کورس:', value: '' }, { label: 'گام فلکه:', value: '' }, { label: 'انکودر:', value: '' }]
+      ];
+  const motorBrand = String((analysis && analysis.motorBrand) || currentInputs.motorBrand || '');
+  const motorPrice = analysis ? analysis.motorPrice : Number((settings.motorPrices || {})[motorBrand] || 0);
+
+  // ستون‌ها از راست به چپ: U، T، S، R (موتور) و سپس Q، P، O، N (ریل)
+  const rev = (list) => list.slice().reverse();
+  // ?v=207 — خانه‌های بدون قیمت در اکسل خالی‌اند (مثلاً ستون M.F)
+  const money = (value) => {
+    const n = Number(value);
+    return Number.isFinite(n) && n !== 0 ? formatMoney(n) : '';
+  };
+  const railInput = (cell, value, extra = '') => `<input class="ex-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}" value="${money(value)}"${extra}>`;
+  const labelRow = (row) => row.map((field) => `<td class="ex-label">${field.label}</td>`).join('');
+  const valueRow = (row) => row.map((field) => `<td class="ex-value">${field.value === null || field.value === undefined ? '' : String(field.value)}</td>`).join('');
+  const railCells = (row, rowspan = 0) =>
+    rev(row.cells)
+      .map(({ cell, value }) => `<td class="ex-price${rowspan ? '' : ''}"${rowspan ? ` rowspan="${rowspan}"` : ''}>${railInput(cell, value)}</td>`)
+      .join('');
+
+  return `
+    <div class="excel-block" data-excel-block="rail-motor">
+      <div class="excel-block-title">ریل و موتور <span>Price Analysis Of Important Parts</span></div>
+      <table class="excel-table">
+        <colgroup>
+          <col class="ex-col-brand"><col class="ex-col-cap"><col class="ex-col-num"><col class="ex-col-type">
+          <col class="ex-col-model"><col class="ex-col-money"><col class="ex-col-money"><col class="ex-col-money">
+        </colgroup>
+        <tbody>
+          <tr class="ex-row-head">
+            <th class="ex-head ex-head-motor" colspan="4">موتور</th>
+            <th class="ex-head" rowspan="2">ریل</th>
+            <th class="ex-head" rowspan="2">M.F</th>
+            <th class="ex-head" rowspan="2">چیلیک</th>
+            <th class="ex-head" rowspan="2">سوپرساورا چین</th>
+          </tr>
+          <tr class="ex-row-labels">${labelRow(motorRows[0])}</tr>
+          <tr class="ex-row-values">
+            ${valueRow(motorRows[0])}
+            <td class="ex-model" rowspan="2">${railRows[0].model}</td>
+            ${railCells(railRows[0], 2)}
+          </tr>
+          <tr class="ex-row-labels">${labelRow(motorRows[1])}</tr>
+          <tr class="ex-row-values">
+            ${valueRow(motorRows[1])}
+            <td class="ex-model" rowspan="2">${railRows[1].model}</td>
+            ${railCells(railRows[1], 2)}
+          </tr>
+          <tr class="ex-row-labels">${labelRow(motorRows[2])}</tr>
+          <tr class="ex-row-values">
+            ${valueRow(motorRows[2])}
+            <td class="ex-model">${railRows[2].model}</td>
+            ${railCells(railRows[2])}
+          </tr>
+          <tr class="ex-row-price">
+            <th class="ex-label ex-total-label" colspan="2">قیمت:</th>
+            <td class="ex-total" colspan="2">
+              <input class="ex-input ex-input-total" type="text" inputmode="numeric" data-money="1" data-price-setting="E14" data-catalog="motorPrices" data-catalog-key="${motorBrand}" value="${motorPrice ? formatMoney(motorPrice) : ''}">
+            </td>
+            <td class="ex-model">${railRows[3].model}</td>
+            ${railCells(railRows[3])}
+          </tr>
+        </tbody>
+      </table>
+    </div>`;
+}
+
 function renderPriceTables() {
   const container = document.getElementById('price-tables');
   if (!container) return;
@@ -2191,14 +2272,20 @@ function renderPriceTables() {
     <div class="cell-grid">${rows}</div>`;
   };
 
+  // ?v=207 — بلوک «ریل و موتور» مثل اکسل کارفرما جای جدول‌های تخت قبلی را می‌گیرد
+  const railGroupTitle = 'ریل — برند و نوع';
+  const restCatalogs = PRICE_CATALOGS.filter((group) => group.key !== 'motorPrices');
+  const restModels = MODEL_PRICE_GROUPS.filter((group) => group.title !== railGroupTitle);
+
   container.innerHTML = `
+    ${renderRailMotorBlock(lastResult)}
     <h4>شاسی کابین و شاسی طبقه (تومان)</h4>
     <div class="cell-grid">
       ${priceCell('E23', 'قیمت شاسی کابین', settings.unitPrices.E23 ?? 0)}
       ${priceCell('E24', 'قیمت شاسی طبقه', settings.unitPrices.E24 ?? 0)}
     </div>
-    ${PRICE_CATALOGS.map(catalogBlock).join('')}
-    ${MODEL_PRICE_GROUPS.map(modelBlock).join('')}
+    ${restCatalogs.map(catalogBlock).join('')}
+    ${restModels.map(modelBlock).join('')}
   `;
   bindPriceRowInputs();
 }
@@ -2207,6 +2294,24 @@ function bindPriceRowInputs() {
   const container = document.getElementById('price-tables');
   if (!container || container.dataset.rowsBound) return;
   container.dataset.rowsBound = '1';
+
+  // ?v=207 — «قیمت موتور» در بلوک اکسل: علاوه بر کاتالوگ برند، قیمت همان پیش‌فاکتور را هم
+  // به‌روز می‌کند تا عددِ نوشته‌شده بلافاصله روی محاسبه اثر بگذارد (مثل تغییر برند موتور).
+  container.addEventListener('change', (event) => {
+    const el = event.target.closest('[data-catalog="motorPrices"]');
+    if (!el) return;
+    const value = parseMoney(el.value);
+    const brand = el.dataset.catalogKey;
+    if (value === null || !brand) return;
+    el.value = formatMoney(value);
+    currentInputs.motorPrice = value;
+    const field = document.querySelector('[data-field="motorPrice"]');
+    if (field) {
+      field.value = formatMoney(value);
+      field.closest('.cell')?.classList.add('is-manual');
+    }
+    updateCalculation();
+  });
   container.addEventListener('input', (event) => {
     const el = event.target.closest('[data-price-row]');
     if (!el) return;

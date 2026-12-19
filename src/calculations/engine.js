@@ -68,6 +68,43 @@ export const DEFAULT_INPUTS = {
 
 // ?v=182 — اخطارهای شیت اکسل (ستون B) و فیلد فرمی که هر کدام به آن مربوط است.
 // `target` همان data-field فرم است تا با کلیک روی اخطار، مستقیم به همان فیلد برویم.
+// ?v=207 — چیدمان بلوک «ریل و موتور» دقیقاً مطابق شیت اکسل (Price Analysis Of Important Parts)
+export const PRICE_ANALYSIS_RAIL = {
+  brands: [
+    { title: "سوپرساورا چین", cell: "N22" },
+    { title: "چیلیک", cell: "O22" },
+    { title: "M.F", cell: "P22" }
+  ],
+  rows: [
+    { model: "T5", modelCell: "Q24", cells: ["N24", "O24", "P24"] },
+    { model: "T9", modelCell: "Q26", cells: ["N26", "O26", "P26"] },
+    { model: "T16T90", modelCell: "Q28", cells: ["N28", "O28", "P28"] },
+    { model: "T16T89", modelCell: "Q29", cells: ["N29", "O29", "P29"] }
+  ]
+};
+
+// ردیف‌های برچسب/مقدار موتور؛ ترتیب از راست به چپ: U، T، S، R
+export const PRICE_ANALYSIS_MOTOR = [
+  [
+    { label: "برند موتور:", cell: "U24" },
+    { label: "ظرفیت:", cell: "T24" },
+    { label: "سرعت:", cell: "S24" },
+    { label: "نوع موتور:", cell: "R24" }
+  ],
+  [
+    { label: "قطر فلکه:", cell: "U26" },
+    { label: "توان:", cell: "T26" },
+    { label: "آمپر:", cell: "S26" },
+    { label: "تعداد شیار:", cell: "R26" }
+  ],
+  [
+    { label: "قطر سیم بکسل:", cell: "U28" },
+    { label: "نهایت کورس:", cell: "T28" },
+    { label: "گام فلکه:", cell: "S28" },
+    { label: "انکودر:", cell: "R28" }
+  ]
+];
+
 export const WARNING_SPECS = [
   { cell: "B32", label: "نوع ریل", target: "railCabin" },
   { cell: "B31", label: "زنجیر جبران", target: "compChain" },
@@ -617,6 +654,17 @@ export function calculateInvoice(rawInputs, settings = {}) {
       motorKindValue: spec.R24,
       counterweightStatusValue: spec.B30,
       panelPowerValue: spec.U11
+    },
+    priceAnalysis: {
+      rail: PRICE_ANALYSIS_RAIL.rows.map((row) => ({
+        model: get(row.modelCell) || row.model,
+        cells: row.cells.map((cell) => ({ cell, value: get(cell) }))
+      })),
+      motor: PRICE_ANALYSIS_MOTOR.map((row) =>
+        row.map((field) => ({ label: field.label, cell: field.cell, value: get(field.cell) }))
+      ),
+      motorPrice: num(get("E14"), 0),
+      motorBrand: get("U24")
     },
     items: [...items, ...blankRows],
     installItems,

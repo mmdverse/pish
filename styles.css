@@ -6827,3 +6827,163 @@ body.light-mode .bom-save-price-row .rate-save {
     font-size: 0.7rem;
   }
 }
+
+/* ===== ?v=207 — بلوک‌های «عین اکسل» در تب جدول قیمت‌ها ===== */
+.excel-block {
+  margin: 0 0 1.1rem;
+  padding: 0;
+  overflow-x: auto;
+  border: 0;
+  direction: rtl;
+}
+
+.excel-block-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #c8d3bd;
+  margin: 0 2px 0.4rem;
+  letter-spacing: 0.2px;
+}
+
+.excel-block-title span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #7f8a76;
+  letter-spacing: 0.4px;
+}
+
+body.light-mode .excel-block-title { color: #3f4a33; }
+body.light-mode .excel-block-title span { color: #6f7a63; }
+
+.excel-table {
+  width: 100%;
+  max-width: 780px;
+  min-width: 430px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: #dee7d1;
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.15;
+}
+
+/* ضخامت خطوط مثل اکسل: کادر بیرونی و جداکنندهٔ بخش‌ها ضخیم، شبکهٔ داخلی نازک */
+.excel-table th,
+.excel-table td {
+  border: 1px solid #1f1f1f;
+  padding: 2px 3px;
+  text-align: center;
+  vertical-align: middle;
+  height: 25px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.excel-table tr > *:first-child { border-right-width: 2px; }
+.excel-table tr > *:last-child { border-left-width: 2px; }
+.excel-table tr:first-child > * { border-top-width: 2px; }
+.excel-table tr:last-child > * { border-bottom-width: 2px; }
+
+.excel-table th.ex-head {
+  background: #9bbb59;
+  color: #16210c;
+  font-weight: 700;
+  font-size: 12.5px;
+  border-color: #1f1f1f;
+}
+
+.excel-table th.ex-head-motor { font-size: 13px; }
+
+.excel-table th.ex-label,
+.excel-table td.ex-label {
+  background: #dee7d1;
+  color: #16210c;
+  font-size: 11.5px;
+}
+
+.excel-table td.ex-value {
+  background: #eff3ea;
+  color: #111111;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.excel-table th.ex-model,
+.excel-table td.ex-model {
+  background: #9bbb59;
+  color: #16210c;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.excel-table td.ex-price { background: #dee7d1; padding: 0; }
+
+.excel-table th.ex-total-label { background: #dee7d1; color: #111111; font-size: 12.5px; }
+.excel-table td.ex-total { background: #dee7d1; padding: 0; }
+
+.excel-table input.ex-input {
+  width: 100%;
+  height: 100%;
+  min-height: 23px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: 11.5px;
+  text-align: center;
+  padding: 2px 2px;
+  direction: ltr;
+  border-radius: 0;
+}
+
+.excel-table input.ex-input:focus {
+  background: #fffbe6;
+  box-shadow: inset 0 0 0 1px #a67c00;
+}
+
+.excel-table input.ex-input-total {
+  color: #e01b1b;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.excel-table col.ex-col-brand { width: 16.5%; }
+.excel-table col.ex-col-cap { width: 11%; }
+.excel-table col.ex-col-num { width: 9.5%; }
+.excel-table col.ex-col-type { width: 12.5%; }
+.excel-table col.ex-col-model { width: 11.5%; }
+.excel-table col.ex-col-money { width: 13%; }
+
+@media (max-width: 560px) {
+  .excel-table { min-width: 0; width: 100%; font-size: 9px; }
+  .excel-table th,
+  .excel-table td { height: 23px; padding: 1px 1px; }
+  .excel-table th.ex-head { font-size: 10px; white-space: normal; line-height: 1.05; }
+  .excel-table th.ex-head-motor { font-size: 11px; }
+  .excel-table th.ex-label,
+  .excel-table td.ex-label { font-size: 8.5px; white-space: normal; line-height: 1.05; }
+  .excel-block-title { font-size: 0.74rem; }
+  .excel-block-title span { font-size: 0.6rem; }
+  .excel-table td.ex-value { font-size: 9.5px; white-space: normal; line-height: 1.05; }
+  .excel-table th.ex-model,
+  .excel-table td.ex-model { font-size: 10px; }
+  .excel-table input.ex-input { font-size: 8.5px; min-height: 21px; padding: 2px 1px; }
+  .excel-table input.ex-input-total { font-size: 10px; }
+  .excel-table th.ex-total-label { font-size: 10.5px; }
+  .excel-table col.ex-col-brand { width: 17%; }
+  .excel-table col.ex-col-cap { width: 10%; }
+  .excel-table col.ex-col-num { width: 8.5%; }
+  .excel-table col.ex-col-type { width: 11.5%; }
+  .excel-table col.ex-col-model { width: 12.5%; }
+  .excel-table col.ex-col-money { width: 13.5%; }
+}
