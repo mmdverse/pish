@@ -6786,3 +6786,44 @@ body.light-mode .bom-title-row .rate-save {
     font-size: 0.82rem;
   }
 }
+
+/* ===== ?v=206 — دکمهٔ «ذخیره قیمت واحد» در انتهای بلوک «محاسبهٔ کامل» (زیر کادر «با استاندارد») ===== */
+.bom-save-price-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.7rem;
+}
+
+.bom-save-price-row .rate-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.6rem;
+  height: 28px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+
+.bom-save-price-row .rate-save i {
+  font-size: 0.92rem;
+}
+
+body.light-mode .bom-save-price-row .rate-save {
+  background: #3f3f46;
+  color: #ffffff;
+}
+
+@media (max-width: 560px) {
+  .bom-save-price-row {
+    justify-content: stretch;
+  }
+
+  .bom-save-price-row .rate-save {
+    flex: 1 1 auto;
+    justify-content: center;
+    height: 30px;
+    font-size: 0.7rem;
+  }
+}

@@ -1291,7 +1291,12 @@ function renderBomItems() {
       </div>
     </div>
     <div class="bom-rings" aria-hidden="true"></div>
-    ${costCard}`;
+    ${costCard}
+    <div class="bom-save-price-row">
+      <button id="btn-save-unit-prices" class="btn rate-save" title="قیمت واحدهایی که در جدول عوض کرده‌اید را به‌عنوان پیش‌فرض ذخیره کن">
+        <i class="ri-save-3-line"></i><span class="rate-save-label">ذخیره قیمت واحد</span>
+      </button>
+    </div>`;
 
   const paintLiveTotals = () => {
     // while the user types in a tax box the whole table is not re-rendered,
@@ -2697,31 +2702,36 @@ document.getElementById('btn-save-prices').onclick = () => {
 
 // ?v=205 — «ذخیره قیمت واحد»: قیمت‌هایی که در ستون «قیمت واحد» جدول محاسبهٔ کامل دستی عوض شده‌اند
 // به‌عنوان پیش‌فرض ذخیره می‌شوند (settings.priceOverrides) تا با رفرش برگردند به قبل.
-const saveUnitPricesBtn = document.getElementById('btn-save-unit-prices');
-if (saveUnitPricesBtn) {
-  saveUnitPricesBtn.onclick = () => {
-    const overrides = currentInputs.manualOverrides || {};
-    const cells = Object.keys(overrides).filter(
-      (cell) => /^F\d+$/.test(cell) && overrides[cell] !== null && overrides[cell] !== ''
-    );
-    if (!cells.length) {
-      alert('قیمت واحدی تغییر نکرده است. اول در ستون «قیمت واحد» عدد دلخواه را وارد کنید.');
-      return;
-    }
-    if (!settings.priceOverrides) settings.priceOverrides = {};
-    cells.forEach((cell) => {
-      settings.priceOverrides[cell] = overrides[cell];
-    });
-    saveSettings(settings);
-    // حالا که پیش‌فرض شد، حالت «ویرایش دستی» همان خانه‌ها برداشته می‌شود تا نشانگر نمانَد
-    cells.forEach((cell) => {
-      delete currentInputs.manualOverrides[cell];
-    });
-    updateCalculation();
-    renderBomItems();
-    alert(`${toFa(cells.length)} قیمت واحد به‌عنوان پیش‌فرض ذخیره شد.`);
-  };
+// ?v=206 — دکمه به انتهای «محاسبهٔ کامل» (زیر کادر «با استاندارد») منتقل شد و همراه جدول دوباره
+// ساخته می‌شود؛ برای همین به‌جای onclick مستقیم، رویداد کلیک به‌صورت delegation گرفته می‌شود.
+function saveUnitPrices() {
+  const overrides = currentInputs.manualOverrides || {};
+  const cells = Object.keys(overrides).filter(
+    (cell) => /^F\d+$/.test(cell) && overrides[cell] !== null && overrides[cell] !== ''
+  );
+  if (!cells.length) {
+    alert('قیمت واحدی تغییر نکرده است. اول در ستون «قیمت واحد» عدد دلخواه را وارد کنید.');
+    return;
+  }
+  if (!settings.priceOverrides) settings.priceOverrides = {};
+  cells.forEach((cell) => {
+    settings.priceOverrides[cell] = overrides[cell];
+  });
+  saveSettings(settings);
+  // حالا که پیش‌فرض شد، حالت «ویرایش دستی» همان خانه‌ها برداشته می‌شود تا نشانگر نمانَد
+  cells.forEach((cell) => {
+    delete currentInputs.manualOverrides[cell];
+  });
+  updateCalculation();
+  renderBomItems();
+  alert(`${toFa(cells.length)} قیمت واحد به‌عنوان پیش‌فرض ذخیره شد.`);
 }
+
+document.addEventListener('click', (event) => {
+  if (!event.target || !event.target.closest) return;
+  if (!event.target.closest('#btn-save-unit-prices')) return;
+  saveUnitPrices();
+});
 
 function syncRateBox() {
   const partsEl = document.getElementById('ui-parts-profit');
