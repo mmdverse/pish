@@ -2695,6 +2695,34 @@ document.getElementById('btn-save-prices').onclick = () => {
   persistSettings('قیمت‌ها ذخیره شد و از همین حالا روی محاسبات اعمال می‌شود.');
 };
 
+// ?v=205 — «ذخیره قیمت واحد»: قیمت‌هایی که در ستون «قیمت واحد» جدول محاسبهٔ کامل دستی عوض شده‌اند
+// به‌عنوان پیش‌فرض ذخیره می‌شوند (settings.priceOverrides) تا با رفرش برگردند به قبل.
+const saveUnitPricesBtn = document.getElementById('btn-save-unit-prices');
+if (saveUnitPricesBtn) {
+  saveUnitPricesBtn.onclick = () => {
+    const overrides = currentInputs.manualOverrides || {};
+    const cells = Object.keys(overrides).filter(
+      (cell) => /^F\d+$/.test(cell) && overrides[cell] !== null && overrides[cell] !== ''
+    );
+    if (!cells.length) {
+      alert('قیمت واحدی تغییر نکرده است. اول در ستون «قیمت واحد» عدد دلخواه را وارد کنید.');
+      return;
+    }
+    if (!settings.priceOverrides) settings.priceOverrides = {};
+    cells.forEach((cell) => {
+      settings.priceOverrides[cell] = overrides[cell];
+    });
+    saveSettings(settings);
+    // حالا که پیش‌فرض شد، حالت «ویرایش دستی» همان خانه‌ها برداشته می‌شود تا نشانگر نمانَد
+    cells.forEach((cell) => {
+      delete currentInputs.manualOverrides[cell];
+    });
+    updateCalculation();
+    renderBomItems();
+    alert(`${toFa(cells.length)} قیمت واحد به‌عنوان پیش‌فرض ذخیره شد.`);
+  };
+}
+
 function syncRateBox() {
   const partsEl = document.getElementById('ui-parts-profit');
   const instEl = document.getElementById('ui-install-profit');

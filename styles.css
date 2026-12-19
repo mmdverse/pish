@@ -6743,3 +6743,46 @@ body.light-mode {
     --ring-w: 1px;
   }
 }
+
+/* ===== ?v=205 — عنوان «محاسبهٔ کامل» + دکمهٔ «ذخیره قیمت واحد» =====
+   دکمه دقیقاً همان ظاهر و آیکون دکمهٔ «ذخیره» درصدها را دارد (rate-save + ri-save-3-line). */
+.bom-section-title.bom-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.bom-title-row .rate-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.55rem;
+  height: 26px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+
+.bom-title-row .rate-save i {
+  font-size: 0.9rem;
+}
+
+body.light-mode .bom-title-row .rate-save {
+  background: #3f3f46;
+  color: #ffffff;
+}
+
+@media (max-width: 560px) {
+  .bom-title-row .rate-save {
+    height: 24px;
+    font-size: 0.64rem;
+    padding: 0 0.45rem;
+  }
+
+  .bom-title-row .rate-save i {
+    font-size: 0.82rem;
+  }
+}
