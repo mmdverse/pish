@@ -2309,12 +2309,14 @@ function renderPriceSheetTables(result) {
             <td class="ex-price" colspan="2">${priceInput('T19')}</td>
           </tr>
           <tr>
-            ${label('قیمت استیل درب کابین:', 'ex-label', 2)}
-            ${value('S20', 'ex-value-strong ex-value-price')}
-            ${value('R20', 'ex-value-alt ex-value-price')}
-            ${label('قیمت استیل درب طبقه:', 'ex-label', 2)}
-            ${value('O20', 'ex-value-strong ex-value-price')}
-            ${value('N20', 'ex-value-alt ex-value-price')}
+            ${label('قیمت استیل درب کابین:', 'ex-label', 4)}
+            ${value('S20', 'ex-value-strong ex-value-price', 2)}
+            ${value('R20', 'ex-value-alt ex-value-price', 2)}
+          </tr>
+          <tr>
+            ${label('قیمت استیل درب طبقه:', 'ex-label', 4)}
+            ${value('O20', 'ex-value-strong ex-value-price', 2)}
+            ${value('N20', 'ex-value-alt ex-value-price', 2)}
           </tr>
         </tbody>
       </table>`;
