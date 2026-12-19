@@ -113,6 +113,29 @@ test('استیل درب طبقه، ردیف استیل را فعال می‌کن
   assert.ok(steelRow.unitPrice > 0);
 });
 
+// ?v=202 — فرمول جدید اکسل ۱۲۵ برای «استیل درب طبقه» (H56):
+// اگر رنگ درب طبقه «رنگ کوره» باشد صفر، اگر وضعیت درب‌ها همه رنگ کوره باشد صفر،
+// اگر پیلوت استیل باشد ۱، وگرنه به تعداد توقف‌ها.
+test('استیل درب طبقه: رنگ کوره بودن درب طبقه، تعداد استیل را صفر می‌کند', () => {
+  const painted = calculateInvoice(
+    { ...DEFAULT_INPUTS, landingDoorSteel: 'رنگ کوره', doorStatus: 'همه درب ها استیل' },
+    DEFAULT_SETTINGS
+  );
+  const row = painted.items.find((i) => i.name === 'استیل درب طبقه');
+  assert.equal(row.qty, 0);
+  assert.equal(painted.summary.grandTotal, 2014100000);
+});
+
+test('استیل درب طبقه: پیلوت استیل یک عدد و همه استیل به تعداد توقف', () => {
+  const base = { ...DEFAULT_INPUTS, landingDoorSteel: 'استیل نقره ای' };
+  const pilot = calculateInvoice({ ...base, doorStatus: 'درب پیلوت استیل' }, DEFAULT_SETTINGS);
+  const all = calculateInvoice({ ...base, doorStatus: 'همه درب ها استیل' }, DEFAULT_SETTINGS);
+  assert.equal(pilot.items.find((i) => i.name === 'استیل درب طبقه').qty, 1);
+  assert.equal(all.items.find((i) => i.name === 'استیل درب طبقه').qty, DEFAULT_INPUTS.stops);
+  const paintedStatus = calculateInvoice({ ...base, doorStatus: 'همه درب ها رنگ کوره' }, DEFAULT_SETTINGS);
+  assert.equal(paintedStatus.items.find((i) => i.name === 'استیل درب طبقه').qty, 0);
+});
+
 test('شاسی طبقه ارتفاع بلند، ردیف اضافه و قیمت شاسی را تغییر می‌دهد', () => {
   const normal = calculateInvoice({ ...DEFAULT_INPUTS, landingPanelStatus: 'شاسی پیلوت معمولی' }, DEFAULT_SETTINGS);
   const tall = calculateInvoice({ ...DEFAULT_INPUTS, landingPanelStatus: 'شاسی همه طبقات ارتفاع بلند 170cm' }, DEFAULT_SETTINGS);
