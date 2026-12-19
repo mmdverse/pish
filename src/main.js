@@ -17,6 +17,8 @@ const TAX_NOTE_CELLS = {};
 
 let settings = loadSettings();
 let lastResult = null;
+// ?v=203 — تایمر کوتاه برای به‌روزرسانی جمع‌ها هنگام تایپ در جدول (بدون منتظر ماندن برای blur)
+let totalsRefreshTimer = 0;
 let currentLayout = settings.defaults?.layout || 'grid3';
 let warehouseTab = 'invoice';
 let sectionNodes = [];
@@ -1378,8 +1380,6 @@ function fitMoneyCells() {
       if (cell.querySelector('input')) return;
       const text = cell.textContent.trim();
       if (!text) return;
-      const cs = getComputedStyle(cell);
-      const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
       const group = cell.classList.contains('c-total')
         ? 'total'
         : cell.classList.contains('c-price')
@@ -1387,16 +1387,23 @@ function fitMoneyCells() {
           : 'cost';
       const row = cell.closest('tr');
       const special = row && row.matches(SPECIAL) ? 's' : 'n';
-      cells.push({
-        cell,
-        text,
-        avail: cell.clientWidth - padding,
-        base: parseFloat(cs.fontSize) || 12,
-        key: `${group}|${special}`,
-        weight: cs.fontWeight,
-        family: cs.fontFamily
-      });
+      cells.push({ cell, text, key: `${group}|${special}` });
     });
+  // ?v=203 — قبلاً «پایهٔ» اندازه‌گیری از getComputedStyle خوانده می‌شد که خودِ اندازهٔ کوچک‌شدهٔ
+  // پاس قبلی را برمی‌گرداند؛ نتیجه این بود که با هر رندر/اسکرول فونت اعداد یک پله کوچک‌تر می‌شد.
+  // حالا اول استایل درون‌خطی پاک می‌شود تا اندازه‌گیری همیشه روی اندازهٔ طبیعی CSS انجام شود
+  // (پس فونت می‌تواند در عرض بزرگ‌تر دوباره بزرگ شود و هرگز آبشاری کوچک نمی‌شود).
+  cells.forEach((c) => {
+    c.cell.style.fontSize = '';
+  });
+  cells.forEach((c) => {
+    const cs = getComputedStyle(c.cell);
+    const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    c.avail = c.cell.clientWidth - padding;
+    c.base = parseFloat(cs.fontSize) || 12;
+    c.weight = cs.fontWeight;
+    c.family = cs.fontFamily;
+  });
   // ?v=177 — اندازه‌گیری با canvas (بدون layout) و یک پاس نوشتن
   const buckets = new Map();
   cells.forEach((c) => {
@@ -1432,17 +1439,19 @@ function fitNameText() {
       ? (td.childNodes[0] && td.childNodes[0].textContent ? td.childNodes[0].textContent : '').trim()
       : td.textContent.trim();
     if (!text) return;
-    const cs = getComputedStyle(td);
+    items.push({ td, text, sub: !!subEl });
+  });
+  // ?v=203 — پایهٔ اندازه‌گیری = اندازهٔ طبیعی CSS (نه اندازهٔ کوچک‌شدهٔ پاس قبلی)
+  items.forEach((it) => {
+    it.td.style.fontSize = '';
+  });
+  items.forEach((it) => {
+    const cs = getComputedStyle(it.td);
     const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-    items.push({
-      td,
-      text,
-      sub: !!subEl,
-      avail: td.clientWidth - padding - 2,
-      base: parseFloat(cs.fontSize) || 12,
-      weight: cs.fontWeight,
-      family: cs.fontFamily
-    });
+    it.avail = it.td.clientWidth - padding - 2;
+    it.base = parseFloat(cs.fontSize) || 12;
+    it.weight = cs.fontWeight;
+    it.family = cs.fontFamily;
   });
   items.forEach((it) => {
     if (!it.sub) it.td.style.whiteSpace = 'nowrap';
@@ -1610,17 +1619,20 @@ function fitUnitText() {
       if (cell.querySelector('input, select, button')) return;
       const text = cell.textContent.trim();
       if (!text) return;
-      const cs = getComputedStyle(cell);
-      const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      cells.push({
-        cell,
-        text,
-        avail: cell.clientWidth - Math.min(padding, cell.clientWidth * 0.25) - 1,
-        base: parseFloat(cs.fontSize) || 10,
-        weight: cs.fontWeight,
-        family: cs.fontFamily
-      });
+      cells.push({ cell, text });
     });
+  // ?v=203 — مثل fitMoneyCells: اول اندازهٔ درون‌خطی پاک، بعد اندازهٔ طبیعی خوانده می‌شود
+  cells.forEach((c) => {
+    c.cell.style.fontSize = '';
+  });
+  cells.forEach((c) => {
+    const cs = getComputedStyle(c.cell);
+    const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    c.avail = c.cell.clientWidth - Math.min(padding, c.cell.clientWidth * 0.25) - 1;
+    c.base = parseFloat(cs.fontSize) || 10;
+    c.weight = cs.fontWeight;
+    c.family = cs.fontFamily;
+  });
   cells.forEach((c) => {
     if (c.avail < 5) return;
     const w = measureTextWidth(c.text, `${c.weight} ${c.base}px ${c.family}`);
@@ -2583,6 +2595,14 @@ if (bomTable) {
         const q = parseMoney(qtyEl.value) || 0;
         const pr = parseMoney(priceEl.value) || 0;
         totalCell.textContent = fmt(Math.round(q * pr));
+        // ?v=203 — تا حالا این‌جا مستقیم return می‌شد و جمع کل/سودها تا خارج شدن از جدول
+        // به‌روز نمی‌شدند (مشکل «اجناس اضافی در جمع کل اضافه نمی‌شود»). حالا با ۴۰۰ms تأخیر
+        // محاسبه دوباره اجرا می‌شود؛ چون فوکوس داخل جدول است، ردیف‌ها بازسازی نمی‌شوند.
+        if (totalsRefreshTimer) clearTimeout(totalsRefreshTimer);
+        totalsRefreshTimer = setTimeout(() => {
+          totalsRefreshTimer = 0;
+          updateCalculation();
+        }, 400);
         return;
       }
     }

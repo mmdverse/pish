@@ -263,6 +263,9 @@ export const STAGES = [
   }
 ];
 
+// ردیف‌های خالی «اجناس اضافی» که کاربر می‌تواند پر کند (۱۴۸ و ۱۴۹ در اکسل، ۱۵۰ در اپ)
+export const EXTRA_ITEM_ROWS = [148, 149, 150];
+
 const CEIL_TO = 100000;
 
 function ceilTo(value, step = CEIL_TO) {
@@ -500,6 +503,12 @@ export function calculateInvoice(rawInputs, settings = {}) {
       const rows = itemMeta
         .filter((meta) => meta.row <= 149 && stage.itemCategories.includes(meta.category))
         .map((meta) => meta.row);
+      // ?v=203 — سه ردیف خالی «اجناس اضافی» (۱۴۸/۱۴۹/۱۵۰) در فهرست اقلام نیستند (چون شرحشان
+      // دستی است)، ولی باید در جمع همان مرحله بیایند؛ وگرنه مبلغشان فقط در سودِ قطعات
+      // دیده می‌شد و به قیمت کل نمی‌رسید.
+      if (stage.itemCategories.includes("اجناس اضافی")) {
+        EXTRA_ITEM_ROWS.forEach((row) => rows.push(row));
+      }
       const stageItems = rows.map((row) => readRow(itemByRow, row));
       const installs = stage.installRows.map((row) => readRow(installByRow, row));
       const partsBase = stageItems.reduce((sum, it) => sum + it.total, 0);

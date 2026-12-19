@@ -4436,6 +4436,16 @@ body:not(.light-mode) .bom-table td.c-band {
   color: #141a22;
 }
 
+/* ?v=203 — پهنای عدد نباید به اندازهٔ فونت خودش وابسته باشد، وگرنه حلقهٔ بازخورد
+   می‌سازد (فونت کوچک‌تر ← خانه باریک‌تر ← فونت کوچک‌تر) و با هر اسکرول ریزتر می‌شد. */
+.bom-cost .cost-card-row .cost-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  text-align: left;
+  padding-inline-start: 0.35rem;
+}
+
 body:not(.light-mode) .bom-cost .cost-card {
   background: #171b20;
   border-color: rgba(255, 255, 255, 0.14);
