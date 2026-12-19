@@ -6702,16 +6702,9 @@ body.light-mode .warn-ack:focus-visible {
   }
 }
 
-/* ===== ?v=199 — کادر نازک‌تر + نورِ گردانِ واضح دور هر بخش =====
-   کادرها یک مستطیل واحد و دقیقاً هم‌تراز با جعبهٔ جدول‌اند (مثل ?v=197) ولی نازک‌تر: ۲px دسکتاپ / ۱٫۵px موبایل.
-   نور: یک قوسِ روشن که آرام دور کادر می‌گردد (conic-gradient + @property) و با ماسک، فقط روی نوارِ کادر دیده می‌شود.
-   تم روز: خط مشکی + نور طلایی | تم شب: خط زرد + نور تقریباً سفید. */
-@property --ring-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
+/* ===== ?v=204 — کادرها ساده و نازک‌تر (بدون نور گردان) =====
+   کادرها یک مستطیل واحد و دقیقاً هم‌تراز با جعبهٔ جدول‌اند (مثل ?v=197) و دیگر هیچ انیمیشنی ندارند:
+   ۱٫۵px دسکتاپ / ۱px موبایل. تم روز: خط مشکی | تم شب: خط زرد کاماک. */
 :root {
   --group-line: #ffd24a;
 }
@@ -6732,50 +6725,21 @@ body.light-mode {
 }
 
 .bom-ring {
-  --ring-w: 2px;
-  --ring-spark: #fffbe0;
+  --ring-w: 1.5px;
   position: absolute;
   box-sizing: border-box;
   padding: var(--ring-w);
   border-radius: 0;
-  background-image:
-    conic-gradient(
-      from var(--ring-angle),
-      transparent 0deg,
-      var(--ring-spark) 34deg,
-      transparent 96deg,
-      transparent 180deg,
-      var(--ring-spark) 214deg,
-      transparent 276deg
-    ),
-    linear-gradient(var(--group-line), var(--group-line));
+  background: var(--group-line);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: ringSweep 3s linear infinite;
-  animation-delay: calc(var(--ring-i, 0) * -0.4s);
   pointer-events: none;
-}
-
-body.light-mode .bom-ring {
-  --ring-spark: #ffb300;
-}
-
-@keyframes ringSweep {
-  to {
-    --ring-angle: 360deg;
-  }
 }
 
 @media (max-width: 560px) {
   .bom-ring {
-    --ring-w: 1.5px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bom-ring {
-    animation: none;
+    --ring-w: 1px;
   }
 }
