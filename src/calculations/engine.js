@@ -210,12 +210,13 @@ const DEFAULT_TRAVEL_PRICES = {
 
 export const PRICE_SPECS = [
   { key: "motor", field: "motorPrice", cell: "E14", label: "قیمت موتور", catalog: "motorPrices", optionKey: "motorBrand" },
-  { key: "cabin", field: "cabinPrice", cell: "E19", label: "قیمت کابین", catalog: "cabinPrices", optionKey: "cabinStyle" },
-  { key: "landingDoor", field: "landingDoorPrice", cell: "E20", label: "قیمت درب طبقه", catalog: "landingDoorPrices", optionKey: "landingDoorBrand" },
-  { key: "cabinDoor", field: "cabinDoorPrice", cell: "E21", label: "قیمت درب کابین", catalog: "cabinDoorPrices", optionKey: "doorType" },
+  // ?v=217 — قیمت این چهار قلم مثل «Price Analysis Of Important Parts» در اکسل از فرمول می‌آید
+  { key: "cabin", field: "cabinPrice", cell: "E19", label: "قیمت کابین", catalog: "cabinPrices", optionKey: "cabinStyle", formulaCell: "N7" },
+  { key: "landingDoor", field: "landingDoorPrice", cell: "E20", label: "قیمت درب طبقه", catalog: "landingDoorPrices", optionKey: "landingDoorBrand", formulaCell: "N12" },
+  { key: "cabinDoor", field: "cabinDoorPrice", cell: "E21", label: "قیمت درب کابین", catalog: "cabinDoorPrices", optionKey: "doorType", formulaCell: "Q12" },
   { key: "cabinPanel", field: "cabinPanelPrice", cell: "E23", label: "قیمت شاسی کابین" },
   { key: "landingPanel", field: "landingPanelPrice", cell: "E24", label: "قیمت شاسی طبقه" },
-  { key: "controller", field: "controllerPrice", cell: "E27", label: "قیمت تابلو فرمان", catalog: "controllerPrices", optionKey: "controllerBrand" }
+  { key: "controller", field: "controllerPrice", cell: "E27", label: "قیمت تابلو فرمان", catalog: "controllerPrices", optionKey: "controllerBrand", formulaCell: "S12", formulaNoteOff: true }
 ];
 
 export function resolvePrices(inputs, settings = {}) {
@@ -230,7 +231,10 @@ export function resolvePrices(inputs, settings = {}) {
     const base = catalogValue !== null && catalogValue > 0 ? catalogValue : fallback;
     const value = manual > 0 ? manual : base;
     result[spec.key] = {
+      key: spec.key,
       cell: spec.cell,
+      formulaCell: spec.formulaCell || null,
+      formulaNoteOff: spec.formulaNoteOff === true,
       label: spec.label,
       option: option || null,
       value,
@@ -404,37 +408,74 @@ export function migrateLegacyRail(inputs) {
   return { ...inputs, railCabin: pair[0], railCw: pair[1] };
 }
 
+// ?v=217 — قیمت‌های «تحلیل اکسل» زیر این مقدار آستانه، جای‌نگهدار (مثل 999 = استعلام) هستند
+const EXCEL_PRICE_MIN = 1000000;
+
 export function createModel(rawInputs, settings = {}) {
   const inputs = { ...DEFAULT_INPUTS, ...migrateLegacyRail(rawInputs) };
   const literals = buildLiterals(settings);
   const baseOverrides = buildInputOverrides(inputs);
 
   const priceInfo = resolvePrices(inputs, settings);
-  const priceOverrides = {};
-  Object.values(priceInfo).forEach((info) => {
-    priceOverrides[info.cell] = info.value;
-  });
-
-  const settingsPriceOverrides = (settings && settings.priceOverrides) || {};
-  const overrides = { ...settingsPriceOverrides, ...baseOverrides, ...priceOverrides };
 
   const manual = inputs.manualOverrides || {};
-  Object.entries(manual).forEach(([cell, value]) => {
-    if (value === null || value === undefined || value === "") return;
-    if (typeof value === "string" && !Number.isFinite(Number(value))) {
-      overrides[cell] = value;
-    } else {
-      overrides[cell] = num(value);
-    }
-  });
   const travelPrices = { ...DEFAULT_TRAVEL_PRICES, ...((settings && settings.travelCablePrices) || {}) };
-  if (inputs.travelCableBrand && travelPrices[inputs.travelCableBrand] !== undefined) {
-    overrides.F89 = num(travelPrices[inputs.travelCableBrand]);
-  }
   // سه ردیف «اجناس اضافی» (۱۴۶–۱۴۸) مثل اکسل فرمول دارند: قیمت کل = تعداد × قیمت واحد
   // و جمع اقلام (F149) تا ۱۴۸ ادامه دارد تا این سه ردیف هم در سود و جمع کل بیایند.
   const formulas = { ...sheetGraph, E150: "H150*F150", F151: "SUM(E37:E150)" };
-  const model = new SheetModel({ formulas, literals, overrides });
+
+  const buildModel = () => {
+    const priceOverrides = {};
+    Object.values(priceInfo).forEach((info) => {
+      priceOverrides[info.cell] = info.value;
+    });
+    const settingsPriceOverrides = (settings && settings.priceOverrides) || {};
+    const overrides = { ...settingsPriceOverrides, ...baseOverrides, ...priceOverrides };
+    Object.entries(manual).forEach(([cell, value]) => {
+      if (value === null || value === undefined || value === "") return;
+      if (typeof value === "string" && !Number.isFinite(Number(value))) {
+        overrides[cell] = value;
+      } else {
+        overrides[cell] = num(value);
+      }
+    });
+    if (inputs.travelCableBrand && travelPrices[inputs.travelCableBrand] !== undefined) {
+      overrides.F89 = num(travelPrices[inputs.travelCableBrand]);
+    }
+    return new SheetModel({ formulas, literals, overrides });
+  };
+
+  // پاس اول با قیمت‌های کاتالوگ/دستی، تا خروجی فرمول‌های تحلیل اکسل خوانده شود
+  let model = buildModel();
+
+  // پاس دوم: اگر کاربر قیمتی دستی وارد نکرده باشد، قیمت از فرمول اکسل می‌آید
+  // (N7 کابین، N12 درب طبقه، Q12 درب کابین، S12 تابلو فرمان). اگر فرمول متنی/جای‌نگهدار
+  // برگرداند (مثل «نداریم» یا 999)، قیمت کاتالوگ می‌ماند و متن فرمول به‌عنوان یادداشت نشان داده می‌شود.
+  let changed = false;
+  Object.values(priceInfo).forEach((info) => {
+    if (!info.formulaCell) return;
+    let raw = null;
+    try {
+      raw = model.getCell(info.formulaCell);
+    } catch (err) {
+      raw = null;
+    }
+    info.formula = raw;
+    if (info.manual) return;
+    const numeric = typeof raw === "number" ? raw : Number(raw);
+    if (Number.isFinite(numeric) && numeric > EXCEL_PRICE_MIN) {
+      if (info.value !== numeric) {
+        info.value = numeric;
+        info.source = "excel";
+        changed = true;
+      }
+    } else if (!info.formulaNoteOff) {
+      const text = typeof raw === "string" ? raw.trim() : "";
+      info.formulaNote = text && text !== "-" ? text : "استعلام";
+    }
+  });
+  if (changed) model = buildModel();
+
   const get = (ref) => {
     try {
       const v = model.getCell(ref);
@@ -696,6 +737,11 @@ export function calculateInvoice(rawInputs, settings = {}) {
       },
       values: PRICE_ANALYSIS_CELLS.reduce((acc, ref) => {
         acc[ref] = get(ref);
+        return acc;
+      }, {}),
+      // ?v=217 — اگر فرمول اکسل برای قیمتی متن/جای‌نگهدار داده باشد («نداریم»، «استعلام»، 999)
+      priceNotes: Object.values(priceInfo).reduce((acc, info) => {
+        if (info.formulaNote) acc[info.cell] = info.formulaNote;
         return acc;
       }, {})
     },

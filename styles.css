@@ -7226,3 +7226,18 @@ body:not(.light-mode) #price-tables { --ex-red-fg: #ff5f5f; }
   font-weight: 700;
   opacity: 0.72;
 }
+
+/* ===== ?v=217 — یادداشت کوچک زیر خانهٔ قیمت وقتی فرمول اکسل برای آن ترکیب قیمت ندارد ===== */
+#price-tables td.ex-price .ex-price-note {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ex-muted);
+  padding-bottom: 1px;
+}
+
+body:not(.light-mode) #price-tables td.ex-price .ex-price-note { color: #ffd257; }
+
+/* خانه‌های دارای یادداشت ارتفاع ثابت ۲۶px ندارند تا متن دیده شود */
+#price-tables td.ex-price:has(.ex-price-note) { height: auto; overflow: visible; padding-bottom: 2px; }

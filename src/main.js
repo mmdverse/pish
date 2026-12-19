@@ -245,12 +245,26 @@ const PRICE_FIELD_ROWS = {
 };
 
 
+// ?v=217 — هر فیلدی که فرمول قیمت اکسل (N7/N12/Q12) به آن وابسته است: با تغییرش
+// قیمت دستیِ قبلی پاک می‌شود تا عدد تازهٔ فرمول بنشیند (مثل کپی‌کردن مجدد در اکسل).
 const PRICE_DEPENDENCIES = {
-  motorBrand: 'motor',
-  cabinStyle: 'cabin',
-  landingDoorBrand: 'landingDoor',
-  cabinDoorType: 'cabinDoor',
-  controllerBrand: 'controller'
+  motorBrand: ['motor'],
+  cabinStyle: ['cabin'],
+  cabinCapacity: ['cabin'],
+  capacity: ['cabin'],
+  elevatorType: ['cabin'],
+  cabinLightLine: ['cabin'],
+  cabinHeight: ['cabin'],
+  cabinSteelColor: ['cabin'],
+  landingDoorBrand: ['landingDoor', 'cabinDoor'],
+  doorType: ['landingDoor', 'cabinDoor'],
+  doorWidth: ['landingDoor', 'cabinDoor'],
+  doorLeaves: ['landingDoor', 'cabinDoor'],
+  landingDoorHeight: ['landingDoor', 'cabinDoor'],
+  cabinDoorType: ['cabinDoor'],
+  controllerBrand: ['controller'],
+  drive: ['controller'],
+  panelPower: ['controller']
 };
 
 const PICKED_VALUES = {
@@ -687,14 +701,16 @@ function renderForm() {
         });
         renderPriceTables();
       }
-      const priceKey = PRICE_DEPENDENCIES[field];
-      if (priceKey) {
-        currentInputs[`${priceKey}Price`] = null;
-        const priceInput = container.querySelector(`[data-field="${priceKey}Price"]`);
-        if (priceInput) {
-          priceInput.value = '';
-          priceInput.closest('.cell')?.classList.remove('is-manual');
-        }
+      const priceKeys = PRICE_DEPENDENCIES[field];
+      if (priceKeys) {
+        (Array.isArray(priceKeys) ? priceKeys : [priceKeys]).forEach((priceKey) => {
+          currentInputs[`${priceKey}Price`] = null;
+          const priceInput = container.querySelector(`[data-field="${priceKey}Price"]`);
+          if (priceInput) {
+            priceInput.value = '';
+            priceInput.closest('.cell')?.classList.remove('is-manual');
+          }
+        });
       }
       if (field === 'newStandardItems') {
         container.querySelectorAll('[data-std-note]').forEach((n) => n.classList.toggle('hidden', el.value !== 'اضافه شود'));
@@ -2255,6 +2271,9 @@ function renderPriceSheetTables(result) {
   };
   const text = (v) => (v === null || v === undefined ? '' : String(v));
 
+  // ?v=217 — یادداشت فرمول اکسل: اگر فرمول برای این ترکیب قیمت نداشت («نداریم»/«استعلام»)
+  const notes = (result && result.priceAnalysis && result.priceAnalysis.priceNotes) || {};
+
   // خانهٔ قیمت ویرایش‌پذیر: هم unitPrices و هم کاتالوگ همان برند/نوع را ذخیره می‌کند
   const priceInput = (cell, catalog, catalogKey) => {
     // اگر کلید کاتالوگ خالی باشد فقط unitPrices نوشته می‌شود (وگرنه کلید خالی در تنظیمات ذخیره می‌شد)
@@ -2262,7 +2281,11 @@ function renderPriceSheetTables(result) {
       ? ` data-catalog="${catalog}" data-catalog-key="${escapeHtml(catalogKey)}"`
       : '';
     const value = vals[cell];
-    return `<input class="ex-input ex-input-price" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}"${extra} value="${value === null || value === undefined ? '' : formatMoney(value)}">`;
+    const note = notes[cell]
+      ? `<span class="ex-price-note" title="فرمول اکسل برای این ترکیب قیمت ندارد؛ عدد کاتالوگ نمایش داده می‌شود">${escapeHtml(notes[cell])}</span>`
+      : '';
+
+    return `<input class="ex-input ex-input-price" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}"${extra} value="${value === null || value === undefined ? '' : formatMoney(value)}">${note}`;
   };
   const value = (cell, extraClass = '', span = 0) =>
     `<td class="ex-value${extraClass ? ` ${extraClass}` : ''}"${span > 1 ? ` colspan="${span}"` : ''}>${money(vals[cell])}</td>`;
@@ -2415,6 +2438,23 @@ function bindPriceRowInputs() {
     if (!el) return;
     const value = parseMoney(el.value);
     const key = el.dataset.catalogKey;
+    // ?v=217 — کادر خالی یعنی «برو روی قیمت فرمول اکسل»: قیمت دستی پاک می‌شود
+    if (el.value.trim() === '') {
+      const emptyKey = CATALOG_FORM_FIELDS[el.dataset.catalog];
+      if (emptyKey) {
+        currentInputs[emptyKey] = null;
+        const field = document.querySelector(`[data-field="${emptyKey}"]`);
+        if (field) {
+          field.value = '';
+          field.closest('.cell')?.classList.remove('is-manual');
+        }
+        // فوکوس را بردار تا جدول دوباره رندر شود و عدد فرمول اکسل بنشیند
+        el.blur();
+        updateCalculation();
+        renderPriceTables();
+      }
+      return;
+    }
     if (value === null || !key) return;
     el.value = formatMoney(value);
     const fieldKey = CATALOG_FORM_FIELDS[el.dataset.catalog];

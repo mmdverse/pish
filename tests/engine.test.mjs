@@ -28,14 +28,14 @@ test('موتور فرمول با تمام سلول‌های فایل مرجع م
 
 test('محاسبه پیش‌فرض دقیقاً معادل Invoice.xlsx است', () => {
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
-  assert.equal(result.summary.partsSubtotal, 1608931500);
-  assert.equal(result.summary.partsProfit, 241339725);
+  assert.equal(result.summary.partsSubtotal, 1237001500);
+  assert.equal(result.summary.partsProfit, 185550225);
   assert.equal(result.summary.installSubtotal, 88500000);
   assert.equal(result.summary.installProfit, 13275000);
   assert.equal(result.summary.transportCost, 12000000);
   assert.equal(result.summary.stdCost, 50000000);
-  assert.equal(result.summary.grandTotal, 2014100000);
-  assert.equal(result.summary.flatGrandTotal, 2014100000);
+  assert.equal(result.summary.grandTotal, 1586300000);
+  assert.equal(result.summary.flatGrandTotal, 1586400000);
 });
 
 test('طول مسیر و طول محاسبه ریل مطابق فایل مرجع', () => {
@@ -61,7 +61,7 @@ test('تعداد توقف، درب طبقه و اجرت را افزایش می�
   assert.ok(eight.summary.grandTotal > four.summary.grandTotal);
   const doors = eight.items.find((i) => i.name === 'درب طبقه');
   assert.equal(doors.qty, 8);
-  assert.equal(doors.unitPrice, 50350000);
+  assert.equal(doors.unitPrice, 35300000);
 });
 
 test('قیمت درب و کابین از فرم/تنظیمات قابل تغییر است', () => {
@@ -75,21 +75,52 @@ test('قیمت درب و کابین از فرم/تنظیمات قابل تغیی
   assert.equal(door.unitPrice, 60000000);
   assert.equal(cabinDoor.unitPrice, 90000000);
   assert.equal(cabin.unitPrice, 400000000);
-  assert.ok(custom.summary.flatGrandTotal > 2014100000);
+  assert.ok(custom.summary.flatGrandTotal > 1586400000);
 });
 
-test('قیمت هر تجهیز از کاتالوگ تنظیمات خوانده می‌شود', () => {
+test('قیمت هر تجهیز: فرمول اکسل مقدم بر کاتالوگ است و قیمت فرم/دستی مقدم بر همه', () => {
   const custom = structuredClone(DEFAULT_SETTINGS);
   custom.motorPrices['بهران بدون انکودر'] = 320000000;
   custom.cabinPrices['Economy'] = 360000000;
-  custom.landingDoorPrices['یاران'] = 50000000;
-  custom.cabinDoorPrices['تلسکوپی'] = 80000000;
+  custom.controllerPrices['آریان'] = 150000000;
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, custom);
+  // موتور مثل قبل از کاتالوگ تنظیمات
   assert.equal(result.priceInfo.motor.value, 320000000);
-  assert.equal(result.priceInfo.cabin.value, 360000000);
-  assert.equal(result.priceInfo.landingDoor.value, 50000000);
-  assert.equal(result.priceInfo.cabinDoor.value, 80000000);
   assert.equal(result.items.find((i) => i.name === 'موتور').unitPrice, 320000000);
+  // کابین: فرمول اکسل (N7) کاتالوگ را کنار می‌زند
+  assert.equal(result.priceInfo.cabin.source, 'excel');
+  assert.equal(result.priceInfo.cabin.value, 90000000);
+  // تابلو فرمان: فرمول اکسل (#VALUE!) قیمت ندارد → کاتالوگ
+  assert.equal(result.priceInfo.controller.source, 'settings');
+  assert.equal(result.priceInfo.controller.value, 150000000);
+  // قیمت دستی فرم بر فرمول مقدم است
+  const manual = calculateInvoice({ ...DEFAULT_INPUTS, cabinPrice: 250000000 }, custom);
+  assert.equal(manual.priceInfo.cabin.value, 250000000);
+  assert.equal(manual.priceInfo.cabin.source, 'form');
+});
+
+// ?v=217 — همان چیزی که در اکسل با تغییر عرض درب/تعداد لته/برند عوض می‌شود
+test('قیمت درب‌ها و کابین از فرمول اکسل و با عرض درب/تعداد لته/برند عوض می‌شود', () => {
+  const base = calculateInvoice({ ...DEFAULT_INPUTS, doorWidth: 80, doorLeaves: 2 }, DEFAULT_SETTINGS);
+  assert.equal(base.priceAnalysis.values.E20, 35300000);
+  assert.equal(base.priceAnalysis.values.E21, 54700000);
+  assert.equal(base.priceAnalysis.values.E19, 90000000);
+
+  const wide = calculateInvoice({ ...DEFAULT_INPUTS, doorWidth: 110, doorLeaves: 3 }, DEFAULT_SETTINGS);
+  assert.equal(wide.priceAnalysis.values.E20, 42100000);
+  assert.equal(wide.priceAnalysis.values.E21, 61000000);
+  assert.ok(wide.summary.grandTotal > base.summary.grandTotal);
+
+  const samatic = calculateInvoice({ ...DEFAULT_INPUTS, landingDoorBrand: 'سماتیک' }, DEFAULT_SETTINGS);
+  assert.equal(samatic.priceAnalysis.values.E20, 33620000);
+
+  const bigCabin = calculateInvoice({ ...DEFAULT_INPUTS, capacity: 10 }, DEFAULT_SETTINGS);
+  assert.equal(bigCabin.priceAnalysis.values.E19, 110000000);
+
+  // ترکیبی که در لیست قیمت اکسل نیست: قیمت کاتالوگ می‌ماند و یادداشت «استعلام» می‌آید
+  const unknown = calculateInvoice({ ...DEFAULT_INPUTS, doorWidth: 130 }, DEFAULT_SETTINGS);
+  assert.equal(unknown.priceAnalysis.values.E20, 50350000);
+  assert.equal(unknown.priceAnalysis.priceNotes.E20, 'استعلام');
 });
 
 test('قیمت واردشده در فرم فقط برای همان فاکتور اعمال می‌شود', () => {
@@ -123,7 +154,7 @@ test('استیل درب طبقه: رنگ کوره بودن درب طبقه، ت�
   );
   const row = painted.items.find((i) => i.name === 'استیل درب طبقه');
   assert.equal(row.qty, 0);
-  assert.equal(painted.summary.grandTotal, 2014100000);
+  assert.equal(painted.summary.grandTotal, 1586300000);
 });
 
 test('استیل درب طبقه: پیلوت استیل یک عدد و همه استیل به تعداد توقف', () => {
@@ -158,8 +189,8 @@ test('ضریب سود قطعات از تنظیمات روی قیمت نهایی 
   const custom = structuredClone(DEFAULT_SETTINGS);
   custom.rates.partsProfit = 0.2;
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, custom);
-  assert.equal(result.summary.partsProfit, Math.round(1608931500 * 0.2));
-  assert.ok(result.summary.flatGrandTotal > 2014100000);
+  assert.equal(result.summary.partsProfit, Math.round(1237001500 * 0.2));
+  assert.ok(result.summary.flatGrandTotal > 1586400000);
 });
 
 test('استاندارد جدید، حفاظ‌ها و اجرت دال بتنی را اضافه می‌کند', () => {
@@ -181,7 +212,7 @@ test('قیمت شاسی کابین از قیمت‌های پیش‌فرض تنظ
 test('برنامه پرداخت مطابق فایل مرجع محاسبه می‌شود', () => {
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
   const total = result.paymentPlan.reduce((sum, p) => sum + p.value, 0);
-  assert.equal(result.paymentPlan[0].value, 750000000);
+  assert.equal(result.paymentPlan[0].value, 605000000);
   assert.equal(total, result.summary.flatGrandTotal);
 });
 
@@ -274,16 +305,16 @@ test('قیمت نهایی همان جمع گرد‌شدهٔ بخش‌هاست، 
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
   assert.equal(result.summary.grandTotal, result.breakdownTotal);
   assert.equal(result.summary.grandTotal, result.summary.breakdownTotal);
-  assert.equal(result.summary.grandTotal, 2014100000);
-  assert.equal(result.summary.flatGrandTotal, 2014100000);
+  assert.equal(result.summary.grandTotal, 1586300000);
+  assert.equal(result.summary.flatGrandTotal, 1586400000);
 });
 
 test('جمع هر بخش با فایل اکسل یکی است', () => {
   const { stages } = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
   const totals = Object.fromEntries(stages.map((s) => [s.key, s.total]));
   assert.equal(totals.rail, 268400000);
-  assert.equal(totals.door, 332800000);
-  assert.equal(totals.mechanical, 899800000);
+  assert.equal(totals.door, 238500000);
+  assert.equal(totals.mechanical, 566300000);
   assert.equal(totals.electrical, 463100000);
   assert.equal(totals.standard, 50000000);
   assert.equal(totals.special, 0);
@@ -291,8 +322,8 @@ test('جمع هر بخش با فایل اکسل یکی است', () => {
 
 test('جمع مبالغ تفکیک‌شده با گردکردن هر بخش معادل اکسل است', () => {
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
-  assert.equal(result.excelBreakdownTotal, 2014100000);
-  assert.equal(result.breakdownTotal, 2014100000);
+  assert.equal(result.excelBreakdownTotal, 1586300000);
+  assert.equal(result.breakdownTotal, 1586300000);
 });
 
 test('بخش موارد خاص اقلام حفاظ/کارگاهی/اجناس اضافی و اجرت‌هایشان را جدا جمع می‌زند', () => {
@@ -308,7 +339,7 @@ test('بخش موارد خاص اقلام حفاظ/کارگاهی/اجناس ا�
     special.total,
     Math.ceil((partsBase + partsBase * 0.15 + special.installProfit.base + special.installProfit.amount) / 100000) * 100000
   );
-  assert.equal(rc.breakdownTotal, 2014100000 + special.total);
+  assert.equal(rc.breakdownTotal, 1586300000 + special.total);
 });
 
 test('ویرایش تعداد یک قلم، جمع همان بخش را تغییر می‌دهد', () => {
@@ -403,23 +434,23 @@ test('ویرایش دستی داخل بلوک‌ها بر جدول قیمت‌ه
 test('درصدهای مالیات روی «جمع سطرها» اثر می‌گذارند و در جمع تفکیک‌شده نمی‌آیند', () => {
   const plain = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
   assert.equal(plain.summary.performanceTax, 0);
-  assert.equal(plain.summary.flatGrandTotal, 2014100000);
+  assert.equal(plain.summary.flatGrandTotal, 1586400000);
 
   const taxed = structuredClone(DEFAULT_SETTINGS);
   taxed.rates.performanceTax = 0.04;
   const withTax = calculateInvoice({ ...DEFAULT_INPUTS }, taxed);
-  assert.equal(Math.round(withTax.summary.performanceTaxBase), 2014046225);
-  assert.equal(Math.round(withTax.summary.performanceTax), Math.round(2014046225 * 0.04));
+  assert.equal(Math.round(withTax.summary.performanceTaxBase), 1586326725);
+  assert.equal(Math.round(withTax.summary.performanceTax), Math.round(1586326725 * 0.04));
   assert.ok(withTax.summary.flatGrandTotal > plain.summary.flatGrandTotal);
   assert.equal(withTax.summary.grandTotal, plain.summary.grandTotal);
 });
 
 test('هزینهٔ نصب هر توقف و کل با و بدون استاندارد مثل اکسل خوانده می‌شود', () => {
   const { summary } = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
-  assert.equal(summary.perStop, 86000000);
-  assert.equal(summary.installCostProject, 344000000);
-  assert.equal(summary.perStopWithStandard, 98500000);
-  assert.equal(summary.installCostWithStandard, 394000000);
+  assert.equal(summary.perStop, 72000000);
+  assert.equal(summary.installCostProject, 288000000);
+  assert.equal(summary.perStopWithStandard, 84500000);
+  assert.equal(summary.installCostWithStandard, 338000000);
 });
 
 test('ردیف سود هر بخش مانند اکسل پایه، درصد، سود و جمع را دارد', () => {
