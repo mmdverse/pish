@@ -183,6 +183,11 @@ applySheetTheme(currentThemeIsLight(), { broadcast: false });
 
 /* ── رویدادها ── */
 document.getElementById('sheet-back')?.addEventListener('click', () => {
+  // اگر از برنامه در تب جدید باز شده، همان تب بسته می‌شود؛ وگرنه به برنامه برمی‌گردیم
+  if (window.opener) {
+    window.close();
+    return;
+  }
   location.href = './index.html';
 });
 

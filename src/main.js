@@ -3129,8 +3129,10 @@ if (themeBtn) {
    همان تب فعال می‌شود؛ هر iframe نمونهٔ مستقلی از برنامه است، پس محاسباتش جداست. */
 const copySheetBtn = document.getElementById('copy-sheet-btn');
 if (copySheetBtn) {
+  // در تب جدید باز می‌شود تا فرمِ نیمه‌کارهٔ همین صفحه از دست نرود
   copySheetBtn.onclick = () => {
-    location.href = './copy-sheet.html';
+    const sheetWindow = window.open('./copy-sheet.html', '_blank');
+    if (!sheetWindow) location.href = './copy-sheet.html';
   };
 }
 
