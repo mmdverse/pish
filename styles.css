@@ -7276,3 +7276,144 @@ body:not(.light-mode) #price-tables .price-warn {
 @media (max-width: 560px) {
   #price-tables .price-warn { font-size: 10.5px; padding: 0.4rem 0.5rem; }
 }
+
+/* ===== ?v=220 — ظاهر «لیست قیمت» مطابق خواستهٔ کارفرما: خط مشکی ضخیم دور هر بخش،
+   ردیف‌های راه‌راه، خواناتر، و بدون انیمیشن نوری روی سرتیترهای انگلیسی ===== */
+
+/* ۱) انیمیشن نوری/تنفس سرتیترهای انگلیسی برداشته شد (کارت زرد ثابت و ساده) */
+.stage-en-card {
+  animation: none !important;
+  background: linear-gradient(90deg, #ffc20e 0%, #ffd257 50%, #ffc20e 100%);
+}
+
+.stage-en-card::after {
+  content: none !important;
+  animation: none !important;
+}
+
+.stage-en-title {
+  animation: none !important;
+  text-shadow: none !important;
+  color: #1c1f23;
+}
+
+/* ۲) کادر مشکی ضخیم دور هر بخش/جدول */
+/* کادر ضخیم فقط دور خودِ هر جدول (هر جدول = یک بخش)؛ بلوک ریل+موتور کادر جدا ندارد */
+#price-tables .excel-block {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.15rem;
+  width: fit-content;
+  max-width: 100%;
+  background: transparent;
+}
+
+#price-tables .excel-table {
+  border: 3px solid #000000;
+  border-collapse: collapse;
+}
+
+/* شبکهٔ داخلی هم مشکی و واضح (جای خطوط خاکستری کم‌رنگ قبلی) */
+#price-tables .excel-table th,
+#price-tables .excel-table td {
+  border: 1px solid #000000;
+}
+
+#price-tables .excel-table th.ex-head {
+  border-bottom: 2px solid #000000;
+  color: #000000;
+  font-weight: 800;
+}
+
+/* ۳) ردیف‌های راه‌راه (زبرا) */
+#price-tables .excel-table tbody tr:nth-child(even) td,
+#price-tables .excel-table tbody tr:nth-child(even) th.ex-model {
+  background: #e9ecef;
+}
+
+#price-tables .excel-table tbody tr:nth-child(even) td.ex-head,
+#price-tables .excel-table tbody tr:nth-child(even) th.ex-head {
+  background: #ffc20e;
+}
+
+/* ۴) خوانایی: متن پررنگ‌تر، برچسب‌ها مشکی، اعداد درشت‌تر */
+#price-tables .excel-table th.ex-label,
+#price-tables .excel-table td.ex-label {
+  color: #101418;
+  font-weight: 800;
+}
+
+#price-tables .excel-table td.ex-value,
+#price-tables .excel-table th.ex-model {
+  color: #101418;
+  font-weight: 800;
+}
+
+#price-tables .excel-table input.ex-input {
+  font-weight: 800;
+  color: #101418;
+}
+
+body:not(.light-mode) #price-tables .excel-table th.ex-label,
+body:not(.light-mode) #price-tables .excel-table td.ex-label,
+body:not(.light-mode) #price-tables .excel-table td.ex-value,
+body:not(.light-mode) #price-tables .excel-table th.ex-model,
+body:not(.light-mode) #price-tables .excel-table input.ex-input {
+  color: #f2f5f8;
+}
+
+/* تم شب: کادر مشکی روی پس‌زمینهٔ تیره دیده نمی‌شود → کادر روشن */
+body:not(.light-mode) #price-tables .excel-table {
+  border-color: #cfd6dd;
+}
+
+body:not(.light-mode) #price-tables .excel-table th,
+body:not(.light-mode) #price-tables .excel-table td {
+  border-color: rgba(207, 214, 221, 0.55);
+}
+
+body:not(.light-mode) #price-tables .excel-table tbody tr:nth-child(even) td,
+body:not(.light-mode) #price-tables .excel-table tbody tr:nth-child(even) th.ex-model {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body:not(.light-mode) #price-tables .excel-table tbody tr:nth-child(even) td.ex-head,
+body:not(.light-mode) #price-tables .excel-table tbody tr:nth-child(even) th.ex-head {
+  background: #ffc20e;
+}
+
+/* در موبایل فونت‌ها همان اندازهٔ تنظیم‌شده می‌مانند تا هیچ عددی بریده نشود */
+@media (max-width: 560px) {
+  #price-tables .excel-table { border-width: 2px; }
+  #price-tables .excel-table th.ex-head { border-bottom-width: 2px; }
+}
+
+/* ===== ?v=220ب — همان ظاهر «لیست قیمت» برای جدول‌های ریز قیمت پیش‌فاکتور
+   (کادر مشکی دور هر بخش + شبکهٔ مشکی؛ راه‌راه از قبل وجود دارد) ===== */
+.bom-table {
+  border: 2px solid #000000;
+}
+
+.bom-table th,
+.bom-table td {
+  border: 1px solid #000000;
+}
+
+.bom-table thead th {
+  border-bottom: 2px solid #000000;
+}
+
+body:not(.light-mode) .bom-table {
+  border-color: #cfd6dd;
+}
+
+body:not(.light-mode) .bom-table th,
+body:not(.light-mode) .bom-table td {
+  border-color: rgba(207, 214, 221, 0.5);
+}
+
+@media (max-width: 560px) {
+  .bom-table { border-width: 2px; }
+  .bom-table th,
+  .bom-table td { border-width: 1px; }
+}
