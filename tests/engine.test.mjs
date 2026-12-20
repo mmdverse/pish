@@ -296,7 +296,8 @@ test('ابعاد وزنه دستی روی وزن‌ها اثر می‌گذارد
 });
 
 test('همهٔ هفت فیلد محاسباتی فرم، کادر ویرایش‌پذیر دارند', () => {
-  const src = fs.readFileSync(path.join(here, '..', 'src', 'main.js'), 'utf8');
+  // ?v=239 — بدنهٔ برنامه از src/main.js به src/app/invoiceApp.js منتقل شد
+  const src = fs.readFileSync(path.join(here, '..', 'src', 'app', 'invoiceApp.js'), 'utf8');
   ['E11', 'F11', 'F30', 'E16', 'E17', 'T26', 'S26'].forEach((cell) => {
     assert.ok(src.includes(`overrideField('${cell}'`), `فیلد ${cell} در فرم نیست`);
     assert.ok(src.includes(`${cell}: {`), `فیلد ${cell} در OVERRIDE_META نیست`);
