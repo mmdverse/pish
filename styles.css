@@ -8117,3 +8117,45 @@ body:not(.light-mode) .bom-fixed-head-cell {
 #bom-stages .bom-table tr.bom-row-note > td {
   border-bottom-color: #101418 !important;
 }
+
+/* ===== ?v=234 — بازبینی خط‌کشی همهٔ ردیف‌های رنگی (تفکیکی + محاسبهٔ کامل) =====
+   ایرادهای پیداشده:
+   ۱) ردیف آبی «سود» در تفکیکی خط بالا و چپش آبیِ کم‌رنگ (#d2def5) بود، پس ستون‌های
+      مشکی وسط جدول یک‌دفعه قطع می‌شدند.
+   ۲) ردیف سبز «جمع کل» تفکیکی هیچ خطی نداشت (۰px) و ستون‌بندی‌اش محو می‌شد.
+   ۳) قرص «مالیات» در محاسبهٔ کامل دو ردیف دارد ولی بین دو ردیفش خط افقی نبود.
+   حالا هر سه، دقیقاً همان شبکهٔ بقیهٔ خانه‌ها را دارند: بالا/چپ مشکی، پایین
+   #e8ebee (ردیف آخر #101418 چون کنار قاب جدول است)، راست شفاف. */
+
+/* ۱ و ۲ — ردیف‌های «سود» و «جمع کل» تفکیکی */
+#bom-stages .bom-table tbody tr.bom-row-note > td:not(.c-band) {
+  border-width: 1px 0 1px 1px !important;
+  border-style: solid !important;
+  border-color: #000 transparent #e8ebee #000 !important;
+}
+
+#bom-stages .bom-table tbody tr.bom-row-final > td:not(.c-band) {
+  border-width: 1px 0 1px 1px !important;
+  border-style: solid !important;
+  border-color: #000 transparent #101418 #000 !important;
+}
+
+body:not(.light-mode) #bom-stages .bom-table tbody tr.bom-row-note > td:not(.c-band),
+body:not(.light-mode) #bom-stages .bom-table tbody tr.bom-row-final > td:not(.c-band) {
+  border-color: rgba(207, 214, 221, 0.5) transparent rgba(207, 214, 221, 0.5) rgba(207, 214, 221, 0.5) !important;
+}
+
+/* ۳ — خط افقی بین ردیف‌های هم‌جنس در قرص‌های خلاصهٔ محاسبهٔ کامل */
+#bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-tax > td,
+#bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-note > td,
+#bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-tax > td,
+#bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-note > td {
+  border-top: 1px solid #000 !important;
+}
+
+body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-tax > td,
+body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-note > td,
+body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-tax > td,
+body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-note > td {
+  border-top-color: rgba(207, 214, 221, 0.5) !important;
+}
