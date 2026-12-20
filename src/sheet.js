@@ -228,7 +228,9 @@ export function mountCopySheet(root, options = {}) {
     const payload = sheet.pendingImport || seedState;
     if (!payload) return;
     sheet.pendingImport = null;
-    applyInputs(sheet, payload.inputs || {});
+    /* ?v=250 — خروجی نمونه (getInputs) خودِ ورودی‌هاست؛ مقدار اولیهٔ برنامه هم
+       به‌صورت { inputs } می‌آید. هر دو شکل پذیرفته می‌شود. */
+    applyInputs(sheet, payload.inputs || payload);
   }
 
   function applyInputs(sheet, inputs) {
