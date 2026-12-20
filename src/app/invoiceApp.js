@@ -29,6 +29,10 @@ export function createInvoiceApp(options = {}) {
      در شیت‌های «کپی شیت» این تنظیمات یک کلون از تنظیمات برنامه است و هیچ‌وقت در
      localStorage ذخیره نمی‌شود؛ یعنی قیمت هر شیت جدا تنظیم می‌شود و روی بقیه اثر ندارد. */
   const sheetPaneMode = new URLSearchParams(location.search).get('sheet') === '1';
+  /* ?v=250 — «شیت داخل همین سند»: نه بدنهٔ صفحه را تغییر می‌دهد، نه postMessage
+     می‌فرستد؛ وضعیت را با onStateChange به لایهٔ کپی شیت می‌دهد. */
+  const sheetMode = options.sheetMode === true;
+  const onStateChange = typeof options.onStateChange === 'function' ? options.onStateChange : null;
   const persist = options.persistSettings !== false && !sheetPaneMode;
   /* همهٔ جست‌وجوهای DOM نسبت به ریشهٔ همین نمونه انجام می‌شود (فاز ۱: document) */
   const byId = (id) => root.querySelector(`#${id}`);
@@ -46,6 +50,9 @@ export function createInvoiceApp(options = {}) {
   const TAX_NOTE_CELLS = {};
 
   let settings = options.settings ? structuredClone(options.settings) : loadSettings();
+  /* ?v=250 — با var تعریف می‌شود چون updateCalculation پیش از رسیدن اجرا به بخش
+     «کپی شیت» صدا زده می‌شود و scheduleSheetBroadcast به آن دست می‌زند (خطای TDZ). */
+  var sheetBroadcastTimer = 0;
   let lastResult = null;
   // ?v=203 — تایمر کوتاه برای به‌روزرسانی جمع‌ها هنگام تایپ در جدول (بدون منتظر ماندن برای blur)
   let totalsRefreshTimer = 0;
@@ -230,7 +237,7 @@ export function createInvoiceApp(options = {}) {
     return `
       <div class="cell cell-readonly ${extraClass}">
         <span class="cell-label">${label}</span>
-        <span class="cell-value" id="${id}">—</span>
+        <span class="cell-value" data-role="${id}">—</span>
       </div>`;
   }
 
@@ -1529,6 +1536,7 @@ export function createInvoiceApp(options = {}) {
   // سرستون ساخته می‌شود و به‌صورت fixed، دقیقاً روی همان سرستونِ چسبان می‌نشیند.
   let headerBars = [];
   let headerBarFrame = 0;
+  let headerBarsBuilding = false;
 
   function topbarBottom() {
     const bar = root.querySelector('.topbar');
@@ -1536,6 +1544,19 @@ export function createInvoiceApp(options = {}) {
   }
 
   function buildHeaderBars() {
+    /* ?v=250 — محافظ بازگشت: syncHeaderBars اگر نوار ندید بازسازی می‌خواهد و
+       buildHeaderBars هم در پایان syncHeaderBars را صدا می‌زند؛ بدون این پرچم
+       بازگشت بی‌نهایت می‌شد. */
+    if (headerBarsBuilding) return;
+    headerBarsBuilding = true;
+    try {
+      buildHeaderBarsInner();
+    } finally {
+      headerBarsBuilding = false;
+    }
+  }
+
+  function buildHeaderBarsInner() {
     if (typeof document === 'undefined' || !document.body) return;
     headerBars.forEach((state) => state.bar.remove());
     headerBars = [];
@@ -1574,10 +1595,19 @@ export function createInvoiceApp(options = {}) {
   }
 
   function syncHeaderBars() {
-    if (!headerBars.length) return;
+    /* ?v=250 — در شیت، topbar وجود ندارد و syncStickyHeaderOffset اجرا نمی‌شود؛
+       پس نوارها همان‌جا که لازم شد ساخته می‌شوند. */
+    if (!headerBars.length) {
+      if (root !== document) buildHeaderBars();
+      return;
+    }
     // جدول‌ها با هر بار محاسبه از نو ساخته می‌شوند؛ اگر ارجاع‌ها کهنه شده‌اند، نوارها را بازسازی کن
     if (headerBars.some((state) => !state.table.isConnected)) {
       buildHeaderBars();
+      return;
+    }
+    if (root !== document) {
+      syncPaneHeaderBars();
       return;
     }
     const top = topbarBottom();
@@ -1618,6 +1648,59 @@ export function createInvoiceApp(options = {}) {
     });
   }
 
+  /* ?v=250 — سرستون شناور داخل شیت: بوم، هم ظرف اسکرول است و هم (با transform)
+     مرجع مختصات؛ پس نوار «مطلق» داخل همان بوم گذاشته می‌شود و با اسکرول بوم
+     جابه‌جا نمی‌شود. مقیاس دلخواه شیت هم لحاظ می‌شود. */
+  function paneCanvas() {
+    return root !== document && root.closest ? root.closest('.sheet-canvas') : null;
+  }
+
+  function syncPaneHeaderBars() {
+    const canvas = paneCanvas();
+    if (!canvas) return;
+    const cr = canvas.getBoundingClientRect();
+    const scale = canvas.offsetWidth ? cr.width / canvas.offsetWidth : 1;
+    if (!scale) return;
+    const viewTop = canvas.scrollTop;
+    const direction = getComputedStyle(shellRoot).direction;
+    headerBars.forEach((state) => {
+      const tableRect = state.table.getBoundingClientRect();
+      const headRect = state.ths[0].getBoundingClientRect();
+      const tableTop = (tableRect.top - cr.top) / scale + viewTop;
+      const tableBottom = (tableRect.bottom - cr.top) / scale + viewTop;
+      const headH = headRect.height / scale;
+      const visible =
+        headRect.height > 0 &&
+        tableTop < viewTop + 0.5 &&
+        tableBottom > viewTop + headH &&
+        (headRect.top - cr.top) / scale < canvas.clientHeight;
+      state.bar.style.position = 'absolute';
+      if (!visible) {
+        state.bar.style.display = 'none';
+        return;
+      }
+      state.bar.style.display = 'block';
+      state.bar.style.top = `${Math.round(Math.max(tableTop, viewTop))}px`;
+      const frame = 3;
+      const left = (tableRect.left - cr.left) / scale + canvas.scrollLeft;
+      const width = tableRect.width / scale;
+      state.bar.style.left = `${Math.round(left)}px`;
+      state.bar.style.width = `${Math.round(width)}px`;
+      state.bar.style.height = `${Math.round(headH + frame * 2)}px`;
+      state.bar.style.direction = direction;
+      const key = Math.round(width);
+      if (state.widthKey !== key) {
+        state.widthKey = key;
+        const rects = state.ths.map((th) => th.getBoundingClientRect());
+        const rowLeft = state.row.getBoundingClientRect().left;
+        state.cells.forEach((cell, i) => {
+          cell.style.left = `${(rects[i].left - rowLeft) / scale}px`;
+          cell.style.width = `${rects[i].width / scale}px`;
+        });
+      }
+    });
+  }
+
   function scheduleHeaderBars() {
     if (headerBarFrame) return;
     headerBarFrame = requestAnimationFrame(() => {
@@ -1629,6 +1712,14 @@ export function createInvoiceApp(options = {}) {
   if (typeof window !== 'undefined') {
     window.addEventListener('scroll', scheduleHeaderBars, { passive: true });
     window.addEventListener('resize', scheduleHeaderBars);
+    /* ?v=250 — در شیت، اسکرول روی خود بوم است نه پنجره */
+    const canvas = paneCanvas();
+    if (canvas) {
+      canvas.addEventListener('scroll', scheduleHeaderBars, { passive: true });
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => scheduleHeaderBars()).observe(canvas);
+      }
+    }
   }
 
   // برچسب نوار عمودی: اگر گروه فقط یک ردیف دارد، متن بلندتر از ارتفاع ردیف می‌شود و
@@ -2102,6 +2193,7 @@ export function createInvoiceApp(options = {}) {
     syncAllPicked();
     scheduleFormFit();
     renderWarnings();
+    scheduleHeaderBars();
     scheduleSheetBroadcast();
   }
 
@@ -2126,7 +2218,7 @@ export function createInvoiceApp(options = {}) {
     const paramField = (id, label, value, step, money = false) => `
         <div class="cell">
           <span class="cell-label">${label}</span>
-          <input class="cell-input" ${money ? 'type="text" inputmode="numeric" data-money="1"' : `type="number" step="${step}"`} id="${id}" value="${money ? (value === undefined || value === null ? '' : formatMoney(value)) : (value ?? '')}">
+          <input class="cell-input" ${money ? 'type="text" inputmode="numeric" data-money="1"' : `type="number" step="${step}"`} data-role="${id}" value="${money ? (value === undefined || value === null ? '' : formatMoney(value)) : (value ?? '')}">
         </div>`;
 
     container.innerHTML = `
@@ -2354,7 +2446,10 @@ export function createInvoiceApp(options = {}) {
   }
 
   // ?v=224 — دکمهٔ «پاک‌کردن قیمت‌های دستی درب‌ها» در نوار پایین تب قیمت‌ها (نوار بالای لیست حذف شد)
-  document.addEventListener('click', (event) => {
+  /* ?v=250 — شنوندهٔ کلیک به ریشهٔ همین نمونه محدود شد؛ وگرنه با چند شیت، یک کلیک
+     در یک شیت برای همهٔ نمونه‌ها اجرا می‌شد (چند بار confirm). */
+  const clickScope = root === document ? document : root;
+  clickScope.addEventListener('click', (event) => {
     if (!event.target || !event.target.closest) return;
     if (!event.target.closest('[data-role="btn-clear-door-prices"]')) return;
     if (!confirm('همهٔ قیمت‌های دستی لیست درب‌ها پاک شود و قیمت‌های اکسل برگردند؟')) return;
@@ -2514,8 +2609,9 @@ export function createInvoiceApp(options = {}) {
     ['settings-container', 'price-tables'].forEach(bindMoneyFormattingFor);
   }
 
-  function bindMoneyFormattingFor(id) {
-    const container = byId(id);
+  function bindMoneyFormattingFor(role) {
+    /* ?v=250 — این دو ظرف بخشی از پوسته‌اند و در شیت‌ها id ندارند */
+    const container = roleEl(role) || byId(role);
     if (!container || container.dataset.moneyBound) return;
     container.dataset.moneyBound = '1';
     container.addEventListener('input', (event) => {
@@ -2536,7 +2632,7 @@ export function createInvoiceApp(options = {}) {
   function collectSettings() {
     const next = structuredClone(settings);
     const numOf = (id, fallback) => {
-      const el = byId(id);
+      const el = roleEl(id) || byId(id);
       return el && el.value !== '' ? Number(el.value) : fallback;
     };
     // درصد سود فروش و نصب فقط از نوار صفحهٔ پیش‌فاکتور می‌آید (در تنظیمات فیلد ندارند)
@@ -2547,7 +2643,7 @@ export function createInvoiceApp(options = {}) {
     next.rates.socialInsurance = numOf('set-socialInsurance', next.rates.socialInsurance);
     next.parameters.advancePaymentRatio = numOf('set-advance', next.parameters.advancePaymentRatio);
     const moneyOf = (id, fallback) => {
-      const el = byId(id);
+      const el = roleEl(id) || byId(id);
       const parsed = el ? parseMoney(el.value) : null;
       return parsed === null ? fallback : parsed;
     };
@@ -3011,7 +3107,7 @@ export function createInvoiceApp(options = {}) {
     alert(`${toFa(cells.length)} قیمت واحد به‌عنوان پیش‌فرض ذخیره شد.`);
   }
 
-  document.addEventListener('click', (event) => {
+  clickScope.addEventListener('click', (event) => {
     if (!event.target || !event.target.closest) return;
     if (!event.target.closest('[data-role="btn-save-unit-prices"]')) return;
     saveUnitPrices();
@@ -3054,15 +3150,19 @@ export function createInvoiceApp(options = {}) {
     syncRateBox();
   }
 
-  roleEl('btn-json-help').onclick = () => {
-    byId('json-help-modal').classList.remove('hidden');
-  };
-  byId('btn-close-json-help').onclick = () => {
-    byId('json-help-modal').classList.add('hidden');
-  };
-  byId('json-help-modal').onclick = (e) => {
-    if (e.target.id === 'json-help-modal') e.target.classList.add('hidden');
-  };
+  /* ?v=250 — پنجرهٔ راهنمای JSON بیرون از پوسته است؛ در شیت‌های داخل سند وجود
+     ندارد، پس همهٔ ارجاع‌ها امن شدند (وگرنه ساخت نمونهٔ شیت خطا می‌داد). */
+  const jsonHelpModal = byId('json-help-modal');
+  const jsonHelpBtn = roleEl('btn-json-help');
+  if (jsonHelpBtn && jsonHelpModal) {
+    jsonHelpBtn.onclick = () => jsonHelpModal.classList.remove('hidden');
+  }
+  byId('btn-close-json-help')?.addEventListener('click', () => jsonHelpModal?.classList.add('hidden'));
+  if (jsonHelpModal) {
+    jsonHelpModal.addEventListener('click', (e) => {
+      if (e.target === jsonHelpModal) jsonHelpModal.classList.add('hidden');
+    });
+  }
 
   roleEl('btn-export-settings').onclick = () => {
     const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
@@ -3180,6 +3280,7 @@ export function createInvoiceApp(options = {}) {
     copySheetBtn?.classList.add('is-on');
     if (!copySheetView) {
       copySheetView = mountCopySheet(sheetOverlay, {
+        createApp: (options) => createInvoiceApp(options),
         getSourceState: () => ({ inputs: structuredClone(currentInputs) }),
         /* ?v=240 — قیمت‌ها/درصدهای فعلی برنامه به‌عنوان کلون به هر شیت می‌رود؛ تغییر قیمت
            داخل یک شیت فقط روی همان شیت اثر دارد و در localStorage ذخیره نمی‌شود. */
@@ -3226,25 +3327,25 @@ export function createInvoiceApp(options = {}) {
     requestAnimationFrame(fitBomInputs);
   }
 
-  let sheetBroadcastTimer = 0;
+  /* ?v=250 — در شیت‌های داخل همین سند، وضعیت با callback به لایهٔ «کپی شیت» می‌رود
+     (نه postMessage). postMessage فقط برای حالت قدیمی سند مستقل ?sheet=1 مانده است. */
   function scheduleSheetBroadcast() {
-    if (!SHEET_PANE) return;
+    if (!SHEET_PANE && !onStateChange) return;
     if (sheetBroadcastTimer) clearTimeout(sheetBroadcastTimer);
     sheetBroadcastTimer = setTimeout(() => {
       sheetBroadcastTimer = 0;
       const ready = formReady();
-      window.parent.postMessage(
-        {
-          type: 'camac-sheet-state',
-          state: {
-            customerName: (currentInputs.customerName || '').trim(),
-            projectName: (currentInputs.projectName || '').trim(),
-            ready,
-            grandTotal: ready && lastResult ? lastResult.summary.grandTotal : null
-          }
-        },
-        '*'
-      );
+      const state = {
+        customerName: (currentInputs.customerName || '').trim(),
+        projectName: (currentInputs.projectName || '').trim(),
+        ready,
+        grandTotal: ready && lastResult ? lastResult.summary.grandTotal : null
+      };
+      if (onStateChange) {
+        onStateChange(state);
+        return;
+      }
+      window.parent.postMessage({ type: 'camac-sheet-state', state }, '*');
     }, 180);
   }
 
@@ -3253,7 +3354,7 @@ export function createInvoiceApp(options = {}) {
     if (light !== null) applyTheme(light);
   });
 
-  window.addEventListener('message', (event) => {
+  if (sheetPaneMode) window.addEventListener('message', (event) => {
     const data = event.data || {};
 
     if (data.type === 'camac-theme' && typeof data.light === 'boolean') {
@@ -3342,6 +3443,8 @@ export function createInvoiceApp(options = {}) {
     applySettings: applySettingsSnapshot,
     setTab: switchTab,
     renderAll,
-    updateCalculation
+    updateCalculation,
+    /* ?v=250 — بازچینش سرستون شناور بعد از تغییر مقیاس/چیدمان شیت */
+    refreshSticky: scheduleHeaderBars
   };
 }

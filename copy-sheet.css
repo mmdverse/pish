@@ -435,6 +435,18 @@ body.sheet-body {
   right: 0;
   transform-origin: top right;
   background: #fff;
+  /* ?v=250 — بوم هر شیت مثل «پنجرهٔ» خودش رفتار می‌کند: هم اسکرول داخلی دارد
+     (مثل سند iframe قبلی) و هم ظرفِ @container است تا قاعده‌های واکنش‌گرا با
+     عرض همین شیت حساب شوند، نه عرض گوشی/دسکتاپ. */
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+  scrollbar-width: none;
+}
+
+.sheet-shell .sheet-canvas::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }
 
 .sheet-shell .sheet-canvas iframe {
@@ -445,8 +457,18 @@ body.sheet-body {
   background: #fff;
 }
 
-.sheet-shell.dark-sheet .sheet-canvas,
-.sheet-shell.dark-sheet .sheet-canvas iframe {
+/* ?v=250 — برنامهٔ سوارشده در شیت (به‌جای iframe) */
+.sheet-shell .sheet-canvas .app-pane {
+  min-height: 100%;
+  padding: 0.55rem 0.6rem 0.9rem;
+  background: #2f3338;
+}
+
+body.light-mode .sheet-shell .sheet-canvas .app-pane {
+  background: #f5f6f7;
+}
+
+.sheet-shell.dark-sheet .sheet-canvas {
   background: #0b0f14;
 }
 

@@ -1,16 +1,20 @@
-/* ===== ?v=238 — «کپی شیت» =====
+/* ===== ?v=238 — «کپی شیت» (بازنویسی‌شده در ?v=250) =====
    یک نمای تمام‌صفحه که داخل خودِ برنامه (بدون تب جدید) یا در صفحهٔ مستقل
-   copy-sheet.html سوار می‌شود. هر شیت یک نمونهٔ کامل و مستقل از برنامه است
-   (iframe با ?sheet=1)، پس محاسبات، ورودی‌ها و آپلودهای هر شیت جداست؛ فقط
-   تنظیمات قیمت‌ها و بایگانی (localStorage) بین همه مشترک است.
+   copy-sheet.html سوار می‌شود. هر شیت یک نمونهٔ کامل و مستقل از برنامه است —
+   از ?v=250 بدون iframe: پوستهٔ چهار تب + createInvoiceApp({ root }) داخل خودِ
+   بوم همین سند. محاسبات، ورودی‌ها و آپلودهای هر شیت جداست و فقط تنظیمات
+   قیمت‌ها (کلون) و بایگانی (localStorage) مشترک است.
 
    استفاده:
      const sheetView = mountCopySheet(rootElement, {
+       createApp: (options) => createInvoiceApp(options),  // کارخانهٔ نمونهٔ فاکتور
        getSourceState: () => ({ inputs: {...} }),   // مقادیر فاکتور فعلی برای کپی اولیه
        onClose: () => { ... }
      });
      sheetView.open();  sheetView.close();  sheetView.isOpen();
 */
+
+import { mountAppShell } from './app/appShell.js';
 
 const VW = 1400;
 const VH = 920;
@@ -23,7 +27,15 @@ const FA = (value) => Number(value).toLocaleString('fa-IR');
 
 export function mountCopySheet(root, options = {}) {
   if (!root) throw new Error('mountCopySheet: root لازم است');
-  const { getSourceState = null, getSharedSettings = null, onClose = null } = options;
+  const {
+    getSourceState = null,
+    getSharedSettings = null,
+    onClose = null,
+    /* ?v=250 — کارخانهٔ نمونهٔ فاکتور. عمداً به‌صورت ورودی گرفته می‌شود تا
+       sheet.js به invoiceApp.js وابستگی دور (circular) نداشته باشد. */
+    createApp = null
+  } = options;
+  if (typeof createApp !== 'function') throw new Error('mountCopySheet: createApp لازم است');
 
   root.classList.add('sheet-shell');
   root.innerHTML = `
@@ -82,7 +94,6 @@ export function mountCopySheet(root, options = {}) {
 
   const state = { mode: 'fit', scale: 0.5, maxId: null, activeId: null };
   const sheets = [];
-  const pendingExports = new Map();
   let nextId = 1;
   let seedState = null;
   let opened = false;
@@ -103,8 +114,6 @@ export function mountCopySheet(root, options = {}) {
           });
         })
       : null;
-
-  const sheetUrl = (id) => `./index.html?sheet=1&tab=invoice&sh=${id}`;
 
   /* ── ساخت شیت ── */
   function createSheet({ importState = null } = {}) {
@@ -131,9 +140,10 @@ export function mountCopySheet(root, options = {}) {
       </div>
       <div class="sheet-viewport">
         <div class="sheet-stage">
-          <div class="sheet-canvas" style="width:${VW}px;height:${VH}px"></div>
+          <div class="sheet-canvas" style="width:${VW}px;height:${VH}px">
+            <div class="app-pane" data-app-shell></div>
+          </div>
         </div>
-        <div class="sheet-loading"><i class="ri-loader-4-line"></i><span>در حال آماده‌سازی شیت…</span></div>
       </div>
     `;
     grid.appendChild(section);
@@ -148,8 +158,8 @@ export function mountCopySheet(root, options = {}) {
       viewport: section.querySelector('.sheet-viewport'),
       stage: section.querySelector('.sheet-stage'),
       canvas: section.querySelector('.sheet-canvas'),
-      loading: section.querySelector('.sheet-loading'),
-      iframe: null,
+      host: section.querySelector('.app-pane'),
+      app: null,
       tab: 'invoice',
       loaded: false,
       live: null,
@@ -157,7 +167,7 @@ export function mountCopySheet(root, options = {}) {
     };
 
     sheets.push(sheet);
-    mountIframe(sheet);
+    mountSheetApp(sheet);
     viewportObserver?.observe(sheet.viewport);
     bindSheetEvents(sheet);
     syncGrid();
@@ -165,20 +175,29 @@ export function mountCopySheet(root, options = {}) {
     return sheet;
   }
 
-  function mountIframe(sheet) {
-    const iframe = document.createElement('iframe');
-    iframe.title = `شیت ${sheet.id}`;
-    iframe.src = sheetUrl(sheet.id);
-    iframe.addEventListener('load', () => {
-      sheet.loaded = true;
-      sheet.loading.style.display = 'none';
-      sendThemeTo(iframe);
-      sendSettingsTo(sheet);
-      sendTabTo(sheet);
-      tryImport(sheet);
+  /* ?v=250 — فاز ۲ (گام ۳): هر شیت دیگر iframe نیست؛ پوستهٔ چهار تب + یک نمونهٔ
+     واقعی برنامه داخل خودِ بوم سوار می‌شود. نتیجه: بدون تأخیر بارگذاری، بدون سند
+     دوم، و ارتباط با «API نمونه» انجام می‌شود (نه postMessage). */
+  function mountSheetApp(sheet) {
+    const host = sheet.host;
+    host.innerHTML = '';
+    delete host.dataset.shellMounted;
+    mountAppShell(host, { withIds: false, pad: false });
+    sheet.app = createApp({
+      root: host,
+      persistSettings: false, // قیمت‌های هر شیت فقط در حافظهٔ خودش
+      sheetMode: true,
+      onStateChange: (live) => {
+        sheet.live = live || null;
+        if (sheet.live && sheet.live.ready) state.activeId = sheet.id;
+        renderSheetHead(sheet);
+        sheets.forEach((item) => item.section.classList.toggle('is-active', item.id === state.activeId));
+      }
     });
-    sheet.canvas.appendChild(iframe);
-    sheet.iframe = iframe;
+    sheet.loaded = true;
+    sendSettingsTo(sheet);
+    sendTabTo(sheet);
+    tryImport(sheet);
   }
 
   function bindSheetEvents(sheet) {
@@ -207,36 +226,43 @@ export function mountCopySheet(root, options = {}) {
   /* ── کپی/خالی ── */
   function tryImport(sheet) {
     const payload = sheet.pendingImport || seedState;
-    if (!payload || !sheet.loaded) return;
+    if (!payload) return;
     sheet.pendingImport = null;
-    postToSheet(sheet, { type: 'camac-sheet-import', state: payload });
+    applyInputs(sheet, payload.inputs || {});
   }
 
-  function postToSheet(sheet, message) {
-    if (!sheet || !sheet.iframe || !sheet.iframe.contentWindow) return;
-    sheet.iframe.contentWindow.postMessage(message, '*');
+  function applyInputs(sheet, inputs) {
+    if (!sheet || !sheet.app) return;
+    sheet.app.setInputs(inputs);
+    sheet.app.renderAll();
+  }
+
+  function currentInputsOf(sheet) {
+    if (!sheet || !sheet.app) return null;
+    try {
+      return sheet.app.getInputs();
+    } catch (error) {
+      return null;
+    }
   }
 
   function clearSheet(sheet) {
-    postToSheet(sheet, { type: 'camac-sheet-import', state: { inputs: {} } });
     sheet.pendingImport = null;
+    applyInputs(sheet, {});
   }
 
-  async function reloadSheet(sheet) {
-    const snapshot = await requestSheetExport(sheet);
-    sheet.loading.style.display = '';
-    sheet.loaded = false;
-    if (snapshot) sheet.pendingImport = snapshot;
-    if (sheet.iframe) {
-      sheet.iframe.src = `${sheetUrl(sheet.id)}&r=${Date.now()}`;
-    } else {
-      mountIframe(sheet);
-    }
+  /* «بارگذاری مجدد» دیگر یعنی ساختن یک نمونهٔ تازه، نه عوض‌کردن src سند دوم.
+     مقادیر فعلی شیت برداشته می‌شود و بعد از سوار شدن نمونهٔ نو برگردانده می‌شود. */
+  function reloadSheet(sheet) {
+    const snapshot = currentInputsOf(sheet);
+    sheet.live = null;
+    mountSheetApp(sheet);
+    applyInputs(sheet, snapshot || {});
   }
 
   function removeSheet(sheet) {
     if (sheets.length <= 1) return;
-    if (sheet.iframe) sheet.iframe.remove();
+    sheet.app = null;
     sheet.section.remove();
     const index = sheets.indexOf(sheet);
     if (index >= 0) sheets.splice(index, 1);
@@ -308,6 +334,8 @@ export function mountCopySheet(root, options = {}) {
     sheet.stage.style.height = `${Math.round(VH * scale)}px`;
     sheet.canvas.style.transform = `scale(${scale})`;
     sheet.scale = scale;
+    /* ?v=250 — نوار سرستون شناور با مقیاس جدید هم‌تراز شود */
+    sheet.app?.refreshSticky?.();
   }
 
   function sheetList() {
@@ -367,71 +395,27 @@ export function mountCopySheet(root, options = {}) {
     }
   }
 
+  /* ?v=250 — تنظیمات و تب با API نمونه فرستاده می‌شود (سازگار با هر دو شکل) */
   function sendSettingsTo(sheet) {
     const settings = sharedSettings();
-    if (!settings || !sheet || !sheet.iframe) return;
-    postToSheet(sheet, { type: 'camac-sheet-settings', settings });
+    if (!settings || !sheet || !sheet.app) return;
+    sheet.app.applySettings(settings);
   }
 
   function sendTabTo(sheet) {
-    if (!sheet || !sheet.iframe) return;
-    postToSheet(sheet, { type: 'camac-sheet-tab', tab: sheet.tab });
+    if (!sheet || !sheet.app) return;
+    sheet.app.setTab(`tab-${sheet.tab === 'bom' ? 'bom' : 'invoice'}`);
   }
 
-  function sendThemeTo(iframe) {
-    if (!iframe || !iframe.contentWindow) return;
-    iframe.contentWindow.postMessage({ type: 'camac-theme', light: currentThemeIsLight() }, '*');
-  }
-
+  /* تم بین صفحه و شیت‌ها مشترک است (کلاس روی body)؛ فقط ظاهر خودِ لایهٔ شیت
+     عوض می‌شود و نمونه‌ها با رویداد camac-theme-change هم‌زمان می‌شوند. */
   function applySheetTheme(isLight) {
     root.classList.toggle('dark-sheet', !isLight);
     if (themeIcon) themeIcon.className = isLight ? 'ri-moon-line' : 'ri-sun-line';
-    sheets.forEach((sheet) => sendThemeTo(sheet.iframe));
   }
-
-  /* ── پیام‌ها ── */
-  function onMessage(event) {
-    const data = event.data || {};
-    const source = event.source;
-
-    if (data.type === 'camac-sheet-state') {
-      const sheet = sheets.find((item) => item.iframe && item.iframe.contentWindow === source);
-      if (!sheet) return;
-      sheet.live = data.state || null;
-      // «شیت فعال» = شیتی که محاسبهٔ واقعی دارد (شیت خالی تازه‌ساخته آن را عوض نمی‌کند)
-      if (sheet.live && sheet.live.ready) state.activeId = sheet.id;
-      renderSheetHead(sheet);
-      sheets.forEach((item) => item.section.classList.toggle('is-active', item.id === state.activeId));
-        return;
-    }
-
-    if (data.type === 'camac-sheet-data') {
-      const callback = pendingExports.get(data.requestId);
-      if (callback) {
-        pendingExports.delete(data.requestId);
-        callback(data.state);
-      }
-    }
-  }
-  window.addEventListener('message', onMessage);
 
   function requestSheetExport(sheet) {
-    return new Promise((resolve) => {
-      if (!sheet || !sheet.loaded) {
-        resolve(null);
-        return;
-      }
-      const requestId = `exp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      const timer = setTimeout(() => {
-        pendingExports.delete(requestId);
-        resolve(null);
-      }, 2500);
-      pendingExports.set(requestId, (payload) => {
-        clearTimeout(timer);
-        resolve(payload || null);
-      });
-      postToSheet(sheet, { type: 'camac-sheet-export', requestId });
-    });
+    return Promise.resolve(currentInputsOf(sheet));
   }
 
   /* ── دکمه‌ها ── */
@@ -539,8 +523,13 @@ export function mountCopySheet(root, options = {}) {
     }
 
     if (!sheets.length) {
-      createSheet({ importState: seedState });
-      createSheet({ importState: seedState });
+      /* ?v=250 — سوار کردن هر شیت ~۰٫۸ ثانیه کار همگام است؛ با دو فریم فاصله،
+         خودِ نوار ابزار و پنل‌ها اول دیده می‌شوند و بعد محتوای شیت‌ها می‌آید
+         (به‌جای یخ‌زدن صفحه تا آماده شدن هر دو شیت). */
+      requestAnimationFrame(() => {
+        createSheet({ importState: seedState });
+        requestAnimationFrame(() => createSheet({ importState: seedState }));
+      });
     }
 
     applySheetTheme(currentThemeIsLight());
@@ -565,8 +554,9 @@ export function mountCopySheet(root, options = {}) {
 
 /* صفحهٔ مستقل copy-sheet.html: اگر کسی مستقیم بازش کرد، همان نمای شیت‌ها را
    با مقادیر خالی نشان می‌دهد (برنامهٔ اصلی نیست که مقادیرش کپی شود). */
-export function mountStandaloneCopySheet(root) {
+export function mountStandaloneCopySheet(root, options = {}) {
   const view = mountCopySheet(root, {
+    createApp: options.createApp,
     getSourceState: () => null,
     onClose: () => {
       if (window.opener) window.close();

@@ -70,7 +70,15 @@ export function addIds(markup) {
 }
 
 export function mountAppShell(host = document, options = {}) {
-  const main = host.querySelector ? host.querySelector('main.container, [data-app-shell]') : null;
+  /* ?v=250 — میزبان می‌تواند خودِ عنصر [data-app-shell] باشد (شیت‌ها) یا سندی که
+     باید داخلش main.container پیدا شود (صفحهٔ اصلی). */
+  const main = !host
+    ? null
+    : host.matches && host.matches('main.container, [data-app-shell]')
+      ? host
+      : host.querySelector
+        ? host.querySelector('main.container, [data-app-shell]')
+        : null;
   if (!main) return null;
   if (main.dataset.shellMounted === '1') return main;
   /* ?v=249 — پدینگ ظرف برنامه به این لایهٔ داخلی منتقل شده است تا خودِ ظرف

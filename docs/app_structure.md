@@ -1683,3 +1683,37 @@
   یک پله از ویژگی کم می‌کرد و رنگ خانه‌های جدول را عوض می‌کرد.)
 - پاریتی: ۱۴۴۰ و ۳۹۰ (روشن و شب) هر چهار تب → صفر پیکسل اختلاف غیر از انیمیشن
   فوتر؛ ارتفاع سند در ۱۵ عرض ۵۶۰…۱۶۰۰ مو‌به‌مو یکسان.
+
+## ?v=250 — فاز ۲ (گام ۳/ب): شیت‌ها بدون iframe، با نمونهٔ واقعی برنامه
+
+`src/sheet.js` دیگر `iframe` نمی‌سازد:
+
+```
+<section class="sheet-pane">
+  … سربرگ …
+  <div class="sheet-viewport"><div class="sheet-stage">
+    <div class="sheet-canvas" (۱۴۰۰×۹۲۰، transform: scale، overflow:auto، container-type)>
+      <div class="app-pane" data-app-shell>   ← mountAppShell(host,{withIds:false,pad:false})
+                                               createInvoiceApp({root:host, persistSettings:false, sheetMode:true})
+```
+
+نکات کلیدی:
+
+- **بدون وابستگی دور:** کارخانهٔ نمونه به‌صورت ورودی می‌آید —
+  `mountCopySheet(root, { createApp })`. `invoiceApp` خودش `createApp` را می‌دهد و
+  `copy-sheet.html` هم `createInvoiceApp` را ایمپورت و پاس می‌دهد.
+- **API نمونه جای postMessage:** کپی/خالی → `setInputs + renderAll`، قیمت‌ها →
+  `applySettings`، تب → `setTab`، خروجی → `getInputs`، وضعیت شیت →
+  `options.onStateChange` (به‌جای `camac-sheet-state`).
+- **مقیاس و پیمایش:** بوم شیت خودش اسکرول می‌کند (مثل «پنجرهٔ» سند iframe قبلی) و
+  `container-type: inline-size` دارد؛ پس قاعده‌های واکنش‌گرای v249 با عرض همان شیت
+  کار می‌کنند (پیش‌نمایش کوچک = چیدمان دسکتاپ، شیت تمام‌صفحه روی گوشی = چیدمان موبایل).
+- **سرستون شناور:** `.bom-fixed-head` در شیت `position:absolute` می‌شود و مختصاتش با
+  مقیاس بوم حساب می‌شود (`syncPaneHeaderBars`)؛ با `refreshSticky()` بعد از هر تغییر
+  مقیاس هم‌تراز می‌شود.
+- **ایمن‌سازی نمونه‌ای:** کلیک‌های سراسری به ریشهٔ نمونه محدود شدند
+  (`clickScope`)، ارجاع‌های پنجرهٔ راهنمای JSON و `settings-container` امن شدند،
+  فیلدهای تنظیمات با `data-role` ساخته می‌شوند (id تکراری بین شیت‌ها نه)، و
+  `scheduleSheetBroadcast` با `var` اعلام می‌شود (خطای TDZ در فراخوانی اولیه).
+- **کارایی:** سوار کردن هر شیت ~۰٫۸–۱٫۵ ثانیه کار همگام است؛ دو شیت اول با دو فریم
+  فاصله ساخته می‌شوند تا نوار ابزار اول دیده شود. تایپ در یک شیت با ۸ شیت باز ~۳۲ms.
