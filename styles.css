@@ -7993,3 +7993,57 @@ body:not(.light-mode) #bom-stages .stage-table td.c-note {
     font-size: 0.46rem !important;
   }
 }
+
+/* ===== ?v=231 — موبایل: استفاده از فضای خالی دو طرف، کارگاهی باریک‌تر، توضیحات پهن‌تر =====
+   کارفرما: «تو موبایل از هر دو طرف یکم فضای خالی داریم، ازش استفاده کن، کارگاهی رو کمتر کن،
+   توضیحات رو بیشتر کن». کارتِ محاسبه در گوشی تا لبهٔ صفحه باز می‌شود و درصدها بازچینش می‌شوند. */
+@media (max-width: 560px) {
+  #bom-panel-calc > .card {
+    margin-inline: -6px;
+    padding-left: 1px !important;
+    padding-right: 1px !important;
+  }
+
+  #bom-items .bom-table col.col-work,
+  #bom-items .bom-table .c-work {
+    width: 6% !important;
+  }
+
+  #bom-items .bom-table col.col-note,
+  #bom-items .bom-table .c-note {
+    width: 17% !important;
+  }
+
+  #bom-items .bom-table thead th.c-work {
+    font-size: 6.2px !important;
+  }
+}
+
+/* قیمت واحد: اعداد قرمز (مثل ستون قیمت در فایل اکسل) */
+#bom-items,
+#bom-stages {
+  --bom-price-red: #e00000;
+}
+
+body:not(.light-mode) #bom-items,
+body:not(.light-mode) #bom-stages {
+  --bom-price-red: #ff6b6b;
+}
+
+#bom-items .bom-table td.c-price,
+#bom-items .bom-table td.c-price .bom-input,
+#bom-stages .bom-table td.c-price {
+  color: var(--bom-price-red) !important;
+  font-weight: 800;
+}
+
+/* ستون «توضیحات» تفکیکی: همان خط‌کشی بقیهٔ خانه‌ها (بالا/پایین/کنار) تا خط‌ها با هم هم‌تراز شوند */
+#bom-stages .stage-table td.c-note {
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: #000 !important;
+}
+
+body:not(.light-mode) #bom-stages .stage-table td.c-note {
+  border-color: rgba(207, 214, 221, 0.5) !important;
+}
