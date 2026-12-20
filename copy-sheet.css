@@ -449,6 +449,50 @@ body.sheet-body {
   height: 0;
 }
 
+/* ?v=252 — اسکلت شیت: قالب شیت بلافاصله می‌آید و نمونهٔ برنامه در فریم بعد ساخته
+   می‌شود؛ تا آن لحظه یک «صفحهٔ در حال آماده‌شدن» دیده می‌شود (نه بوم خالی). */
+.sheet-shell .sheet-pane.is-loading .sheet-canvas {
+  background: #fff;
+}
+
+.sheet-shell.dark-sheet .sheet-pane.is-loading .sheet-canvas {
+  background: #0b0f14;
+}
+
+.sheet-shell .sheet-pane.is-loading .sheet-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #e6eaee, #eef1f4 45%, #e6eaee) 28px 24px / 320px 18px no-repeat,
+    linear-gradient(90deg, #e6eaee, #eef1f4 45%, #e6eaee) 28px 56px / 520px 18px no-repeat,
+    repeating-linear-gradient(90deg, #eef1f5 0 46px, transparent 46px 64px) 28px 100px / calc(100% - 56px) 380px no-repeat,
+    repeating-linear-gradient(0deg, #eef1f5 0 24px, transparent 24px 42px) 28px 100px / calc(100% - 56px) 380px no-repeat,
+    repeating-linear-gradient(0deg, #f2f5f7 0 22px, transparent 22px 42px) 28px 520px / 46% 340px no-repeat,
+    repeating-linear-gradient(0deg, #f2f5f7 0 22px, transparent 22px 42px) 52% 520px / 46% 340px no-repeat;
+  animation: sheet-skeleton-pulse 1.15s ease-in-out infinite alternate;
+}
+
+.sheet-shell.dark-sheet .sheet-pane.is-loading .sheet-canvas::after {
+  background:
+    linear-gradient(90deg, #1b2530, #232f3b 45%, #1b2530) 28px 24px / 320px 18px no-repeat,
+    linear-gradient(90deg, #1b2530, #232f3b 45%, #1b2530) 28px 56px / 520px 18px no-repeat,
+    repeating-linear-gradient(90deg, #18222c 0 46px, transparent 46px 64px) 28px 100px / calc(100% - 56px) 380px no-repeat,
+    repeating-linear-gradient(0deg, #18222c 0 24px, transparent 24px 42px) 28px 100px / calc(100% - 56px) 380px no-repeat,
+    repeating-linear-gradient(0deg, #151e27 0 22px, transparent 22px 42px) 28px 520px / 46% 340px no-repeat,
+    repeating-linear-gradient(0deg, #151e27 0 22px, transparent 22px 42px) 52% 520px / 46% 340px no-repeat;
+}
+
+@keyframes sheet-skeleton-pulse {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ?v=250 — برنامهٔ سوارشده در شیت (به‌جای iframe) */
 .sheet-shell .sheet-canvas .app-pane {
   min-height: 100%;

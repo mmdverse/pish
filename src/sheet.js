@@ -167,11 +167,18 @@ export function mountCopySheet(root, options = {}) {
     };
 
     sheets.push(sheet);
-    mountSheetApp(sheet);
     viewportObserver?.observe(sheet.viewport);
     bindSheetEvents(sheet);
     syncGrid();
-    layout();
+    /* ?v=252 — هیچ اندازه‌گیری‌ای در مسیر کلیک انجام نمی‌شود: شیت تا فریم بعد پنهان
+       است، آن‌جا مقیاس می‌گیرد و با اسکلتش دیده می‌شود. (قبلاً همین layout کلیک را
+       ۳۰–۴۰ms بلاک می‌کرد.) */
+    sheet.section.style.visibility = 'hidden';
+    scheduleLayout();
+    /* ?v=252 — شیت همین حالا سر جایش می‌نشیند و اسکلتش دیده می‌شود؛ نمونهٔ برنامه
+       در فریم بعد (به‌ترتیب، یکی‌یکی) ساخته می‌شود تا کلیک هیچ‌وقت بلاک نشود. */
+    sheet.section.classList.add('is-loading');
+    queueMount(sheet);
     return sheet;
   }
 
@@ -183,10 +190,19 @@ export function mountCopySheet(root, options = {}) {
     host.innerHTML = '';
     delete host.dataset.shellMounted;
     mountAppShell(host, { withIds: false, pad: false });
+    /* ?v=252 — تنظیمات و ورودی‌ها همین‌جا به نمونه داده می‌شوند تا اولین رندر با
+       دادهٔ واقعی باشد. قبلاً بعد از سوارشدن، applySettings + setInputs +
+       sendTabTo هرکدام یک رندر کامل دیگر می‌ساختند (۳ رندر برای هر شیت). */
+    const payload = sheet.pendingImport || seedState;
+    sheet.pendingImport = null;
+    const initialInputs = payload ? payload.inputs || payload : null;
+    const shared = sharedSettings();
     sheet.app = createApp({
       root: host,
       persistSettings: false, // قیمت‌های هر شیت فقط در حافظهٔ خودش
       sheetMode: true,
+      settings: shared || undefined,
+      initialInputs,
       onStateChange: (live) => {
         sheet.live = live || null;
         if (sheet.live && sheet.live.ready) state.activeId = sheet.id;
@@ -195,9 +211,50 @@ export function mountCopySheet(root, options = {}) {
       }
     });
     sheet.loaded = true;
-    sendSettingsTo(sheet);
-    sendTabTo(sheet);
-    tryImport(sheet);
+    sheet.section.classList.remove('is-loading');
+    if (sheet.tab !== 'invoice') sendTabTo(sheet);
+    renderSheetHead(sheet);
+    layout();
+  }
+
+  /* ?v=252 — «سوارکردن با تأخیر»: کلیک، فقط قالب شیت (سربرگ + بوم + اسکلت) را
+     می‌سازد و برمی‌گردد (چند میلی‌ثانیه)؛ ساخت واقعی نمونه در فریم بعد انجام
+     می‌شود. این‌طوری حتی با ۸ شیت هم کلیک هیچ لگی ندارد. */
+  const mountQueue = [];
+  let mountScheduled = false;
+  function flushMountQueue() {
+    const sheet = mountQueue.shift();
+    if (sheet && opened && sheet.section.isConnected) mountSheetApp(sheet);
+    scheduleMountFlush();
+  }
+  /* rAF تا قالب/اسکلت در همین فریم چیده شود، و setTimeout(0) تا همان اسکلت یک‌بار
+     رنگ بگیرد؛ بعد نمونهٔ واقعی ساخته می‌شود (یکی‌یکی، بدون بلاک‌کردن کلیک بعدی). */
+  function scheduleMountFlush() {
+    if (mountScheduled || !mountQueue.length) return;
+    mountScheduled = true;
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        mountScheduled = false;
+        flushMountQueue();
+      }, 0);
+    });
+  }
+  let layoutFrame = 0;
+  function scheduleLayout() {
+    if (layoutFrame) return;
+    layoutFrame = requestAnimationFrame(() => {
+      layoutFrame = 0;
+      if (opened) layout();
+    });
+  }
+
+  function queueMount(sheet) {
+    mountQueue.push(sheet);
+    scheduleMountFlush();
+  }
+  function unmountQueue(sheet) {
+    const index = mountQueue.indexOf(sheet);
+    if (index >= 0) mountQueue.splice(index, 1);
   }
 
   function bindSheetEvents(sheet) {
@@ -225,6 +282,7 @@ export function mountCopySheet(root, options = {}) {
 
   /* ── کپی/خالی ── */
   function tryImport(sheet) {
+    if (!sheet || !sheet.app) return;
     const payload = sheet.pendingImport || seedState;
     if (!payload) return;
     sheet.pendingImport = null;
@@ -251,13 +309,22 @@ export function mountCopySheet(root, options = {}) {
 
   function clearSheet(sheet) {
     sheet.pendingImport = null;
+    if (!sheet.app) {
+      /* هنوز سوار نشده: فقط «خالی» را به‌عنوان ورودی اولیه ثبت می‌کنیم */
+      if (sheet.loaded === false) sheet.pendingImport = { inputs: {} };
+      return;
+    }
     applyInputs(sheet, {});
   }
 
   /* «بارگذاری مجدد» دیگر یعنی ساختن یک نمونهٔ تازه، نه عوض‌کردن src سند دوم.
      مقادیر فعلی شیت برداشته می‌شود و بعد از سوار شدن نمونهٔ نو برگردانده می‌شود. */
   function reloadSheet(sheet) {
-    const snapshot = currentInputsOf(sheet);
+    const snapshot = sheet.app ? currentInputsOf(sheet) : null;
+    if (!sheet.app) {
+      sheet.pendingImport = snapshot || sheet.pendingImport || null;
+      return;
+    }
     sheet.live = null;
     mountSheetApp(sheet);
     applyInputs(sheet, snapshot || {});
@@ -265,6 +332,7 @@ export function mountCopySheet(root, options = {}) {
 
   function removeSheet(sheet) {
     if (sheets.length <= 1) return;
+    unmountQueue(sheet);
     sheet.app = null;
     sheet.section.remove();
     const index = sheets.indexOf(sheet);
@@ -318,6 +386,7 @@ export function mountCopySheet(root, options = {}) {
   }
 
   function applyScale(sheet, value) {
+    if (sheet.section.style.visibility) sheet.section.style.visibility = '';
     /* ?v=241 — روی موبایل هم همان مقیاس فیت؛ شیت در پنل باریک کوچک می‌شود
        (مالک: «مهم نیست خیلی ریز بشه») و برای جزئیات، سربرگ = تمام‌صفحه. */
     if (isNarrow() && state.maxId === sheet.id) {
@@ -526,21 +595,31 @@ export function mountCopySheet(root, options = {}) {
     }
 
     if (!sheets.length) {
-      /* ?v=250 — سوار کردن هر شیت ~۰٫۸ ثانیه کار همگام است؛ با دو فریم فاصله،
-         خودِ نوار ابزار و پنل‌ها اول دیده می‌شوند و بعد محتوای شیت‌ها می‌آید
-         (به‌جای یخ‌زدن صفحه تا آماده شدن هر دو شیت). */
-      requestAnimationFrame(() => {
-        createSheet({ importState: seedState });
-        requestAnimationFrame(() => createSheet({ importState: seedState }));
-      });
+      /* ?v=252 — ساخت شیت حالا چند میلی‌ثانیه است (قالب + اسکلت) و نمونهٔ هر شیت
+         در صفِ فریم بعد سوار می‌شود؛ پس هر دو شیت همان لحظه کنار هم ظاهر می‌شوند. */
+      createSheet({ importState: seedState });
+      createSheet({ importState: seedState });
     }
+
+    /* ?v=252 — اگر پیش‌تر لایه بسته شده و شیتی نیمه‌سوار مانده، دوباره در صف برود */
+    queueOrphans();
 
     applySheetTheme(currentThemeIsLight());
     requestAnimationFrame(() => layout());
   }
 
+  /* شیت‌هایی که قالبشان هست ولی نمونه‌شان ساخته نشده (مثلاً بستن لایه وسط کار) */
+  function queueOrphans() {
+    sheets.forEach((sheet) => {
+      if (sheet.app || !sheet.section.isConnected) return;
+      sheet.section.classList.add('is-loading');
+      if (mountQueue.indexOf(sheet) < 0) queueMount(sheet);
+    });
+  }
+
   function close() {
     opened = false;
+    mountQueue.length = 0; /* ?v=252 — سوارکردن‌های در صف لغو می‌شوند */
     root.hidden = true;
     root.classList.add('hidden');
     if (state.maxId !== null) {

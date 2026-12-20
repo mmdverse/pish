@@ -153,7 +153,12 @@ export function createInvoiceApp(options = {}) {
     });
   }
 
-  let currentInputs = buildInitialInputs();
+  /* ?v=252 — اگر میزبان ورودی‌های اولیه را بدهد (شیت‌های کپی‌شیت)، نمونه از همان
+     لحظهٔ تولد با داده‌های واقعی ساخته می‌شود؛ قبلاً اول با فرم خالی رندر می‌شد و
+     بعد setInputs همه‌چیز را دوباره می‌ساخت (دو رندر کامل برای هر شیت). */
+  let currentInputs = options.initialInputs
+    ? { ...buildInitialInputs(), ...withLegacyRail(structuredClone(options.initialInputs)) }
+    : buildInitialInputs();
 
   // مبالغ (قیمت واحد، قیمت کل، جمع‌ها) به‌درخواست کارفرما با ارقام انگلیسی نمایش داده می‌شوند
   function fmt(n) {
@@ -424,6 +429,35 @@ export function createInvoiceApp(options = {}) {
     if (measureCache.size > 2000) measureCache.clear();
     measureCache.set(key, width);
     return width;
+  }
+
+  /* ?v=252 — getComputedStyle در هر اندازه‌گیری هزاران بار صدا زده می‌شد
+     (هر خانهٔ جدول یک بار، در هر نوبت). استایل محاسبه‌شده فقط به کلاس خودِ خانه و
+     ظرفش و به عرض/تم نمونه بسته است؛ پس با همان کلید کش می‌شود و تنها وقتی عرض
+     نمونه یا تم عوض شود کش دور ریخته می‌شود. */
+  let csScopeKey = '';
+  const csCache = new Map();
+  function computedOf(el) {
+    const width = (root === document ? document.documentElement : root).clientWidth;
+    const scope = `${width}|${shellRoot.classList.contains('light-mode') || document.body.classList.contains('light-mode') ? 1 : 0}`;
+    if (scope !== csScopeKey) {
+      csCache.clear();
+      csScopeKey = scope;
+    }
+    const key = `${el.className}|${el.parentElement ? el.parentElement.className : ''}`;
+    let entry = csCache.get(key);
+    if (!entry) {
+      const cs = getComputedStyle(el);
+      entry = {
+        fontSize: parseFloat(cs.fontSize) || 12,
+        fontWeight: cs.fontWeight,
+        fontFamily: cs.fontFamily,
+        paddingLeft: parseFloat(cs.paddingLeft) || 0,
+        paddingRight: parseFloat(cs.paddingRight) || 0
+      };
+      csCache.set(key, entry);
+    }
+    return entry;
   }
 
   function fitSelectDisplay(select) {
@@ -1455,10 +1489,9 @@ export function createInvoiceApp(options = {}) {
       c.cell.style.fontSize = '';
     });
     cells.forEach((c) => {
-      const cs = getComputedStyle(c.cell);
-      const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      c.avail = c.cell.clientWidth - padding;
-      c.base = parseFloat(cs.fontSize) || 12;
+      const cs = computedOf(c.cell);
+      c.avail = c.cell.clientWidth - (cs.paddingLeft + cs.paddingRight);
+      c.base = cs.fontSize;
       c.weight = cs.fontWeight;
       c.family = cs.fontFamily;
     });
@@ -1504,10 +1537,9 @@ export function createInvoiceApp(options = {}) {
       it.td.style.fontSize = '';
     });
     items.forEach((it) => {
-      const cs = getComputedStyle(it.td);
-      const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      it.avail = it.td.clientWidth - padding - 2;
-      it.base = parseFloat(cs.fontSize) || 12;
+      const cs = computedOf(it.td);
+      it.avail = it.td.clientWidth - (cs.paddingLeft + cs.paddingRight) - 2;
+      it.base = cs.fontSize;
       it.weight = cs.fontWeight;
       it.family = cs.fontFamily;
     });
@@ -1725,34 +1757,49 @@ export function createInvoiceApp(options = {}) {
 
   // برچسب نوار عمودی: اگر گروه فقط یک ردیف دارد، متن بلندتر از ارتفاع ردیف می‌شود و
   // ردیف را بلند می‌کند؛ این‌جا فونت همان برچسب تا جا شدن در ارتفاع طبیعی ردیف کوچک می‌شود.
+  /* ?v=252 — نسخهٔ فازی: قبلاً برای هر خانه «نوشتن استایل → خواندن clientHeight»
+     تکرار می‌شد؛ هر خواندن یک layout اجباری می‌ساخت (صدها layout برای هر شیت در هر
+     نوبت اندازه‌گیری). حالا همه پنهان، بعد همه خوانده، بعد همه نوشته می‌شوند. */
   function fitBandLabels() {
     if (typeof document === 'undefined') return;
     const list = root.querySelectorAll(
       '.bom-items .bom-table tbody td.c-band, .stage-table tbody td.c-band'
     );
+    if (!list.length) return;
+    const items = [];
     list.forEach((td) => {
       const sp = td.querySelector('span');
       if (!sp) return;
       const text = sp.textContent.trim();
       if (!text) return;
-      sp.style.fontSize = '';
-      sp.style.paddingTop = '';
-      sp.style.paddingBottom = '';
-      sp.style.display = 'none';
-      const natural = td.clientHeight;
-      sp.style.display = '';
+      items.push({ td, sp, text });
+    });
+    if (!items.length) return;
+    items.forEach((it) => {
+      it.sp.style.fontSize = '';
+      it.sp.style.paddingTop = '';
+      it.sp.style.paddingBottom = '';
+      it.sp.style.display = 'none';
+    });
+    items.forEach((it) => {
+      it.natural = it.td.clientHeight;
+    });
+    items.forEach((it) => {
+      it.sp.style.display = '';
+    });
+    items.forEach((it) => {
+      const natural = it.natural;
       if (!natural) return;
-      const cs = getComputedStyle(sp);
-      const base = parseFloat(cs.fontSize) || 12;
+      const cs = computedOf(it.sp);
+      const base = cs.fontSize || 12;
       const avail = natural - 2;
       if (avail <= 8) return;
-      const w = measureTextWidth(text, `${cs.fontWeight} ${base}px ${cs.fontFamily}`);
+      const w = measureTextWidth(it.text, `${cs.fontWeight} ${base}px ${cs.fontFamily}`);
       if (!w || w <= avail) return;
-      sp.style.paddingTop = '0';
-      sp.style.paddingBottom = '0';
-      const avail2 = natural - 2;
-      const size = Math.max(5, Math.floor(base * (avail2 / w) * 100) / 100);
-      sp.style.fontSize = `${size}px`;
+      it.sp.style.paddingTop = '0';
+      it.sp.style.paddingBottom = '0';
+      const size = Math.max(5, Math.floor(base * (avail / w) * 100) / 100);
+      it.sp.style.fontSize = `${size}px`;
     });
   }
 
@@ -1775,10 +1822,10 @@ export function createInvoiceApp(options = {}) {
       c.cell.style.fontSize = '';
     });
     cells.forEach((c) => {
-      const cs = getComputedStyle(c.cell);
-      const padding = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const cs = computedOf(c.cell);
+      const padding = cs.paddingLeft + cs.paddingRight;
       c.avail = c.cell.clientWidth - Math.min(padding, c.cell.clientWidth * 0.25) - 1;
-      c.base = parseFloat(cs.fontSize) || 10;
+      c.base = cs.fontSize || 10;
       c.weight = cs.fontWeight;
       c.family = cs.fontFamily;
     });
@@ -3227,7 +3274,9 @@ export function createInvoiceApp(options = {}) {
   renderLayoutBar();
   renderForm();
   renderSettings();
-  renderPriceTables();
+  /* ?v=252 — در شیت‌ها جدول قیمت‌ها (تب پنهان) هنگام باز شدن همان تب ساخته می‌شود
+     (switchTab/switchBomTab خودشان renderPriceTables را صدا می‌زنند). */
+  if (!sheetMode) renderPriceTables();
   bindSettingsMoneyFormatting();
   bindFormDefaultsControls();
   bindRateBox();
