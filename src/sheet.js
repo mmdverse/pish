@@ -235,8 +235,9 @@ export function mountCopySheet(root, options = {}) {
 
   function applyInputs(sheet, inputs) {
     if (!sheet || !sheet.app) return;
+    /* ?v=251 — setInputs خودش فرم/جدول‌ها/محاسبه را از نو می‌سازد؛ صدا زدن renderAll
+       بعد از آن همان رندر سنگین را دو بار انجام می‌داد. */
     sheet.app.setInputs(inputs);
-    sheet.app.renderAll();
   }
 
   function currentInputsOf(sheet) {

@@ -7861,22 +7861,4 @@ body:not(.light-mode) .bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-no
   }
 }
 
-/* هر iframe داخل «کپی شیت» یک تب تمیز و بی‌نوار است */
-body.sheet-pane .topbar,
-body.sheet-pane .camac-footer {
-  display: none !important;
-}
-
-body.sheet-pane {
-  background: #eef1f4;
-}
-
-body.sheet-pane:not(.light-mode) {
-  background: #0b0f14;
-}
-
-body.sheet-pane .container {
-  margin: 0 auto !important;
-  padding: 0.55rem 0.6rem 0.9rem !important;
-  max-width: none !important;
-}
+/* ?v=251 — قاعده‌های body.sheet-pane (دوران iframe) حذف شدند: شیت‌ها دیگر سند دوم نیستند. */

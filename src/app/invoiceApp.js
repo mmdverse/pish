@@ -28,12 +28,11 @@ export function createInvoiceApp(options = {}) {
   /* ?v=240 — هر نمونه تنظیمات (قیمت‌ها، درصدها، پارامترها) خودش را دارد.
      در شیت‌های «کپی شیت» این تنظیمات یک کلون از تنظیمات برنامه است و هیچ‌وقت در
      localStorage ذخیره نمی‌شود؛ یعنی قیمت هر شیت جدا تنظیم می‌شود و روی بقیه اثر ندارد. */
-  const sheetPaneMode = new URLSearchParams(location.search).get('sheet') === '1';
   /* ?v=250 — «شیت داخل همین سند»: نه بدنهٔ صفحه را تغییر می‌دهد، نه postMessage
      می‌فرستد؛ وضعیت را با onStateChange به لایهٔ کپی شیت می‌دهد. */
   const sheetMode = options.sheetMode === true;
   const onStateChange = typeof options.onStateChange === 'function' ? options.onStateChange : null;
-  const persist = options.persistSettings !== false && !sheetPaneMode;
+  const persist = options.persistSettings !== false;
   /* همهٔ جست‌وجوهای DOM نسبت به ریشهٔ همین نمونه انجام می‌شود (فاز ۱: document) */
   const byId = (id) => root.querySelector(`#${id}`);
   /* ?v=248 — عناصر داخل «پوستهٔ برنامه» با data-role پیدا می‌شوند تا چند نمونه
@@ -1429,7 +1428,9 @@ export function createInvoiceApp(options = {}) {
   function fitMoneyCells() {
     const SPECIAL = 'tr.bom-row-tax, tr.bom-row-total, tr.bom-row-note, tr.bom-row-final';
     const cells = [];
-    document
+    /* ?v=251 — با چند شیت در یک سند، اندازه‌گیری باید فقط خانه‌های همین نمونه را
+       ببیند؛ وگرنه هر شیت کار همهٔ شیت‌ها را هم تکرار می‌کرد (۸ برابر کار). */
+    root
       .querySelectorAll(
         '.bom-items td.c-total, .bom-items td.c-price, .stage-table td.c-total, .stage-table td.c-price, .bom-cost .cost-value'
       )
@@ -1759,7 +1760,7 @@ export function createInvoiceApp(options = {}) {
   function fitUnitText() {
     if (typeof document === 'undefined') return;
     const cells = [];
-    document
+    root
       .querySelectorAll(
         '.bom-items tbody td.c-unit, .stage-table tbody td.c-unit, .bom-items tbody td.c-qty, .stage-table tbody td.c-qty, .bom-items tbody td.c-no, .stage-table tbody td.c-no'
       )
@@ -1791,7 +1792,12 @@ export function createInvoiceApp(options = {}) {
   }
 
   // چند بار پس از رندر دوباره اندازه‌گیری شود تا اعداد همیشه دقیقاً جا شوند
-  function scheduleFitMoneyCells() {
+  /* ?v=251 — قبلاً این اندازه‌گیری ۵ بار (rAF + ۱۲۰ + ۴۲۰ + ۱۱۰۰ + ۲۰۰۰ms) تکرار
+     می‌شد و با چند شیت باز بیشترِ زمان سوار شدن هر شیت را همین می‌گرفت. حالا یک پاس
+     فوری، یک پاس بعد از آماده‌شدن فونت (که دلیل اصلی تکرارها بود) و یک پاس احتیاطی
+     کافی است — و هر پاس فقط خانه‌های همین نمونه را اندازه می‌گیرد. */
+  let fitPassTimer = 0;
+  function scheduleFitMoneyCells(delay = 600) {
     if (typeof requestAnimationFrame !== 'function') return;
     const refit = () => {
       fitMoneyCells();
@@ -1799,13 +1805,9 @@ export function createInvoiceApp(options = {}) {
       fitNameText();
       fitBandLabels();
     };
-    requestAnimationFrame(() => {
-      refit();
-      setTimeout(refit, 120);
-      setTimeout(refit, 420);
-      setTimeout(refit, 1100);
-      setTimeout(refit, 2000);
-    });
+    requestAnimationFrame(refit);
+    clearTimeout(fitPassTimer);
+    fitPassTimer = setTimeout(refit, delay);
   }
 
   // پس از بارگذاری فونت و تغییر اندازهٔ پنجره دوباره اندازه‌گیری شود
@@ -3302,17 +3304,6 @@ export function createInvoiceApp(options = {}) {
 
   if (copySheetBtn) copySheetBtn.onclick = () => openCopySheet();
 
-  const __camacParams = new URLSearchParams(location.search);
-  // var است تا در updateCalculation (که پیش از این نقطه اجرا می‌شود) خطای TDZ ندهد
-  var SHEET_PANE = sheetPaneMode;
-  if (SHEET_PANE) {
-    document.body.classList.add('sheet-pane');
-    const wantedTab = __camacParams.get('tab');
-    if (wantedTab && roleEl(`tab-${wantedTab}`)) {
-      switchTab(`tab-${wantedTab}`);
-    }
-  }
-
   function sheetInputsSnapshot() {
     return { inputs: structuredClone(currentInputs) };
   }
@@ -3327,10 +3318,10 @@ export function createInvoiceApp(options = {}) {
     requestAnimationFrame(fitBomInputs);
   }
 
-  /* ?v=250 — در شیت‌های داخل همین سند، وضعیت با callback به لایهٔ «کپی شیت» می‌رود
-     (نه postMessage). postMessage فقط برای حالت قدیمی سند مستقل ?sheet=1 مانده است. */
+  /* ?v=250 — وضعیت شیت با callback به لایهٔ «کپی شیت» می‌رود.
+     ?v=251 — مسیر قدیمی postMessage (سند مستقل ?sheet=1) کامل حذف شد. */
   function scheduleSheetBroadcast() {
-    if (!SHEET_PANE && !onStateChange) return;
+    if (!onStateChange) return;
     if (sheetBroadcastTimer) clearTimeout(sheetBroadcastTimer);
     sheetBroadcastTimer = setTimeout(() => {
       sheetBroadcastTimer = 0;
@@ -3341,11 +3332,7 @@ export function createInvoiceApp(options = {}) {
         ready,
         grandTotal: ready && lastResult ? lastResult.summary.grandTotal : null
       };
-      if (onStateChange) {
-        onStateChange(state);
-        return;
-      }
-      window.parent.postMessage({ type: 'camac-sheet-state', state }, '*');
+      onStateChange(state);
     }, 180);
   }
 
@@ -3354,48 +3341,6 @@ export function createInvoiceApp(options = {}) {
     if (light !== null) applyTheme(light);
   });
 
-  if (sheetPaneMode) window.addEventListener('message', (event) => {
-    const data = event.data || {};
-
-    if (data.type === 'camac-theme' && typeof data.light === 'boolean') {
-      applyTheme(data.light);
-      return;
-    }
-
-    if (data.type === 'camac-sheet-source-request') {
-      // پنجرهٔ اصلی: مقادیر فاکتور فعلی به کپی شیت می‌رود تا شیت‌ها کپی آن باشند
-      event.source?.postMessage({ type: 'camac-sheet-source', state: sheetInputsSnapshot() }, '*');
-      return;
-    }
-
-    if (data.type === 'camac-sheet-export' && SHEET_PANE) {
-      event.source?.postMessage(
-        { type: 'camac-sheet-data', requestId: data.requestId, state: sheetInputsSnapshot() },
-        '*'
-      );
-      return;
-    }
-
-    if (data.type === 'camac-sheet-import' && SHEET_PANE) {
-      applySheetInputs(data.state);
-      scheduleSheetBroadcast();
-      return;
-    }
-
-    /* ?v=240 — قیمت‌های مخصوص همین شیت (کلون تنظیمات برنامه) */
-    if (data.type === 'camac-sheet-settings') {
-      applySettingsSnapshot(data.settings);
-      scheduleSheetBroadcast();
-      return;
-    }
-
-    /* ?v=240 — جابه‌جایی بین پیش‌فاکتور و «جدول قیمت‌ها» داخل همان شیت */
-    if (data.type === 'camac-sheet-tab' && SHEET_PANE) {
-      switchTab(`tab-${data.tab === 'bom' ? 'bom' : 'invoice'}`);
-    }
-  });
-
-  if (SHEET_PANE) scheduleSheetBroadcast();
 
 
   /* ── سطح عمومی نمونه (برای فاز ۲ و دیباگ) ── */

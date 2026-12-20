@@ -449,14 +449,6 @@ body.sheet-body {
   height: 0;
 }
 
-.sheet-shell .sheet-canvas iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #fff;
-}
-
 /* ?v=250 — برنامهٔ سوارشده در شیت (به‌جای iframe) */
 .sheet-shell .sheet-canvas .app-pane {
   min-height: 100%;
@@ -470,34 +462,6 @@ body.light-mode .sheet-shell .sheet-canvas .app-pane {
 
 .sheet-shell.dark-sheet .sheet-canvas {
   background: #0b0f14;
-}
-
-.sheet-shell .sheet-loading {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  font-size: 0.72rem;
-  color: #6b7280;
-  background: rgba(246, 248, 250, 0.92);
-  z-index: 2;
-}
-
-.sheet-shell.dark-sheet .sheet-loading {
-  background: rgba(13, 18, 24, 0.9);
-  color: #9aa6b2;
-}
-
-.sheet-shell .sheet-loading i {
-  animation: sheet-spin 1s linear infinite;
-}
-
-@keyframes sheet-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* ── موبایل ── */

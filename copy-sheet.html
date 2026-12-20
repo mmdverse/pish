@@ -8,17 +8,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=250" />
-  <link rel="stylesheet" href="./copy-sheet.css?v=250" />
+  <link rel="stylesheet" href="./styles.css?v=251" />
+  <link rel="stylesheet" href="./copy-sheet.css?v=251" />
 </head>
 <body class="sheet-body">
   <!-- نسخهٔ مستقل «کپی شیت»؛ برنامهٔ اصلی این نما را داخل خودش (بدون تب جدید) باز می‌کند -->
   <div id="sheet-root" class="sheet-shell"></div>
   <script type="module">
-    import { mountStandaloneCopySheet } from './src/sheet.js?v=250';
-    import { createInvoiceApp } from './src/app/invoiceApp.js?v=250';
+    import { mountStandaloneCopySheet } from './src/sheet.js?v=251';
+    import { createInvoiceApp } from './src/app/invoiceApp.js?v=251';
 
-    /* ?v=250 — هر شیت یک نمونهٔ واقعی برنامه در همین سند است (بدون iframe) */
+    /* ?v=251 — هر شیت یک نمونهٔ واقعی برنامه در همین سند است (بدون iframe) */
     mountStandaloneCopySheet(document.getElementById('sheet-root'), {
       createApp: (options) => createInvoiceApp(options)
     });
