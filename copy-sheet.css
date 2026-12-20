@@ -206,6 +206,24 @@ body.sheet-body {
   grid-template-rows: 1fr 1fr;
 }
 
+/* ?v=244 — تا ۸ شیت: دو ستون؛ اگر تعداد فرد بود، شیت آخر تمام‌عرض */
+.sheet-shell .sheet-grid[data-count='5'],
+.sheet-shell .sheet-grid[data-count='6'] {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.sheet-shell .sheet-grid[data-count='7'],
+.sheet-shell .sheet-grid[data-count='8'] {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+.sheet-shell .sheet-grid[data-count='5'] .sheet-pane:last-child,
+.sheet-shell .sheet-grid[data-count='7'] .sheet-pane:last-child {
+  grid-column: 1 / -1;
+}
+
 .sheet-shell .sheet-pane {
   position: relative;
   display: flex;
@@ -358,6 +376,23 @@ body.sheet-body {
   color: #101418;
 }
 
+/* ?v=244 — دکمهٔ بزرگ‌نمایی هر شیت: همیشه دیده شود و مشخص باشد */
+.sheet-shell .sheet-pane-actions button.sheet-pane-max {
+  background: var(--camac-yellow, #ffc20e);
+  border-color: #c99a00;
+  color: #101418;
+}
+
+.sheet-shell .sheet-pane-actions button.sheet-pane-max:hover {
+  background: #ffd24d;
+}
+
+.sheet-shell.dark-sheet .sheet-pane-actions button.sheet-pane-max {
+  background: var(--camac-yellow, #ffc20e);
+  border-color: var(--camac-yellow, #ffc20e);
+  color: #101418;
+}
+
 .sheet-shell .sheet-pane-actions button:hover {
   border-color: #b98700;
   color: #b98700;
@@ -390,6 +425,8 @@ body.sheet-body {
 
 .sheet-shell .sheet-stage {
   position: relative;
+  /* ?v=244 — شیت در پنلِ پهن و کم‌ارتفاع وسط‌چین شود (نه چسبیده به یک طرف) */
+  margin: 0 auto;
 }
 
 .sheet-shell .sheet-canvas {
@@ -457,9 +494,28 @@ body.sheet-body {
 
   /* در پنل باریک: جمع کل بماند، دکمه‌های کم‌کاربرد بروند (کلیک روی سربرگ = تمام‌صفحه) */
   .sheet-shell .sheet-pane-actions [data-act='clear'],
-  .sheet-shell .sheet-pane-actions [data-act='reload'],
-  .sheet-shell .sheet-pane-actions [data-act='max'] {
+  .sheet-shell .sheet-pane-actions [data-act='reload'] {
     display: none;
+  }
+
+  /* ?v=244 — دکمهٔ بزرگ‌نمایی روی گوشی هم می‌ماند و کمی بزرگ‌تر است */
+  .sheet-shell .sheet-pane-actions button.sheet-pane-max {
+    width: 26px;
+    height: 26px;
+    font-size: 0.85rem;
+  }
+
+  /* از ۵ شیت به بالا، سربرگ‌ها جا نمی‌شوند: جمع کل کوچک‌تر و در صورت لزوم پنهان */
+  .sheet-shell .sheet-grid[data-count='5'] .sheet-pane-amount,
+  .sheet-shell .sheet-grid[data-count='6'] .sheet-pane-amount,
+  .sheet-shell .sheet-grid[data-count='7'] .sheet-pane-amount,
+  .sheet-shell .sheet-grid[data-count='8'] .sheet-pane-amount {
+    display: none;
+  }
+
+  .sheet-shell .sheet-grid[data-count='5'] .sheet-pane:last-child,
+  .sheet-shell .sheet-grid[data-count='7'] .sheet-pane:last-child {
+    grid-column: 1 / -1;
   }
 
   .sheet-shell .sheet-pane-head {
@@ -496,8 +552,8 @@ body.sheet-body {
   .sheet-shell .sheet-tools {
     order: 2;
     width: 100%;
-    justify-content: space-between;
-    gap: 0.3rem;
+    justify-content: flex-start;
+    gap: 0.35rem;
   }
 
   .sheet-shell .sheet-btn {

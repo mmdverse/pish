@@ -17,7 +17,7 @@ const VH = 920;
 const MIN_SCALE = 0.08;
 const MAX_SCALE = 2;
 const STEP = 1.15;
-const MAX_SHEETS = 4;
+const MAX_SHEETS = 8;
 
 const FA = (value) => Number(value).toLocaleString('fa-IR');
 
@@ -122,10 +122,10 @@ export function mountCopySheet(root, options = {}) {
         </span>
         <span class="sheet-pane-actions">
           <span class="sheet-pane-amount"></span>
+          <button type="button" class="sheet-pane-max" data-act="max" title="بزرگ‌نمایی این شیت"><i class="ri-fullscreen-line"></i></button>
           <button type="button" data-act="tab" title="جدول قیمت‌ها — قیمت‌های مخصوص همین شیت"><i class="ri-price-tag-3-line"></i></button>
           <button type="button" data-act="clear" title="خالی‌کردن این شیت"><i class="ri-eraser-line"></i></button>
           <button type="button" data-act="reload" title="بارگذاری مجدد این شیت"><i class="ri-refresh-line"></i></button>
-          <button type="button" data-act="max" title="بزرگ‌نمایی این شیت"><i class="ri-fullscreen-line"></i></button>
           <button type="button" data-act="close" title="بستن این شیت"><i class="ri-close-line"></i></button>
         </span>
       </div>
