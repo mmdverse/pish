@@ -8037,13 +8037,16 @@ body:not(.light-mode) #bom-stages {
   font-weight: 800;
 }
 
-/* ستون «توضیحات» تفکیکی: همان خط‌کشی بقیهٔ خانه‌ها (بالا/پایین/کنار) تا خط‌ها با هم هم‌تراز شوند */
+/* ستون «توضیحات» تفکیکی — دقیقاً مثل بقیهٔ خانه‌ها:
+   خط بالا و چپ مشکی، خط پایین کرم‌رنگ (#e8ebee، همان چیزی که بقیهٔ خانه‌ها دارند) و خط راست صفر
+   تا با خط چپ خانهٔ همسایه جمع نشود و ضخیم‌تر از بقیه دیده نشود. */
 #bom-stages .stage-table td.c-note {
-  border-width: 1px !important;
+  border-width: 1px 0 1px 1px !important;
   border-style: solid !important;
-  border-color: #000 !important;
+  border-color: #000 #000 #e8ebee #000 !important;
 }
 
 body:not(.light-mode) #bom-stages .stage-table td.c-note {
+  border-width: 1px !important;
   border-color: rgba(207, 214, 221, 0.5) !important;
 }
