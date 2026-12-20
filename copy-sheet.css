@@ -366,6 +366,18 @@ body.sheet-body {
   cursor: pointer;
 }
 
+.sheet-shell .sheet-pane-actions button.is-on {
+  background: var(--camac-yellow, #ffc20e);
+  border-color: var(--camac-yellow, #ffc20e);
+  color: #101418;
+}
+
+.sheet-shell.dark-sheet .sheet-pane-actions button.is-on {
+  background: var(--camac-yellow, #ffc20e);
+  border-color: var(--camac-yellow, #ffc20e);
+  color: #101418;
+}
+
 .sheet-shell .sheet-pane-actions button:hover {
   border-color: #b98700;
   color: #b98700;

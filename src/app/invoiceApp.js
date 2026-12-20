@@ -24,6 +24,12 @@ import { mountCopySheet } from '../sheet.js';
 
 export function createInvoiceApp(options = {}) {
   const root = options.root || document;
+
+  /* ?v=240 — هر نمونه تنظیمات (قیمت‌ها، درصدها، پارامترها) خودش را دارد.
+     در شیت‌های «کپی شیت» این تنظیمات یک کلون از تنظیمات برنامه است و هیچ‌وقت در
+     localStorage ذخیره نمی‌شود؛ یعنی قیمت هر شیت جدا تنظیم می‌شود و روی بقیه اثر ندارد. */
+  const sheetPaneMode = new URLSearchParams(location.search).get('sheet') === '1';
+  const persist = options.persistSettings !== false && !sheetPaneMode;
   /* همهٔ جست‌وجوهای DOM نسبت به ریشهٔ همین نمونه انجام می‌شود (فاز ۱: document) */
   const byId = (id) => root.querySelector(`#${id}`);
 
@@ -34,7 +40,7 @@ export function createInvoiceApp(options = {}) {
   // این دو ستون باید خالی و آمادهٔ ورود دستی باشند.
   const TAX_NOTE_CELLS = {};
 
-  let settings = loadSettings();
+  let settings = options.settings ? structuredClone(options.settings) : loadSettings();
   let lastResult = null;
   // ?v=203 — تایمر کوتاه برای به‌روزرسانی جمع‌ها هنگام تایپ در جدول (بدون منتظر ماندن برای blur)
   let totalsRefreshTimer = 0;
@@ -657,7 +663,7 @@ export function createInvoiceApp(options = {}) {
         currentLayout = btn.dataset.layout;
         byId('invoice-form-container').dataset.layout = currentLayout;
         settings.defaults.layout = currentLayout;
-        saveSettings(settings);
+        if (persist) saveSettings(settings);
         renderLayoutBar();
         renderForm();
         updateCalculation();
@@ -2337,7 +2343,7 @@ export function createInvoiceApp(options = {}) {
     }
     if (Object.keys(entry).length) settings.doorPriceOverrides[key] = entry;
     else delete settings.doorPriceOverrides[key];
-    saveSettings(settings);
+    if (persist) saveSettings(settings);
     updateCalculation();
     renderPriceTables();
   }
@@ -2353,7 +2359,7 @@ export function createInvoiceApp(options = {}) {
   function clearDoorPriceOverrides() {
     if (!settings.doorPriceOverrides || !Object.keys(settings.doorPriceOverrides).length) return;
     settings.doorPriceOverrides = {};
-    saveSettings(settings);
+    if (persist) saveSettings(settings);
     updateCalculation();
     renderPriceTables();
   }
@@ -2590,14 +2596,14 @@ export function createInvoiceApp(options = {}) {
       const toggle = event.target.closest('#set-apply-defaults');
       if (!toggle) return;
       settings.applyDefaults = toggle.checked;
-      saveSettings(settings);
+      if (persist) saveSettings(settings);
     });
     container.addEventListener('click', (event) => {
       const btn = event.target.closest('#btn-apply-defaults-to-form');
       if (!btn) return;
       const draft = collectSettings();
       settings = draft;
-      saveSettings(settings);
+      if (persist) saveSettings(settings);
       currentInputs = buildInitialInputs();
       renderForm();
       renderSettings();
@@ -2951,7 +2957,7 @@ export function createInvoiceApp(options = {}) {
   function persistSettings(message) {
     settings = collectSettings();
     syncUiRatesFromSettings();
-    saveSettings(settings);
+    if (persist) saveSettings(settings);
     syncRateBox();
     renderSettings();
     renderForm();
@@ -2960,7 +2966,7 @@ export function createInvoiceApp(options = {}) {
     // دوباره ساخته می‌شد و قیمت تازه‌ذخیره‌شده تا سوییچ تب دیده نمی‌شد.
     renderPriceTables();
     bindMoneyFormattingFor('price-tables');
-    alert(message);
+    alert(persist ? message : `${message}\n(این قیمت‌ها فقط برای همین شیت است و ذخیره نمی‌شود.)`);
   }
 
   byId('btn-save-settings').onclick = () => {
@@ -2990,7 +2996,7 @@ export function createInvoiceApp(options = {}) {
     cells.forEach((cell) => {
       settings.priceOverrides[cell] = overrides[cell];
     });
-    saveSettings(settings);
+    if (persist) saveSettings(settings);
     // حالا که پیش‌فرض شد، حالت «ویرایش دستی» همان خانه‌ها برداشته می‌شود تا نشانگر نمانَد
     cells.forEach((cell) => {
       delete currentInputs.manualOverrides[cell];
@@ -3035,7 +3041,7 @@ export function createInvoiceApp(options = {}) {
         settings.rates.performanceTax = uiRates.performanceTax / 100;
         settings.rates.vat = uiRates.vat / 100;
         settings.rates.socialInsurance = uiRates.socialInsurance / 100;
-        saveSettings(settings);
+        if (persist) saveSettings(settings);
         renderSettings();
         alert('درصدها به‌عنوان پیش‌فرض ذخیره شد.');
       };
@@ -3086,7 +3092,7 @@ export function createInvoiceApp(options = {}) {
         cabinDoorPrices: { ...settings.cabinDoorPrices, ...(parsed.cabinDoorPrices || {}) },
         controllerPrices: { ...settings.controllerPrices, ...(parsed.controllerPrices || {}) }
       };
-      saveSettings(settings);
+      if (persist) saveSettings(settings);
       renderSettings();
       renderForm();
       updateCalculation();
@@ -3163,6 +3169,9 @@ export function createInvoiceApp(options = {}) {
     if (!copySheetView) {
       copySheetView = mountCopySheet(sheetOverlay, {
         getSourceState: () => ({ inputs: structuredClone(currentInputs) }),
+        /* ?v=240 — قیمت‌ها/درصدهای فعلی برنامه به‌عنوان کلون به هر شیت می‌رود؛ تغییر قیمت
+           داخل یک شیت فقط روی همان شیت اثر دارد و در localStorage ذخیره نمی‌شود. */
+        getSharedSettings: () => structuredClone(settings),
         onClose: () => {
           document.body.classList.remove('sheet-open');
           sheetOverlay.classList.add('hidden');
@@ -3182,7 +3191,7 @@ export function createInvoiceApp(options = {}) {
 
   const __camacParams = new URLSearchParams(location.search);
   // var است تا در updateCalculation (که پیش از این نقطه اجرا می‌شود) خطای TDZ ندهد
-  var SHEET_PANE = __camacParams.get('sheet') === '1';
+  var SHEET_PANE = sheetPaneMode;
   if (SHEET_PANE) {
     document.body.classList.add('sheet-pane');
     const wantedTab = __camacParams.get('tab');
@@ -3257,6 +3266,19 @@ export function createInvoiceApp(options = {}) {
     if (data.type === 'camac-sheet-import' && SHEET_PANE) {
       applySheetInputs(data.state);
       scheduleSheetBroadcast();
+      return;
+    }
+
+    /* ?v=240 — قیمت‌های مخصوص همین شیت (کلون تنظیمات برنامه) */
+    if (data.type === 'camac-sheet-settings') {
+      applySettingsSnapshot(data.settings);
+      scheduleSheetBroadcast();
+      return;
+    }
+
+    /* ?v=240 — جابه‌جایی بین پیش‌فاکتور و «جدول قیمت‌ها» داخل همان شیت */
+    if (data.type === 'camac-sheet-tab' && SHEET_PANE) {
+      switchTab(`tab-${data.tab === 'bom' ? 'bom' : 'invoice'}`);
     }
   });
 
@@ -3276,6 +3298,21 @@ export function createInvoiceApp(options = {}) {
     return lastResult;
   }
 
+  /* ?v=240 — تنظیمات مستقل هر نمونه (قیمت‌های هر شیت) */
+  function getSettingsSnapshot() {
+    return structuredClone(settings);
+  }
+
+  function applySettingsSnapshot(next) {
+    if (!next) return;
+    settings = structuredClone(next);
+    syncUiRatesFromSettings();
+    syncRateBox();
+    syncPriceFields();
+    renderPriceTables();
+    updateCalculation();
+  }
+
   function renderAll() {
     renderForm();
     renderBomItems();
@@ -3284,5 +3321,15 @@ export function createInvoiceApp(options = {}) {
     requestAnimationFrame(fitBomInputs);
   }
 
-  return { root, getInputs, setInputs, getResult, renderAll, updateCalculation };
+  return {
+    root,
+    getInputs,
+    setInputs,
+    getResult,
+    getSettings: getSettingsSnapshot,
+    applySettings: applySettingsSnapshot,
+    setTab: switchTab,
+    renderAll,
+    updateCalculation
+  };
 }

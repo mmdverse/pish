@@ -23,7 +23,7 @@ const FA = (value) => Number(value).toLocaleString('fa-IR');
 
 export function mountCopySheet(root, options = {}) {
   if (!root) throw new Error('mountCopySheet: root لازم است');
-  const { getSourceState = null, onClose = null } = options;
+  const { getSourceState = null, getSharedSettings = null, onClose = null } = options;
 
   root.classList.add('sheet-shell');
   root.innerHTML = `
@@ -107,6 +107,7 @@ export function mountCopySheet(root, options = {}) {
         </span>
         <span class="sheet-pane-actions">
           <span class="sheet-pane-amount"></span>
+          <button type="button" data-act="tab" title="جدول قیمت‌ها — قیمت‌های مخصوص همین شیت"><i class="ri-price-tag-3-line"></i></button>
           <button type="button" data-act="clear" title="خالی‌کردن این شیت"><i class="ri-eraser-line"></i></button>
           <button type="button" data-act="reload" title="بارگذاری مجدد این شیت"><i class="ri-refresh-line"></i></button>
           <button type="button" data-act="max" title="بزرگ‌نمایی این شیت"><i class="ri-fullscreen-line"></i></button>
@@ -134,6 +135,7 @@ export function mountCopySheet(root, options = {}) {
       canvas: section.querySelector('.sheet-canvas'),
       loading: section.querySelector('.sheet-loading'),
       iframe: null,
+      tab: 'invoice',
       loaded: false,
       live: null,
       pendingImport: importState
@@ -155,6 +157,8 @@ export function mountCopySheet(root, options = {}) {
       sheet.loaded = true;
       sheet.loading.style.display = 'none';
       sendThemeTo(iframe);
+      sendSettingsTo(sheet);
+      sendTabTo(sheet);
       tryImport(sheet);
     });
     sheet.canvas.appendChild(iframe);
@@ -170,7 +174,15 @@ export function mountCopySheet(root, options = {}) {
       }
       const action = btn.dataset.act;
       if (action === 'max') toggleMax(sheet);
-      else if (action === 'close') removeSheet(sheet);
+      else if (action === 'tab') {
+        sheet.tab = sheet.tab === 'bom' ? 'invoice' : 'bom';
+        const icon = btn.querySelector('i');
+        if (icon) icon.className = sheet.tab === 'bom' ? 'ri-file-text-line' : 'ri-price-tag-3-line';
+        btn.title = sheet.tab === 'bom' ? 'برگشت به پیش‌فاکتور همین شیت' : 'جدول قیمت‌ها — قیمت‌های مخصوص همین شیت';
+        btn.classList.toggle('is-on', sheet.tab === 'bom');
+        sheet.section.classList.toggle('is-price-tab', sheet.tab === 'bom');
+        sendTabTo(sheet);
+      } else if (action === 'close') removeSheet(sheet);
       else if (action === 'clear') clearSheet(sheet);
       else if (action === 'reload') reloadSheet(sheet);
     });
@@ -335,6 +347,28 @@ export function mountCopySheet(root, options = {}) {
 
   /* ── تم ── */
   const currentThemeIsLight = () => localStorage.getItem('camac_theme') !== 'dark';
+
+  /* ?v=240 — تنظیمات/قیمت‌ها به‌صورت کلون به هر شیت می‌رود؛ شیت هر تغییری بدهد
+     فقط در حافظهٔ خودش می‌ماند (ذخیره نمی‌شود) و روی بقیهٔ شیت‌ها اثری ندارد. */
+  function sharedSettings() {
+    if (typeof getSharedSettings !== 'function') return null;
+    try {
+      return getSharedSettings() || null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function sendSettingsTo(sheet) {
+    const settings = sharedSettings();
+    if (!settings || !sheet || !sheet.iframe) return;
+    postToSheet(sheet, { type: 'camac-sheet-settings', settings });
+  }
+
+  function sendTabTo(sheet) {
+    if (!sheet || !sheet.iframe) return;
+    postToSheet(sheet, { type: 'camac-sheet-tab', tab: sheet.tab });
+  }
 
   function sendThemeTo(iframe) {
     if (!iframe || !iframe.contentWindow) return;
