@@ -89,6 +89,23 @@ export function mountCopySheet(root, options = {}) {
   let seedState = null;
   let opened = false;
 
+  /* ?v=241 — وقتی عرض پنل عوض می‌شود (چیدمان موبایل/دسکتاپ یا تغییر تعداد شیت‌ها)
+     مقیاس همان شیت دوباره حساب می‌شود؛ وگرنه شیت با مقیاس قبلی بریده یا کوچک می‌ماند. */
+  const viewportObserver =
+    typeof ResizeObserver === 'function'
+      ? new ResizeObserver((entries) => {
+          if (!opened) return;
+          entries.forEach((entry) => {
+            const sheet = sheets.find((s) => s.viewport === entry.target);
+            if (!sheet) return;
+            const width = Math.round(sheet.viewport.clientWidth);
+            if (width === sheet.lastWidth) return;
+            sheet.lastWidth = width;
+            applyScale(sheet, effectiveScale(sheet));
+          });
+        })
+      : null;
+
   const sheetUrl = (id) => `./index.html?sheet=1&tab=invoice&sh=${id}`;
 
   /* ── ساخت شیت ── */
@@ -143,6 +160,7 @@ export function mountCopySheet(root, options = {}) {
 
     sheets.push(sheet);
     mountIframe(sheet);
+    viewportObserver?.observe(sheet.viewport);
     bindSheetEvents(sheet);
     syncGrid();
     layout();
@@ -250,9 +268,9 @@ export function mountCopySheet(root, options = {}) {
   }
 
   /* ── مقیاس ── */
-  /* روی موبایل شیت با مقیاس ۲۶٪ خوانا نیست و لمس/اسکرول هم داخل iframe
-     گم می‌شود؛ پس زیر ۷۶۰px شیت بدون مقیاس (به عرض خودِ صفحه) نشان داده
-     می‌شود و خودِ برنامهٔ داخل iframe اسکرول می‌شود. */
+  /* ?v=241 — روی موبایل: حالت تقسیم = تصویر کوچک‌شدهٔ کامل (فیت)، ولی شیتِ
+     تمام‌صفحه بدون مقیاس و با چیدمان موبایلی خودِ برنامه نمایش داده می‌شود
+     تا خواندن و ویرایش ممکن باشد. */
   function isNarrow() {
     return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 760px)').matches;
   }
@@ -260,7 +278,12 @@ export function mountCopySheet(root, options = {}) {
   function fitScale(sheet) {
     const width = sheet.viewport.clientWidth;
     const height = sheet.viewport.clientHeight;
-    if (!width || !height) return 0.2;
+    if (!width) return 0.2;
+    /* ?v=241 — روی گوشی فقط عرض ملاک است تا همهٔ شیت‌های یک ردیف دقیقاً هم‌اندازه و
+       بدون فضای خالی باشند (شیت باریک است، پس ارتفاع خودش از عرض درمی‌آید).
+       ارتفاع صفر (وقتی ردیف هنوز چیده نشده) دیگر باعث پرش مقیاس نمی‌شود. */
+    if (isNarrow()) return width / VW;
+    if (!height) return 0.2;
     return Math.min(width / VW, height / VH);
   }
 
@@ -269,9 +292,9 @@ export function mountCopySheet(root, options = {}) {
   }
 
   function applyScale(sheet, value) {
-    const narrow = isNarrow();
-    root.classList.toggle('is-native', narrow);
-    if (narrow) {
+    /* ?v=241 — روی موبایل هم همان مقیاس فیت؛ شیت در پنل باریک کوچک می‌شود
+       (مالک: «مهم نیست خیلی ریز بشه») و برای جزئیات، سربرگ = تمام‌صفحه. */
+    if (isNarrow() && state.maxId === sheet.id) {
       sheet.stage.style.width = '100%';
       sheet.stage.style.height = '100%';
       sheet.canvas.style.width = '100%';
@@ -283,6 +306,7 @@ export function mountCopySheet(root, options = {}) {
     sheet.canvas.style.width = `${VW}px`;
     sheet.canvas.style.height = `${VH}px`;
     const scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, value));
+    sheet.lastWidth = Math.round(sheet.viewport.clientWidth);
     sheet.stage.style.width = `${Math.round(VW * scale)}px`;
     sheet.stage.style.height = `${Math.round(VH * scale)}px`;
     sheet.canvas.style.transform = `scale(${scale})`;
@@ -302,7 +326,7 @@ export function mountCopySheet(root, options = {}) {
     sheetList().forEach((sheet) => applyScale(sheet, effectiveScale(sheet)));
     const reference = referenceSheet();
     if (reference && zoomLabel) {
-      zoomLabel.textContent = isNarrow() ? 'موبایل' : `٪${FA(Math.round((reference.scale ?? 0.2) * 100))}`;
+      zoomLabel.textContent = reference.scale === null ? 'تمام‌صفحه' : `٪${FA(Math.round((reference.scale ?? 0.2) * 100))}`;
     }
     fitBtn?.classList.toggle('is-active', state.mode === 'fit');
   }

@@ -463,25 +463,38 @@ body.sheet-body {
 
 /* ── موبایل ── */
 @media (max-width: 760px) {
-  /* شیت بدون مقیاس، در عرض صفحهٔ گوشی */
-  .sheet-shell.is-native .sheet-zoom,
-  .sheet-shell.is-native [data-role='fit'] {
+  /* ?v=241 — تقسیم روی موبایل هم کنارِ هم است (۲ تا چپ/راست، ۳ و ۴ به‌صورت ۲×۲)؛
+     شیت‌ها با همان مقیاس فیت کوچک می‌شوند و برای دیدن جزئیات، سربرگ شیت را بزن.
+     زوم دستی روی گوشی کاربرد ندارد (لمس داخل iframe گم می‌شود) پس پنهان است. */
+  .sheet-shell .sheet-zoom,
+  .sheet-shell [data-role='fit'] {
     display: none;
-  }
-
-  .sheet-shell.is-native .sheet-canvas {
-    width: 100% !important;
-    height: 100% !important;
-    transform: none !important;
-  }
-
-  .sheet-shell.is-native .sheet-stage {
-    width: 100%;
-    height: 100%;
   }
 
   .sheet-shell .sheet-sub {
     display: none;
+  }
+
+  /* در پنل باریک: جمع کل بماند، دکمه‌های کم‌کاربرد بروند (کلیک روی سربرگ = تمام‌صفحه) */
+  .sheet-shell .sheet-pane-actions [data-act='clear'],
+  .sheet-shell .sheet-pane-actions [data-act='reload'],
+  .sheet-shell .sheet-pane-actions [data-act='max'] {
+    display: none;
+  }
+
+  .sheet-shell .sheet-pane-head {
+    gap: 0.2rem;
+    padding: 0.2rem 0.3rem;
+  }
+
+  .sheet-shell .sheet-pane-amount {
+    font-size: 0.62rem;
+  }
+
+  .sheet-shell .sheet-pane-actions button {
+    width: 22px;
+    height: 22px;
+    font-size: 0.72rem;
   }
 
   .sheet-shell .sheet-btn-label {
@@ -515,23 +528,42 @@ body.sheet-body {
     font-size: 0.86rem;
   }
 
+  /* ?v=241 — ردیف‌ها به قد شیت (تصویر کوچک‌شده) می‌چسبند تا فضای خالی وسط پنل نماند */
   .sheet-shell .sheet-grid,
   .sheet-shell .sheet-grid[data-count='2'],
   .sheet-shell .sheet-grid[data-count='3'],
   .sheet-shell .sheet-grid[data-count='4'] {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
-    grid-auto-rows: minmax(320px, 52vh);
-    overflow-y: auto;
+    grid-auto-rows: auto;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 0.3rem;
+  }
+
+  .sheet-shell .sheet-pane {
+    height: auto;
+  }
+
+  .sheet-shell .sheet-viewport {
+    flex: 0 0 auto;
   }
 
   .sheet-shell .sheet-grid[data-count='3'] .sheet-pane:last-child {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
 
+  /* شیت تمام‌صفحه روی گوشی کل شبکهٔ تقسیم را می‌گیرد (بقیه پنهان می‌مانند) */
   .sheet-shell .sheet-pane.is-max {
     position: relative;
     inset: auto;
-    z-index: auto;
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    height: calc(100vh - var(--sheet-toolbar-h) - 16px);
+    z-index: 5;
+  }
+
+  .sheet-shell .sheet-pane.is-max .sheet-viewport {
+    flex: 1 1 auto;
   }
 }
