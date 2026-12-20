@@ -2524,7 +2524,7 @@ body.light-mode .bom-section-title {
   border-right-color: #ffc20e;
 }
 
-#bom-items {
+.bom-items {
   margin-bottom: 1.1rem;
 }
 
@@ -3008,13 +3008,13 @@ body.light-mode .bom-breakdown {
 }
 
 /* sections fill the card: no dead space beside them */
-#bom-panel-calc > .card {
+.bom-panel-calc > .card {
   padding-inline: 0.45rem;
   padding-block: 0.9rem;
 }
 
-#bom-panel-calc .bom-stage,
-#bom-panel-calc .bom-cost {
+.bom-panel-calc .bom-stage,
+.bom-panel-calc .bom-cost {
   margin-bottom: 0.6rem;
 }
 
@@ -3023,7 +3023,7 @@ body.light-mode .bom-breakdown {
 }
 
 @media (max-width: 560px) {
-  #bom-panel-calc > .card {
+  .bom-panel-calc > .card {
     padding-inline: 0.3rem;
   }
 
@@ -4289,28 +4289,28 @@ body .bom-table td.c-work .bom-work:focus {
    ═══════════════════════════════════════════════════════════ */
 
 /* — تراز و اندازهٔ اعداد — */
-#bom-items .bom-table td.c-total,
-#bom-items .bom-table td.c-price {
+.bom-items .bom-table td.c-total,
+.bom-items .bom-table td.c-price {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-#bom-items .bom-table td.c-total {
+.bom-items .bom-table td.c-total {
   font-size: 0.92rem;
   font-weight: 800;
 }
 
-#bom-items .bom-table td.c-price {
+.bom-items .bom-table td.c-price {
   font-size: 0.86rem;
   font-weight: 600;
 }
 
 @media (max-width: 560px) {
-  #bom-items .bom-table td.c-total {
+  .bom-items .bom-table td.c-total {
     font-size: 0.56rem;
   }
 
-  #bom-items .bom-table td.c-price {
+  .bom-items .bom-table td.c-price {
     font-size: 0.52rem;
   }
 }
@@ -4366,7 +4366,7 @@ body.light-mode .bom-table thead th.c-band {
 }
 
 /* نوار عمودی بخش همیشه زرد بماند */
-#bom-items .bom-table td.c-band {
+.bom-items .bom-table td.c-band {
   background: var(--camac-yellow);
 }
 
@@ -4489,20 +4489,20 @@ body:not(.light-mode) .bom-cost .cost-value {
 }
 
 /* اندازهٔ پایهٔ بزرگ‌تر برای مبالغ؛ fitMoneyCells هر خانه را دقیقاً اندازهٔ جا شدن می‌کند */
-#bom-items .bom-table td.c-total {
+.bom-items .bom-table td.c-total {
   font-size: 1.05rem;
 }
 
-#bom-items .bom-table td.c-price {
+.bom-items .bom-table td.c-price {
   font-size: 0.92rem;
 }
 
 @media (max-width: 560px) {
-  #bom-items .bom-table td.c-total {
+  .bom-items .bom-table td.c-total {
     font-size: 0.66rem;
   }
 
-  #bom-items .bom-table td.c-price {
+  .bom-items .bom-table td.c-price {
     font-size: 0.58rem;
   }
 }
@@ -4535,7 +4535,7 @@ body:not(.light-mode) .bom-cost .cost-value {
 }
 
 /* ── ردیف «جمع کل» به شکل نوار جمع (مثل نوار حذف‌شدهٔ «جمع مبالغ تفکیک‌شده») ── */
-#bom-items .bom-table tbody tr.bom-row-final td {
+.bom-items .bom-table tbody tr.bom-row-final td {
   background: var(--camac-yellow);
   border-left-width: 0;
   border-right-width: 0;
@@ -4547,7 +4547,7 @@ body:not(.light-mode) .bom-cost .cost-value {
   vertical-align: middle;
 }
 
-#bom-items .bom-table tbody tr.bom-row-final td.c-name {
+.bom-items .bom-table tbody tr.bom-row-final td.c-name {
   font-size: 0.95rem;
   font-weight: 900;
   text-align: right;
@@ -4555,7 +4555,7 @@ body:not(.light-mode) .bom-cost .cost-value {
   white-space: nowrap;
 }
 
-#bom-items .bom-table tbody tr.bom-row-final td.c-total {
+.bom-items .bom-table tbody tr.bom-row-final td.c-total {
   text-align: left;
   padding-left: 0.85rem;
   font-weight: 900;
@@ -4563,11 +4563,11 @@ body:not(.light-mode) .bom-cost .cost-value {
   white-space: nowrap;
 }
 
-#bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-value {
+.bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-value {
   font-variant-numeric: tabular-nums;
 }
 
-#bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-unit {
+.bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-unit {
   font-size: 0.76rem;
   font-weight: 700;
   margin-right: 0.35rem;
@@ -4575,43 +4575,43 @@ body:not(.light-mode) .bom-cost .cost-value {
 }
 
 /* نوار عمودی بخش در این ردیف هم زرد و بی‌خط بماند */
-#bom-items .bom-table tbody tr.bom-row-final td.c-band {
+.bom-items .bom-table tbody tr.bom-row-final td.c-band {
   background: var(--camac-yellow);
 }
 
-#bom-items .bom-table tbody tr.bom-row-final td.c-band span {
+.bom-items .bom-table tbody tr.bom-row-final td.c-band span {
   font-size: 0.6rem;
   opacity: 0.55;
 }
 
 @media (max-width: 560px) {
-  #bom-items .bom-table tbody tr.bom-row-final td {
+  .bom-items .bom-table tbody tr.bom-row-final td {
     padding-top: 0.42rem;
     padding-bottom: 0.42rem;
   }
 
-  #bom-items .bom-table tbody tr.bom-row-final td.c-name {
+  .bom-items .bom-table tbody tr.bom-row-final td.c-name {
     font-size: 0.62rem;
     padding-right: 0.4rem;
   }
 
-  #bom-items .bom-table tbody tr.bom-row-final td.c-total {
+  .bom-items .bom-table tbody tr.bom-row-final td.c-total {
     font-size: 0.62rem;
     padding-left: 0.4rem;
   }
 
-  #bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-unit {
+  .bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-unit {
     font-size: 0.5rem;
     margin-right: 0.15rem;
   }
 
-  #bom-items .bom-table tbody tr.bom-row-final td.c-band span {
+  .bom-items .bom-table tbody tr.bom-row-final td.c-band span {
     display: none;
   }
 }
 
 /* نوار جمع: برچسب عمودی بخش در این ردیف پنهان تا نوار یکدست دیده شود */
-#bom-items .bom-table tbody tr.bom-row-final td.c-band span {
+.bom-items .bom-table tbody tr.bom-row-final td.c-band span {
   opacity: 0;
 }
 
@@ -4849,23 +4849,23 @@ body:not(.light-mode) .bom-cost .cost-value {
    ═══════════════════════════════════════════════════════════ */
 
 /* مبالغ «قیمت کل/قیمت واحد»: بزرگ‌تر از متن جدول ولی نه درشتِ نامتناسب */
-#bom-items .bom-table td.c-total,
+.bom-items .bom-table td.c-total,
 .stage-table td.c-total {
   font-size: 0.86rem;
 }
 
-#bom-items .bom-table td.c-price,
+.bom-items .bom-table td.c-price,
 .stage-table td.c-price {
   font-size: 0.78rem;
 }
 
 @media (max-width: 560px) {
-  #bom-items .bom-table td.c-total,
+  .bom-items .bom-table td.c-total,
   .stage-table td.c-total {
     font-size: 0.55rem;
   }
 
-  #bom-items .bom-table td.c-price,
+  .bom-items .bom-table td.c-price,
   .stage-table td.c-price {
     font-size: 0.5rem;
   }
@@ -4908,13 +4908,13 @@ body:not(.light-mode) .bom-cost .cost-value {
 }
 
 /* ستون «قیمت کل/جمع کل»: ارقام چپ‌چین (هم‌راستا با عدد نوار جمع کل) */
-#bom-items .bom-table td.c-total,
+.bom-items .bom-table td.c-total,
 .stage-table td.c-total {
   text-align: left;
 }
 
 /* نوار جمع کل و نوار جمع هر مرحله هم مثل قبل چپ‌چین می‌مانند */
-#bom-items .bom-table tbody tr.bom-row-final td.c-total,
+.bom-items .bom-table tbody tr.bom-row-final td.c-total,
 .stage-table tbody tr.bom-row-final td.c-total {
   text-align: left;
 }
@@ -5478,8 +5478,8 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
 /* ═══════════════════════════════════════════════════════════
    ?v=153 — برچسب نوار عمودی در حالت شب: همان اندازهٔ حالت روز
    ═══════════════════════════════════════════════════════════ */
-body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
-body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
+body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
   font-size: 0.88rem;
   padding: 0.5rem 0.12rem;
 }
@@ -5492,8 +5492,8 @@ body:not(.light-mode) .stage-table tbody td.c-band span {
 }
 
 @media (max-width: 560px) {
-  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.46rem;
     padding: 0.15rem 0;
   }
@@ -5506,8 +5506,8 @@ body:not(.light-mode) .stage-table tbody td.c-band span {
 }
 
 @media (max-width: 340px) {
-  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.42rem;
   }
 
@@ -5519,10 +5519,10 @@ body:not(.light-mode) .stage-table tbody td.c-band span {
 
 /* تبلت: برچسب نوار اصلی کمی کوچک‌تر تا از نوار بیرون نزند */
 @media (min-width: 561px) and (max-width: 1179px) {
-  #bom-items .bom-table thead th.c-band span,
-  #bom-items .bom-table tbody td.c-band span,
-  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+  .bom-items .bom-table thead th.c-band span,
+  .bom-items .bom-table tbody td.c-band span,
+  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.72rem;
     padding: 0.3rem 0.05rem;
   }
@@ -5540,20 +5540,20 @@ body:not(.light-mode) .stage-table tbody td.c-band span {
 
 /* نوار باریک تبلت (۵۶۱–۷۰۰) و گوشی باریک: برچسب ریزتر تا سرریز صفر شود */
 @media (min-width: 561px) and (max-width: 700px) {
-  #bom-items .bom-table thead th.c-band span,
-  #bom-items .bom-table tbody td.c-band span,
-  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+  .bom-items .bom-table thead th.c-band span,
+  .bom-items .bom-table tbody td.c-band span,
+  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.5rem;
     padding: 0.18rem 0;
   }
 }
 
 @media (max-width: 340px) {
-  #bom-items .bom-table thead th.c-band span,
-  #bom-items .bom-table tbody td.c-band span,
-  body:not(.light-mode) #bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) #bom-items .bom-table tbody td.c-band span {
+  .bom-items .bom-table thead th.c-band span,
+  .bom-items .bom-table tbody td.c-band span,
+  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
+  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.4rem;
     padding: 0.1rem 0;
   }
@@ -5797,8 +5797,8 @@ body:not(.light-mode) .bom-table tr.bom-row-extra .bom-input::placeholder {
    ═══════════════════════════════════════════════════════════ */
 
 /* پوشش جدول نباید اسکرول‌باکس عمودی بسازد، وگرنه sticky به پنجره نمی‌چسبد */
-#bom-items .bom-stage > div,
-#bom-stages .bom-stage > div {
+.bom-items .bom-stage > div,
+.bom-stages .bom-stage > div {
   overflow-x: clip !important;
   overflow-y: visible !important;
 }
@@ -5833,10 +5833,10 @@ body:not(.light-mode) .bom-table thead th {
 }
 
 /* والد جدول‌ها نباید کلیپ کند، وگرنه سرستون چسبان نمی‌شود */
-#bom-items .bom-stage,
-#bom-stages .bom-stage,
-#bom-items > .bom-stage > div,
-#bom-stages > .bom-stage > div {
+.bom-items .bom-stage,
+.bom-stages .bom-stage,
+.bom-items > .bom-stage > div,
+.bom-stages > .bom-stage > div {
   overflow: visible !important;
   overflow-x: clip !important;
   overflow-y: visible !important;
@@ -5898,7 +5898,7 @@ body:not(.light-mode) .bom-fixed-head {
   margin-bottom: 0;
 }
 
-.form-col > #bom-panel-calc > .card {
+.form-col > .bom-panel-calc > .card {
   margin-top: 0;
   margin-bottom: 0;
 }
@@ -6713,7 +6713,7 @@ body.light-mode {
   --group-line: #000000;
 }
 
-#bom-items {
+.bom-items {
   position: relative;
 }
 
@@ -7680,8 +7680,8 @@ body.dark-mode .sections-grid .section-cell .section-head {
    قاب برجسته‌تر، بخش‌ها کاملاً جدا؛ نصف‌کردن عرض «کارگاهی» و ۱۰٪ کم‌کردن «توضیحات»
    و اضافه‌کردن آن به نوار زرد عمودی + درشت‌تر کردن عنوان بخش‌ها. */
 
-#bom-items .bom-table,
-#bom-stages .bom-table {
+.bom-items .bom-table,
+.bom-stages .bom-table {
   border-collapse: separate !important;
   border-spacing: 0 !important;
   border: 2.5px solid #101418 !important;
@@ -7691,8 +7691,8 @@ body.dark-mode .sections-grid .section-cell .section-head {
   box-shadow: 0 3px 0 rgba(16, 20, 24, 0.18), 0 14px 28px rgba(16, 20, 24, 0.18) !important;
 }
 
-body:not(.light-mode) #bom-items .bom-table,
-body:not(.light-mode) #bom-stages .bom-table {
+body:not(.light-mode) .bom-items .bom-table,
+body:not(.light-mode) .bom-stages .bom-table {
   border-color: var(--camac-yellow) !important;
   /* در حالت شب پس‌زمینهٔ جدول را نمی‌پوشانیم تا متن روشن روی صفحهٔ تیره بماند */
   background: transparent !important;
@@ -7700,49 +7700,49 @@ body:not(.light-mode) #bom-stages .bom-table {
 }
 
 /* فاصلهٔ بیشتر بین بخش‌ها + حذف نوار و خط‌های اتصال */
-#bom-items .bom-table tr.bom-spacer td,
-#bom-stages .bom-table tr.bom-spacer td,
-body.light-mode #bom-items .bom-table tr.bom-spacer td,
-body.light-mode #bom-stages .bom-table tr.bom-spacer td {
+.bom-items .bom-table tr.bom-spacer td,
+.bom-stages .bom-table tr.bom-spacer td,
+body.light-mode .bom-items .bom-table tr.bom-spacer td,
+body.light-mode .bom-stages .bom-table tr.bom-spacer td {
   height: 26px !important;
   background: transparent !important;
   border: 0 !important;
 }
 
-#bom-items .bom-table tr.bom-spacer,
-#bom-stages .bom-table tr.bom-spacer {
+.bom-items .bom-table tr.bom-spacer,
+.bom-stages .bom-table tr.bom-spacer {
   height: 26px !important;
 }
 
 /* خطِ پایانی یک بخش و خطِ شروع بخش بعدی حذف می‌شود تا بخش‌ها به هم چسبیده نباشند */
-#bom-items .bom-table tbody tr.bom-group-last > td,
-#bom-items .bom-table tbody tr.bom-group-last > th,
-#bom-stages .bom-table tbody tr.bom-group-last > td,
-#bom-stages .bom-table tbody tr.bom-group-last > th {
+.bom-items .bom-table tbody tr.bom-group-last > td,
+.bom-items .bom-table tbody tr.bom-group-last > th,
+.bom-stages .bom-table tbody tr.bom-group-last > td,
+.bom-stages .bom-table tbody tr.bom-group-last > th {
   border-bottom: 0 !important;
 }
 
-#bom-items .bom-table tbody tr.bom-group-first > td,
-#bom-items .bom-table tbody tr.bom-group-first > th,
-#bom-stages .bom-table tbody tr.bom-group-first > td,
-#bom-stages .bom-table tbody tr.bom-group-first > th {
+.bom-items .bom-table tbody tr.bom-group-first > td,
+.bom-items .bom-table tbody tr.bom-group-first > th,
+.bom-stages .bom-table tbody tr.bom-group-first > td,
+.bom-stages .bom-table tbody tr.bom-group-first > th {
   border-top: 0 !important;
 }
 
 /* نوار زرد عمودی عنوان بخش: قرص با گوشه‌های منحنی و عنوان درشت‌تر */
-#bom-items .bom-table td.c-band,
-#bom-stages .bom-table td.c-band {
+.bom-items .bom-table td.c-band,
+.bom-stages .bom-table td.c-band {
   background: var(--camac-yellow) !important;
   border: 0 !important;
   border-radius: 0 !important;
   padding: 0 !important;
 }
 
-#bom-items .bom-table td.c-band span,
-#bom-stages .bom-table td.c-band span,
-#bom-stages .stage-table td.c-band span,
-body:not(.light-mode) #bom-items .bom-table td.c-band span,
-body:not(.light-mode) #bom-stages .bom-table td.c-band span {
+.bom-items .bom-table td.c-band span,
+.bom-stages .bom-table td.c-band span,
+.bom-stages .stage-table td.c-band span,
+body:not(.light-mode) .bom-items .bom-table td.c-band span,
+body:not(.light-mode) .bom-stages .bom-table td.c-band span {
   font-size: 0.94rem !important;
   font-weight: 900 !important;
   color: #101418 !important;
@@ -7751,8 +7751,8 @@ body:not(.light-mode) #bom-stages .bom-table td.c-band span {
 }
 
 /* سرستون نوار دسته هم همان زرد با گوشهٔ منحنی */
-#bom-items .bom-table th.c-band,
-#bom-stages .bom-table th.c-band {
+.bom-items .bom-table th.c-band,
+.bom-stages .bom-table th.c-band {
   background: var(--camac-yellow) !important;
   border: 0 !important;
   /* فقط گوشهٔ بیرونی (بالا-راست) منحنی می‌شود تا نوار زرد از سرستون تا انتهای
@@ -7762,40 +7762,40 @@ body:not(.light-mode) #bom-stages .bom-table td.c-band span {
 }
 
 /* گوشهٔ پایین نوار زرد فقط در آخرین ردیف جدول منحنی می‌شود */
-#bom-items .bom-table tbody tr:last-child td.c-band,
-#bom-stages .bom-table tbody tr:last-child td.c-band {
+.bom-items .bom-table tbody tr:last-child td.c-band,
+.bom-stages .bom-table tbody tr:last-child td.c-band {
   border-bottom-right-radius: 13px !important;
 }
 
 /* عرض ستون‌ها: کارگاهی نصف، توضیحات ۱۰٪ کمتر، نوار زرد عنوان بخش‌ها پهن‌تر */
-#bom-items .bom-table .c-band { width: 7.5% !important; }
-#bom-items .bom-table .c-gap { width: 1% !important; }
-#bom-items .bom-table .c-no { width: 4% !important; }
-#bom-items .bom-table .c-name { width: 25.3% !important; }
-#bom-items .bom-table .c-qty { width: 9.7% !important; }
-#bom-items .bom-table .c-unit { width: 6.4% !important; }
-#bom-items .bom-table .c-price { width: 12.9% !important; }
-#bom-items .bom-table .c-total { width: 13.7% !important; }
-#bom-items .bom-table .c-note { width: 15.9% !important; }
-#bom-items .bom-table .c-work { width: 3.6% !important; }
+.bom-items .bom-table .c-band { width: 7.5% !important; }
+.bom-items .bom-table .c-gap { width: 1% !important; }
+.bom-items .bom-table .c-no { width: 4% !important; }
+.bom-items .bom-table .c-name { width: 25.3% !important; }
+.bom-items .bom-table .c-qty { width: 9.7% !important; }
+.bom-items .bom-table .c-unit { width: 6.4% !important; }
+.bom-items .bom-table .c-price { width: 12.9% !important; }
+.bom-items .bom-table .c-total { width: 13.7% !important; }
+.bom-items .bom-table .c-note { width: 15.9% !important; }
+.bom-items .bom-table .c-work { width: 3.6% !important; }
 
-#bom-stages .bom-table .c-band { width: 5.7% !important; }
-#bom-stages .bom-table .c-gap { width: 1% !important; }
-#bom-stages .bom-table .c-no { width: 4.1% !important; }
-#bom-stages .bom-table .c-name { width: 25.9% !important; }
-#bom-stages .bom-table .c-qty { width: 9.9% !important; }
-#bom-stages .bom-table .c-unit { width: 6.6% !important; }
-#bom-stages .bom-table .c-price { width: 13.2% !important; }
-#bom-stages .bom-table .c-total { width: 14% !important; }
-#bom-stages .bom-table .c-note { width: 19.4% !important; }
+.bom-stages .bom-table .c-band { width: 5.7% !important; }
+.bom-stages .bom-table .c-gap { width: 1% !important; }
+.bom-stages .bom-table .c-no { width: 4.1% !important; }
+.bom-stages .bom-table .c-name { width: 25.9% !important; }
+.bom-stages .bom-table .c-qty { width: 9.9% !important; }
+.bom-stages .bom-table .c-unit { width: 6.6% !important; }
+.bom-stages .bom-table .c-price { width: 13.2% !important; }
+.bom-stages .bom-table .c-total { width: 14% !important; }
+.bom-stages .bom-table .c-note { width: 19.4% !important; }
 
 /* «کارگاهی» باریک‌تر: کادرش جمع‌وجور بماند و عنوانش در ستون باریک جا شود */
-#bom-items .bom-table .c-work .bom-input {
+.bom-items .bom-table .c-work .bom-input {
   padding: 0.05rem 0.1rem !important;
   font-size: 0.7rem !important;
 }
 
-#bom-items .bom-table thead th.c-work {
+.bom-items .bom-table thead th.c-work {
   font-size: 9px !important;
   letter-spacing: -0.2px !important;
   padding-left: 0 !important;
@@ -7804,48 +7804,48 @@ body:not(.light-mode) #bom-stages .bom-table td.c-band span {
 }
 
 /* ?v=228ب — عرض ستون‌ها از روی <col> کنترل می‌شود؛ همان‌جا هم اعمال می‌شود */
-#bom-items .bom-table col.col-band { width: 7.5% !important; }
-#bom-items .bom-table col.col-gap { width: 1% !important; }
-#bom-items .bom-table col.col-no { width: 4% !important; }
-#bom-items .bom-table col.col-name { width: 25.3% !important; }
-#bom-items .bom-table col.col-qty { width: 9.7% !important; }
-#bom-items .bom-table col.col-unit { width: 6.4% !important; }
-#bom-items .bom-table col.col-price { width: 12.9% !important; }
-#bom-items .bom-table col.col-total { width: 13.7% !important; }
-#bom-items .bom-table col.col-note { width: 15.9% !important; }
-#bom-items .bom-table col.col-work { width: 3.6% !important; }
+.bom-items .bom-table col.col-band { width: 7.5% !important; }
+.bom-items .bom-table col.col-gap { width: 1% !important; }
+.bom-items .bom-table col.col-no { width: 4% !important; }
+.bom-items .bom-table col.col-name { width: 25.3% !important; }
+.bom-items .bom-table col.col-qty { width: 9.7% !important; }
+.bom-items .bom-table col.col-unit { width: 6.4% !important; }
+.bom-items .bom-table col.col-price { width: 12.9% !important; }
+.bom-items .bom-table col.col-total { width: 13.7% !important; }
+.bom-items .bom-table col.col-note { width: 15.9% !important; }
+.bom-items .bom-table col.col-work { width: 3.6% !important; }
 
-#bom-stages .bom-table col.col-band { width: 5.7% !important; }
-#bom-stages .bom-table col.col-gap { width: 1% !important; }
-#bom-stages .bom-table col.col-no { width: 4.1% !important; }
-#bom-stages .bom-table col.col-name { width: 25.9% !important; }
-#bom-stages .bom-table col.col-qty { width: 9.9% !important; }
-#bom-stages .bom-table col.col-unit { width: 6.6% !important; }
-#bom-stages .bom-table col.col-price { width: 13.2% !important; }
-#bom-stages .bom-table col.col-total { width: 14% !important; }
-#bom-stages .bom-table col.col-note { width: 19.4% !important; }
+.bom-stages .bom-table col.col-band { width: 5.7% !important; }
+.bom-stages .bom-table col.col-gap { width: 1% !important; }
+.bom-stages .bom-table col.col-no { width: 4.1% !important; }
+.bom-stages .bom-table col.col-name { width: 25.9% !important; }
+.bom-stages .bom-table col.col-qty { width: 9.9% !important; }
+.bom-stages .bom-table col.col-unit { width: 6.6% !important; }
+.bom-stages .bom-table col.col-price { width: 13.2% !important; }
+.bom-stages .bom-table col.col-total { width: 14% !important; }
+.bom-stages .bom-table col.col-note { width: 19.4% !important; }
 
 /* قاب کمی ضخیم‌تر برای «برجسته‌تر» دیده‌شدن */
-#bom-items .bom-table,
-#bom-stages .bom-table {
+.bom-items .bom-table,
+.bom-stages .bom-table {
   border-width: 3px !important;
 }
 
 /* ?v=228پ — سرستون این دو جدول دیگر چسبان نیست تا با گوشه‌های منحنی (overflow) بریده نشود؛
    هنگام اسکرول همان «سرستون شناور» نسخهٔ ۱۷۴ نمایش داده می‌شود. */
-#bom-items .bom-table thead th,
-#bom-stages .bom-table thead th {
+.bom-items .bom-table thead th,
+.bom-stages .bom-table thead th {
   position: static !important;
 }
 
 /* گوشهٔ بالای جدول: خانه‌های اول/آخر سرستون منحنی می‌شوند */
-#bom-items .bom-table thead th:first-child,
-#bom-stages .bom-table thead th:first-child {
+.bom-items .bom-table thead th:first-child,
+.bom-stages .bom-table thead th:first-child {
   border-top-right-radius: 13px !important;
 }
 
-#bom-items .bom-table thead th:last-child,
-#bom-stages .bom-table thead th:last-child {
+.bom-items .bom-table thead th:last-child,
+.bom-stages .bom-table thead th:last-child {
   border-top-left-radius: 13px !important;
 }
 
@@ -7854,23 +7854,23 @@ body:not(.light-mode) #bom-stages .bom-table td.c-band span {
    ریل و متعلقات گوشه‌های منحنی خودش را داشته باشد، درب هم مال خودش.»
    رندر حالا برای هر دسته یک <table> جدا می‌سازد؛ اینجا فقط فاصلهٔ بین کارت‌ها و ریزتنظیم‌هاست. */
 
-#bom-items .bom-scroll > .bom-table + .bom-table,
-#bom-stages .stage-table-wrap > .bom-table + .bom-table {
+.bom-items .bom-scroll > .bom-table + .bom-table,
+.bom-stages .stage-table-wrap > .bom-table + .bom-table {
   margin-top: 18px !important;
 }
 
 /* چون هر کارت سرستون خودش را دارد، خط بالای ردیف اول و پایین ردیف آخر لازم نیست */
-#bom-items .bom-table tbody tr:first-child > td,
-#bom-items .bom-table tbody tr:last-child > td,
-#bom-stages .bom-table tbody tr:first-child > td,
-#bom-stages .bom-table tbody tr:last-child > td {
+.bom-items .bom-table tbody tr:first-child > td,
+.bom-items .bom-table tbody tr:last-child > td,
+.bom-stages .bom-table tbody tr:first-child > td,
+.bom-stages .bom-table tbody tr:last-child > td {
   border-top: 0 !important;
   border-bottom: 0 !important;
 }
 
 /* نوار زرد هر کارت: گوشهٔ پایین سمت راست هم منحنی تا کارت بسته دیده شود */
-#bom-items .bom-table tbody tr:last-child td.c-band,
-#bom-stages .bom-table tbody tr:last-child td.c-band {
+.bom-items .bom-table tbody tr:last-child td.c-band,
+.bom-stages .bom-table tbody tr:last-child td.c-band {
   border-bottom-right-radius: 13px !important;
 }
 
@@ -7878,33 +7878,33 @@ body:not(.light-mode) #bom-stages .bom-table td.c-band span {
    در گوشی ستون‌ها بسیار باریک‌اند؛ ستون «کارگاهی» کمی پهن‌تر می‌شود (از «توضیحات» و «شرح» کم شده)
    تا عنوانش افقی و کامل جا شود. */
 @media (max-width: 560px) {
-  #bom-items .bom-table thead th.c-work {
+  .bom-items .bom-table thead th.c-work {
     font-size: 8.5px !important;
     letter-spacing: -0.2px !important;
     padding: 0 !important;
     white-space: nowrap !important;
   }
 
-  #bom-items .bom-table col.col-band,
-  #bom-items .bom-table .c-band { width: 7% !important; }
-  #bom-items .bom-table col.col-gap,
-  #bom-items .bom-table .c-gap { width: 0.8% !important; }
-  #bom-items .bom-table col.col-no,
-  #bom-items .bom-table .c-no { width: 4.2% !important; }
-  #bom-items .bom-table col.col-name,
-  #bom-items .bom-table .c-name { width: 24.2% !important; }
-  #bom-items .bom-table col.col-qty,
-  #bom-items .bom-table .c-qty { width: 9.4% !important; }
-  #bom-items .bom-table col.col-unit,
-  #bom-items .bom-table .c-unit { width: 6.2% !important; }
-  #bom-items .bom-table col.col-price,
-  #bom-items .bom-table .c-price { width: 12.6% !important; }
-  #bom-items .bom-table col.col-total,
-  #bom-items .bom-table .c-total { width: 13.4% !important; }
-  #bom-items .bom-table col.col-note,
-  #bom-items .bom-table .c-note { width: 13.2% !important; }
-  #bom-items .bom-table col.col-work,
-  #bom-items .bom-table .c-work { width: 9% !important; }
+  .bom-items .bom-table col.col-band,
+  .bom-items .bom-table .c-band { width: 7% !important; }
+  .bom-items .bom-table col.col-gap,
+  .bom-items .bom-table .c-gap { width: 0.8% !important; }
+  .bom-items .bom-table col.col-no,
+  .bom-items .bom-table .c-no { width: 4.2% !important; }
+  .bom-items .bom-table col.col-name,
+  .bom-items .bom-table .c-name { width: 24.2% !important; }
+  .bom-items .bom-table col.col-qty,
+  .bom-items .bom-table .c-qty { width: 9.4% !important; }
+  .bom-items .bom-table col.col-unit,
+  .bom-items .bom-table .c-unit { width: 6.2% !important; }
+  .bom-items .bom-table col.col-price,
+  .bom-items .bom-table .c-price { width: 12.6% !important; }
+  .bom-items .bom-table col.col-total,
+  .bom-items .bom-table .c-total { width: 13.4% !important; }
+  .bom-items .bom-table col.col-note,
+  .bom-items .bom-table .c-note { width: 13.2% !important; }
+  .bom-items .bom-table col.col-work,
+  .bom-items .bom-table .c-work { width: 9% !important; }
 }
 
 /* ===== ?v=230 — ریزتنظیم‌های کارفرما =====
@@ -7914,39 +7914,39 @@ body:not(.light-mode) #bom-stages .bom-table td.c-band span {
    ۴) حذف خط اضافی بین نوار زرد و ستون «ردیف» */
 
 /* ۱) کارگاهی: ۳.۶٪ → ۲.۵٪ (۳۰٪ کمتر) و فونت‌های کوچک‌تر تا کامل جا شود */
-#bom-items .bom-table col.col-work,
-#bom-items .bom-table .c-work {
+.bom-items .bom-table col.col-work,
+.bom-items .bom-table .c-work {
   width: 2.52% !important;
 }
 
-#bom-items .bom-table thead th.c-work {
+.bom-items .bom-table thead th.c-work {
   font-size: 6.3px !important;
   letter-spacing: 0 !important;
   padding: 0 !important;
 }
 
-#bom-items .bom-table .c-work .bom-input {
+.bom-items .bom-table .c-work .bom-input {
   font-size: 0.5rem !important;
   padding: 0.02rem 0 !important;
   text-align: center;
 }
 
 /* ۳) تفکیکی: خط‌کشی ستون «توضیحات» مثل بقیهٔ ستون‌ها */
-#bom-stages .stage-table td.c-note {
+.bom-stages .stage-table td.c-note {
   border-width: 0 0 1px 1px !important;
   border-style: solid !important;
   border-color: #000 !important;
 }
 
-body:not(.light-mode) #bom-stages .stage-table td.c-note {
+body:not(.light-mode) .bom-stages .stage-table td.c-note {
   border-color: rgba(207, 214, 221, 0.5) !important;
 }
 
 /* ۴) ستون فاصلهٔ میان نوار زرد و «ردیف» حذف می‌شود و خط مرزشان هم برداشته می‌شود */
-#bom-items .bom-table col.col-gap,
-#bom-items .bom-table .c-gap,
-#bom-stages .bom-table col.col-gap,
-#bom-stages .bom-table .c-gap {
+.bom-items .bom-table col.col-gap,
+.bom-items .bom-table .c-gap,
+.bom-stages .bom-table col.col-gap,
+.bom-stages .bom-table .c-gap {
   width: 0 !important;
   min-width: 0 !important;
   padding: 0 !important;
@@ -7954,42 +7954,42 @@ body:not(.light-mode) #bom-stages .stage-table td.c-note {
   background: transparent !important;
 }
 
-#bom-items .bom-table th.c-no,
-#bom-items .bom-table td.c-no,
-#bom-stages .bom-table th.c-no,
-#bom-stages .bom-table td.c-no {
+.bom-items .bom-table th.c-no,
+.bom-items .bom-table td.c-no,
+.bom-stages .bom-table th.c-no,
+.bom-stages .bom-table td.c-no {
   border-right-width: 0 !important;
 }
 
 /* فضای آزادشده از ستون فاصله به نوار زرد می‌رسد */
-#bom-items .bom-table col.col-band,
-#bom-items .bom-table .c-band {
+.bom-items .bom-table col.col-band,
+.bom-items .bom-table .c-band {
   width: 7.9% !important;
 }
 
-#bom-stages .bom-table col.col-band,
-#bom-stages .bom-table .c-band {
+.bom-stages .bom-table col.col-band,
+.bom-stages .bom-table .c-band {
   width: 6% !important;
 }
 
 /* موبایل: همان تنظیم‌ها با نسبت کوچک‌تر */
 @media (max-width: 560px) {
-  #bom-items .bom-table col.col-work,
-  #bom-items .bom-table .c-work {
+  .bom-items .bom-table col.col-work,
+  .bom-items .bom-table .c-work {
     width: 7.2% !important;
   }
 
-  #bom-items .bom-table col.col-note,
-  #bom-items .bom-table .c-note {
+  .bom-items .bom-table col.col-note,
+  .bom-items .bom-table .c-note {
     width: 12.3% !important;
   }
 
-  #bom-items .bom-table thead th.c-work {
+  .bom-items .bom-table thead th.c-work {
     font-size: 6.6px !important;
     letter-spacing: 0 !important;
   }
 
-  #bom-items .bom-table .c-work .bom-input {
+  .bom-items .bom-table .c-work .bom-input {
     font-size: 0.46rem !important;
   }
 }
@@ -7998,41 +7998,41 @@ body:not(.light-mode) #bom-stages .stage-table td.c-note {
    کارفرما: «تو موبایل از هر دو طرف یکم فضای خالی داریم، ازش استفاده کن، کارگاهی رو کمتر کن،
    توضیحات رو بیشتر کن». کارتِ محاسبه در گوشی تا لبهٔ صفحه باز می‌شود و درصدها بازچینش می‌شوند. */
 @media (max-width: 560px) {
-  #bom-panel-calc > .card {
+  .bom-panel-calc > .card {
     margin-inline: -6px;
     padding-left: 1px !important;
     padding-right: 1px !important;
   }
 
-  #bom-items .bom-table col.col-work,
-  #bom-items .bom-table .c-work {
+  .bom-items .bom-table col.col-work,
+  .bom-items .bom-table .c-work {
     width: 6% !important;
   }
 
-  #bom-items .bom-table col.col-note,
-  #bom-items .bom-table .c-note {
+  .bom-items .bom-table col.col-note,
+  .bom-items .bom-table .c-note {
     width: 17% !important;
   }
 
-  #bom-items .bom-table thead th.c-work {
+  .bom-items .bom-table thead th.c-work {
     font-size: 6.2px !important;
   }
 }
 
 /* قیمت واحد: اعداد قرمز (مثل ستون قیمت در فایل اکسل) */
-#bom-items,
-#bom-stages {
+.bom-items,
+.bom-stages {
   --bom-price-red: #e00000;
 }
 
-body:not(.light-mode) #bom-items,
-body:not(.light-mode) #bom-stages {
+body:not(.light-mode) .bom-items,
+body:not(.light-mode) .bom-stages {
   --bom-price-red: #ff6b6b;
 }
 
-#bom-items .bom-table td.c-price,
-#bom-items .bom-table td.c-price .bom-input,
-#bom-stages .bom-table td.c-price {
+.bom-items .bom-table td.c-price,
+.bom-items .bom-table td.c-price .bom-input,
+.bom-stages .bom-table td.c-price {
   color: var(--bom-price-red) !important;
   font-weight: 800;
 }
@@ -8040,13 +8040,13 @@ body:not(.light-mode) #bom-stages {
 /* ستون «توضیحات» تفکیکی — دقیقاً مثل بقیهٔ خانه‌ها:
    خط بالا و چپ مشکی، خط پایین کرم‌رنگ (#e8ebee، همان چیزی که بقیهٔ خانه‌ها دارند) و خط راست صفر
    تا با خط چپ خانهٔ همسایه جمع نشود و ضخیم‌تر از بقیه دیده نشود. */
-#bom-stages .stage-table td.c-note {
+.bom-stages .stage-table td.c-note {
   border-width: 1px 0 1px 1px !important;
   border-style: solid !important;
   border-color: #000 #000 #e8ebee #000 !important;
 }
 
-body:not(.light-mode) #bom-stages .stage-table td.c-note {
+body:not(.light-mode) .bom-stages .stage-table td.c-note {
   border-width: 1px !important;
   border-color: rgba(207, 214, 221, 0.5) !important;
 }
@@ -8104,17 +8104,17 @@ body:not(.light-mode) .bom-fixed-head-cell {
    هر خانه فقط «خط چپ» مشکی می‌کشد؛ خط راستش شفاف می‌شود تا
    ۱) روی ردیف‌های زرد (سود/مالیات/جمع) خطِ سفیدِ نازک دیده نشود،
    ۲) در حالت شب مرزهای دوخطی (۲px) به ۱px برسند و مثل حالت روز شوند. */
-#bom-items .bom-table th,
-#bom-items .bom-table td,
-#bom-stages .bom-table th,
-#bom-stages .bom-table td {
+.bom-items .bom-table th,
+.bom-items .bom-table td,
+.bom-stages .bom-table th,
+.bom-stages .bom-table td {
   border-right-color: transparent !important;
 }
 
 /* ردیف‌های زرد: خط پایین روشن روی زرد دیده می‌شد؛ همان سیاه بقیه می‌شود */
-#bom-items .bom-table tr.bom-row-note > td,
-#bom-items .bom-table tr.bom-row-tax > td,
-#bom-stages .bom-table tr.bom-row-note > td {
+.bom-items .bom-table tr.bom-row-note > td,
+.bom-items .bom-table tr.bom-row-tax > td,
+.bom-stages .bom-table tr.bom-row-note > td {
   border-bottom-color: #101418 !important;
 }
 
@@ -8128,35 +8128,35 @@ body:not(.light-mode) .bom-fixed-head-cell {
    #e8ebee (ردیف آخر #101418 چون کنار قاب جدول است)، راست شفاف. */
 
 /* ۱ و ۲ — ردیف‌های «سود» و «جمع کل» تفکیکی */
-#bom-stages .bom-table tbody tr.bom-row-note > td:not(.c-band) {
+.bom-stages .bom-table tbody tr.bom-row-note > td:not(.c-band) {
   border-width: 1px 0 1px 1px !important;
   border-style: solid !important;
   border-color: #000 transparent #e8ebee #000 !important;
 }
 
-#bom-stages .bom-table tbody tr.bom-row-final > td:not(.c-band) {
+.bom-stages .bom-table tbody tr.bom-row-final > td:not(.c-band) {
   border-width: 1px 0 1px 1px !important;
   border-style: solid !important;
   border-color: #000 transparent #101418 #000 !important;
 }
 
-body:not(.light-mode) #bom-stages .bom-table tbody tr.bom-row-note > td:not(.c-band),
-body:not(.light-mode) #bom-stages .bom-table tbody tr.bom-row-final > td:not(.c-band) {
+body:not(.light-mode) .bom-stages .bom-table tbody tr.bom-row-note > td:not(.c-band),
+body:not(.light-mode) .bom-stages .bom-table tbody tr.bom-row-final > td:not(.c-band) {
   border-color: rgba(207, 214, 221, 0.5) transparent rgba(207, 214, 221, 0.5) rgba(207, 214, 221, 0.5) !important;
 }
 
 /* ۳ — خط افقی بین ردیف‌های هم‌جنس در قرص‌های خلاصهٔ محاسبهٔ کامل */
-#bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-tax > td,
-#bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-note > td,
-#bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-tax > td,
-#bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-note > td {
+.bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-tax > td,
+.bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-note > td,
+.bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-tax > td,
+.bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-note > td {
   border-top: 1px solid #000 !important;
 }
 
-body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-tax > td,
-body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-note > td,
-body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-tax > td,
-body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-note > td {
+body:not(.light-mode) .bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-tax > td,
+body:not(.light-mode) .bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-note > td,
+body:not(.light-mode) .bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-tax > td,
+body:not(.light-mode) .bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-note > td {
   border-top-color: rgba(207, 214, 221, 0.5) !important;
 }
 

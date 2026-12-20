@@ -1010,7 +1010,7 @@ export function createInvoiceApp(options = {}) {
     bomRenderTimer = setTimeout(() => {
       bomRenderTimer = 0;
       const sig = bomSignature();
-      if (sig === bomRenderSignature && root.querySelector('#bom-items tbody tr')) return;
+      if (sig === bomRenderSignature && root.querySelector('.bom-items tbody tr')) return;
       bomRenderSignature = sig;
       renderBomItems();
       renderBomStages();
@@ -1019,7 +1019,7 @@ export function createInvoiceApp(options = {}) {
 
   function bomTabVisible() {
     const panel = byId('tab-invoice');
-    const calc = byId('bom-panel-calc');
+    const calc = root.querySelector('.bom-panel-calc');
     if (!panel || panel.classList.contains('hidden')) return false;
     return !calc || !calc.classList.contains('hidden');
   }
@@ -1027,7 +1027,7 @@ export function createInvoiceApp(options = {}) {
   function blankCalcNumbers() {
     // فرم پیش‌فاکتور کامل نیست: ساختار همهٔ بخش‌ها می‌ماند ولی هیچ عددی نشان داده نمی‌شود
     const ready = formReady();
-    const hosts = [byId('bom-items'), byId('bom-stages')].filter(Boolean);
+    const hosts = [root.querySelector('.bom-items'), root.querySelector('.bom-stages')].filter(Boolean);
     hosts.forEach((host) => {
       host.querySelectorAll('.c-qty, .c-price, .c-total').forEach((cell) => {
         const input = cell.querySelector('input');
@@ -1078,7 +1078,7 @@ export function createInvoiceApp(options = {}) {
   }
 
   function paintBomRings() {
-    const host = byId('bom-items');
+    const host = root.querySelector('.bom-items');
     if (!host) return;
     const layer = host.querySelector('.bom-rings');
     if (layer) layer.textContent = '';
@@ -1126,10 +1126,10 @@ export function createInvoiceApp(options = {}) {
   }
 
   function renderBomItems() {
-    const host = byId('bom-items');
+    const host = root.querySelector('.bom-items');
     if (!host || !bomTabVisible()) return;
     const editing =
-      document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-items');
+      document.activeElement && document.activeElement.closest && document.activeElement.closest('.bom-items');
     if (editing) return;
     const result = lastResult;
     if (!result || !Array.isArray(result.items)) {
@@ -1419,7 +1419,7 @@ export function createInvoiceApp(options = {}) {
     const cells = [];
     document
       .querySelectorAll(
-        '#bom-items td.c-total, #bom-items td.c-price, .stage-table td.c-total, .stage-table td.c-price, .bom-cost .cost-value'
+        '.bom-items td.c-total, .bom-items td.c-price, .stage-table td.c-total, .stage-table td.c-price, .bom-cost .cost-value'
       )
       .forEach((cell) => {
         if (cell.querySelector('input')) return;
@@ -1471,7 +1471,7 @@ export function createInvoiceApp(options = {}) {
   // خانه کوچک می‌شود تا کامل توی سلول جا شود (نه پنهان، نه چندخطی).
   function fitNameText() {
     if (typeof document === 'undefined') return;
-    const list = root.querySelectorAll('#bom-items tbody td.c-name, .stage-table tbody td.c-name');
+    const list = root.querySelectorAll('.bom-items tbody td.c-name, .stage-table tbody td.c-name');
     if (!list.length) return;
     // ?v=177 — اول همهٔ اندازه‌ها خوانده می‌شود (یک layout) و بعد فقط font-size نوشته می‌شود.
     // قبلاً برای هر خانه «نوشتن → خواندن → اندازه‌گیری Range» تکرار می‌شد و در موبایل
@@ -1631,7 +1631,7 @@ export function createInvoiceApp(options = {}) {
   function fitBandLabels() {
     if (typeof document === 'undefined') return;
     const list = root.querySelectorAll(
-      '#bom-items .bom-table tbody td.c-band, .stage-table tbody td.c-band'
+      '.bom-items .bom-table tbody td.c-band, .stage-table tbody td.c-band'
     );
     list.forEach((td) => {
       const sp = td.querySelector('span');
@@ -1665,7 +1665,7 @@ export function createInvoiceApp(options = {}) {
     const cells = [];
     document
       .querySelectorAll(
-        '#bom-items tbody td.c-unit, .stage-table tbody td.c-unit, #bom-items tbody td.c-qty, .stage-table tbody td.c-qty, #bom-items tbody td.c-no, .stage-table tbody td.c-no'
+        '.bom-items tbody td.c-unit, .stage-table tbody td.c-unit, .bom-items tbody td.c-qty, .stage-table tbody td.c-qty, .bom-items tbody td.c-no, .stage-table tbody td.c-no'
       )
       .forEach((cell) => {
         if (cell.querySelector('input, select, button')) return;
@@ -1738,12 +1738,12 @@ export function createInvoiceApp(options = {}) {
     });
   }
 
-  // بلوک‌های تکراری بالای «محاسبهٔ کامل» حذف شده‌اند؛ بدون #bom-stages این تابع کاری نمی‌کند.
+  // بلوک‌های تکراری بالای «محاسبهٔ کامل» حذف شده‌اند؛ بدون .bom-stages این تابع کاری نمی‌کند.
   function renderBomStages() {
-    const host = byId('bom-stages');
+    const host = root.querySelector('.bom-stages');
     if (!host || !bomTabVisible()) return;
     const editing =
-      document.activeElement && document.activeElement.closest && document.activeElement.closest('#bom-stages');
+      document.activeElement && document.activeElement.closest && document.activeElement.closest('.bom-stages');
     if (editing) return;
     const result = lastResult;
     if (!result || !Array.isArray(result.stages)) {
@@ -2729,7 +2729,7 @@ export function createInvoiceApp(options = {}) {
     root.querySelectorAll('.bom-tab').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.bomTab === name);
     });
-    const calcPanel = byId('bom-panel-calc');
+    const calcPanel = root.querySelector('.bom-panel-calc');
     const pricesPanel = byId('bom-panel-prices');
     if (calcPanel) calcPanel.classList.toggle('hidden', name !== 'calc');
     if (pricesPanel) pricesPanel.classList.toggle('hidden', name !== 'prices');
@@ -2776,7 +2776,7 @@ export function createInvoiceApp(options = {}) {
   const archiveViewClose = byId('btn-view-close');
   if (archiveViewClose) archiveViewClose.onclick = () => hideArchiveBanner();
 
-  const bomTable = byId('bom-items');
+  const bomTable = root.querySelector('.bom-items');
   if (bomTable) {
     bomTable.addEventListener('click', (event) => {
       const btn = event.target.closest('[data-note-edit]');
@@ -2900,7 +2900,7 @@ export function createInvoiceApp(options = {}) {
       // روی عنصر حذف‌شده می‌افتد و کاربر مجبور می‌شود دو بار کلیک کند.
       setTimeout(() => {
         const active = document.activeElement;
-        if (active && active.closest && active.closest('#bom-items')) return;
+        if (active && active.closest && active.closest('.bom-items')) return;
         updateCalculation();
         renderBomItems();
         renderBomStages();
