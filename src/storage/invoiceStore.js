@@ -24,7 +24,8 @@ export function loadSettings() {
           fields: { ...base.formDefaults.fields, ...((parsed.formDefaults || {}).fields || {}) },
           overrides: { ...base.formDefaults.overrides, ...((parsed.formDefaults || {}).overrides || {}) }
         },
-        priceOverrides: { ...base.priceOverrides, ...(parsed.priceOverrides || {}) }
+        priceOverrides: { ...base.priceOverrides, ...(parsed.priceOverrides || {}) },
+        doorPriceOverrides: { ...base.doorPriceOverrides, ...(parsed.doorPriceOverrides || {}) }
       };
     }
     return {
@@ -34,6 +35,7 @@ export function loadSettings() {
       parameters: { ...base.parameters, ...(parsed.parameters || {}) },
       unitPrices: { ...base.unitPrices, ...(parsed.unitPrices || {}) },
       priceOverrides: { ...base.priceOverrides, ...(parsed.priceOverrides || {}) },
+      doorPriceOverrides: { ...base.doorPriceOverrides, ...(parsed.doorPriceOverrides || {}) },
       options: { ...base.options, ...(parsed.options || {}) },
       defaults: { ...base.defaults, ...(parsed.defaults || {}) },
       formDefaults: {

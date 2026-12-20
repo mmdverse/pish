@@ -54,6 +54,8 @@ export const DEFAULT_SETTINGS = {
   },
   unitPrices,
   priceOverrides: {},
+  // ?v=222 — قیمت دستی ردیف‌های لیست قیمت درب‌ها: "ارتفاع|برند|نوع|عرض|لته" → {floor, cabin}
+  doorPriceOverrides: {},
   options: structuredClone(DEFAULT_OPTIONS),
   applyDefaults: true,
   formDefaults: {

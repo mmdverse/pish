@@ -2,6 +2,7 @@ import { SheetModel } from './formulaEngine.js';
 import sheetGraph from './sheetGraph.js';
 import sheetLiterals from './sheetLiterals.js';
 import itemMeta from './itemMeta.js';
+import { doorOverrideValue } from './doorPriceOverrides.js';
 
 export const DEFAULT_INPUTS = {
   customerName: "",
@@ -456,6 +457,26 @@ export function createModel(rawInputs, settings = {}) {
   // پاس اول با قیمت‌های کاتالوگ/دستی، تا خروجی فرمول‌های تحلیل اکسل خوانده شود
   let model = buildModel();
 
+  // ?v=222 — کلید ردیف لیست قیمت درب‌ها از خودِ شیت خوانده می‌شود (N11/O11/P11/Q11/R11)؛
+  // فیلدهای فرم ممکن است خالی باشند و در آن حالت مقدار پیش‌فرض مرورگر برند/نوع درست را نمی‌دهد.
+  const sheetDoorKeyInputs = (() => {
+    const safe = (ref, fallback) => {
+      try {
+        const v = model.getCell(ref);
+        return v === null || v === undefined || v === "" ? fallback : v;
+      } catch (err) {
+        return fallback;
+      }
+    };
+    return {
+      doorHeight: safe("R11", inputs.doorHeight),
+      landingDoorBrand: safe("N11", inputs.landingDoorBrand),
+      doorType: safe("O11", inputs.doorType),
+      doorWidth: safe("P11", inputs.doorWidth),
+      doorLeaves: safe("Q11", inputs.doorLeaves)
+    };
+  })();
+
   // پاس دوم: اگر کاربر قیمتی دستی وارد نکرده باشد، قیمت از فرمول اکسل می‌آید
   // (N7 کابین، N12 درب طبقه، Q12 درب کابین، S12 تابلو فرمان). اگر فرمول متنی/جای‌نگهدار
   // برگرداند (مثل «نداریم» یا 999)، قیمت کاتالوگ می‌ماند و متن فرمول به‌عنوان یادداشت نشان داده می‌شود.
@@ -470,6 +491,21 @@ export function createModel(rawInputs, settings = {}) {
     }
     info.formula = raw;
     if (info.manual) return;
+    // ?v=222 — اگر برای همین درب (ارتفاع/برند/نوع/عرض/لته) قیمت دستی در لیست قیمت‌ها ثبت شده باشد،
+    // همان اولویت دارد: بالاتر از فرمول اکسل، پایین‌تر از قیمتی که کاربر مستقیم در فرم نوشته است.
+    const doorManual = info.key === "landingDoor"
+      ? doorOverrideValue(settings, sheetDoorKeyInputs, "floor")
+      : info.key === "cabinDoor"
+        ? doorOverrideValue(settings, sheetDoorKeyInputs, "cabin")
+        : null;
+    if (doorManual) {
+      if (info.value !== doorManual) {
+        info.value = doorManual;
+        info.source = "doorList";
+        changed = true;
+      }
+      return;
+    }
     const numeric = typeof raw === "number" ? raw : Number(raw);
     if (Number.isFinite(numeric) && numeric > EXCEL_PRICE_MIN) {
       if (info.value !== numeric) {

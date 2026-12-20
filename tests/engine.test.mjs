@@ -10,6 +10,7 @@ import sheetGraph from '../src/calculations/sheetGraph.js';
 import sheetLiterals from '../src/calculations/sheetLiterals.js';
 import { DEFAULT_SETTINGS } from '../src/core/defaults.js';
 import { DOOR_PRICE_LIST, DOOR_PRICE_HEIGHTS } from '../src/calculations/doorPriceList.js';
+import { doorPriceKey } from '../src/calculations/doorPriceOverrides.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -520,4 +521,50 @@ test('لیست قیمت درب‌ها با فرمول‌های اکسل یکی �
     assert.equal(row.floor, Math.round(Number(model.getCell('N12'))));
     assert.equal(row.cabin, Math.round(Number(model.getCell('Q12'))));
   });
+});
+
+// ?v=222 — قیمت دستی روی یک ردیف لیست درب‌ها باید جای فرمول اکسل را بگیرد
+test('قیمت دستی لیست درب‌ها روی فاکتور اعمال می‌شود و با پاک‌شدن برمی‌گردد', () => {
+  const base = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  const baseDoor = base.priceInfo.landingDoor.value;
+  assert.ok(baseDoor > 0);
+  assert.equal(base.priceInfo.landingDoor.source, 'excel');
+
+  const key = doorPriceKey(
+    DEFAULT_INPUTS.doorHeight,
+    DEFAULT_INPUTS.landingDoorBrand,
+    DEFAULT_INPUTS.doorType,
+    DEFAULT_INPUTS.doorWidth,
+    DEFAULT_INPUTS.doorLeaves
+  );
+  const withManual = calculateInvoice(
+    { ...DEFAULT_INPUTS },
+    { ...DEFAULT_SETTINGS, doorPriceOverrides: { [key]: { floor: 40000000 } } }
+  );
+  assert.equal(withManual.priceInfo.landingDoor.value, 40000000);
+  assert.equal(withManual.priceInfo.landingDoor.source, 'doorList');
+  // درب کابین دست نخورده و از اکسل می‌آید
+  assert.equal(withManual.priceInfo.cabinDoor.source, 'excel');
+  // قیمت درب طبقه در تعداد توقف ضرب می‌شود، پس تغییر جمع کل باید مضربی از اختلاف واحد باشد
+  const delta = withManual.summary.partsSubtotal - base.summary.partsSubtotal;
+  const unitDelta = 40000000 - baseDoor;
+  assert.ok(unitDelta > 0, 'قیمت دستی باید بالاتر از قیمت اکسل باشد');
+  assert.equal(delta % unitDelta, 0);
+  assert.ok(delta >= unitDelta, 'تغییر قیمت درب باید در جمع قطعات اثر کند');
+  assert.ok(withManual.summary.grandTotal > base.summary.grandTotal);
+
+  // قیمتی که کاربر مستقیم در فرم نوشته، از لیست هم بالاتر است
+  const formManual = calculateInvoice(
+    { ...DEFAULT_INPUTS, landingDoorPrice: 45000000 },
+    { ...DEFAULT_SETTINGS, doorPriceOverrides: { [key]: { floor: 40000000 } } }
+  );
+  assert.equal(formManual.priceInfo.landingDoor.value, 45000000);
+  assert.equal(formManual.priceInfo.landingDoor.source, 'form');
+
+  // ردیف دیگر همان برند دستی‌ها را ارث نمی‌برد
+  const otherWidth = calculateInvoice(
+    { ...DEFAULT_INPUTS, doorWidth: 90 },
+    { ...DEFAULT_SETTINGS, doorPriceOverrides: { [key]: { floor: 40000000 } } }
+  );
+  assert.equal(otherWidth.priceInfo.landingDoor.source, 'excel');
 });

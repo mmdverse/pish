@@ -7488,3 +7488,143 @@ body:not(.light-mode) #price-tables .ex-doorlist-table tbody tr.ex-doorlist-row.
   #price-tables .ex-doorlist-table th.ex-head-sub { font-size: 9.5px; }
   #price-tables .ex-doorlist-table td.ex-door-price { font-size: 10px; }
 }
+
+/* ===== ?v=222 — ویرایش دستی قیمت‌های لیست درب‌ها ===== */
+#price-tables .ex-doorlist-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  margin: 0.2rem 0 0.85rem;
+  padding: 0.5rem 0.7rem;
+  border: 2px solid #101418;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+#price-tables .ex-doorlist-title {
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: #101418;
+}
+
+#price-tables .ex-doorlist-hint {
+  flex: 1 1 320px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #2b3238;
+}
+
+#price-tables .ex-doorlist-count {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 20, 24, 0.08);
+  color: #101418;
+}
+
+#price-tables .ex-doorlist-reset {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border: 1.5px solid #101418 !important;
+  border-radius: 8px;
+  background: #ffffff !important;
+  color: #101418 !important;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#price-tables .ex-doorlist-reset:hover {
+  background: #ffc20e !important;
+}
+
+/* کادر قیمت داخل لیست: عدد خوانا، متن راست‌چین نشود */
+#price-tables .ex-doorlist-table .ex-door-price {
+  padding: 3px 4px;
+  text-align: center;
+}
+
+#price-tables .ex-doorlist-table .ex-door-input {
+  width: 100%;
+  min-width: 96px;
+  box-sizing: border-box;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #101418;
+  background: transparent;
+  border: 1px dashed rgba(16, 20, 24, 0.28);
+  border-radius: 6px;
+  padding: 3px 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+#price-tables .ex-doorlist-table .ex-door-input:hover {
+  border-color: rgba(16, 20, 24, 0.45);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+#price-tables .ex-doorlist-table .ex-door-input:focus {
+  outline: none;
+  border-color: #101418;
+  border-style: solid;
+  background: #fffdf5;
+}
+
+/* عددی که دستی عوض شده — روی ردیف فعال هم دیده شود */
+#price-tables .ex-doorlist-table .ex-door-input.is-manual,
+#price-tables .ex-doorlist-table tr.is-active .ex-door-input.is-manual {
+  background: #fff2c2 !important;
+  border: 1px solid #101418 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 194, 14, 0.9);
+}
+
+#price-tables .ex-doorlist-table tr.is-active .ex-door-input:not(.is-manual) {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+#price-tables .ex-door-edited {
+  display: inline-block;
+  margin-inline-start: 4px;
+  padding: 0 5px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.5;
+  border-radius: 4px;
+  background: #101418;
+  color: #ffc20e;
+  vertical-align: middle;
+}
+
+body.dark-mode #price-tables .ex-doorlist-head {
+  background: #1a2027;
+  border-color: #cfd6dd;
+  color: #e7edf3;
+}
+
+body.dark-mode #price-tables .ex-doorlist-title,
+body.dark-mode #price-tables .ex-doorlist-hint {
+  color: #e7edf3;
+}
+
+body.dark-mode #price-tables .ex-doorlist-count {
+  background: rgba(231, 237, 243, 0.14);
+  color: #e7edf3;
+}
+
+body.dark-mode #price-tables .ex-doorlist-reset {
+  background: #1a2027 !important;
+  border-color: #cfd6dd !important;
+  color: #e7edf3 !important;
+}
+
+body.dark-mode #price-tables .ex-doorlist-table .ex-door-input {
+  color: #e7edf3;
+}
+
+body.dark-mode #price-tables .ex-doorlist-table .ex-door-input.is-manual {
+  background: #4a3a00 !important;
+  border-color: #ffc20e !important;
+  color: #ffe9a8 !important;
+}

@@ -8,6 +8,7 @@ import { modelPriceValue } from './core/modelPrices.js';
 import { workshopValue } from './core/workshopMirror.js';
 import sheetGraph from './calculations/sheetGraph.js';
 import { DOOR_PRICE_LIST, DOOR_PRICE_HEIGHTS } from './calculations/doorPriceList.js';
+import { doorPriceKey } from './calculations/doorPriceOverrides.js';
 
 // ستون‌های «توضیحات» (C) و «کارگاهی» (B) شیت اکسل، برای ردیف‌های ۳۵ تا ۱۷۹
 const SHEET_NOTES = {};
@@ -2229,6 +2230,7 @@ function renderRailMotorBlock(result) {
 
 // ?v=221 — لیست قیمت درب‌ها به سبک لیست قیمت کارخانه (سماتیک / یاران / سلکوم یاران × تلسکوپی/سانترال)
 // داده‌ها از فرمول‌های N12/Q12 فایل اکسل ۱۲۵ تولید می‌شود (src/calculations/doorPriceList.js)
+// ?v=222 — هر عدد را می‌توان دستی عوض کرد (settings.doorPriceOverrides)؛ خالی‌کردن کادر یعنی برگشت به اکسل
 function renderDoorPriceLists(result) {
   const vals = (result && result.priceAnalysis && result.priceAnalysis.values) || {};
   const heightValue = Number(vals.R11);
@@ -2238,18 +2240,35 @@ function renderDoorPriceLists(result) {
   const type = String(vals.O11 || currentInputs.doorType || '');
   const width = Number(vals.P11);
   const leaves = Number(vals.Q11);
-  const price = (v) => (v === null || v === undefined ? '—' : formatMoney(v));
+  const overrides = settings.doorPriceOverrides || {};
 
-  return groups
+  const cellInput = (key, which, baseValue, baseLabel) => {
+    const entry = overrides[key] || {};
+    const raw = entry[which];
+    const manual = Number.isFinite(Number(raw)) && Number(raw) > 0;
+    const value = manual ? Number(raw) : baseValue;
+    const hint = manual
+      ? 'قیمت دستی (روی قیمت اکسل نوشته شده) — پاکش کنی قیمت اکسل برمی‌گردد'
+      : `قیمت از فرمول اکسل ${baseLabel} — می‌توانی دستی عوضش کنی`;
+    return `<input class="ex-input ex-door-input${manual ? ' is-manual' : ''}" type="text" inputmode="numeric"
+        data-money="1" data-door-price="${which}" data-door-key="${key}"
+        value="${value === null || value === undefined ? '' : formatMoney(value)}"
+        placeholder="—" title="${hint}">`;
+  };
+
+  const tables = groups
     .map((group) => {
       const groupActive = group.brand === brand && group.type === type;
       const rows = group.rows
         .map((row) => {
           const active = groupActive && row.w === width && row.l === leaves;
-          return `<tr class="ex-doorlist-row${active ? ' is-active' : ''}" data-door-brand="${escapeHtml(group.brand)}" data-door-type="${escapeHtml(group.type)}" data-door-w="${row.w}" data-door-l="${row.l}" title="این درب را برای پیش‌فاکتور انتخاب کن">
-            <th class="ex-model">${row.w} ${row.l === 2 ? 'دو لته' : 'سه لته'}</th>
-            <td class="ex-value ex-door-price">${price(row.floor)}</td>
-            <td class="ex-value ex-door-price">${price(row.cabin)}</td>
+          const key = doorPriceKey(height, group.brand, group.type, row.w, row.l);
+          const entry = overrides[key] || {};
+          const edited = Number(entry.floor) > 0 || Number(entry.cabin) > 0;
+          return `<tr class="ex-doorlist-row${active ? ' is-active' : ''}" data-door-brand="${escapeHtml(group.brand)}" data-door-type="${escapeHtml(group.type)}" data-door-w="${row.w}" data-door-l="${row.l}" data-door-height="${height}" title="این درب را برای پیش‌فاکتور انتخاب کن">
+            <th class="ex-model">${row.w} ${row.l === 2 ? 'دو لته' : 'سه لته'}${edited ? ' <span class="ex-door-edited">دستی</span>' : ''}</th>
+            <td class="ex-price ex-door-price">${cellInput(key, 'floor', row.floor, 'N12')}</td>
+            <td class="ex-price ex-door-price">${cellInput(key, 'cabin', row.cabin, 'Q12')}</td>
           </tr>`;
         })
         .join('');
@@ -2266,6 +2285,53 @@ function renderDoorPriceLists(result) {
       </table>`;
     })
     .join('');
+
+  const manualCount = Object.values(overrides).filter(
+    (entry) => entry && (Number(entry.floor) > 0 || Number(entry.cabin) > 0)
+  ).length;
+  const countForHeight = groups.reduce((sum, group) => {
+    return (
+      sum +
+      group.rows.filter((row) => {
+        const entry = overrides[doorPriceKey(height, group.brand, group.type, row.w, row.l)];
+        return entry && (Number(entry.floor) > 0 || Number(entry.cabin) > 0);
+      }).length
+    );
+  }, 0);
+
+  return `
+    <div class="ex-doorlist-head">
+      <span class="ex-doorlist-title">لیست قیمت درب‌ها — ارتفاع ${toFa(height)} سانت</span>
+      <span class="ex-doorlist-hint">اعداد از فرمول اکسل می‌آیند؛ هر عدد را می‌توانی دستی عوض کنی. عدد دستی «دستی» می‌گیرد و روی پیش‌فاکتور همان درب اعمال می‌شود؛ کادر را خالی کنی، قیمت اکسل برمی‌گردد.</span>
+      <span class="ex-doorlist-count">${countForHeight ? `${toFa(countForHeight)} ردیف دستی` : 'همه از اکسل'}${manualCount && !countForHeight ? '' : ''}</span>
+      ${manualCount ? '<button type="button" class="btn btn-ghost ex-doorlist-reset" id="btn-reset-door-prices">پاک‌کردن همهٔ قیمت‌های دستی</button>' : ''}
+    </div>
+    ${tables}`;
+}
+
+// ?v=222 — ثبت/حذف قیمت دستی یک ردیف از لیست قیمت درب‌ها
+function setDoorPriceOverride(key, which, value) {
+  if (!settings.doorPriceOverrides) settings.doorPriceOverrides = {};
+  const entry = { ...(settings.doorPriceOverrides[key] || {}) };
+  const num = Number(value);
+  if (value === null || value === undefined || !Number.isFinite(num) || num <= 0) {
+    delete entry[which];
+  } else {
+    entry[which] = Math.round(num);
+  }
+  if (Object.keys(entry).length) settings.doorPriceOverrides[key] = entry;
+  else delete settings.doorPriceOverrides[key];
+  saveSettings(settings);
+  updateCalculation();
+  renderPriceTables();
+}
+
+function clearDoorPriceOverrides() {
+  if (!settings.doorPriceOverrides || !Object.keys(settings.doorPriceOverrides).length) return;
+  settings.doorPriceOverrides = {};
+  saveSettings(settings);
+  updateCalculation();
+  renderPriceTables();
 }
 
 // ?v=221 — با کلیک روی هر ردیف لیست قیمت، همان درب روی پیش‌فاکتور انتخاب می‌شود
@@ -2331,9 +2397,26 @@ function bindPriceRowInputs() {
   };
   // ?v=221 — انتخاب درب از روی لیست قیمت
   container.addEventListener('click', (event) => {
+    // ?v=222 — کلیک روی کادر قیمت یعنی «ویرایش عدد»، نه انتخاب درب
+    if (event.target.closest('input,button')) return;
     const row = event.target.closest('[data-door-brand]');
     if (!row) return;
     applyDoorSelection(row.dataset.doorBrand, row.dataset.doorType, Number(row.dataset.doorW), Number(row.dataset.doorL));
+  });
+
+  // ?v=222 — ویرایش دستی قیمت در لیست قیمت درب‌ها (فقط رندر دوباره بعد از blur، وگرنه جدول بازسازی نمی‌شود)
+  container.addEventListener('change', (event) => {
+    const el = event.target.closest('[data-door-price]');
+    if (!el) return;
+    const value = parseMoney(el.value);
+    el.blur();
+    setDoorPriceOverride(el.dataset.doorKey, el.dataset.doorPrice, value);
+  });
+
+  container.addEventListener('click', (event) => {
+    if (!event.target.closest('#btn-reset-door-prices')) return;
+    if (!confirm('همهٔ قیمت‌های دستی لیست درب‌ها پاک شود و قیمت‌های اکسل برگردند؟')) return;
+    clearDoorPriceOverrides();
   });
 
   container.addEventListener('change', (event) => {
@@ -2966,6 +3049,7 @@ document.getElementById('btn-import-settings').onchange = async (e) => {
       unitPrices: { ...settings.unitPrices, ...(parsed.unitPrices || {}) },
       options: { ...settings.options, ...(parsed.options || {}) },
       defaults: { ...settings.defaults, ...(parsed.defaults || {}) },
+      doorPriceOverrides: { ...(settings.doorPriceOverrides || {}), ...(parsed.doorPriceOverrides || {}) },
       formDefaults: {
         fields: { ...formDefaultsOf().fields, ...((parsed.formDefaults || {}).fields || {}) },
         overrides: { ...formDefaultsOf().overrides, ...((parsed.formDefaults || {}).overrides || {}) }
