@@ -2286,26 +2286,7 @@ function renderDoorPriceLists(result) {
     })
     .join('');
 
-  const manualCount = Object.values(overrides).filter(
-    (entry) => entry && (Number(entry.floor) > 0 || Number(entry.cabin) > 0)
-  ).length;
-  const countForHeight = groups.reduce((sum, group) => {
-    return (
-      sum +
-      group.rows.filter((row) => {
-        const entry = overrides[doorPriceKey(height, group.brand, group.type, row.w, row.l)];
-        return entry && (Number(entry.floor) > 0 || Number(entry.cabin) > 0);
-      }).length
-    );
-  }, 0);
-
-  return `
-    <div class="ex-doorlist-head">
-      <span class="ex-doorlist-title">لیست قیمت درب‌ها — ارتفاع ${toFa(height)} سانت</span>
-      <span class="ex-doorlist-count">${countForHeight ? `${toFa(countForHeight)} ردیف دستی` : 'همه از اکسل'}${manualCount && !countForHeight ? '' : ''}</span>
-      ${manualCount ? '<button type="button" class="btn btn-ghost ex-doorlist-reset" id="btn-reset-door-prices">پاک‌کردن همهٔ قیمت‌های دستی</button>' : ''}
-    </div>
-    ${tables}`;
+  return tables;
 }
 
 // ?v=222 — ثبت/حذف قیمت دستی یک ردیف از لیست قیمت درب‌ها
@@ -2324,6 +2305,14 @@ function setDoorPriceOverride(key, which, value) {
   updateCalculation();
   renderPriceTables();
 }
+
+// ?v=224 — دکمهٔ «پاک‌کردن قیمت‌های دستی درب‌ها» در نوار پایین تب قیمت‌ها (نوار بالای لیست حذف شد)
+document.addEventListener('click', (event) => {
+  if (!event.target || !event.target.closest) return;
+  if (!event.target.closest('#btn-clear-door-prices')) return;
+  if (!confirm('همهٔ قیمت‌های دستی لیست درب‌ها پاک شود و قیمت‌های اکسل برگردند؟')) return;
+  clearDoorPriceOverrides();
+});
 
 function clearDoorPriceOverrides() {
   if (!settings.doorPriceOverrides || !Object.keys(settings.doorPriceOverrides).length) return;
@@ -2377,6 +2366,12 @@ function renderPriceTables() {
     ${renderDoorPriceLists(lastResult)}
   `;
   bindPriceRowInputs();
+  // ?v=224 — دکمهٔ پاک‌کردن قیمت‌های دستی فقط وقتی قیمت دستی وجود دارد نشان داده می‌شود
+  const clearBtn = document.getElementById('btn-clear-door-prices');
+  if (clearBtn) {
+    const hasManual = Object.keys(settings.doorPriceOverrides || {}).length > 0;
+    clearBtn.classList.toggle('hidden', !hasManual);
+  }
 }
 
 function bindPriceRowInputs() {
@@ -2412,11 +2407,6 @@ function bindPriceRowInputs() {
     setDoorPriceOverride(el.dataset.doorKey, el.dataset.doorPrice, value);
   });
 
-  container.addEventListener('click', (event) => {
-    if (!event.target.closest('#btn-reset-door-prices')) return;
-    if (!confirm('همهٔ قیمت‌های دستی لیست درب‌ها پاک شود و قیمت‌های اکسل برگردند؟')) return;
-    clearDoorPriceOverrides();
-  });
 
   container.addEventListener('change', (event) => {
     const el = event.target.closest('[data-catalog]');

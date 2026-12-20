@@ -7621,3 +7621,56 @@ body.dark-mode #price-tables .ex-doorlist-table .ex-door-input.is-manual {
   border-color: #ffc20e !important;
   color: #ffe9a8 !important;
 }
+
+/* ===== ?v=224 — حذف نوار بالای لیست قیمت درب‌ها + دکمهٔ پاک‌کردن در نوار پایین ===== */
+#price-tables .ex-doorlist-table:first-of-type {
+  margin-top: 0.85rem;
+}
+
+.price-toolbar {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ===== ?v=224 — ۹ بخش فرم پیش‌فاکتور: قاب ضخیم مشکی و برجسته ===== */
+.sections-grid {
+  gap: 0.8rem;
+}
+
+.sections-grid .section-cell {
+  border: 3px solid #101418 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 0 rgba(16, 20, 24, 0.16), 0 10px 20px rgba(16, 20, 24, 0.12);
+  overflow: hidden;
+}
+
+.sections-grid .section-cell .section-head {
+  border-bottom: 2px solid #101418 !important;
+}
+
+.sections-grid .section-cell .section-title {
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+body.dark-mode .sections-grid .section-cell {
+  border-color: #cfd6dd !important;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .sections-grid .section-cell .section-head {
+  border-bottom-color: #cfd6dd !important;
+}
+
+@media (max-width: 768px) {
+  .sections-grid {
+    gap: 0.65rem;
+  }
+
+  .sections-grid .section-cell {
+    border-width: 2.5px !important;
+    border-radius: 11px !important;
+    box-shadow: 0 2px 0 rgba(16, 20, 24, 0.14), 0 6px 14px rgba(16, 20, 24, 0.1);
+  }
+}
