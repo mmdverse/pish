@@ -10,29 +10,29 @@
 */
 
 export const INVOICE_CARD_TEMPLATE = `
-<div id="archive-view-banner" class="archive-view-banner hidden">
-  <span id="archive-view-text"></span>
+<div data-role="archive-view-banner" class="archive-view-banner hidden">
+  <span data-role="archive-view-text"></span>
   <div class="archive-view-actions">
-    <button id="btn-view-close" class="btn">بستن حالت مشاهده</button>
+    <button data-role="btn-view-close" class="btn">بستن حالت مشاهده</button>
   </div>
 </div>
-<div class="layout-bar" id="layout-bar"></div>
+<div class="layout-bar" data-role="layout-bar"></div>
 <!-- ?v=192 — کارت اخطارها: بین انتخاب چیدمان و فرم (با دکمهٔ «چک شد» برای اخطار شاسی) -->
-<div id="warnings-card" class="warnings-card hidden" aria-live="polite"></div>
+<div data-role="warnings-card" class="warnings-card hidden" aria-live="polite"></div>
 <div class="grid-layout">
   <div class="form-col">
-    <div id="invoice-form-container"></div>
+    <div data-role="invoice-form-container"></div>
     <div class="card rates-card">
       <div class="rates-box rates-inline">
         <div class="rate-field">
           <span class="rate-label">درصد فروش</span>
-          <span class="rate-input"><input id="ui-parts-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
+          <span class="rate-input"><input data-role="ui-parts-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
         </div>
         <div class="rate-field">
           <span class="rate-label">درصد نصب</span>
-          <span class="rate-input"><input id="ui-install-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
+          <span class="rate-input"><input data-role="ui-install-profit" inputmode="decimal" value="15"><span class="rate-unit">٪</span></span>
         </div>
-        <button id="btn-save-rates" class="btn rate-save" title="ذخیره به‌عنوان پیش‌فرض">
+        <button data-role="btn-save-rates" class="btn rate-save" title="ذخیره به‌عنوان پیش‌فرض">
           <i class="ri-save-3-line"></i><span class="rate-save-label">ذخیره</span>
         </button>
       </div>
@@ -54,36 +54,36 @@ export const INVOICE_CARD_TEMPLATE = `
         <div class="upload-box">
           <label>تصویر مدل کابین (تصویر یا PDF)</label>
           <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="cabinImage" />
-          <img id="preview-cabinImage" class="upload-preview hidden" />
+          <img data-role="preview-cabinImage" class="upload-preview hidden" />
         </div>
         <div class="upload-box">
           <label>تصویر شستی / پنل (تصویر یا PDF)</label>
           <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="panelImage" />
-          <img id="preview-panelImage" class="upload-preview hidden" />
+          <img data-role="preview-panelImage" class="upload-preview hidden" />
         </div>
         <div class="upload-box">
           <label>نقشه فنی آسانسور (تصویر یا PDF)</label>
           <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" data-upload="planImage" />
-          <img id="preview-planImage" class="upload-preview hidden" />
+          <img data-role="preview-planImage" class="upload-preview hidden" />
         </div>
       </div>
     </div>
   </div>
   <aside class="summary-box">
     <h3 style="margin-bottom:1rem;color:var(--camac-yellow);">خلاصه محاسبات پروژه</h3>
-    <div id="live-summary"></div>
-    <button id="btn-save-invoice" class="btn btn-primary">ذخیره پیش‌فاکتور در بایگانی</button>
-    <button id="btn-export-pdf" class="btn btn-secondary">دانلود PDF پیش‌فاکتور</button>
-    <button id="btn-export-excel" class="btn btn-secondary">دانلود اکسل پیش‌فاکتور</button>
-    <div id="pdf-progress" style="font-size:0.8rem;color:#facc15;margin-top:0.5rem;text-align:center;"></div>
+    <div data-role="live-summary"></div>
+    <button data-role="btn-save-invoice" class="btn btn-primary">ذخیره پیش‌فاکتور در بایگانی</button>
+    <button data-role="btn-export-pdf" class="btn btn-secondary">دانلود PDF پیش‌فاکتور</button>
+    <button data-role="btn-export-excel" class="btn btn-secondary">دانلود اکسل پیش‌فاکتور</button>
+    <div data-role="pdf-progress" style="font-size:0.8rem;color:#facc15;margin-top:0.5rem;text-align:center;"></div>
   </aside>
 </div>
 `;
 
 /* شناسه‌های صفحهٔ اصلی؛ در فاز ۲ نسخهٔ بدون id استفاده می‌شود تا تکرار نشوند. */
 export function invoiceCardMarkup({ withIds = true } = {}) {
-  if (withIds) return INVOICE_CARD_TEMPLATE;
-  return INVOICE_CARD_TEMPLATE.replace(/\sid="[^"]*"/g, '');
+  if (!withIds) return INVOICE_CARD_TEMPLATE;
+  return INVOICE_CARD_TEMPLATE.replace(/data-role="([^"]+)"/g, (m, role) => `id="${role}" data-role="${role}"`);
 }
 
 export function mountInvoiceCard(host = document, options = {}) {

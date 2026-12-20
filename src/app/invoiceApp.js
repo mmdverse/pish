@@ -32,6 +32,11 @@ export function createInvoiceApp(options = {}) {
   const persist = options.persistSettings !== false && !sheetPaneMode;
   /* همهٔ جست‌وجوهای DOM نسبت به ریشهٔ همین نمونه انجام می‌شود (فاز ۱: document) */
   const byId = (id) => root.querySelector(`#${id}`);
+  /* ?v=248 — عناصر داخل «پوستهٔ برنامه» با data-role پیدا می‌شوند تا چند نمونه
+     از برنامه در یک صفحه (شیت‌های کپی‌شیت) با هم تداخل نکنند. */
+  const roleEl = (role) => root.querySelector(`[data-role="${role}"]`);
+  /* ریشهٔ سوارکردن عناصر شناور: در صفحهٔ اصلی body، در شیت خودِ ریشه */
+  const shellRoot = root === document ? document.body : root;
 
   // ستون‌های «توضیحات» (C) و «کارگاهی» (B) شیت اکسل، برای ردیف‌های ۳۵ تا ۱۷۹
   const SHEET_NOTES = {};
@@ -645,7 +650,7 @@ export function createInvoiceApp(options = {}) {
   ];
 
   function renderLayoutBar() {
-    const bar = byId('layout-bar');
+    const bar = roleEl('layout-bar');
     if (!bar) return;
     // ?v=184 — قیمت کل همیشه در نوار بالا (سمت چپ نوار چیدمان) دیده می‌شود
     bar.innerHTML = LAYOUTS.map((l) => `
@@ -653,15 +658,15 @@ export function createInvoiceApp(options = {}) {
         <i class="${l.icon}"></i><span>${l.label}</span>
       </button>
     `).join('') + `
-      <span class="layout-total" id="layout-total" title="قیمت پیشنهادی نهایی کاماک">
-        <span class="lt-label">قیمت کل:</span><b class="lt-value" id="layout-total-value">—</b><span class="lt-unit">تومان</span>
+      <span class="layout-total" data-role="layout-total" title="قیمت پیشنهادی نهایی کاماک">
+        <span class="lt-label">قیمت کل:</span><b class="lt-value" data-role="layout-total-value">—</b><span class="lt-unit">تومان</span>
       </span>
     `;
     bar.querySelectorAll('[data-layout]').forEach((btn) => {
       btn.onclick = () => {
         const anchorY = window.scrollY;
         currentLayout = btn.dataset.layout;
-        byId('invoice-form-container').dataset.layout = currentLayout;
+        roleEl('invoice-form-container').dataset.layout = currentLayout;
         settings.defaults.layout = currentLayout;
         if (persist) saveSettings(settings);
         renderLayoutBar();
@@ -673,7 +678,7 @@ export function createInvoiceApp(options = {}) {
   }
 
   function renderForm() {
-    const container = byId('invoice-form-container');
+    const container = roleEl('invoice-form-container');
     container.dataset.layout = currentLayout;
     container.innerHTML = `
       <div class="sections-grid" data-layout="${currentLayout}">
@@ -902,7 +907,7 @@ export function createInvoiceApp(options = {}) {
         const key = el.dataset.upload;
         const file = e.target.files[0];
         if (!file) return;
-        const img = byId(`preview-${key}`);
+        const img = roleEl(`preview-${key}`);
         if (file.type === 'application/pdf') {
           try {
             if (!window.pdfjsLib) {
@@ -1018,7 +1023,7 @@ export function createInvoiceApp(options = {}) {
   }
 
   function bomTabVisible() {
-    const panel = byId('tab-invoice');
+    const panel = roleEl('tab-invoice');
     const calc = root.querySelector('.bom-panel-calc');
     if (!panel || panel.classList.contains('hidden')) return false;
     return !calc || !calc.classList.contains('hidden');
@@ -1335,7 +1340,7 @@ export function createInvoiceApp(options = {}) {
       <div class="bom-rings" aria-hidden="true"></div>
       ${costCard}
       <div class="bom-save-price-row">
-        <button id="btn-save-unit-prices" class="btn rate-save" title="قیمت واحدهایی که در جدول عوض کرده‌اید را به‌عنوان پیش‌فرض ذخیره کن">
+        <button data-role="btn-save-unit-prices" class="btn rate-save" title="قیمت واحدهایی که در جدول عوض کرده‌اید را به‌عنوان پیش‌فرض ذخیره کن">
           <i class="ri-save-3-line"></i><span class="rate-save-label">ذخیره قیمت واحد</span>
         </button>
       </div>`;
@@ -1562,7 +1567,7 @@ export function createInvoiceApp(options = {}) {
         return cell;
       });
       bar.appendChild(row);
-      document.body.appendChild(bar);
+      shellRoot.appendChild(bar);
       headerBars.push({ table, bar, row, ths, cells, widthKey: 0 });
     });
     syncHeaderBars();
@@ -1997,7 +2002,7 @@ export function createInvoiceApp(options = {}) {
   }
 
   function renderWarnings() {
-    const card = byId('warnings-card');
+    const card = roleEl('warnings-card');
     if (!card) return;
     const items = visibleWarnings((lastResult && lastResult.warningItems) || []);
     const key = items.map((w) => `${w.cell}|${w.text}`).join('~') + '#' + ackedWarnings.size;
@@ -2048,7 +2053,7 @@ export function createInvoiceApp(options = {}) {
     updateOverrideFields(m);
     syncPriceFields();
 
-    const summaryEl = byId('live-summary');
+    const summaryEl = roleEl('live-summary');
     let summaryHtml = '';
     if (!formReady()) {
       summaryHtml = `
@@ -2078,7 +2083,7 @@ export function createInvoiceApp(options = {}) {
         </div>
       `;
     }
-    const layoutTotalEl = byId('layout-total-value');
+    const layoutTotalEl = roleEl('layout-total-value');
     if (layoutTotalEl) layoutTotalEl.textContent = formReady() ? fmt(s.grandTotal) : '—';
 
     // ?v=177 — اگر خلاصه عوض نشده، دست به DOM نمی‌زنیم؛ وگرنه تایپ نام مشتری کل صفحهٔ
@@ -2115,7 +2120,7 @@ export function createInvoiceApp(options = {}) {
   }
 
   function renderSettings() {
-    const container = byId('settings-container');
+    const container = roleEl('settings-container');
     if (!container) return;
 
     const paramField = (id, label, value, step, money = false) => `
@@ -2137,12 +2142,12 @@ export function createInvoiceApp(options = {}) {
   }
 
   function syncFormDefaultSelects() {
-    root.querySelectorAll('#form-defaults select[data-default-key]').forEach(syncSelectDisplay);
+    root.querySelectorAll('[data-role="form-defaults"] select[data-default-key]').forEach(syncSelectDisplay);
   }
 
   function collectFormDefaultRows() {
     const rows = [];
-    root.querySelectorAll('#invoice-form-container .section-cell').forEach((section) => {
+    root.querySelectorAll('[data-role="invoice-form-container"] .section-cell').forEach((section) => {
       const title = section.querySelector('.section-title')?.textContent?.trim() || '';
       const items = [];
       section.querySelectorAll('.cell').forEach((cell) => {
@@ -2213,12 +2218,12 @@ export function createInvoiceApp(options = {}) {
       <h4>پیش‌فرض‌های فرم پیش‌فاکتور</h4>
       <div class="defaults-toolbar">
         <label class="defaults-switch">
-          <input type="checkbox" id="set-apply-defaults" ${settings.applyDefaults !== false ? 'checked' : ''}>
+          <input type="checkbox" data-role="set-apply-defaults" ${settings.applyDefaults !== false ? 'checked' : ''}>
           <span>اعمال این پیش‌فرض‌ها روی پیش‌فاکتور جدید</span>
         </label>
-        <button type="button" id="btn-apply-defaults-to-form" class="btn">اعمال روی فرم فعلی</button>
+        <button type="button" data-role="btn-apply-defaults-to-form" class="btn">اعمال روی فرم فعلی</button>
       </div>
-      <div id="form-defaults" class="defaults-list">${groups}</div>`;
+      <div data-role="form-defaults" class="defaults-list">${groups}</div>`;
   }
 
   // ?v=210 — جدول‌های «ریل» و «موتور» با رنگ‌های پروژه (زرد/خاکستری/سفید)، موتور زیر ریل
@@ -2351,7 +2356,7 @@ export function createInvoiceApp(options = {}) {
   // ?v=224 — دکمهٔ «پاک‌کردن قیمت‌های دستی درب‌ها» در نوار پایین تب قیمت‌ها (نوار بالای لیست حذف شد)
   document.addEventListener('click', (event) => {
     if (!event.target || !event.target.closest) return;
-    if (!event.target.closest('#btn-clear-door-prices')) return;
+    if (!event.target.closest('[data-role="btn-clear-door-prices"]')) return;
     if (!confirm('همهٔ قیمت‌های دستی لیست درب‌ها پاک شود و قیمت‌های اکسل برگردند؟')) return;
     clearDoorPriceOverrides();
   });
@@ -2388,10 +2393,10 @@ export function createInvoiceApp(options = {}) {
   }
 
   function renderPriceTables() {
-    const container = byId('price-tables');
+    const container = roleEl('price-tables');
     if (!container) return;
     const focused = document.activeElement;
-    if (focused && focused.closest && focused.closest('#price-tables')) return;
+    if (focused && focused.closest && focused.closest('[data-role="price-tables"]')) return;
 
     // ?v=211 — عنوان اضافهٔ فارسی حذف شد؛ فقط کارت زرد انگلیسی (با همان انیمیشن نوری) بالای جدول‌ها
     // ?v=219 — اگر برند ریل انتخاب‌شده قیمت نداشته باشد، همان‌جا بالای جدول ریل هم هشدار می‌دهیم
@@ -2409,7 +2414,7 @@ export function createInvoiceApp(options = {}) {
     `;
     bindPriceRowInputs();
     // ?v=224 — دکمهٔ پاک‌کردن قیمت‌های دستی فقط وقتی قیمت دستی وجود دارد نشان داده می‌شود
-    const clearBtn = byId('btn-clear-door-prices');
+    const clearBtn = roleEl('btn-clear-door-prices');
     if (clearBtn) {
       const hasManual = Object.keys(settings.doorPriceOverrides || {}).length > 0;
       clearBtn.classList.toggle('hidden', !hasManual);
@@ -2417,7 +2422,7 @@ export function createInvoiceApp(options = {}) {
   }
 
   function bindPriceRowInputs() {
-    const container = byId('price-tables');
+    const container = roleEl('price-tables');
     if (!container || container.dataset.rowsBound) return;
     container.dataset.rowsBound = '1';
 
@@ -2563,7 +2568,7 @@ export function createInvoiceApp(options = {}) {
 
     const fields = {};
     const overrides = {};
-    root.querySelectorAll('#form-defaults [data-default-key]').forEach((el) => {
+    root.querySelectorAll('[data-role="form-defaults"] [data-default-key]').forEach((el) => {
       const key = el.dataset.defaultKey;
       const kind = el.dataset.defaultKind;
       const raw = String(el.value ?? '').trim();
@@ -2581,25 +2586,25 @@ export function createInvoiceApp(options = {}) {
       fields[key] = raw;
     });
     next.formDefaults = { fields, overrides };
-    const applyToggle = byId('set-apply-defaults');
+    const applyToggle = roleEl('set-apply-defaults');
     next.applyDefaults = applyToggle ? applyToggle.checked : settings.applyDefaults !== false;
     return next;
   }
 
   function bindFormDefaultsControls() {
-    const container = byId('settings-container');
+    const container = roleEl('settings-container');
     if (!container || container.dataset.defaultsBound) return;
     container.dataset.defaultsBound = '1';
     container.addEventListener('change', (event) => {
-      const picked = event.target.closest('#form-defaults select[data-default-key]');
+      const picked = event.target.closest('[data-role="form-defaults"] select[data-default-key]');
       if (picked) syncSelectDisplay(picked);
-      const toggle = event.target.closest('#set-apply-defaults');
+      const toggle = event.target.closest('[data-role="set-apply-defaults"]');
       if (!toggle) return;
       settings.applyDefaults = toggle.checked;
       if (persist) saveSettings(settings);
     });
     container.addEventListener('click', (event) => {
-      const btn = event.target.closest('#btn-apply-defaults-to-form');
+      const btn = event.target.closest('[data-role="btn-apply-defaults-to-form"]');
       if (!btn) return;
       const draft = collectSettings();
       settings = draft;
@@ -2627,8 +2632,8 @@ export function createInvoiceApp(options = {}) {
   }
 
   function showArchiveBanner(inv) {
-    const banner = byId('archive-view-banner');
-    const text = byId('archive-view-text');
+    const banner = roleEl('archive-view-banner');
+    const text = roleEl('archive-view-text');
     if (!banner || !text) return;
     archivedInvoiceId = inv.id;
     const date = new Date(inv.createdAt).toLocaleDateString('fa-IR');
@@ -2639,7 +2644,7 @@ export function createInvoiceApp(options = {}) {
 
   function hideArchiveBanner() {
     archivedInvoiceId = null;
-    const banner = byId('archive-view-banner');
+    const banner = roleEl('archive-view-banner');
     if (banner) banner.classList.add('hidden');
   }
 
@@ -2660,7 +2665,7 @@ export function createInvoiceApp(options = {}) {
 
   function renderArchive() {
     const list = loadInvoices();
-    const container = byId('archive-list');
+    const container = roleEl('archive-list');
     if (!container) return;
     if (!list.length) {
       container.innerHTML = '<p style="color:#6b7280;">هنوز پیش‌فاکتوری ذخیره نشده است.</p>';
@@ -2730,7 +2735,7 @@ export function createInvoiceApp(options = {}) {
       btn.classList.toggle('active', btn.dataset.bomTab === name);
     });
     const calcPanel = root.querySelector('.bom-panel-calc');
-    const pricesPanel = byId('bom-panel-prices');
+    const pricesPanel = roleEl('bom-panel-prices');
     if (calcPanel) calcPanel.classList.toggle('hidden', name !== 'calc');
     if (pricesPanel) pricesPanel.classList.toggle('hidden', name !== 'prices');
     if (name === 'prices') renderPriceTables();
@@ -2750,7 +2755,7 @@ export function createInvoiceApp(options = {}) {
       b.classList.toggle('active', b.dataset.tab === tabId);
     });
     root.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
-    byId(tabId).classList.remove('hidden');
+    roleEl(tabId).classList.remove('hidden');
     if (tabId === 'tab-archive') renderArchive();
     if (tabId === 'tab-invoice') {
       renderBomItems();
@@ -2773,7 +2778,7 @@ export function createInvoiceApp(options = {}) {
   });
 
 
-  const archiveViewClose = byId('btn-view-close');
+  const archiveViewClose = roleEl('btn-view-close');
   if (archiveViewClose) archiveViewClose.onclick = () => hideArchiveBanner();
 
   const bomTable = root.querySelector('.bom-items');
@@ -2908,7 +2913,7 @@ export function createInvoiceApp(options = {}) {
     });
   }
 
-  byId('btn-save-invoice').onclick = () => {
+  roleEl('btn-save-invoice').onclick = () => {
     const id = 'CMC-' + Date.now().toString().slice(-6);
     const record = {
       id,
@@ -2923,7 +2928,7 @@ export function createInvoiceApp(options = {}) {
     alert(`پیش‌فاکتور با شماره ${id} با موفقیت ذخیره شد.`);
   };
 
-  byId('btn-export-excel').onclick = () => {
+  roleEl('btn-export-excel').onclick = () => {
     exportInvoiceToExcel({
       id: 'LIVE',
       createdAt: new Date().toISOString(),
@@ -2932,8 +2937,8 @@ export function createInvoiceApp(options = {}) {
     });
   };
 
-  byId('btn-export-pdf').onclick = async () => {
-    const prog = byId('pdf-progress');
+  roleEl('btn-export-pdf').onclick = async () => {
+    const prog = roleEl('pdf-progress');
     prog.textContent = 'در حال تولید PDF چندصفحه‌ای...';
     await generateInvoicePDF({
       id: 'LIVE',
@@ -2969,12 +2974,12 @@ export function createInvoiceApp(options = {}) {
     alert(persist ? message : `${message}\n(این قیمت‌ها فقط برای همین شیت است و ذخیره نمی‌شود.)`);
   }
 
-  byId('btn-save-settings').onclick = () => {
+  roleEl('btn-save-settings').onclick = () => {
     if (!confirm('آیا از ذخیره تنظیمات و قیمت‌های جدید مطمئن هستید؟')) return;
     persistSettings('تنظیمات جدید ذخیره شد و روی محاسبات جدید اعمال گردید.');
   };
 
-  byId('btn-save-prices').onclick = () => {
+  roleEl('btn-save-prices').onclick = () => {
     if (!confirm('آیا از ذخیره قیمت‌های جدید مطمئن هستید؟')) return;
     persistSettings('قیمت‌ها ذخیره شد و از همین حالا روی محاسبات اعمال می‌شود.');
   };
@@ -3008,21 +3013,21 @@ export function createInvoiceApp(options = {}) {
 
   document.addEventListener('click', (event) => {
     if (!event.target || !event.target.closest) return;
-    if (!event.target.closest('#btn-save-unit-prices')) return;
+    if (!event.target.closest('[data-role="btn-save-unit-prices"]')) return;
     saveUnitPrices();
   });
 
   function syncRateBox() {
-    const partsEl = byId('ui-parts-profit');
-    const instEl = byId('ui-install-profit');
+    const partsEl = roleEl('ui-parts-profit');
+    const instEl = roleEl('ui-install-profit');
     if (partsEl) partsEl.value = uiRates.partsProfit;
     if (instEl) instEl.value = uiRates.installProfit;
   }
 
   function bindRateBox() {
-    const partsEl = byId('ui-parts-profit');
-    const instEl = byId('ui-install-profit');
-    const saveBtn = byId('btn-save-rates');
+    const partsEl = roleEl('ui-parts-profit');
+    const instEl = roleEl('ui-install-profit');
+    const saveBtn = roleEl('btn-save-rates');
     const readPercent = (value, fallback) => {
       const n = Number(String(value).replace(/[^\d.-]/g, ''));
       return Number.isFinite(n) ? n : fallback;
@@ -3049,7 +3054,7 @@ export function createInvoiceApp(options = {}) {
     syncRateBox();
   }
 
-  byId('btn-json-help').onclick = () => {
+  roleEl('btn-json-help').onclick = () => {
     byId('json-help-modal').classList.remove('hidden');
   };
   byId('btn-close-json-help').onclick = () => {
@@ -3059,7 +3064,7 @@ export function createInvoiceApp(options = {}) {
     if (e.target.id === 'json-help-modal') e.target.classList.add('hidden');
   };
 
-  byId('btn-export-settings').onclick = () => {
+  roleEl('btn-export-settings').onclick = () => {
     const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -3067,7 +3072,7 @@ export function createInvoiceApp(options = {}) {
     a.click();
   };
 
-  byId('btn-import-settings').onchange = async (e) => {
+  roleEl('btn-import-settings').onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
     try {
@@ -3102,7 +3107,7 @@ export function createInvoiceApp(options = {}) {
     }
   };
 
-  byId('btn-reset-settings').onclick = () => {
+  roleEl('btn-reset-settings').onclick = () => {
     if (!confirm('آیا از بازگشت تمام قیمت‌ها و پارامترها به حالت پیش‌فرض کارخانه مطمئن هستید؟')) return;
     settings = resetSettings();
     syncUiRatesFromSettings();
@@ -3125,11 +3130,18 @@ export function createInvoiceApp(options = {}) {
   bindFormDefaultsControls();
   bindRateBox();
   updateCalculation();
-  initFooterFlame();
+  if (root === document) initFooterFlame();
 
   const themeBtn = byId('theme-toggle');
   const themeIcon = byId('theme-icon');
   function applyTheme(isLight) {
+    /* ?v=248 — نمونهٔ داخل شیت تم را از صفحهٔ اصلی ارث می‌برد و به body دست نمی‌زند */
+    if (root !== document) {
+      root.classList.toggle('light-mode', isLight);
+      if (themeIcon) themeIcon.className = isLight ? 'ri-moon-line' : 'ri-sun-line';
+      buildHeaderBars();
+      return;
+    }
     document.documentElement.classList.toggle('light-mode', isLight);
     document.body.classList.toggle('light-mode', isLight);
     if (themeIcon) themeIcon.className = isLight ? 'ri-moon-line' : 'ri-sun-line';
@@ -3195,7 +3207,7 @@ export function createInvoiceApp(options = {}) {
   if (SHEET_PANE) {
     document.body.classList.add('sheet-pane');
     const wantedTab = __camacParams.get('tab');
-    if (wantedTab && byId(`tab-${wantedTab}`)) {
+    if (wantedTab && roleEl(`tab-${wantedTab}`)) {
       switchTab(`tab-${wantedTab}`);
     }
   }
