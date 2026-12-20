@@ -1169,7 +1169,7 @@ function renderBomItems() {
         : `<td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>`;
     const note =
       it.row === undefined || it.row === null ? emptyExtra : noteCell(`C${it.row}`) + workshopCell(`B${it.row}`, it.qty);
-    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit">${it.unit}</td>${priceCell}<td class="c-total">${fmt(it.total)}</td>${note}`;
+    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit"><span>${it.unit || '—'}</span></td>${priceCell}<td class="c-total">${fmt(it.total)}</td>${note}`;
   };
   const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>${emptyExtra}`;
 
@@ -1758,7 +1758,7 @@ function renderBomStages() {
       return `<td class="c-gap"></td><td class="c-no">${toFa(counter)}</td>
         <td class="c-name">${escapeHtml(label)}${subLine}</td>
         <td class="c-qty">${qty === null || qty === undefined || qty === '' ? dash : qty}</td>
-        <td class="c-unit">${unit || dash}</td>
+        <td class="c-unit"><span>${unit || dash}</span></td>
         <td class="c-price">${unitPrice === null || unitPrice === undefined || unitPrice === '' ? dash : unitPrice}</td>
         <td class="c-total">${total === null || total === undefined || total === '' ? dash : total}</td>
         ${note || '<td class="c-note"></td>'}`;
