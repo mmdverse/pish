@@ -3123,3 +3123,30 @@ if (themeBtn) {
   };
 }
 
+/* ===== ?v=235 — «کپی شیت» =====
+   دکمهٔ کنار شب/روز: صفحهٔ کپی شیت را باز می‌کند (چهار تب هم‌زمان).
+   داخل هر iframe آدرس با ?sheet=1&tab=… باز می‌شود: نوار بالا و فوتر پنهان می‌شوند و
+   همان تب فعال می‌شود؛ هر iframe نمونهٔ مستقلی از برنامه است، پس محاسباتش جداست. */
+const copySheetBtn = document.getElementById('copy-sheet-btn');
+if (copySheetBtn) {
+  copySheetBtn.onclick = () => {
+    location.href = './copy-sheet.html';
+  };
+}
+
+const __camacParams = new URLSearchParams(location.search);
+if (__camacParams.get('sheet') === '1') {
+  document.body.classList.add('sheet-pane');
+  const wantedTab = __camacParams.get('tab');
+  if (wantedTab && document.getElementById(`tab-${wantedTab}`)) {
+    switchTab(`tab-${wantedTab}`);
+  }
+}
+
+// تغییر تم از نوار کپی شیت روی همهٔ پنجره‌ها اعمال می‌شود
+window.addEventListener('message', (event) => {
+  const data = event.data;
+  if (data && data.type === 'camac-theme' && typeof data.light === 'boolean') {
+    applyTheme(data.light);
+  }
+});

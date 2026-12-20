@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کپی شیت — پیش‌فاکتور CAMAC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=235" />
+  <link rel="stylesheet" href="./copy-sheet.css?v=235" />
+</head>
+<body class="sheet-body">
+  <header class="sheet-toolbar">
+    <div class="sheet-toolbar-side">
+      <button id="sheet-back" class="sheet-btn sheet-btn-ghost" title="بازگشت به برنامه">
+        <i class="ri-arrow-right-line"></i>
+        <span class="sheet-btn-label">بازگشت</span>
+      </button>
+      <div class="sheet-title-wrap">
+        <span class="sheet-title"><i class="ri-layout-grid-line"></i> کپی شیت</span>
+        <span class="sheet-sub">۴ صفحه هم‌زمان — هر صفحه محاسبهٔ مستقل خودش را دارد</span>
+      </div>
+    </div>
+
+    <div class="sheet-toolbar-side sheet-tools">
+      <div class="sheet-zoom">
+        <button class="sheet-btn" id="sheet-zoom-out" title="کوچک‌نمایی"><i class="ri-subtract-line"></i></button>
+        <button class="sheet-btn sheet-zoom-label" id="sheet-zoom-label" title="بازگشت به ۱۰۰٪">—</button>
+        <button class="sheet-btn" id="sheet-zoom-in" title="بزرگ‌نمایی"><i class="ri-add-line"></i></button>
+      </div>
+      <button class="sheet-btn sheet-btn-primary" id="sheet-fit" title="دیدن هر چهار صفحه در یک نگاه">
+        <i class="ri-aspect-ratio-line"></i>
+        <span class="sheet-btn-label">همه در یک صفحه</span>
+      </button>
+      <button class="sheet-btn" id="sheet-reload" title="بارگذاری مجدد هر چهار صفحه">
+        <i class="ri-refresh-line"></i>
+      </button>
+      <button class="sheet-btn" id="sheet-theme" title="حالت شب و روز">
+        <i class="ri-sun-line" id="sheet-theme-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="sheet-grid" id="sheet-grid"></main>
+
+  <script type="module" src="./src/sheet.js?v=235"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+/* ===== ?v=235 — صفحهٔ «کپی شیت» =====
+   چیدمان ۴ صفحه (۴ تب) هم‌زمان، با بزرگ‌نمایی و حالت «همه در یک صفحه». */
+
+:root {
+  --sheet-toolbar-h: 52px;
+  --sheet-gap: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body.sheet-body {
+  height: 100%;
+}
+
+body.sheet-body {
+  margin: 0;
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  background: #eef1f4;
+  color: #101418;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.sheet-body.dark-sheet {
+  background: #0b0f14;
+  color: #e7edf3;
+}
+
+/* ── نوار ابزار ── */
+.sheet-toolbar {
+  flex: 0 0 auto;
+  min-height: var(--sheet-toolbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--camac-black);
+  border-bottom: 3px solid var(--camac-yellow);
+  color: #fff;
+}
+
+.sheet-toolbar-side {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.sheet-title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sheet-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--camac-yellow);
+  white-space: nowrap;
+}
+
+.sheet-sub {
+  font-size: 0.66rem;
+  color: rgba(255, 255, 255, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sheet-tools {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.sheet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 0.5rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.sheet-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.sheet-btn:active {
+  transform: scale(0.96);
+}
+
+.sheet-btn-primary {
+  background: var(--camac-yellow);
+  color: #101418;
+  border-color: var(--camac-yellow);
+}
+
+.sheet-btn-primary:hover {
+  background: #ffd24a;
+}
+
+.sheet-btn-primary.is-active {
+  box-shadow: 0 0 0 2px rgba(255, 194, 14, 0.35);
+}
+
+.sheet-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sheet-zoom-label {
+  min-width: 54px;
+  font-variant-numeric: tabular-nums;
+  border: 0;
+  background: transparent;
+}
+
+/* ── شبکهٔ چهار صفحه ── */
+.sheet-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--sheet-gap);
+  padding: var(--sheet-gap);
+  overflow: hidden;
+}
+
+.sheet-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #d5dbe1;
+  box-shadow: 0 2px 10px rgba(16, 20, 24, 0.07);
+  overflow: hidden;
+}
+
+body.sheet-body.dark-sheet .sheet-pane {
+  background: #11161c;
+  border-color: #263039;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.sheet-pane.is-max {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+}
+
+/* وقتی یک صفحه بزرگ شده، بقیه پنهان می‌شوند */
+.sheet-grid.has-max .sheet-pane:not(.is-max) {
+  display: none;
+}
+
+.sheet-pane-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  height: 30px;
+  padding: 0 0.55rem;
+  background: #f3f5f7;
+  border-bottom: 1px solid #dde2e7;
+  font-size: 0.72rem;
+}
+
+body.sheet-body.dark-sheet .sheet-pane-head {
+  background: #171d24;
+  border-bottom-color: #263039;
+}
+
+.sheet-pane-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 800;
+  color: #2f3338;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.sheet-body.dark-sheet .sheet-pane-title {
+  color: #e7edf3;
+}
+
+.sheet-pane-title i {
+  color: #b98700;
+}
+
+.sheet-pane-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.sheet-pane-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid #d3dae0;
+  background: #fff;
+  color: #4b5563;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.sheet-pane-actions button:hover {
+  border-color: #b98700;
+  color: #b98700;
+}
+
+body.sheet-body.dark-sheet .sheet-pane-actions button {
+  background: #1d252d;
+  border-color: #2c3742;
+  color: #cfd8e1;
+}
+
+/* ── ناحیهٔ دید و بوم مقیاس‌شده ── */
+.sheet-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: #eaeef1;
+  overscroll-behavior: contain;
+}
+
+body.sheet-body.dark-sheet .sheet-viewport {
+  background: #0d1218;
+}
+
+.sheet-stage {
+  position: relative;
+}
+
+.sheet-canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform-origin: top right;
+  background: #fff;
+}
+
+.sheet-canvas iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+body.sheet-body.dark-sheet .sheet-canvas,
+body.sheet-body.dark-sheet .sheet-canvas iframe {
+  background: #0b0f14;
+}
+
+.sheet-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: #6b7280;
+  background: rgba(246, 248, 250, 0.92);
+  z-index: 2;
+}
+
+body.sheet-body.dark-sheet .sheet-loading {
+  background: rgba(13, 18, 24, 0.9);
+  color: #9aa6b2;
+}
+
+.sheet-loading i {
+  animation: sheet-spin 1s linear infinite;
+}
+
+@keyframes sheet-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── موبایل: نوار ابزار دو ردیفهٔ جمع‌وجور + یک ستون که با اسکرول می‌رود ── */
+@media (max-width: 700px) {
+  .sheet-sub {
+    display: none;
+  }
+
+  .sheet-btn-label {
+    display: none;
+  }
+
+  .sheet-toolbar {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+    padding: 0.32rem 0.5rem;
+    min-height: 0;
+  }
+
+  .sheet-toolbar-side:first-child {
+    order: 1;
+    flex: 1 1 auto;
+  }
+
+  .sheet-tools {
+    order: 2;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.3rem;
+  }
+
+  .sheet-btn {
+    height: 30px;
+  }
+
+  .sheet-title {
+    font-size: 0.86rem;
+  }
+
+  .sheet-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: minmax(230px, 30vh);
+    overflow-y: auto;
+  }
+
+  .sheet-pane.is-max {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* عنوان هر صفحه: کلیک = بزرگ‌نمایی همان صفحه */
+.sheet-pane-head {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sheet-pane-head .sheet-pane-actions button {
+  cursor: pointer;
+}

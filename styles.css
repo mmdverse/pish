@@ -8159,3 +8159,50 @@ body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-note + tr.bom-row-t
 body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-note > td {
   border-top-color: rgba(207, 214, 221, 0.5) !important;
 }
+
+/* ===== ?v=235 — دکمهٔ «کپی شیت» کنار کلید شب/روز + حالت «پنجرهٔ کپی شیت» ===== */
+.copy-sheet-btn {
+  width: auto !important;
+  min-width: 34px;
+  border-radius: 999px !important;
+  padding: 0 0.6rem 0 0.55rem;
+  gap: 0.35rem;
+  font-size: 0.78rem !important;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.copy-sheet-btn .copy-sheet-label {
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .copy-sheet-btn {
+    padding: 0 !important;
+    width: 34px !important;
+  }
+
+  .copy-sheet-btn .copy-sheet-label {
+    display: none;
+  }
+}
+
+/* هر iframe داخل «کپی شیت» یک تب تمیز و بی‌نوار است */
+body.sheet-pane .topbar,
+body.sheet-pane .camac-footer {
+  display: none !important;
+}
+
+body.sheet-pane {
+  background: #eef1f4;
+}
+
+body.sheet-pane:not(.light-mode) {
+  background: #0b0f14;
+}
+
+body.sheet-pane .container {
+  margin: 0 auto !important;
+  padding: 0.55rem 0.6rem 0.9rem !important;
+  max-width: none !important;
+}
