@@ -7760,10 +7760,12 @@ body:not(.light-mode) .sections-grid .section-cell .section-head {
   vertical-align: middle;
 }
 
-#bom-items .bom-table tbody tr:nth-child(even) td,
-#bom-stages .bom-table tbody tr:nth-child(even) td {
+/* راه‌راه فقط روی ردیف‌های عادی؛ ردیف‌های سود/جمع/جمع کل رنگ خودشان را دارند */
+#bom-items .bom-table tbody tr:nth-child(even):not(.bom-row-final):not(.bom-row-total):not(.bom-row-note):not(.bom-row-tax) td,
+#bom-stages .bom-table tbody tr:nth-child(even):not(.bom-row-final):not(.bom-row-total):not(.bom-row-note):not(.bom-row-tax) td {
   background: var(--bom-zebra) !important;
 }
+
 
 /* ستون‌های عددی: خوانا و هم‌تراز */
 #bom-items .bom-table .c-no,
@@ -7972,8 +7974,8 @@ body:not(.light-mode) #bom-stages .bom-table tbody td {
   border-inline-start-color: #2a3541 !important;
 }
 
-body:not(.light-mode) #bom-items .bom-table tbody tr:nth-child(even) td,
-body:not(.light-mode) #bom-stages .bom-table tbody tr:nth-child(even) td {
+body:not(.light-mode) #bom-items .bom-table tbody tr:nth-child(even):not(.bom-row-final):not(.bom-row-total):not(.bom-row-note):not(.bom-row-tax) td,
+body:not(.light-mode) #bom-stages .bom-table tbody tr:nth-child(even):not(.bom-row-final):not(.bom-row-total):not(.bom-row-note):not(.bom-row-tax) td {
   background: #1a222b !important;
 }
 
