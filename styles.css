@@ -7906,3 +7906,90 @@ body:not(.light-mode) #bom-stages .bom-table td.c-band span {
   #bom-items .bom-table col.col-work,
   #bom-items .bom-table .c-work { width: 9% !important; }
 }
+
+/* ===== ?v=230 — ریزتنظیم‌های کارفرما =====
+   ۱) ستون «کارگاهی» ۳۰٪ باریک‌تر + فونت سرستون و اعدادش کوچک‌تر
+   ۲) تفکیکی: گروه‌ها در یک جدول واحد (در main.js برگشت)
+   ۳) تفکیکی: ستون «توضیحات» هم خط‌کشی شود
+   ۴) حذف خط اضافی بین نوار زرد و ستون «ردیف» */
+
+/* ۱) کارگاهی: ۳.۶٪ → ۲.۵٪ (۳۰٪ کمتر) و فونت‌های کوچک‌تر تا کامل جا شود */
+#bom-items .bom-table col.col-work,
+#bom-items .bom-table .c-work {
+  width: 2.52% !important;
+}
+
+#bom-items .bom-table thead th.c-work {
+  font-size: 6.3px !important;
+  letter-spacing: 0 !important;
+  padding: 0 !important;
+}
+
+#bom-items .bom-table .c-work .bom-input {
+  font-size: 0.5rem !important;
+  padding: 0.02rem 0 !important;
+  text-align: center;
+}
+
+/* ۳) تفکیکی: خط‌کشی ستون «توضیحات» مثل بقیهٔ ستون‌ها */
+#bom-stages .stage-table td.c-note {
+  border-width: 0 0 1px 1px !important;
+  border-style: solid !important;
+  border-color: #000 !important;
+}
+
+body:not(.light-mode) #bom-stages .stage-table td.c-note {
+  border-color: rgba(207, 214, 221, 0.5) !important;
+}
+
+/* ۴) ستون فاصلهٔ میان نوار زرد و «ردیف» حذف می‌شود و خط مرزشان هم برداشته می‌شود */
+#bom-items .bom-table col.col-gap,
+#bom-items .bom-table .c-gap,
+#bom-stages .bom-table col.col-gap,
+#bom-stages .bom-table .c-gap {
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+#bom-items .bom-table th.c-no,
+#bom-items .bom-table td.c-no,
+#bom-stages .bom-table th.c-no,
+#bom-stages .bom-table td.c-no {
+  border-right-width: 0 !important;
+}
+
+/* فضای آزادشده از ستون فاصله به نوار زرد می‌رسد */
+#bom-items .bom-table col.col-band,
+#bom-items .bom-table .c-band {
+  width: 7.9% !important;
+}
+
+#bom-stages .bom-table col.col-band,
+#bom-stages .bom-table .c-band {
+  width: 6% !important;
+}
+
+/* موبایل: همان تنظیم‌ها با نسبت کوچک‌تر */
+@media (max-width: 560px) {
+  #bom-items .bom-table col.col-work,
+  #bom-items .bom-table .c-work {
+    width: 7.2% !important;
+  }
+
+  #bom-items .bom-table col.col-note,
+  #bom-items .bom-table .c-note {
+    width: 12.3% !important;
+  }
+
+  #bom-items .bom-table thead th.c-work {
+    font-size: 6.6px !important;
+    letter-spacing: 0 !important;
+  }
+
+  #bom-items .bom-table .c-work .bom-input {
+    font-size: 0.46rem !important;
+  }
+}

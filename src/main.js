@@ -1847,9 +1847,10 @@ function renderBomStages() {
         <td class="c-total" colspan="2"><span class="bar-value">${fmt(Math.round(stage.total || 0))}</span><span class="bar-unit">تومان</span></td>`
     ], 'bom-row-total bom-row-final');
 
-    // ?v=229 — هر گروه داخل بخش تفکیکی هم جدول جدا با قاب و گوشه‌های منحنی خودش است
-    const tableHtml = groups
-      .map((group) => {
+    // ?v=230 — مثل قبل: همهٔ گروه‌های یک مرحله داخل «یک جدول واحد» می‌مانند
+    // (کارفرما: جدا شدن ریل/سود/اجرت/حمل در تفکیکی لازم نیست) و فقط با نوار و فاصله از هم جدا می‌شوند.
+    const tableHtml = `<table class="bom-table stage-table">${colgroup}${thead}<tbody>${groups
+      .map((group, groupIndex) => {
         const rows = group.rows
           .map(
             (cells, i) =>
@@ -1862,10 +1863,10 @@ function renderBomStages() {
               }${cells}</tr>`
           )
           .join('');
-        const head = group.rows.length >= 4 ? thead : '';
-        return `<table class="bom-table stage-table">${colgroup}${head}<tbody>${rows}</tbody></table>`;
+        const spacer = groupIndex < groups.length - 1 ? '<tr class="bom-spacer"><td colspan="9"></td></tr>' : '';
+        return rows + spacer;
       })
-      .join('');
+      .join('')}</tbody></table>`;
 
     // ?v=208 — کارت زرد انگلیسی بالای هر بخش تفکیکی؛ عنوان‌ها همان سرتیترهای برگهٔ اکسل‌اند
     const enCard = stage.titleEn
