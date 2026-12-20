@@ -73,7 +73,10 @@ export function mountAppShell(host = document, options = {}) {
   const main = host.querySelector ? host.querySelector('main.container, [data-app-shell]') : null;
   if (!main) return null;
   if (main.dataset.shellMounted === '1') return main;
-  main.innerHTML = appShellMarkup(options);
+  /* ?v=249 — پدینگ ظرف برنامه به این لایهٔ داخلی منتقل شده است تا خودِ ظرف
+     (main.container) بدون پدینگ بماند و @container دقیقاً عرض پنجره را ببیند. */
+  const markup = appShellMarkup(options);
+  main.innerHTML = options.pad === false ? markup : `<div class="container-pad">${markup}</div>`;
   main.dataset.shellMounted = '1';
   return main;
 }

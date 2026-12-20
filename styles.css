@@ -125,9 +125,18 @@ html, body {
   font-weight: 700;
 }
 
+/* ?v=249 — ظرف برنامه: پدینگ به لایهٔ داخلی منتقل شد تا «عرض ظرف» که
+   @container اندازه می‌گیرد دقیقاً همان عرضی باشد که قبلاً @media می‌دید.
+   خودِ ظرف هم container-type می‌گیرد تا شیت‌ها هم بتوانند از همین قاعده‌ها
+   استفاده کنند (هر شیت یک ظرف با عرض خودش). */
 .container {
   max-width: 1360px;
   margin: 1.5rem auto;
+  padding: 0;
+  container-type: inline-size;
+}
+
+.container-pad {
   padding: 0 1.25rem;
 }
 
@@ -138,11 +147,12 @@ html, body {
   align-items: start;
 }
 
-@media (max-width: 1024px) {
+@container (max-width: 1024px) {
   .grid-layout {
     grid-template-columns: 1fr;
   }
 }
+
 
 .card {
   background: rgba(30, 30, 30, 0.72);
@@ -420,11 +430,12 @@ th {
 }
 
 
-@media (max-width: 1024px) {
+@container (max-width: 1024px) {
   .summary-box {
     position: static;
   }
 }
+
 
 @media (max-width: 768px) {
   .topbar {
@@ -432,28 +443,28 @@ th {
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-
   .nav-tabs {
     width: 100%;
     justify-content: space-between;
     gap: 0.35rem;
   }
-
   .footer-icon-btn {
     flex: 1;
     min-width: 0;
     padding: 0.35rem 0.25rem;
   }
-
   .container {
-    padding: 0 0.75rem;
     margin: 1rem auto;
   }
+  .container-pad {
+    padding: 0 0.75rem;
+  }
+}
 
+@container (max-width: 768px) {
   .card {
     padding: 1rem;
   }
-
   .card-title {
     font-size: 1rem;
     flex-wrap: wrap;
@@ -461,20 +472,20 @@ th {
   }
 }
 
-@media (max-width: 520px) {
+
+@container (max-width: 520px) {
   .form-grid {
     grid-template-columns: 1fr;
   }
-
   .summary-total .amount {
     font-size: 1.2rem;
   }
-
   th, td {
     padding: 0.45rem 0.5rem;
     font-size: 0.8rem;
   }
 }
+
 
 .theme-toggle-btn {
   background: rgba(255, 255, 255, 0.1);
@@ -1330,113 +1341,100 @@ body.light-mode .option-textarea {
 }
 
 /* Responsive: keep 3x3 on phones, tighten the cells */
-@media (max-width: 768px) {
+@container (max-width: 768px) {
   .sections-grid {
     gap: 0.35rem;
   }
-
   .section-head {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "title" "sum";
     padding: 0.35rem 0.38rem;
     gap: 0.1rem;
   }
-
   .section-title {
     font-size: 0.62rem;
     white-space: normal;
     line-height: 1.25;
   }
-
   .section-sum {
     font-size: 0.58rem;
   }
-
   .section-icon {
     width: 18px;
     height: 18px;
     font-size: 0.72rem;
   }
-
   .cell-grid {
     grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
   }
-
   .section-body {
     padding: 0.3rem;
   }
-
   .cell {
     padding: 0.25rem 0.35rem 0.3rem;
     min-height: 40px;
   }
-
   .cell-label {
     font-size: 0.58rem;
   }
-
   .cell-input {
     font-size: 0.72rem;
     padding: 0.2rem 0.3rem;
   }
-
   .cell.span-2 {
     grid-column: 1 / -1;
   }
-
   .layout-btn span {
     display: none;
   }
-
   .layout-btn {
     padding: 0.35rem 0.55rem;
   }
 }
 
-@media (max-width: 420px) {
+
+@container (max-width: 420px) {
   .cell-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 768px) {
+
+@container (max-width: 768px) {
   .upload-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.4rem;
   }
-
   .upload-box {
     padding: 0.45rem 0.3rem;
   }
-
   .upload-box label {
     font-size: 0.6rem;
     line-height: 1.35;
     display: block;
     margin-bottom: 0.3rem;
   }
-
   .upload-box input[type="file"] {
     font-size: 0.55rem;
     padding: 0.25rem;
   }
-
   .upload-preview {
     max-height: 60px;
   }
 }
 
-@media (max-width: 768px) {
+
+@container (max-width: 768px) {
   .cell-price {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "label" "input" "chip";
   }
-
   .cell-chip {
     justify-self: start;
     margin-top: 0.1rem;
   }
 }
+
 
 .cell.cell-price.is-manual {
   box-shadow: inset 0 0 0 1px rgba(255, 194, 14, 0.55);
@@ -1486,19 +1484,18 @@ body.light-mode .cell.cell-price.is-manual {
   gap: 0.85rem;
 }
 
-@media (max-width: 768px) {
+@container (max-width: 768px) {
   .sections-grid.is-masonry {
     gap: 0.35rem;
   }
-
   .sections-grid.is-masonry .masonry-col {
     gap: 0.35rem;
   }
-
   .form-col {
     gap: 0.6rem;
   }
 }
+
 
 /* ===== Settings: fill every row, no empty gray slots ===== */
 #settings-container .cell-grid {
@@ -1672,39 +1669,34 @@ body.light-mode .cell.cell-price.is-manual {
 }
 
 /* ===== Narrow screens: keep the chosen columns but shrink cells ===== */
-@media (max-width: 1100px) {
+@container (max-width: 1100px) {
   .sections-grid[data-cols="3"] .cell {
     flex: 1 1 96px;
   }
-
   .sections-grid[data-cols="3"] .cell-label {
     font-size: 0.54rem;
   }
-
   .sections-grid[data-cols="3"] .cell-input {
     font-size: 0.66rem;
     padding: 0.12rem 0.22rem;
   }
 }
 
-@media (max-width: 700px) {
+
+@container (max-width: 700px) {
   .sections-grid[data-cols="3"] .cell {
     flex: 1 1 84px;
     padding: 0.16rem 0.24rem;
   }
-
   .sections-grid[data-cols="3"] .cell-label {
     font-size: 0.5rem;
   }
-
   .sections-grid[data-cols="3"] .cell-input {
     font-size: 0.62rem;
   }
-
   .sections-grid[data-cols="3"] .section-title {
     font-size: 0.6rem;
   }
-
   /* very narrow: single-column cells go back to label-above-input */
   .sections-grid[data-cols="1"] .cell {
     grid-template-columns: minmax(0, 1fr);
@@ -1714,6 +1706,7 @@ body.light-mode .cell.cell-price.is-manual {
     padding: 0.2rem 0.3rem 0.24rem;
   }
 }
+
 
 .sections-grid:not(.is-masonry) {
   gap: 0.28rem;
@@ -1736,51 +1729,44 @@ body.light-mode .cell.cell-price.is-manual {
 }
 
 /* ===== Very narrow screens: keep 3 columns but shrink everything ===== */
-@media (max-width: 520px) {
+@container (max-width: 520px) {
   .sections-grid[data-cols="3"] .cell {
     flex: 1 1 62px;
     padding: 0.12rem 0.18rem;
     min-height: 30px;
   }
-
   .sections-grid[data-cols="3"] .cell-label {
     font-size: 0.46rem;
     line-height: 1.18;
   }
-
   .sections-grid[data-cols="3"] .cell-input {
     font-size: 0.58rem;
     padding: 0.1rem 0.16rem;
   }
-
   .sections-grid[data-cols="3"] .cell-value {
     font-size: 0.56rem;
     padding: 0.1rem 0;
   }
-
   .sections-grid[data-cols="3"] .section-title {
     font-size: 0.55rem;
     line-height: 1.25;
   }
-
   .sections-grid[data-cols="3"] .section-sum {
     font-size: 0.5rem;
   }
-
   .sections-grid[data-cols="3"] .section-icon {
     width: 15px;
     height: 15px;
     font-size: 0.6rem;
   }
-
   .sections-grid[data-cols="3"] .section-body {
     padding: 0.18rem;
   }
-
   .sections-grid[data-cols="3"] .section-head {
     padding: 0.24rem 0.28rem;
   }
 }
+
 
 /* ===== 3-column mode: clean aligned 3x3 table ===== */
 .sections-grid.is-table {
@@ -1843,16 +1829,16 @@ body.light-mode .cell.cell-price.is-manual {
   padding: 0.12rem 0.4rem 0.1rem;
 }
 
-@media (max-width: 768px) {
+@container (max-width: 768px) {
   .section-head {
     padding: 0.18rem 0.32rem 0.16rem;
     gap: 0;
   }
-
   .sections-grid[data-cols="3"] .section-head {
     padding: 0.12rem 0.26rem 0.1rem;
   }
 }
+
 
 .section-sum {
   line-height: 1.25;
@@ -1904,77 +1890,69 @@ body.light-mode .cell.cell-price.is-manual {
 }
 
 /* Very narrow screens: table layouts put one cell per row inside a section */
-@media (max-width: 520px) {
+@container (max-width: 520px) {
   .sections-grid[data-layout="grid2"] .cell-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
+
 /* Phones: keep two cells per row, drop the equal-height stretching so the grid stays short */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .sections-grid[data-layout="grid3"] .cell {
     padding: 0.06rem 0.14rem;
     min-height: 22px;
   }
-
   .sections-grid[data-layout="grid3"] .cell-label {
     font-size: 0.44rem;
     line-height: 1.15;
   }
-
   .sections-grid[data-layout="grid3"] .cell-input {
     font-size: 0.52rem;
     min-height: 18px;
     padding: 0.04rem 0.1rem;
   }
-
   .sections-grid[data-layout="grid3"] .cell-value {
     font-size: 0.48rem;
     padding: 0.04rem 0;
   }
-
   .sections-grid[data-layout="grid3"] .section-body {
     padding: 0.12rem;
   }
-
   .sections-grid[data-layout="grid3"] .section-head {
     padding: 0.08rem 0.22rem 0.06rem;
   }
-
   .sections-grid[data-layout="grid3"] .section-title {
     font-size: 0.5rem;
   }
-
   .sections-grid[data-layout="grid3"] .section-sum {
     font-size: 0.46rem;
   }
 }
 
+
 /* Small tablets / large phones: same compact, non-stretched behaviour */
-@media (max-width: 768px) and (min-width: 561px) {
+@container (max-width: 768px) and (min-width: 561px) {
   .sections-grid[data-layout="grid3"] .cell {
     padding: 0.07rem 0.18rem;
     min-height: 24px;
   }
-
   .sections-grid[data-layout="grid3"] .cell-label {
     font-size: 0.48rem;
   }
-
   .sections-grid[data-layout="grid3"] .cell-input {
     font-size: 0.58rem;
     min-height: 20px;
     padding: 0.05rem 0.14rem;
   }
-
   .sections-grid[data-layout="grid3"] .cell-value {
     font-size: 0.54rem;
   }
-
   .sections-grid[data-layout="grid3"] .section-body {
     padding: 0.16rem;
   }
 }
+
 
 /* Sections with very few fields: one full-width field per row so the card looks balanced */
 .sections-grid.is-table .cell-grid.is-sparse {
@@ -2082,39 +2060,33 @@ body:not(.light-mode) .bom-table .c-band span {
   min-height: 0;
 }
 
-@media (max-width: 560px) {
-  .bom-table th,
-  .bom-table td {
+@container (max-width: 560px) {
+  .bom-table th, .bom-table td {
     padding: 0.14rem 0.16rem;
     font-size: 0.62rem;
   }
-
   .bom-table .bom-input {
     font-size: 0.62rem;
     padding: 0.05rem 0.1rem;
   }
-
-  .bom-table .c-cat,
-  .bom-table .c-unit {
+  .bom-table .c-cat, .bom-table .c-unit {
     display: none;
   }
-
   .bom-table .c-band {
     width: 4.6%;
     display: table-cell;
   }
-
   .bom-table .c-band span {
     font-size: 0.58rem;
     padding: 0.25rem 0;
   }
-
   .bom-table .c-no { width: 7%; }
   .bom-table .c-name { width: 39%; }
   .bom-table .c-qty { width: 15%; }
   .bom-table .c-price { width: 18%; }
   .bom-table .c-total { width: 16.4%; }
 }
+
 
 /* ===== Price values in red, picked options and manual overrides in yellow ===== */
 .cell.cell-price .cell-input {
@@ -2650,9 +2622,8 @@ body.light-mode .price-row-input {
   box-shadow: inset 0 -1px 0 rgba(255, 194, 14, 0.55);
 }
 
-@media (max-width: 560px) {
-  .price-table th:nth-child(2), .price-table td:nth-child(2),
-  .price-table th:nth-child(5), .price-table td:nth-child(5) {
+@container (max-width: 560px) {
+  .price-table th:nth-child(2), .price-table td:nth-child(2), .price-table th:nth-child(5), .price-table td:nth-child(5) {
     display: none;
   }
   .price-table th:nth-child(1), .price-table td:nth-child(1) { width: 9%; }
@@ -2660,6 +2631,7 @@ body.light-mode .price-row-input {
   .price-table th:nth-child(4), .price-table td:nth-child(4) { width: 12%; }
   .price-table th:nth-child(6), .price-table td:nth-child(6) { width: 34%; }
 }
+
 
 /* ===== Percentages sit above the upload card on the invoice page ===== */
 .rates-card {
@@ -2692,17 +2664,17 @@ body.light-mode .price-row-input {
   flex: 0 0 auto;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .rates-box.rates-inline {
     flex-direction: column;
     align-items: stretch;
   }
-
   .rates-box.rates-inline .rate-field {
     flex: 0 0 auto;
     justify-content: space-between;
   }
 }
+
 
 /* ===== Slimmer percentage bar ===== */
 .rates-card {
@@ -2758,29 +2730,27 @@ body.light-mode .price-row-input {
   line-height: 1;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .rates-box.rates-inline {
     flex-direction: row;
     align-items: center;
     gap: 0.3rem;
   }
-
   .rates-box.rates-inline .rate-field {
     flex: 1 1 0;
     justify-content: space-between;
   }
-
   .rates-box.rates-inline .rate-save {
     flex: 0 0 auto;
     width: 26px;
     padding: 0;
     justify-content: center;
   }
-
   .rates-box.rates-inline .rate-save-label {
     display: none;
   }
 }
+
 
 /* ===== Excel-like extras: profit sub-line, tax rows, installation cost ===== */
 .bom-row-sub {
@@ -2879,55 +2849,44 @@ body.light-mode .price-row-input {
   color: #6b7280;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .cost-table {
     font-size: 0.74rem;
   }
-
   .cost-table td {
     padding: 0.38rem 0.45rem;
   }
-
   .cost-table td:nth-child(1) {
     width: 54%;
   }
-
   .cost-table td:nth-child(2) {
     width: 34%;
   }
-
   .cost-table td:nth-child(3) {
     width: 12%;
   }
 }
 
+
 /* mobile: keep ردیف and تعداد readable now that tax inputs live in تعداد */
-@media (max-width: 560px) {
-  .bom-table th:nth-child(1),
-  .bom-table td:nth-child(1) {
+@container (max-width: 560px) {
+  .bom-table th:nth-child(1), .bom-table td:nth-child(1) {
     width: 8%;
   }
-
-  .bom-table th:nth-child(3),
-  .bom-table td:nth-child(3) {
+  .bom-table th:nth-child(3), .bom-table td:nth-child(3) {
     width: 34%;
   }
-
-  .bom-table th:nth-child(4),
-  .bom-table td:nth-child(4) {
+  .bom-table th:nth-child(4), .bom-table td:nth-child(4) {
     width: 14%;
   }
-
-  .bom-table th:nth-child(6),
-  .bom-table td:nth-child(6) {
+  .bom-table th:nth-child(6), .bom-table td:nth-child(6) {
     width: 22%;
   }
-
-  .bom-table th:nth-child(7),
-  .bom-table td:nth-child(7) {
+  .bom-table th:nth-child(7), .bom-table td:nth-child(7) {
     width: 22%;
   }
 }
+
 
 /* ===== Section header boxes in yellow (like the workbook band) ===== */
 .bom-stage-head {
@@ -3022,85 +2981,70 @@ body.light-mode .bom-breakdown {
   padding-inline: 0.45rem;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-panel-calc > .card {
     padding-inline: 0.3rem;
   }
-
-  .bom-table th,
-  .bom-table td {
+  .bom-table th, .bom-table td {
     padding-inline: 0.12rem;
   }
-
   .bom-table .bom-input {
     font-size: 0.6rem;
     padding-inline: 0.08rem;
   }
 }
 
+
 /* mobile: tight columns, no horizontal scrolling inside the sections */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table {
     font-size: 0.6rem;
   }
-
-  .bom-table th,
-  .bom-table td {
+  .bom-table th, .bom-table td {
     font-size: 0.6rem;
     padding: 0.12rem 0.1rem;
   }
-
   .bom-table .c-band {
     width: 4%;
   }
-
   .bom-table .c-band span {
     font-size: 0.52rem;
     padding: 0.2rem 0;
     letter-spacing: 0;
   }
-
   .bom-table .c-no {
     width: 6.5%;
   }
-
   .bom-table .c-name {
     width: 36%;
   }
-
   .bom-table .c-qty {
     width: 13%;
   }
-
   .bom-table .c-price {
     width: 20%;
     font-size: 0.58rem;
   }
-
   .bom-table .c-total {
     width: 20.5%;
     font-size: 0.58rem;
   }
-
   .bom-table .bom-input {
     font-size: 0.58rem;
     padding: 0.04rem 0.06rem;
   }
-
   .bom-table .bom-row-sub {
     font-size: 0.52rem;
   }
-
   .bom-table .bom-tax-input {
     width: 34px;
     font-size: 0.58rem;
   }
-
-  .bom-table .c-name,
-  .bom-table .c-cat {
+  .bom-table .c-name, .bom-table .c-cat {
     overflow-wrap: anywhere;
   }
 }
+
 
 /* inputs must be allowed to shrink inside fixed-layout cells */
 .bom-table td {
@@ -3114,56 +3058,45 @@ body.light-mode .bom-breakdown {
 }
 
 /* ===== phones: compact self-fitting table (no overflow, nothing clipped) ===== */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table {
     table-layout: auto;
     font-size: 0.56rem;
   }
-
-  .bom-table th,
-  .bom-table td {
+  .bom-table th, .bom-table td {
     padding: 0.1rem 0.06rem;
     font-size: 0.56rem;
   }
-
   .bom-table .c-band {
     width: 16px;
   }
-
   .bom-table .c-band span {
     font-size: 0.46rem;
     padding: 0.1rem 0;
     letter-spacing: 0;
   }
-
-  .bom-table .c-no,
-  .bom-table .c-name {
+  .bom-table .c-no, .bom-table .c-name {
     width: auto;
     min-width: 0;
   }
-
-  .bom-table .c-qty,
-  .bom-table .c-price,
-  .bom-table .c-total {
+  .bom-table .c-qty, .bom-table .c-price, .bom-table .c-total {
     width: auto;
     font-size: 0.5rem;
   }
-
   .bom-table .bom-input {
     font-size: 0.5rem;
     padding: 0.03rem 0.04rem;
     min-width: 0;
   }
-
   .bom-table .bom-row-sub {
     font-size: 0.46rem;
   }
-
   .bom-table .bom-tax-input {
     width: 30px;
     font-size: 0.5rem;
   }
 }
+
 
 /* profit rows and other highlighted lines: solid yellow, like the workbook */
 .bom-table .bom-row-note td,
@@ -3257,22 +3190,21 @@ body.light-mode .bom-tab.active {
   opacity: 1;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-tabs {
     width: 100%;
   }
-
   .bom-tab {
     flex: 1 1 0;
     min-width: 0;
     padding: 0.4rem 0.5rem;
     font-size: 0.76rem;
   }
-
   .bom-tab i {
     font-size: 0.9rem;
   }
 }
+
 
 /* ===== Unit-price table now sits at the bottom of the prices tab ===== */
 .price-unit-title {
@@ -3292,12 +3224,13 @@ body.light-mode .price-unit-title {
   gap: 0.55rem;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   #price-tables .cell-grid {
     grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
     gap: 0.4rem;
   }
 }
+
 
 /* prices tab: flex so short groups sit centred instead of leaving a hole */
 #price-tables .cell-grid {
@@ -3314,16 +3247,16 @@ body.light-mode .price-unit-title {
   min-width: 0;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   #price-tables .cell-grid {
     gap: 0.4rem;
   }
-
   #price-tables .cell-grid > .cell {
     flex: 1 1 7.5rem;
     max-width: none;
   }
 }
+
 
 /* ===== night mode: readable text in the cost block, tax rows and hints ===== */
 .cost-table td:nth-child(1),
@@ -3403,18 +3336,17 @@ body:not(.light-mode) .bom-table .c-band span {
   padding: 0.5rem 0.12rem;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table .c-band {
     width: 24px;
   }
-
-  .bom-table .c-band span,
-  body:not(.light-mode) .bom-table .c-band span {
+  .bom-table .c-band span, body:not(.light-mode) .bom-table .c-band span {
     font-size: 0.72rem;
     font-weight: 900;
     padding: 0.3rem 0.05rem;
   }
 }
+
 
 /* ===== Calculations page when the invoice form is still empty ===== */
 .bom-empty-note {
@@ -3542,47 +3474,38 @@ body.light-mode .bom-table thead th {
 }
 
 /* ── Excel grid: phone compaction (keeps the cell boxes, drops the spacer column) ── */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table .c-gap {
     display: none;
   }
-
-  .bom-table th,
-  .bom-table td {
+  .bom-table th, .bom-table td {
     border-width: 1px;
     padding: 0.1rem 0.09rem;
     font-size: 0.6rem;
     line-height: 1.25;
   }
-
   .bom-table .c-band {
     width: 12px;
   }
-
   .bom-table .c-no { width: 28px; }
   .bom-table .c-name { width: auto; min-width: 84px; }
   .bom-table .c-qty { width: 44px; }
   .bom-table .c-price { width: 84px; }
   .bom-table .c-total { width: 84px; }
-
-  .bom-table .c-qty,
-  .bom-table .c-price,
-  .bom-table .c-total,
-  .bom-table .c-no {
+  .bom-table .c-qty, .bom-table .c-price, .bom-table .c-total, .bom-table .c-no {
     white-space: nowrap;
     font-size: 0.55rem;
   }
-
   .bom-table .bom-input {
     font-size: 0.56rem;
     padding: 0.04rem 0.05rem;
     text-align: center;
   }
-
   .bom-spacer td {
     height: 9px;
   }
 }
+
 
 /* ── بلوک «Elevator Installation Cost»: جدا و خانه‌خانه مثل شیت اکسل ── */
 .bom-cost {
@@ -3678,26 +3601,22 @@ body:not(.light-mode) .bom-cost .cost-table td.cost-flag {
   background: #ffc20e;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-cost .cost-table {
     font-size: 0.68rem;
   }
-
   .bom-cost .cost-table td {
     padding: 0.24rem 0.3rem;
   }
-
   .bom-cost .cost-table .cost-flag {
     width: 22px;
   }
-
   .bom-cost .cost-table .cost-value {
     width: 38%;
     font-size: 0.66rem;
   }
-
-
 }
+
 
 /* ── نوار «در حال مشاهدهٔ پیش‌فاکتور بایگانی» ── */
 .archive-view-banner {
@@ -3760,17 +3679,16 @@ body:not(.light-mode) .archive-view-banner {
   white-space: nowrap;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .archive-scroll table {
     min-width: 680px;
     font-size: 0.72rem;
   }
-
-  .archive-scroll th,
-  .archive-scroll td {
+  .archive-scroll th, .archive-scroll td {
     padding: 0.3rem 0.35rem;
   }
 }
+
 
 /* ── ستون‌های «توضیحات» و «کارگاهی» جدول محاسبات (مثل ستون‌های C و B شیت) ── */
 .bom-table .c-note {
@@ -3796,12 +3714,12 @@ body:not(.light-mode) .archive-view-banner {
   padding: 0.14rem 0.2rem;
 }
 
-@media (max-width: 560px) {
-  .bom-table .c-note,
-  .bom-table .c-work {
+@container (max-width: 560px) {
+  .bom-table .c-note, .bom-table .c-work {
     display: none;
   }
 }
+
 
 /* ستون‌های توضیحات/کارگاهی مثل شیت: خانهٔ سادهٔ جدول، نه کادر ورودی */
 .bom-table .bom-note,
@@ -3821,19 +3739,14 @@ body:not(.light-mode) .archive-view-banner {
 }
 
 /* ── موبایل: همهٔ ستون‌ها بمانند؛ جدول داخل کارت افقی اسکرول می‌شود ── */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table {
     min-width: 800px;
     table-layout: fixed;
   }
-
-  .bom-table .c-cat,
-  .bom-table .c-unit,
-  .bom-table .c-note,
-  .bom-table .c-work {
+  .bom-table .c-cat, .bom-table .c-unit, .bom-table .c-note, .bom-table .c-work {
     display: table-cell;
   }
-
   .bom-table .c-no { width: 30px; }
   .bom-table .c-cat { width: 74px; }
   .bom-table .c-name { width: 132px; }
@@ -3843,19 +3756,13 @@ body:not(.light-mode) .archive-view-banner {
   .bom-table .c-total { width: 78px; }
   .bom-table .c-note { width: 108px; }
   .bom-table .c-work { width: 54px; }
-
-  .bom-table .c-cat,
-  .bom-table .c-unit,
-  .bom-table .c-name {
+  .bom-table .c-cat, .bom-table .c-unit, .bom-table .c-name {
     white-space: normal;
     line-height: 1.35;
   }
-
-  .bom-table td.c-note,
-  .bom-table td.c-work {
+  .bom-table td.c-note, .bom-table td.c-work {
     padding: 0.1rem 0.12rem;
   }
-
   /* نوار بخش موقع اسکرول، چسبیده به لبهٔ راست می‌ماند */
   .bom-table .c-band {
     position: sticky;
@@ -3863,18 +3770,17 @@ body:not(.light-mode) .archive-view-banner {
     z-index: 3;
     background: var(--camac-yellow);
   }
-
-  .bom-table .bom-note,
-  .bom-table .bom-work {
+  .bom-table .bom-note, .bom-table .bom-work {
     font-size: 0.6rem;
   }
 }
+
 
 .bom-scroll-hint {
   display: none;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-scroll-hint {
     display: block;
     font-size: 0.62rem;
@@ -3886,11 +3792,11 @@ body:not(.light-mode) .archive-view-banner {
     padding: 0.25rem 0.4rem;
     margin: 0.1rem 0 0.35rem;
   }
-
   .bom-table {
     min-width: 690px;
   }
 }
+
 
 body:not(.light-mode) .bom-scroll-hint {
   background: rgba(255, 194, 14, 0.12);
@@ -3898,108 +3804,90 @@ body:not(.light-mode) .bom-scroll-hint {
   color: #ffe9ab;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table {
     min-width: 650px;
   }
-
   .bom-table .c-no {
     width: 26px;
   }
-
   .bom-table .c-cat {
     width: 74px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-
   .bom-table .c-name {
     width: 110px;
   }
-
   .bom-table .c-name {
     line-height: 1.25;
   }
 }
+
 
 /* ── موبایل: همهٔ ستون‌ها بدون اسکرول افقی ── */
 .note-btn {
   display: none;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table {
     min-width: 0;
     width: 100%;
     table-layout: fixed;
   }
-
-  .bom-table th,
-  .bom-table td {
+  .bom-table th, .bom-table td {
     padding: 0.05rem 0.06rem;
     font-size: 0.5rem;
     line-height: 1.2;
   }
-
   .bom-table .c-band {
     width: 13px;
     padding: 0;
   }
-
   .bom-table .c-band span {
     font-size: 0.46rem;
     font-weight: 900;
     padding: 0.15rem 0;
     letter-spacing: 0;
   }
-
   .bom-table .c-no {
     width: 14px;
     font-size: 0.46rem;
   }
-
   .bom-table .c-name {
     width: 25%;
     font-size: 0.5rem;
     white-space: normal;
     line-height: 1.2;
   }
-
   .bom-table .c-qty { width: 8%; }
   .bom-table .c-unit { width: 8.5%; font-size: 0.46rem; }
   .bom-table .c-price { width: 12.5%; }
   .bom-table .c-total { width: 14.5%; }
   .bom-table .c-note { width: 11.5%; }
   .bom-table .c-work { width: 7%; }
-
-  .bom-table .c-price,
-  .bom-table .c-total {
+  .bom-table .c-price, .bom-table .c-total {
     font-size: 0.46rem;
     white-space: nowrap;
   }
-
   .bom-table .bom-input {
     font-size: 0.48rem;
     padding: 0.02rem 0.02rem;
     border-radius: 3px;
   }
-
-  .bom-table .bom-qty,
-  .bom-table td.c-work .bom-work {
+  .bom-table .bom-qty, .bom-table td.c-work .bom-work {
     text-align: center;
   }
-
   /* توضیحات در موبایل: دکمهٔ کوچک، متن با لمس ویرایش می‌شود */
   .bom-table td.c-note {
     padding: 0;
     text-align: center;
   }
-
   .bom-table td.c-note .bom-note {
     display: none;
   }
-
   .note-btn {
     display: inline-flex;
     align-items: center;
@@ -4014,17 +3902,16 @@ body:not(.light-mode) .bom-scroll-hint {
     cursor: pointer;
     padding: 0;
   }
-
   .note-btn.has-note {
     color: #1c64d9;
   }
-
   .bom-table .bom-row-sub {
     font-size: 0.44rem;
   }
 }
 
-@media (max-width: 560px) {
+
+@container (max-width: 560px) {
   /* ستون خالی باریکِ اکسل در موبایل: بدون عرض ولی سر جایش (حذفش عرض ستون‌ها را جابه‌جا می‌کرد) */
   .bom-table .c-gap {
     display: table-cell;
@@ -4034,6 +3921,7 @@ body:not(.light-mode) .bom-scroll-hint {
     border-right: 0;
   }
 }
+
 
 /* ── عرض ستون‌ها با colgroup (دقیق و مستقل از محتوا) ── */
 .bom-table {
@@ -4050,7 +3938,7 @@ body:not(.light-mode) .bom-scroll-hint {
 .bom-table .col-note { width: 190px; }
 .bom-table .col-work { width: 84px; }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table .col-band { width: 13px; }
   .bom-table .col-gap { width: 0; }
   .bom-table .col-no { width: 15px; }
@@ -4062,12 +3950,11 @@ body:not(.light-mode) .bom-scroll-hint {
   .bom-table .col-work { width: 24px; }
 }
 
-@media (max-width: 560px) {
-  .bom-table th,
-  .bom-table td {
+
+@container (max-width: 560px) {
+  .bom-table th, .bom-table td {
     padding: 0.03rem 0.04rem;
   }
-
   .bom-table .col-band { width: 12px; }
   .bom-table .col-no { width: 19px; }
   .bom-table .col-qty { width: 26px; }
@@ -4076,14 +3963,14 @@ body:not(.light-mode) .bom-scroll-hint {
   .bom-table .col-total { width: 50px; }
   .bom-table .col-note { width: 22px; }
   .bom-table .col-work { width: 20px; }
-
   .bom-table th {
     font-size: 0.46rem;
     line-height: 1.15;
   }
 }
 
-@media (max-width: 560px) {
+
+@container (max-width: 560px) {
   /* درصدها جمعاً ۱۰۰٪ تا هر ستون دقیقاً همان عرض را بگیرد */
   .bom-table .col-band { width: 3.5%; }
   .bom-table .col-gap { width: 0; }
@@ -4097,24 +3984,17 @@ body:not(.light-mode) .bom-scroll-hint {
   .bom-table .col-work { width: 7.5%; }
 }
 
-@media (max-width: 560px) {
+
+@container (max-width: 560px) {
   /* با وجود colgroup، عرض خانه‌ها آزاد بماند (وگرنه روی عرض ستون اثر می‌گذارد) */
-  .bom-table .c-band,
-  .bom-table .c-gap,
-  .bom-table .c-no,
-  .bom-table .c-name,
-  .bom-table .c-qty,
-  .bom-table .c-unit,
-  .bom-table .c-price,
-  .bom-table .c-total,
-  .bom-table .c-note,
-  .bom-table .c-work {
+  .bom-table .c-band, .bom-table .c-gap, .bom-table .c-no, .bom-table .c-name, .bom-table .c-qty, .bom-table .c-unit, .bom-table .c-price, .bom-table .c-total, .bom-table .c-note, .bom-table .c-work {
     width: auto;
   }
 }
 
+
 /* موبایل: عرض ستون‌ها به پیکسل، جمعاً نزدیک عرض جدول (بدون اسکرول) */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table .col-band { width: 12px; }
   .bom-table .col-gap { width: 0; }
   .bom-table .col-no { width: 16px; }
@@ -4127,11 +4007,13 @@ body:not(.light-mode) .bom-scroll-hint {
   .bom-table .col-work { width: 20px; }
 }
 
-@media (min-width: 561px) {
+
+@container (min-width: 561px) {
   .bom-table .col-note { width: 168px; }
   .bom-table .col-work { width: 78px; }
   .bom-table .col-no { width: 44px; }
 }
+
 
 /* سرستون‌های «توضیحات» و «کارگاهی»: فونت کوچک‌تر تا در یک خط جا شوند */
 .bom-table th.c-note,
@@ -4141,13 +4023,13 @@ body:not(.light-mode) .bom-scroll-hint {
   letter-spacing: 0;
 }
 
-@media (max-width: 560px) {
-  .bom-table th.c-note,
-  .bom-table th.c-work {
+@container (max-width: 560px) {
+  .bom-table th.c-note, .bom-table th.c-work {
     font-size: 0.4rem;
     padding: 0 0.02rem;
   }
 }
+
 
 /* خانه‌های توضیحات/کارگاهی در دسکتاپ هم ساده بمانند (بر پایهٔ .bom-input و light-mode) */
 body .bom-table td.c-note .bom-note,
@@ -4183,75 +4065,69 @@ body .bom-table td.c-work .bom-work:focus {
   font-size: 0.6rem;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table thead th:not(.c-band) {
     font-size: 0.44rem;
     line-height: 1.35;
     padding: 0.1rem 0.02rem;
     white-space: nowrap;
   }
-
-  .bom-table thead th.c-note,
-  .bom-table thead th.c-work {
+  .bom-table thead th.c-note, .bom-table thead th.c-work {
     font-size: 0.38rem;
     padding: 0.1rem 0;
   }
 }
 
-@media (max-width: 560px) {
+
+@container (max-width: 560px) {
   /* اعداد جدول سود/مالیات در موبایل: کوچک‌تر و بدون سرریز روی خانهٔ بغلی */
-  .bom-table td.c-price,
-  .bom-table td.c-total {
+  .bom-table td.c-price, .bom-table td.c-total {
     font-size: 0.42rem;
     letter-spacing: -0.2px;
     overflow: hidden;
     white-space: nowrap;
   }
-
-  .bom-table td.c-qty,
-  .bom-table td.c-unit {
+  .bom-table td.c-qty, .bom-table td.c-unit {
     overflow: hidden;
   }
-
   .bom-table .bom-row-note .bom-row-sub {
     font-size: 0.4rem;
   }
 }
 
-@media (max-width: 560px) {
+
+@container (max-width: 560px) {
   /* سلول درصد مالیات در موبایل: بدون سرریز */
   .bom-table .bom-tax-cell {
     gap: 0.05rem;
     width: 100%;
     justify-content: center;
   }
-
   .bom-table .bom-tax-input {
     width: 16px;
     min-width: 0;
     padding: 0.02rem 0;
     text-align: center;
   }
-
   .bom-table .bom-tax-sign {
     font-size: 0.4rem;
     line-height: 1;
   }
 }
 
-@media (max-width: 560px) {
+
+@container (max-width: 560px) {
   /* کمی عرض بیشتر برای اعداد، کم‌تر برای شرح */
   .bom-table .col-name { width: 88px; }
   .bom-table .col-price { width: 58px; }
   .bom-table .col-total { width: 64px; }
-
-  .bom-table td.c-price,
-  .bom-table td.c-total {
+  .bom-table td.c-price, .bom-table td.c-total {
     font-size: 0.46rem;
   }
 }
 
-@media (max-width: 560px) {
+
+@container (max-width: 560px) {
   .bom-table .col-name { width: 80px; }
   .bom-table .col-price { width: 56px; }
   .bom-table .col-total { width: 62px; }
@@ -4259,7 +4135,8 @@ body .bom-table td.c-work .bom-work:focus {
   .bom-table .col-work { width: 19px; }
 }
 
-@media (max-width: 340px) {
+
+@container (max-width: 340px) {
   .bom-table .col-name { width: 62px; }
   .bom-table .col-qty { width: 26px; }
   .bom-table .col-unit { width: 22px; }
@@ -4267,21 +4144,22 @@ body .bom-table td.c-work .bom-work:focus {
   .bom-table .col-total { width: 56px; }
   .bom-table .col-note { width: 18px; }
   .bom-table .col-work { width: 16px; }
-
-  .bom-table td.c-price,
-  .bom-table td.c-total {
+  .bom-table td.c-price, .bom-table td.c-total {
     font-size: 0.42rem;
   }
 }
 
-@media (max-width: 340px) {
+
+@container (max-width: 340px) {
   .bom-table .col-price { width: 46px; }
   .bom-table .col-total { width: 54px; }
 }
 
-@media (max-width: 340px) {
+
+@container (max-width: 340px) {
   .bom-table .col-name { width: 54px; }
 }
+
 
 /* ═══════════════════════════════════════════════════════════
    پالایش نهایی جدول محاسبات: پالت خاکستری، سطرهای یک‌درمیان،
@@ -4305,15 +4183,15 @@ body .bom-table td.c-work .bom-work:focus {
   font-weight: 600;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-items .bom-table td.c-total {
     font-size: 0.56rem;
   }
-
   .bom-items .bom-table td.c-price {
     font-size: 0.52rem;
   }
 }
+
 
 /* — پالت روشن: خاکستری کمرنگ به‌جای سبز، یک‌درمیان — */
 body.light-mode .bom-table tbody tr td.c-gap,
@@ -4471,22 +4349,21 @@ body:not(.light-mode) .bom-cost .cost-value {
   color: #f3f6f8;
 }
 
-@media (max-width: 640px) {
+@container (max-width: 640px) {
   .bom-cost {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-
   .bom-cost .cost-card-row {
     padding: 0.4rem 0.6rem;
     font-size: 0.74rem;
   }
-
   .bom-cost .cost-card-head {
     font-size: 0.76rem;
     padding: 0.34rem 0.5rem;
   }
 }
+
 
 /* اندازهٔ پایهٔ بزرگ‌تر برای مبالغ؛ fitMoneyCells هر خانه را دقیقاً اندازهٔ جا شدن می‌کند */
 .bom-items .bom-table td.c-total {
@@ -4497,18 +4374,18 @@ body:not(.light-mode) .bom-cost .cost-value {
   font-size: 0.92rem;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-items .bom-table td.c-total {
     font-size: 0.66rem;
   }
-
   .bom-items .bom-table td.c-price {
     font-size: 0.58rem;
   }
 }
 
+
 /* ── تبلت (۵۶۱ تا ۱۱۸۰ پیکسل): عرض ستون‌ها درصدی تا جدول هرگز از کادر بیرون نزند ── */
-@media (min-width: 561px) and (max-width: 1180px) {
+@container (min-width: 561px) and (max-width: 1180px) {
   .bom-table .col-band { width: 2.6%; }
   .bom-table .col-gap { width: 1%; }
   .bom-table .col-no { width: 4.2%; }
@@ -4519,20 +4396,11 @@ body:not(.light-mode) .bom-cost .cost-value {
   .bom-table .col-total { width: 14.3%; }
   .bom-table .col-note { width: 15.6%; }
   .bom-table .col-work { width: 7.7%; }
-
-  .bom-table .c-band,
-  .bom-table .c-gap,
-  .bom-table .c-no,
-  .bom-table .c-name,
-  .bom-table .c-qty,
-  .bom-table .c-unit,
-  .bom-table .c-price,
-  .bom-table .c-total,
-  .bom-table .c-note,
-  .bom-table .c-work {
+  .bom-table .c-band, .bom-table .c-gap, .bom-table .c-no, .bom-table .c-name, .bom-table .c-qty, .bom-table .c-unit, .bom-table .c-price, .bom-table .c-total, .bom-table .c-note, .bom-table .c-work {
     width: auto;
   }
 }
+
 
 /* ── ردیف «جمع کل» به شکل نوار جمع (مثل نوار حذف‌شدهٔ «جمع مبالغ تفکیک‌شده») ── */
 .bom-items .bom-table tbody tr.bom-row-final td {
@@ -4584,31 +4452,28 @@ body:not(.light-mode) .bom-cost .cost-value {
   opacity: 0.55;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-items .bom-table tbody tr.bom-row-final td {
     padding-top: 0.42rem;
     padding-bottom: 0.42rem;
   }
-
   .bom-items .bom-table tbody tr.bom-row-final td.c-name {
     font-size: 0.62rem;
     padding-right: 0.4rem;
   }
-
   .bom-items .bom-table tbody tr.bom-row-final td.c-total {
     font-size: 0.62rem;
     padding-left: 0.4rem;
   }
-
   .bom-items .bom-table tbody tr.bom-row-final td.c-total .bar-unit {
     font-size: 0.5rem;
     margin-right: 0.15rem;
   }
-
   .bom-items .bom-table tbody tr.bom-row-final td.c-band span {
     display: none;
   }
 }
+
 
 /* نوار جمع: برچسب عمودی بخش در این ردیف پنهان تا نوار یکدست دیده شود */
 .bom-items .bom-table tbody tr.bom-row-final td.c-band span {
@@ -4687,31 +4552,28 @@ body:not(.light-mode) .bom-cost .cost-value {
   background: transparent;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stage-table td.c-total {
     font-size: 0.66rem;
   }
-
   .stage-table td.c-price {
     font-size: 0.58rem;
   }
-
   .stage-table td.c-note {
     font-size: 0.4rem;
     padding-inline: 0.05rem;
   }
-
   .stage-title {
     font-size: 0.72rem;
     gap: 0.3rem;
   }
-
   .stage-index {
     width: 1rem;
     height: 1rem;
     font-size: 0.55rem;
   }
 }
+
 
 /* ردیف جمع هر مرحله: همان نوار زرد جمع کل */
 .stage-table tbody tr.bom-row-final td {
@@ -4753,42 +4615,42 @@ body:not(.light-mode) .bom-cost .cost-value {
   opacity: 0;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stage-table tbody tr.bom-row-final td {
     padding-top: 0.4rem;
     padding-bottom: 0.4rem;
   }
-
   .stage-table tbody tr.bom-row-final td.c-name {
     font-size: 0.62rem;
     padding-right: 0.35rem;
   }
-
   .stage-table tbody tr.bom-row-final td.c-total {
     font-size: 0.62rem;
     padding-left: 0.35rem;
   }
-
   .stage-table tbody tr.bom-row-final td.c-total .bar-unit {
     font-size: 0.48rem;
     margin-right: 0.12rem;
   }
 }
 
+
 /* موبایل: متن «توضیحات» در جدول مراحل جا نمی‌شود؛ ستون می‌ماند ولی متن پنهان */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stage-table td.c-note {
     font-size: 0;
     line-height: 0;
   }
 }
 
+
 /* موبایل: برچسب عمودی نوار بخش در جدول مراحل پنهان (عنوان بالای هر مرحله کافی است) */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stage-table td.c-band span {
     opacity: 0;
   }
 }
+
 
 /* ── جدول مراحل: جدایی گروه‌ها مثل اکسل و نمایش نام بخش در نوار عمودی ── */
 .stage-table tbody tr.bom-spacer td {
@@ -4802,13 +4664,14 @@ body:not(.light-mode) .bom-cost .cost-value {
   opacity: 1;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stage-table td.c-band span {
     opacity: 1;
     font-size: 0.34rem;
     letter-spacing: 0;
   }
 }
+
 
 /* نوار جمع هر مرحله همچنان بی‌برچسب عمودی و یکدست بماند */
 .stage-table tbody tr.bom-row-final td.c-band span {
@@ -4835,7 +4698,7 @@ body:not(.light-mode) .bom-cost .cost-value {
   white-space: nowrap;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stages-grand {
     margin-top: 10px;
     padding: 0.45rem 0.6rem;
@@ -4843,6 +4706,7 @@ body:not(.light-mode) .bom-cost .cost-value {
     border-radius: 8px;
   }
 }
+
 
 /* ═══════════════════════════════════════════════════════════
    ?v=122 — اندازهٔ متناسب مبالغ، «توضیحات» قابل‌نوشتن در جدول مراحل
@@ -4859,17 +4723,15 @@ body:not(.light-mode) .bom-cost .cost-value {
   font-size: 0.78rem;
 }
 
-@media (max-width: 560px) {
-  .bom-items .bom-table td.c-total,
-  .stage-table td.c-total {
+@container (max-width: 560px) {
+  .bom-items .bom-table td.c-total, .stage-table td.c-total {
     font-size: 0.55rem;
   }
-
-  .bom-items .bom-table td.c-price,
-  .stage-table td.c-price {
+  .bom-items .bom-table td.c-price, .stage-table td.c-price {
     font-size: 0.5rem;
   }
 }
+
 
 /* ستون توضیحات در جدول مراحل: دقیقاً مثل جدول اصلی (ورودی شفاف + دکمه در موبایل) */
 .stage-table td.c-note {
@@ -4881,13 +4743,14 @@ body:not(.light-mode) .bom-cost .cost-value {
   background: transparent;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stage-table td.c-note {
     font-size: inherit;
     line-height: 1.1;
     padding-inline: 0.02rem;
   }
 }
+
 
 /* جدول مراحل: ستون «توضیحات» فقط‌خواندنی (آینهٔ جدول اصلی) */
 .stage-table td.c-note {
@@ -4900,12 +4763,13 @@ body:not(.light-mode) .bom-cost .cost-value {
   background: transparent;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stage-table td.c-note {
     font-size: 0;
     line-height: 0;
   }
 }
+
 
 /* ستون «قیمت کل/جمع کل»: ارقام چپ‌چین (هم‌راستا با عدد نوار جمع کل) */
 .bom-items .bom-table td.c-total,
@@ -4926,29 +4790,33 @@ body:not(.light-mode) .bom-cost .cost-value {
 
 /* ستون «توضیحات» این جدول‌ها جای ستون حذف‌شدهٔ «کارگاهی» را هم می‌گیرد،
    تا عرض بقیهٔ ستون‌ها دقیقاً با جدول اصلی یکی بماند. */
-@media (min-width: 1180px) {
+@container (min-width: 1180px) {
   .stage-table .col-note {
     width: 246px; /* 168 + 78 */
   }
 }
 
-@media (min-width: 561px) and (max-width: 1179px) {
+
+@container (min-width: 561px) and (max-width: 1179px) {
   .stage-table .col-note {
     width: 23.3%; /* 15.6% + 7.7% */
   }
 }
 
-@media (max-width: 560px) {
+
+@container (max-width: 560px) {
   .stage-table .col-note {
     width: 40px; /* 21 + 19 */
   }
 }
 
-@media (max-width: 340px) {
+
+@container (max-width: 340px) {
   .stage-table .col-note {
     width: 34px; /* 18 + 16 */
   }
 }
+
 
 /* برچسب عمودی گروه‌ها: کوچک‌تر تا در ردیف‌های کوتاه بریده نشود */
 .stage-table td.c-band span {
@@ -4993,19 +4861,18 @@ body:not(.light-mode) .bom-cost .cost-value {
   margin-top: 38px;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-stages .stage-block + .stage-block {
     margin-top: 26px;
   }
-
   .bom-stages .stages-grand {
     margin-top: 26px;
   }
-
   .stage-table td.c-band span {
     font-size: 0.36rem;
   }
 }
+
 
 /* ═══════════════════════════════════════════════════════════
    ?v=131 — بخش تفکیکی: «تعداد» وسط‌چین، نوارهای جمع کل سبز کم‌رنگ
@@ -5051,11 +4918,12 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-final td.c-total .bar-unit {
   color: #d8e9c8;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stage-table td.c-qty {
     text-align: center;
   }
 }
+
 
 /* غلبه بر قاعدهٔ زرد حالت روشن: نوار جمع مراحل باید سبز کم‌رنگ بماند */
 body.light-mode .stage-table tbody tr.bom-row-final td,
@@ -5123,7 +4991,7 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
    ═══════════════════════════════════════════════════════════ */
 
 /* دسکتاپ: توضیحات پهن‌تر، کارگاهی کمی باریک‌تر */
-@media (min-width: 1180px) {
+@container (min-width: 1180px) {
   .bom-table .col-note { width: 250px; }
   .bom-table .col-work { width: 84px; }
   .bom-table .col-price { width: 144px; }
@@ -5131,13 +4999,13 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
   .bom-table .col-qty { width: 96px; }
   .bom-table .col-unit { width: 76px; }
   .bom-table .col-no { width: 42px; }
-
   /* جدول مراحل: عرض ستون توضیحات = توضیحات + کارگاهی */
   .stage-table .col-note { width: 334px; }
 }
 
+
 /* تبلت: درصدها دوباره تنظیم شد (جمعاً ۱۰۰٪) */
-@media (min-width: 561px) and (max-width: 1179px) {
+@container (min-width: 561px) and (max-width: 1179px) {
   .bom-table .col-band { width: 2.5%; }
   .bom-table .col-gap { width: 0.9%; }
   .bom-table .col-no { width: 4%; }
@@ -5148,12 +5016,12 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
   .bom-table .col-total { width: 13%; }
   .bom-table .col-note { width: 23.4%; }
   .bom-table .col-work { width: 6%; }
-
   .stage-table .col-note { width: 29.4%; }
 }
 
+
 /* موبایل: ستون توضیحات به‌قدر کافی پهن، ورودی درجا */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table .col-band { width: 10px; }
   .bom-table .col-gap { width: 0; }
   .bom-table .col-no { width: 15px; }
@@ -5164,15 +5032,12 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
   .bom-table .col-total { width: 50px; }
   .bom-table .col-note { width: 88px; }
   .bom-table .col-work { width: 35px; }
-
   .stage-table .col-note { width: 123px; }
-
   /* توضیحات: ورودی نمایش داده شود، دکمهٔ پنجره پنهان */
   .bom-table td.c-note {
     padding: 0.04rem 0.06rem;
     text-align: right;
   }
-
   .bom-table td.c-note .bom-note {
     display: block;
     width: 100%;
@@ -5182,15 +5047,14 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
     border: 0;
     background: transparent;
   }
-
   .note-btn {
     display: none !important;
   }
-
   .bom-table .col-work { width: 35px; }
 }
 
-@media (max-width: 340px) {
+
+@container (max-width: 340px) {
   .bom-table .col-band { width: 9px; }
   .bom-table .col-no { width: 13px; }
   .bom-table .col-name { width: 50px; }
@@ -5200,12 +5064,12 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
   .bom-table .col-total { width: 40px; }
   .bom-table .col-note { width: 74px; }
   .bom-table .col-work { width: 25px; }
-
   .stage-table .col-note { width: 99px; }
 }
 
+
 /* موبایل: عرض ستون‌ها درصدی تا در همهٔ عرض‌ها (۳۲۰ تا ۵۶۰) جا شود */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table .col-band { width: 2.8%; }
   .bom-table .col-gap { width: 0; }
   .bom-table .col-no { width: 4.3%; }
@@ -5216,187 +5080,90 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
   .bom-table .col-total { width: 14.2%; }
   .bom-table .col-note { width: 25%; }
   .bom-table .col-work { width: 9.9%; }
-
   .stage-table .col-note { width: 34.9%; }
 }
 
+
 /* موبایل: عرض ستون‌ها را روی خود سلول‌ها هم بگذار تا با <col> نجنگد */
-@media (max-width: 560px) {
-  .bom-table th.c-band,
-  .bom-table td.c-band { width: 2.8%; }
-
-  .bom-table th.c-gap,
-  .bom-table td.c-gap { width: 0; }
-
-  .bom-table th.c-no,
-  .bom-table td.c-no { width: 4.3%; }
-
-  .bom-table th.c-name,
-  .bom-table td.c-name { width: 18.8%; }
-
-  .bom-table th.c-qty,
-  .bom-table td.c-qty { width: 6.8%; }
-
-  .bom-table th.c-unit,
-  .bom-table td.c-unit { width: 5.7%; }
-
-  .bom-table th.c-price,
-  .bom-table td.c-price { width: 12.5%; }
-
-  .bom-table th.c-total,
-  .bom-table td.c-total { width: 14.2%; }
-
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 25%; }
-
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 9.9%; }
-
+@container (max-width: 560px) {
+  .bom-table th.c-band, .bom-table td.c-band { width: 2.8%; }
+  .bom-table th.c-gap, .bom-table td.c-gap { width: 0; }
+  .bom-table th.c-no, .bom-table td.c-no { width: 4.3%; }
+  .bom-table th.c-name, .bom-table td.c-name { width: 18.8%; }
+  .bom-table th.c-qty, .bom-table td.c-qty { width: 6.8%; }
+  .bom-table th.c-unit, .bom-table td.c-unit { width: 5.7%; }
+  .bom-table th.c-price, .bom-table td.c-price { width: 12.5%; }
+  .bom-table th.c-total, .bom-table td.c-total { width: 14.2%; }
+  .bom-table th.c-note, .bom-table td.c-note { width: 25%; }
+  .bom-table th.c-work, .bom-table td.c-work { width: 9.9%; }
   /* جدول مراحل: توضیحات + کارگاهی */
-  .stage-table th.c-note,
-  .stage-table td.c-note { width: 34.9%; }
+  .stage-table th.c-note, .stage-table td.c-note { width: 34.9%; }
 }
+
 
 /* توزیع نهایی عرض‌ها در موبایل: عددها و ردیف هم جا شوند، توضیحات هم پهن بماند */
-@media (max-width: 560px) {
-  .bom-table .col-band,
-  .bom-table th.c-band,
-  .bom-table td.c-band { width: 2.6%; }
-
-  .bom-table .col-no,
-  .bom-table th.c-no,
-  .bom-table td.c-no { width: 5%; }
-
-  .bom-table .col-name,
-  .bom-table th.c-name,
-  .bom-table td.c-name { width: 17.6%; }
-
-  .bom-table .col-qty,
-  .bom-table th.c-qty,
-  .bom-table td.c-qty { width: 6.6%; }
-
-  .bom-table .col-unit,
-  .bom-table th.c-unit,
-  .bom-table td.c-unit { width: 5.6%; }
-
-  .bom-table .col-price,
-  .bom-table th.c-price,
-  .bom-table td.c-price { width: 13.2%; }
-
-  .bom-table .col-total,
-  .bom-table th.c-total,
-  .bom-table td.c-total { width: 15%; }
-
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 24.6%; }
-
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 9.8%; }
-
-  .stage-table .col-note,
-  .stage-table th.c-note,
-  .stage-table td.c-note { width: 34.4%; }
-
-  .bom-table td.c-no,
-  .bom-table th.c-no { font-size: 0.5rem; }
+@container (max-width: 560px) {
+  .bom-table .col-band, .bom-table th.c-band, .bom-table td.c-band { width: 2.6%; }
+  .bom-table .col-no, .bom-table th.c-no, .bom-table td.c-no { width: 5%; }
+  .bom-table .col-name, .bom-table th.c-name, .bom-table td.c-name { width: 17.6%; }
+  .bom-table .col-qty, .bom-table th.c-qty, .bom-table td.c-qty { width: 6.6%; }
+  .bom-table .col-unit, .bom-table th.c-unit, .bom-table td.c-unit { width: 5.6%; }
+  .bom-table .col-price, .bom-table th.c-price, .bom-table td.c-price { width: 13.2%; }
+  .bom-table .col-total, .bom-table th.c-total, .bom-table td.c-total { width: 15%; }
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 24.6%; }
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 9.8%; }
+  .stage-table .col-note, .stage-table th.c-note, .stage-table td.c-note { width: 34.4%; }
+  .bom-table td.c-no, .bom-table th.c-no { font-size: 0.5rem; }
 }
+
 
 /* گوشی‌های باریک (≤۳۴۰px): عددها کمی جا بازتر، نام و توضیحات کمی باریک‌تر */
-@media (max-width: 340px) {
-  .bom-table .col-band,
-  .bom-table th.c-band,
-  .bom-table td.c-band { width: 3%; }
-
-  .bom-table .col-no,
-  .bom-table th.c-no,
-  .bom-table td.c-no { width: 5%; }
-
-  .bom-table .col-name,
-  .bom-table th.c-name,
-  .bom-table td.c-name { width: 15.5%; }
-
-  .bom-table .col-qty,
-  .bom-table th.c-qty,
-  .bom-table td.c-qty { width: 6.6%; }
-
-  .bom-table .col-unit,
-  .bom-table th.c-unit,
-  .bom-table td.c-unit { width: 5.6%; }
-
-  .bom-table .col-price,
-  .bom-table th.c-price,
-  .bom-table td.c-price { width: 15.8%; }
-
-  .bom-table .col-total,
-  .bom-table th.c-total,
-  .bom-table td.c-total { width: 16.5%; }
-
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 22%; }
-
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 10%; }
-
-  .stage-table .col-note,
-  .stage-table th.c-note,
-  .stage-table td.c-note { width: 32%; }
+@container (max-width: 340px) {
+  .bom-table .col-band, .bom-table th.c-band, .bom-table td.c-band { width: 3%; }
+  .bom-table .col-no, .bom-table th.c-no, .bom-table td.c-no { width: 5%; }
+  .bom-table .col-name, .bom-table th.c-name, .bom-table td.c-name { width: 15.5%; }
+  .bom-table .col-qty, .bom-table th.c-qty, .bom-table td.c-qty { width: 6.6%; }
+  .bom-table .col-unit, .bom-table th.c-unit, .bom-table td.c-unit { width: 5.6%; }
+  .bom-table .col-price, .bom-table th.c-price, .bom-table td.c-price { width: 15.8%; }
+  .bom-table .col-total, .bom-table th.c-total, .bom-table td.c-total { width: 16.5%; }
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 22%; }
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 10%; }
+  .stage-table .col-note, .stage-table th.c-note, .stage-table td.c-note { width: 32%; }
 }
 
+
 /* گوشی باریک: عنوان ردیف‌های سود به‌جای سرریز، می‌شکند */
-@media (max-width: 340px) {
-  .bom-table tbody tr.bom-row-note td.c-name,
-  .bom-table tbody td.c-name {
+@container (max-width: 340px) {
+  .bom-table tbody tr.bom-row-note td.c-name, .bom-table tbody td.c-name {
     white-space: normal;
     overflow-wrap: anywhere;
   }
 }
 
+
 /* گوشی باریک: برچسب «جمع کل» نوارهای مرحله هم کوچک شود */
-@media (max-width: 340px) {
-  .stage-table tbody tr.bom-row-final td.c-name,
-  .bom-table tbody tr.bom-row-final td.c-name {
+@container (max-width: 340px) {
+  .stage-table tbody tr.bom-row-final td.c-name, .bom-table tbody tr.bom-row-final td.c-name {
     font-size: 0.5rem;
     padding-right: 0.2rem;
   }
 }
 
+
 /* موبایل: نام کالا یک‌خطی و کمی جمع‌تر تا ردیف‌ها بلند نشوند */
-@media (max-width: 560px) {
-  .bom-table .col-name,
-  .bom-table th.c-name,
-  .bom-table td.c-name { width: 20%; }
-
-  .bom-table .col-price,
-  .bom-table th.c-price,
-  .bom-table td.c-price { width: 13%; }
-
-  .bom-table .col-total,
-  .bom-table th.c-total,
-  .bom-table td.c-total { width: 14.8%; }
-
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 23%; }
-
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 9.4%; }
-
-  .stage-table .col-note,
-  .stage-table th.c-note,
-  .stage-table td.c-note { width: 32.4%; }
-
+@container (max-width: 560px) {
+  .bom-table .col-name, .bom-table th.c-name, .bom-table td.c-name { width: 20%; }
+  .bom-table .col-price, .bom-table th.c-price, .bom-table td.c-price { width: 13%; }
+  .bom-table .col-total, .bom-table th.c-total, .bom-table td.c-total { width: 14.8%; }
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 23%; }
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 9.4%; }
+  .stage-table .col-note, .stage-table th.c-note, .stage-table td.c-note { width: 32.4%; }
   .bom-table td.c-name {
     font-size: 0.42rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-
   .bom-table tbody tr.bom-row-note td.c-name {
     white-space: normal;
     overflow-wrap: anywhere;
@@ -5404,56 +5171,29 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
   }
 }
 
+
 /* واحد و تعداد متنی در موبایل هرگز دو خط نشوند */
-@media (max-width: 560px) {
-  .bom-table tbody td.c-unit,
-  .bom-table tbody td.c-qty {
+@container (max-width: 560px) {
+  .bom-table tbody td.c-unit, .bom-table tbody td.c-qty {
     white-space: nowrap;
   }
 }
 
+
 /* موبایل: واحد کمی پهن‌تر تا «کیلوگرم/دستگاه/درصد» خیلی ریز نشوند */
-@media (max-width: 560px) {
-  .bom-table .col-band,
-  .bom-table th.c-band,
-  .bom-table td.c-band { width: 2.6%; }
-
-  .bom-table .col-no,
-  .bom-table th.c-no,
-  .bom-table td.c-no { width: 4.6%; }
-
-  .bom-table .col-name,
-  .bom-table th.c-name,
-  .bom-table td.c-name { width: 18.6%; }
-
-  .bom-table .col-qty,
-  .bom-table th.c-qty,
-  .bom-table td.c-qty { width: 6.4%; }
-
-  .bom-table .col-unit,
-  .bom-table th.c-unit,
-  .bom-table td.c-unit { width: 7.6%; }
-
-  .bom-table .col-price,
-  .bom-table th.c-price,
-  .bom-table td.c-price { width: 12.8%; }
-
-  .bom-table .col-total,
-  .bom-table th.c-total,
-  .bom-table td.c-total { width: 14.4%; }
-
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 23.6%; }
-
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 9.4%; }
-
-  .stage-table .col-note,
-  .stage-table th.c-note,
-  .stage-table td.c-note { width: 33%; }
+@container (max-width: 560px) {
+  .bom-table .col-band, .bom-table th.c-band, .bom-table td.c-band { width: 2.6%; }
+  .bom-table .col-no, .bom-table th.c-no, .bom-table td.c-no { width: 4.6%; }
+  .bom-table .col-name, .bom-table th.c-name, .bom-table td.c-name { width: 18.6%; }
+  .bom-table .col-qty, .bom-table th.c-qty, .bom-table td.c-qty { width: 6.4%; }
+  .bom-table .col-unit, .bom-table th.c-unit, .bom-table td.c-unit { width: 7.6%; }
+  .bom-table .col-price, .bom-table th.c-price, .bom-table td.c-price { width: 12.8%; }
+  .bom-table .col-total, .bom-table th.c-total, .bom-table td.c-total { width: 14.4%; }
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 23.6%; }
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 9.4%; }
+  .stage-table .col-note, .stage-table th.c-note, .stage-table td.c-note { width: 33%; }
 }
+
 
 /* واحد/تعداد متنی در همهٔ عرض‌ها یک‌خطی؛ سپس JS فونت را تا جا شدن کوچک می‌کند */
 .bom-table tbody td.c-unit,
@@ -5466,14 +5206,13 @@ body:not(.light-mode) .stage-table tbody tr.bom-row-note .bom-row-sub {
 }
 
 /* پدینگ کم ستون‌های باریک تا متن یک‌خطی جا شود */
-@media (max-width: 760px) {
-  .bom-table tbody td.c-unit,
-  .bom-table tbody td.c-qty,
-  .bom-table tbody td.c-no {
+@container (max-width: 760px) {
+  .bom-table tbody td.c-unit, .bom-table tbody td.c-qty, .bom-table tbody td.c-no {
     padding-left: 0.05rem;
     padding-right: 0.05rem;
   }
 }
+
 
 /* ═══════════════════════════════════════════════════════════
    ?v=153 — برچسب نوار عمودی در حالت شب: همان اندازهٔ حالت روز
@@ -5491,80 +5230,64 @@ body:not(.light-mode) .stage-table tbody td.c-band span {
   line-height: 1;
 }
 
-@media (max-width: 560px) {
-  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
+@container (max-width: 560px) {
+  body:not(.light-mode) .bom-items .bom-table thead th.c-band span, body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.46rem;
     padding: 0.15rem 0;
   }
-
-  body:not(.light-mode) .stage-table thead th.c-band span,
-  body:not(.light-mode) .stage-table tbody td.c-band span {
+  body:not(.light-mode) .stage-table thead th.c-band span, body:not(.light-mode) .stage-table tbody td.c-band span {
     font-size: 0.36rem;
     padding: 0 0.03rem;
   }
 }
 
-@media (max-width: 340px) {
-  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
+
+@container (max-width: 340px) {
+  body:not(.light-mode) .bom-items .bom-table thead th.c-band span, body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.42rem;
   }
-
-  body:not(.light-mode) .stage-table thead th.c-band span,
-  body:not(.light-mode) .stage-table tbody td.c-band span {
+  body:not(.light-mode) .stage-table thead th.c-band span, body:not(.light-mode) .stage-table tbody td.c-band span {
     font-size: 0.32rem;
   }
 }
 
+
 /* تبلت: برچسب نوار اصلی کمی کوچک‌تر تا از نوار بیرون نزند */
-@media (min-width: 561px) and (max-width: 1179px) {
-  .bom-items .bom-table thead th.c-band span,
-  .bom-items .bom-table tbody td.c-band span,
-  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
+@container (min-width: 561px) and (max-width: 1179px) {
+  .bom-items .bom-table thead th.c-band span, .bom-items .bom-table tbody td.c-band span, body:not(.light-mode) .bom-items .bom-table thead th.c-band span, body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.72rem;
     padding: 0.3rem 0.05rem;
   }
 }
 
+
 /* هم‌اندازه کردن پدینگ برچسب جدول مراحل در موبایل (روز و شب) */
-@media (max-width: 560px) {
-  .stage-table thead th.c-band span,
-  .stage-table tbody td.c-band span,
-  body:not(.light-mode) .stage-table thead th.c-band span,
-  body:not(.light-mode) .stage-table tbody td.c-band span {
+@container (max-width: 560px) {
+  .stage-table thead th.c-band span, .stage-table tbody td.c-band span, body:not(.light-mode) .stage-table thead th.c-band span, body:not(.light-mode) .stage-table tbody td.c-band span {
     padding: 0.03rem 0.02rem;
   }
 }
 
+
 /* نوار باریک تبلت (۵۶۱–۷۰۰) و گوشی باریک: برچسب ریزتر تا سرریز صفر شود */
-@media (min-width: 561px) and (max-width: 700px) {
-  .bom-items .bom-table thead th.c-band span,
-  .bom-items .bom-table tbody td.c-band span,
-  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
+@container (min-width: 561px) and (max-width: 700px) {
+  .bom-items .bom-table thead th.c-band span, .bom-items .bom-table tbody td.c-band span, body:not(.light-mode) .bom-items .bom-table thead th.c-band span, body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.5rem;
     padding: 0.18rem 0;
   }
 }
 
-@media (max-width: 340px) {
-  .bom-items .bom-table thead th.c-band span,
-  .bom-items .bom-table tbody td.c-band span,
-  body:not(.light-mode) .bom-items .bom-table thead th.c-band span,
-  body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
+
+@container (max-width: 340px) {
+  .bom-items .bom-table thead th.c-band span, .bom-items .bom-table tbody td.c-band span, body:not(.light-mode) .bom-items .bom-table thead th.c-band span, body:not(.light-mode) .bom-items .bom-table tbody td.c-band span {
     font-size: 0.4rem;
     padding: 0.1rem 0;
   }
-
-  .stage-table thead th.c-band span,
-  .stage-table tbody td.c-band span,
-  body:not(.light-mode) .stage-table thead th.c-band span,
-  body:not(.light-mode) .stage-table tbody td.c-band span {
+  .stage-table thead th.c-band span, .stage-table tbody td.c-band span, body:not(.light-mode) .stage-table thead th.c-band span, body:not(.light-mode) .stage-table tbody td.c-band span {
     font-size: 0.3rem;
   }
 }
+
 
 /* ═══════════════════════════════════════════════════════════
    ?v=161 — درخواست کارفرما: شرح درشت‌تر و بولد، توضیحات پهن‌تر و مشکی،
@@ -5600,54 +5323,43 @@ body:not(.light-mode) .bom-table td.c-note .bom-note {
 }
 
 /* کارگاهی باریک‌تر → توضیحات پهن‌تر (دسکتاپ) */
-@media (min-width: 1180px) {
+@container (min-width: 1180px) {
   .bom-table .col-note { width: 278px; }
   .bom-table .col-work { width: 58px; }
   .stage-table .col-note { width: 336px; }
 }
 
+
 /* تبلت */
-@media (min-width: 561px) and (max-width: 1179px) {
+@container (min-width: 561px) and (max-width: 1179px) {
   .bom-table .col-note { width: 25.6%; }
   .bom-table .col-work { width: 3.8%; }
   .stage-table .col-note { width: 29.4%; }
 }
 
+
 /* موبایل */
-@media (max-width: 560px) {
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 26.2%; }
-
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 6.8%; }
-
-  .stage-table .col-note,
-  .stage-table th.c-note,
-  .stage-table td.c-note { width: 33%; }
-
+@container (max-width: 560px) {
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 26.2%; }
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 6.8%; }
+  .stage-table .col-note, .stage-table th.c-note, .stage-table td.c-note { width: 33%; }
   .bom-table td.c-name {
     font-size: 0.52rem;
   }
-
   .bom-table td.c-note .bom-note {
     font-size: 0.5rem;
   }
 }
 
-@media (max-width: 340px) {
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 24%; }
 
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 7.5%; }
+@container (max-width: 340px) {
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 24%; }
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 7.5%; }
 }
 
+
 /* موبایل: شرح‌های بلند به‌جای ریز شدن، کامل در چند خط دیده شوند */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table tbody td.c-name {
     white-space: normal;
     line-height: 1.18;
@@ -5656,16 +5368,18 @@ body:not(.light-mode) .bom-table td.c-note .bom-note {
   }
 }
 
+
 /* توضیحات: فونت درشت‌تر طبق درخواست (بدون سرریز؛ fitCellText در صورت نیاز کوچک می‌کند) */
 .bom-table td.c-note .bom-note {
   font-size: 0.92rem;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table td.c-note .bom-note {
     font-size: 0.58rem;
   }
 }
+
 
 /* ═══════════════════════════════════════════════════════════
    ?v=164 — کارگاهی باریک‌تر و شرح‌ها همیشه یک‌خطی (بلندترها ریزتر، نه چندخطی)
@@ -5675,88 +5389,57 @@ body:not(.light-mode) .bom-table td.c-note .bom-note {
   overflow: hidden;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table tbody td.c-name {
     white-space: nowrap;
     font-size: 0.5rem;
   }
-
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 5.4%; }
-
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 27.6%; }
-
-  .stage-table .col-note,
-  .stage-table th.c-note,
-  .stage-table td.c-note { width: 33%; }
-
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 5.4%; }
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 27.6%; }
+  .stage-table .col-note, .stage-table th.c-note, .stage-table td.c-note { width: 33%; }
   .bom-table td.c-work .bom-work {
     padding-left: 0.06rem;
     padding-right: 0.06rem;
   }
 }
 
-@media (max-width: 340px) {
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 6.2%; }
 
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 25.3%; }
+@container (max-width: 340px) {
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 6.2%; }
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 25.3%; }
 }
 
+
 /* دسکتاپ و تبلت: کارگاهی باریک‌تر */
-@media (min-width: 1180px) {
+@container (min-width: 1180px) {
   .bom-table .col-work { width: 46px; }
   .bom-table .col-note { width: 288px; }
   .stage-table .col-note { width: 334px; }
 }
 
-@media (min-width: 561px) and (max-width: 1179px) {
+
+@container (min-width: 561px) and (max-width: 1179px) {
   .bom-table .col-work { width: 3.1%; }
   .bom-table .col-note { width: 26.3%; }
 }
 
+
 /* موبایل: سهم بیشتر برای «شرح» تا نام‌های بلند ریز نشوند */
-@media (max-width: 560px) {
-  .bom-table .col-name,
-  .bom-table th.c-name,
-  .bom-table td.c-name { width: 23.5%; }
-
-  .bom-table .col-price,
-  .bom-table th.c-price,
-  .bom-table td.c-price { width: 12.6%; }
-
-  .bom-table .col-total,
-  .bom-table th.c-total,
-  .bom-table td.c-total { width: 14.2%; }
-
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 23.1%; }
-
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 5.4%; }
+@container (max-width: 560px) {
+  .bom-table .col-name, .bom-table th.c-name, .bom-table td.c-name { width: 23.5%; }
+  .bom-table .col-price, .bom-table th.c-price, .bom-table td.c-price { width: 12.6%; }
+  .bom-table .col-total, .bom-table th.c-total, .bom-table td.c-total { width: 14.2%; }
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 23.1%; }
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 5.4%; }
 }
 
-@media (max-width: 340px) {
-  .bom-table .col-name,
-  .bom-table th.c-name,
-  .bom-table td.c-name { width: 22.5%; }
 
-  .bom-table .col-note,
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 21.9%; }
-
-  .bom-table .col-work,
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 6.2%; }
+@container (max-width: 340px) {
+  .bom-table .col-name, .bom-table th.c-name, .bom-table td.c-name { width: 22.5%; }
+  .bom-table .col-note, .bom-table th.c-note, .bom-table td.c-note { width: 21.9%; }
+  .bom-table .col-work, .bom-table th.c-work, .bom-table td.c-work { width: 6.2%; }
 }
+
 
 /* ═══════════════════════════════════════════════════════════
    ?v=166 — ردیف‌های «اجناس اضافی» ورودی‌دار (شرح/واحد دستی، تعداد/قیمت ویرایش‌پذیر)
@@ -5823,7 +5506,7 @@ body:not(.light-mode) .bom-table thead th {
 }
 
 /* در موبایل نوار ردیف‌ها به لبهٔ راست می‌چسبد؛ سرستون هم باید بالای آن بماند */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table thead th.c-band {
     position: sticky;
     right: 0;
@@ -5831,6 +5514,7 @@ body:not(.light-mode) .bom-table thead th {
     z-index: 46;
   }
 }
+
 
 /* والد جدول‌ها نباید کلیپ کند، وگرنه سرستون چسبان نمی‌شود */
 .bom-items .bom-stage,
@@ -5851,11 +5535,12 @@ body:not(.light-mode) .bom-table thead th {
   z-index: 305;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table thead th.c-band {
     z-index: 306;
   }
 }
+
 
 /* ===== ?v=174 — نوار سرستونِ شناور (کپی سرستون، ثابت زیر نوار بالا) =====
    دلیل: در کروم، خانه‌های چسبانِ thead با لایه‌های ترکیبیِ ردیف‌ها بالاتر/پایین‌تر
@@ -5908,7 +5593,7 @@ body:not(.light-mode) .bom-fixed-head {
    حالا که جدول‌ها داخل ستون ~۹۰۰ پیکسلی صفحهٔ پیش‌فاکتور هستند، مجموع آن عرض‌ها از عرض
    جدول بیشتر می‌شد و سهم ستون «شرح» به ~۱ پیکسل می‌رسید. همان اعداد به درصد تبدیل شدند تا
    در هر عرضی دقیقاً همان نسبت قبلی حفظ شود و «شرح» همیشه سهم باقی‌مانده را بگیرد. */
-@media (min-width: 1180px) {
+@container (min-width: 1180px) {
   .bom-table .col-no { width: 3.2%; }
   .bom-table .col-qty { width: 7.4%; }
   .bom-table .col-unit { width: 5.8%; }
@@ -5917,10 +5602,10 @@ body:not(.light-mode) .bom-fixed-head {
   .bom-table .col-note { width: 22%; }
   .bom-table .col-work { width: 3.5%; }
   .bom-table .col-name { width: 31.4%; }
-
   .stage-table .col-note { width: 26%; }
   .stage-table .col-name { width: 31.4%; }
 }
+
 
 
 /* ===== ?v=180 — «جدول قیمت‌ها» در موبایل یک‌خطی جا شود (فاصلهٔ داخلی دکمه‌ها کمی کمتر) ===== */
@@ -6139,7 +5824,7 @@ body.light-mode .cell.warn-flash {
   30% { background-color: #fff0c2; }
 }
 
-@media (max-width: 480px) {
+@container (max-width: 480px) {
   .warnings-card {
     padding: 0.45rem 0.5rem 0.5rem;
   }
@@ -6154,6 +5839,7 @@ body.light-mode .cell.warn-flash {
     padding: 0.28rem 0.4rem;
   }
 }
+
 
 /* ===== ?v=183 — ستون «کارگاهی»: مقدار پیش‌فرض اکسل کارفرما (آینه/ثابت) ===== */
 .bom-table .bom-input.bom-work.is-mirror {
@@ -6291,7 +5977,7 @@ body.light-mode .layout-total .lt-value {
   text-shadow: none;
 }
 
-@media (max-width: 480px) {
+@container (max-width: 480px) {
   .layout-total {
     padding: 0.16rem 0.95rem;
     gap: 0.22rem;
@@ -6301,15 +5987,16 @@ body.light-mode .layout-total .lt-value {
   }
 }
 
-@media (max-width: 360px) {
-  .layout-total .lt-label,
-  .layout-total .lt-unit {
+
+@container (max-width: 360px) {
+  .layout-total .lt-label, .layout-total .lt-unit {
     display: none;
   }
   .layout-total {
     padding: 0.14rem 0.7rem;
   }
 }
+
 
 /* ===== ?v=186 — «قیمت کل» همیشه چسبیده به انتهای نوار انتخاب چیدمان ===== */
 .layout-bar {
@@ -6359,7 +6046,7 @@ body.light-mode .layout-total {
   );
 }
 
-@media (max-width: 480px) {
+@container (max-width: 480px) {
   .layout-bar {
     --bar-pad-y: 0.3rem;
   }
@@ -6369,11 +6056,13 @@ body.light-mode .layout-total {
   }
 }
 
-@media (max-width: 360px) {
+
+@container (max-width: 360px) {
   .layout-total {
     padding: 0 0.6rem 0 0.35rem;
   }
 }
+
 
 /* ===== ?v=187 — اخطارها بدون کارت (فهرست ساده) + چشمک‌زدن فیلد به‌جای پرش ===== */
 .warnings-card,
@@ -6553,12 +6242,13 @@ body.light-mode .bom-table .bom-note-static {
   color: #7b838c;
 }
 
-@media (max-width: 480px) {
+@container (max-width: 480px) {
   .bom-table .bom-note-static {
     font-size: 0.62rem;
     padding: 0.05rem 0.1rem;
   }
 }
+
 
 /* ===== ?v=190 — دو سلول جدا در ستون توضیحات ردیف‌های وزنه (عنوان | مقدار) مثل اکسل ===== */
 .bom-table .c-note-split {
@@ -6607,7 +6297,7 @@ body.light-mode .bom-table .c-note-split .bom-note-part {
   border-color: rgba(0, 0, 0, 0.22);
 }
 
-@media (max-width: 480px) {
+@container (max-width: 480px) {
   .bom-table .c-note-split {
     gap: 1px;
     padding: 1px;
@@ -6618,29 +6308,25 @@ body.light-mode .bom-table .c-note-split .bom-note-part {
   }
 }
 
+
 /* ===== ?v=191 — فضای بیشتر برای متن در ستون‌های توضیحات/کارگاهی (موبایل) ===== */
-@media (max-width: 560px) {
-  .bom-table td.c-work,
-  .bom-table td.c-note {
+@container (max-width: 560px) {
+  .bom-table td.c-work, .bom-table td.c-note {
     padding-inline: 0.06rem;
   }
-
   .bom-table .c-work .bom-input {
     padding-inline: 0;
   }
 }
 
+
 /* ?v=191 — توزیع بهتر عرض ستون‌ها در موبایل: کارگاهی به‌قدر کافی جا داشته باشد */
-@media (max-width: 560px) {
-  .bom-table th.c-name,
-  .bom-table td.c-name { width: 21.5%; }
-
-  .bom-table th.c-note,
-  .bom-table td.c-note { width: 21.5%; }
-
-  .bom-table th.c-work,
-  .bom-table td.c-work { width: 7.6%; }
+@container (max-width: 560px) {
+  .bom-table th.c-name, .bom-table td.c-name { width: 21.5%; }
+  .bom-table th.c-note, .bom-table td.c-note { width: 21.5%; }
+  .bom-table th.c-work, .bom-table td.c-work { width: 7.6%; }
 }
+
 
 /* ===== ?v=192 — دکمهٔ سبز «چک شد» جلوی اخطار شاسی؛ با کلیک، اخطار محو می‌شود ===== */
 .warn-row {
@@ -6692,7 +6378,7 @@ body.light-mode .warn-ack:focus-visible {
   border-color: #16a34a;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .warn-row {
     gap: 0.3rem;
   }
@@ -6701,6 +6387,7 @@ body.light-mode .warn-ack:focus-visible {
     padding: 0.02rem 0.36rem;
   }
 }
+
 
 /* ===== ?v=204 — کادرها ساده و نازک‌تر (بدون نور گردان) =====
    کادرها یک مستطیل واحد و دقیقاً هم‌تراز با جعبهٔ جدول‌اند (مثل ?v=197) و دیگر هیچ انیمیشنی ندارند:
@@ -6738,11 +6425,12 @@ body.light-mode {
   pointer-events: none;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-ring {
     --ring-w: 1px;
   }
 }
+
 
 /* ===== ?v=205 — عنوان «محاسبهٔ کامل» + دکمهٔ «ذخیره قیمت واحد» =====
    دکمه دقیقاً همان ظاهر و آیکون دکمهٔ «ذخیره» درصدها را دارد (rate-save + ri-save-3-line). */
@@ -6775,17 +6463,17 @@ body.light-mode .bom-title-row .rate-save {
   color: #ffffff;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-title-row .rate-save {
     height: 24px;
     font-size: 0.64rem;
     padding: 0 0.45rem;
   }
-
   .bom-title-row .rate-save i {
     font-size: 0.82rem;
   }
 }
+
 
 /* ===== ?v=206 — دکمهٔ «ذخیره قیمت واحد» در انتهای بلوک «محاسبهٔ کامل» (زیر کادر «با استاندارد») ===== */
 .bom-save-price-row {
@@ -6815,11 +6503,10 @@ body.light-mode .bom-save-price-row .rate-save {
   color: #ffffff;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-save-price-row {
     justify-content: stretch;
   }
-
   .bom-save-price-row .rate-save {
     flex: 1 1 auto;
     justify-content: center;
@@ -6827,6 +6514,7 @@ body.light-mode .bom-save-price-row .rate-save {
     font-size: 0.7rem;
   }
 }
+
 
 /* ===== ?v=210 — جدول‌های ریل و موتور در تب «جدول قیمت‌ها» با رنگ‌های پروژه (زرد/خاکستری/سفید) ===== */
 .excel-block {
@@ -6999,14 +6687,12 @@ body:not(.light-mode) .excel-table {
 .excel-table col.ex-col-model { width: 25%; }
 .excel-table col.ex-col-money { width: 25%; }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .excel-table { font-size: 10px; }
-  .excel-table th,
-  .excel-table td { height: 24px; padding: 1px 1px; }
+  .excel-table th, .excel-table td { height: 24px; padding: 1px 1px; }
   .excel-table th.ex-head { font-size: 10.5px; white-space: normal; line-height: 1.05; }
   .excel-table th.ex-head-motor { font-size: 11px; }
-  .excel-table th.ex-label,
-  .excel-table td.ex-label { font-size: 9.5px; white-space: normal; line-height: 1.05; }
+  .excel-table th.ex-label, .excel-table td.ex-label { font-size: 9.5px; white-space: normal; line-height: 1.05; }
   .excel-table td.ex-value { font-size: 10.5px; white-space: normal; line-height: 1.05; }
   .excel-table th.ex-model { font-size: 10px; }
   .excel-table input.ex-input { font-size: 10px; min-height: 22px; }
@@ -7015,6 +6701,7 @@ body:not(.light-mode) .excel-table {
   .excel-block-title { font-size: 0.74rem; }
   .excel-block-title span { font-size: 0.6rem; }
 }
+
 
 /* ===== ?v=208 — کارت زرد سرتیتر انگلیسی بخش‌های تفکیکی (مثل برگهٔ اکسل کارفرما) ===== */
 .stage-en-card {
@@ -7097,7 +6784,7 @@ body:not(.light-mode) .excel-table {
   }
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .stage-en-card {
     padding: 0.28rem 0.55rem;
     margin-bottom: 0.35rem;
@@ -7112,6 +6799,7 @@ body:not(.light-mode) .excel-table {
   }
 }
 
+
 /* ===== ?v=211 — تب «جدول قیمت‌ها» فقط با کارت زرد انگلیسی و دو جدول ریل/موتور ===== */
 .price-toolbar {
   display: flex;
@@ -7120,16 +6808,16 @@ body:not(.light-mode) .excel-table {
   margin: 0.85rem 0 0;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .price-toolbar {
     justify-content: stretch;
   }
-
   .price-toolbar .btn {
     flex: 1 1 auto;
     height: 30px;
   }
 }
+
 
 #price-tables .price-en-card {
   /* هم‌عرض و هم‌تراز با جدول‌های زیرش (۷۸۰px) */
@@ -7161,15 +6849,12 @@ body:not(.light-mode) .excel-table {
   font-weight: 800;
 }
 
-@media (max-width: 560px) {
-  .excel-table.ex-steel-table,
-  .excel-table.ex-door-table,
-  .excel-table.ex-cabin-table,
-  .excel-table.ex-controller-table { max-width: 100%; }
-
+@container (max-width: 560px) {
+  .excel-table.ex-steel-table, .excel-table.ex-door-table, .excel-table.ex-cabin-table, .excel-table.ex-controller-table { max-width: 100%; }
   .excel-table td.ex-value-alt { font-size: 9px; }
   .excel-table input.ex-input-price { font-size: 10px; }
 }
+
 
 /* عرض ستون‌ها تا اعداد در موبایل بریده نشوند */
 .excel-table.ex-steel-table col.c-h { width: 10%; }
@@ -7188,11 +6873,11 @@ body:not(.light-mode) .excel-table {
 .excel-table.ex-cabin-table col.c-light { width: 12%; }
 .excel-table.ex-cabin-table col.c-color { width: 11%; }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .excel-table.ex-steel-table input.ex-input-price { font-size: 9px; padding: 2px 0; }
-  .excel-table.ex-cabin-table td.ex-value,
-  .excel-table.ex-cabin-table th.ex-label { font-size: 9px; }
+  .excel-table.ex-cabin-table td.ex-value, .excel-table.ex-cabin-table th.ex-label { font-size: 9px; }
 }
+
 
 
 /* ===== ?v=215 — مثل برگهٔ مشتری: فقط خودِ اعدادِ قرمز، بدون پس‌زمینه =====
@@ -7273,9 +6958,10 @@ body:not(.light-mode) #price-tables .price-warn {
   color: #ffd257;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   #price-tables .price-warn { font-size: 10.5px; padding: 0.4rem 0.5rem; }
 }
+
 
 /* ===== ?v=220 — ظاهر «لیست قیمت» مطابق خواستهٔ کارفرما: خط مشکی ضخیم دور هر بخش،
    ردیف‌های راه‌راه، خواناتر، و بدون انیمیشن نوری روی سرتیترهای انگلیسی ===== */
@@ -7383,10 +7069,11 @@ body:not(.light-mode) #price-tables .excel-table tbody tr:nth-child(even) th.ex-
 }
 
 /* در موبایل فونت‌ها همان اندازهٔ تنظیم‌شده می‌مانند تا هیچ عددی بریده نشود */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   #price-tables .excel-table { border-width: 2px; }
   #price-tables .excel-table th.ex-head { border-bottom-width: 2px; }
 }
+
 
 /* ===== ?v=220ب — همان ظاهر «لیست قیمت» برای جدول‌های ریز قیمت پیش‌فاکتور
    (کادر مشکی دور هر بخش + شبکهٔ مشکی؛ راه‌راه از قبل وجود دارد) ===== */
@@ -7412,11 +7099,11 @@ body:not(.light-mode) .bom-table td {
   border-color: rgba(207, 214, 221, 0.5);
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-table { border-width: 2px; }
-  .bom-table th,
-  .bom-table td { border-width: 1px; }
+  .bom-table th, .bom-table td { border-width: 1px; }
 }
+
 
 /* ===== ?v=221 — جدول‌های «لیست قیمت درب» در تب جدول قیمت‌ها ===== */
 #price-tables .ex-doorlist-table {
@@ -7483,11 +7170,12 @@ body:not(.light-mode) #price-tables .ex-doorlist-table tbody tr.ex-doorlist-row.
   color: #000000;
 }
 
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   #price-tables .ex-doorlist-table { max-width: 100%; }
   #price-tables .ex-doorlist-table th.ex-head-sub { font-size: 9.5px; }
   #price-tables .ex-doorlist-table td.ex-door-price { font-size: 10px; }
 }
+
 
 /* ===== ?v=222 — ویرایش دستی قیمت‌های لیست درب‌ها ===== */
 #price-tables .ex-doorlist-head {
@@ -7663,17 +7351,17 @@ body.dark-mode .sections-grid .section-cell .section-head {
   border-bottom-color: #cfd6dd !important;
 }
 
-@media (max-width: 768px) {
+@container (max-width: 768px) {
   .sections-grid {
     gap: 0.65rem;
   }
-
   .sections-grid .section-cell {
     border-width: 2.5px !important;
     border-radius: 11px !important;
     box-shadow: 0 2px 0 rgba(16, 20, 24, 0.14), 0 6px 14px rgba(16, 20, 24, 0.1);
   }
 }
+
 
 /* ===== ?v=228 — جدول‌های «محاسبهٔ کامل» و «تفکیکی» =====
    خواستهٔ کارفرما: گوشه‌های منحنی، حذف خطوط اتصال بخش‌ها، فاصلهٔ بیشتر بین بخش‌ها،
@@ -7877,35 +7565,25 @@ body:not(.light-mode) .bom-stages .bom-table td.c-band span {
 /* ── موبایل: عنوان «کارگاهی» کامل خوانده شود ──
    در گوشی ستون‌ها بسیار باریک‌اند؛ ستون «کارگاهی» کمی پهن‌تر می‌شود (از «توضیحات» و «شرح» کم شده)
    تا عنوانش افقی و کامل جا شود. */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-items .bom-table thead th.c-work {
     font-size: 8.5px !important;
     letter-spacing: -0.2px !important;
     padding: 0 !important;
     white-space: nowrap !important;
   }
-
-  .bom-items .bom-table col.col-band,
-  .bom-items .bom-table .c-band { width: 7% !important; }
-  .bom-items .bom-table col.col-gap,
-  .bom-items .bom-table .c-gap { width: 0.8% !important; }
-  .bom-items .bom-table col.col-no,
-  .bom-items .bom-table .c-no { width: 4.2% !important; }
-  .bom-items .bom-table col.col-name,
-  .bom-items .bom-table .c-name { width: 24.2% !important; }
-  .bom-items .bom-table col.col-qty,
-  .bom-items .bom-table .c-qty { width: 9.4% !important; }
-  .bom-items .bom-table col.col-unit,
-  .bom-items .bom-table .c-unit { width: 6.2% !important; }
-  .bom-items .bom-table col.col-price,
-  .bom-items .bom-table .c-price { width: 12.6% !important; }
-  .bom-items .bom-table col.col-total,
-  .bom-items .bom-table .c-total { width: 13.4% !important; }
-  .bom-items .bom-table col.col-note,
-  .bom-items .bom-table .c-note { width: 13.2% !important; }
-  .bom-items .bom-table col.col-work,
-  .bom-items .bom-table .c-work { width: 9% !important; }
+  .bom-items .bom-table col.col-band, .bom-items .bom-table .c-band { width: 7% !important; }
+  .bom-items .bom-table col.col-gap, .bom-items .bom-table .c-gap { width: 0.8% !important; }
+  .bom-items .bom-table col.col-no, .bom-items .bom-table .c-no { width: 4.2% !important; }
+  .bom-items .bom-table col.col-name, .bom-items .bom-table .c-name { width: 24.2% !important; }
+  .bom-items .bom-table col.col-qty, .bom-items .bom-table .c-qty { width: 9.4% !important; }
+  .bom-items .bom-table col.col-unit, .bom-items .bom-table .c-unit { width: 6.2% !important; }
+  .bom-items .bom-table col.col-price, .bom-items .bom-table .c-price { width: 12.6% !important; }
+  .bom-items .bom-table col.col-total, .bom-items .bom-table .c-total { width: 13.4% !important; }
+  .bom-items .bom-table col.col-note, .bom-items .bom-table .c-note { width: 13.2% !important; }
+  .bom-items .bom-table col.col-work, .bom-items .bom-table .c-work { width: 9% !important; }
 }
+
 
 /* ===== ?v=230 — ریزتنظیم‌های کارفرما =====
    ۱) ستون «کارگاهی» ۳۰٪ باریک‌تر + فونت سرستون و اعدادش کوچک‌تر
@@ -7973,51 +7651,43 @@ body:not(.light-mode) .bom-stages .stage-table td.c-note {
 }
 
 /* موبایل: همان تنظیم‌ها با نسبت کوچک‌تر */
-@media (max-width: 560px) {
-  .bom-items .bom-table col.col-work,
-  .bom-items .bom-table .c-work {
+@container (max-width: 560px) {
+  .bom-items .bom-table col.col-work, .bom-items .bom-table .c-work {
     width: 7.2% !important;
   }
-
-  .bom-items .bom-table col.col-note,
-  .bom-items .bom-table .c-note {
+  .bom-items .bom-table col.col-note, .bom-items .bom-table .c-note {
     width: 12.3% !important;
   }
-
   .bom-items .bom-table thead th.c-work {
     font-size: 6.6px !important;
     letter-spacing: 0 !important;
   }
-
   .bom-items .bom-table .c-work .bom-input {
     font-size: 0.46rem !important;
   }
 }
 
+
 /* ===== ?v=231 — موبایل: استفاده از فضای خالی دو طرف، کارگاهی باریک‌تر، توضیحات پهن‌تر =====
    کارفرما: «تو موبایل از هر دو طرف یکم فضای خالی داریم، ازش استفاده کن، کارگاهی رو کمتر کن،
    توضیحات رو بیشتر کن». کارتِ محاسبه در گوشی تا لبهٔ صفحه باز می‌شود و درصدها بازچینش می‌شوند. */
-@media (max-width: 560px) {
+@container (max-width: 560px) {
   .bom-panel-calc > .card {
     margin-inline: -6px;
     padding-left: 1px !important;
     padding-right: 1px !important;
   }
-
-  .bom-items .bom-table col.col-work,
-  .bom-items .bom-table .c-work {
+  .bom-items .bom-table col.col-work, .bom-items .bom-table .c-work {
     width: 6% !important;
   }
-
-  .bom-items .bom-table col.col-note,
-  .bom-items .bom-table .c-note {
+  .bom-items .bom-table col.col-note, .bom-items .bom-table .c-note {
     width: 17% !important;
   }
-
   .bom-items .bom-table thead th.c-work {
     font-size: 6.2px !important;
   }
 }
+
 
 /* قیمت واحد: اعداد قرمز (مثل ستون قیمت در فایل اکسل) */
 .bom-items,
