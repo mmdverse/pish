@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=236" />
-  <link rel="stylesheet" href="./copy-sheet.css?v=236" />
+  <link rel="stylesheet" href="./styles.css?v=237" />
+  <link rel="stylesheet" href="./copy-sheet.css?v=237" />
 </head>
 <body class="sheet-body">
   <header class="sheet-toolbar">
@@ -20,21 +20,30 @@
       </button>
       <div class="sheet-title-wrap">
         <span class="sheet-title"><i class="ri-layout-grid-line"></i> کپی شیت</span>
-        <span class="sheet-sub">۴ صفحه هم‌زمان — هر صفحه محاسبهٔ مستقل خودش را دارد</span>
+        <span class="sheet-sub" id="sheet-sub">هر شیت یک فاکتور مستقل با محاسبهٔ جدا</span>
       </div>
     </div>
 
     <div class="sheet-toolbar-side sheet-tools">
+      <button class="sheet-btn sheet-btn-primary" id="sheet-add-clone" title="افزودن شیت با همان مقادیر شیت فعال">
+        <i class="ri-file-copy-line"></i>
+        <span class="sheet-btn-label">کپی شیت</span>
+      </button>
+      <button class="sheet-btn" id="sheet-add-blank" title="افزودن شیت خالی">
+        <i class="ri-add-line"></i>
+        <span class="sheet-btn-label">شیت خالی</span>
+      </button>
+      <span class="sheet-total" id="sheet-total" title="جمع شیت‌های باز"></span>
       <div class="sheet-zoom">
         <button class="sheet-btn" id="sheet-zoom-out" title="کوچک‌نمایی"><i class="ri-subtract-line"></i></button>
         <button class="sheet-btn sheet-zoom-label" id="sheet-zoom-label" title="بازگشت به ۱۰۰٪">—</button>
         <button class="sheet-btn" id="sheet-zoom-in" title="بزرگ‌نمایی"><i class="ri-add-line"></i></button>
       </div>
-      <button class="sheet-btn sheet-btn-primary" id="sheet-fit" title="دیدن هر چهار صفحه در یک نگاه">
+      <button class="sheet-btn" id="sheet-fit" title="دیدن همهٔ شیت‌ها در یک صفحه">
         <i class="ri-aspect-ratio-line"></i>
         <span class="sheet-btn-label">همه در یک صفحه</span>
       </button>
-      <button class="sheet-btn" id="sheet-reload" title="بارگذاری مجدد هر چهار صفحه">
+      <button class="sheet-btn" id="sheet-reload" title="بارگذاری مجدد همهٔ شیت‌ها">
         <i class="ri-refresh-line"></i>
       </button>
       <button class="sheet-btn" id="sheet-theme" title="حالت شب و روز">
@@ -43,8 +52,8 @@
     </div>
   </header>
 
-  <main class="sheet-grid" id="sheet-grid"></main>
+  <main class="sheet-grid" id="sheet-grid" data-count="2"></main>
 
-  <script type="module" src="./src/sheet.js?v=236"></script>
+  <script type="module" src="./src/sheet.js?v=237"></script>
 </body>
 </html>

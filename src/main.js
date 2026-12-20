@@ -2074,6 +2074,7 @@ function updateCalculation() {
   syncAllPicked();
   scheduleFormFit();
   renderWarnings();
+  scheduleSheetBroadcast();
 }
 
 // ?v=177 — اندازه‌گیری متن همهٔ خانه‌های فرم و بازچینش «خانهٔ آخر» در هر کلید لازم نیست
@@ -3123,13 +3124,16 @@ if (themeBtn) {
   };
 }
 
-/* ===== ?v=235 — «کپی شیت» =====
-   دکمهٔ کنار شب/روز: صفحهٔ کپی شیت را باز می‌کند (چهار تب هم‌زمان).
-   داخل هر iframe آدرس با ?sheet=1&tab=… باز می‌شود: نوار بالا و فوتر پنهان می‌شوند و
-   همان تب فعال می‌شود؛ هر iframe نمونهٔ مستقلی از برنامه است، پس محاسباتش جداست. */
+/* ===== ?v=237 — «کپی شیت»: چند فاکتور هم‌زمان =====
+   دکمهٔ کنار شب/روز، صفحهٔ copy-sheet.html را در تب جدید باز می‌کند (فرم فعلی از دست نمی‌رود).
+   در آن صفحه هر شیت یک نمونهٔ کامل از همین برنامه در iframe است، پس محاسبات کاملاً جداست.
+   این‌جا فقط سه کار انجام می‌شود:
+   ۱) پاسخ به درخواست «مقادیر فاکتور فعلی» از پنجرهٔ کپی شیت (برای کپی اولیه)،
+   ۲) صدور/دریافت مقادیر یک شیت (کپی شیت از یک شیت به شیت دیگر)،
+   ۳) فرستادن نام مشتری و جمع کل هر شیت به نوار بالای کپی شیت. */
+
 const copySheetBtn = document.getElementById('copy-sheet-btn');
 if (copySheetBtn) {
-  // در تب جدید باز می‌شود تا فرمِ نیمه‌کارهٔ همین صفحه از دست نرود
   copySheetBtn.onclick = () => {
     const sheetWindow = window.open('./copy-sheet.html', '_blank');
     if (!sheetWindow) location.href = './copy-sheet.html';
@@ -3137,7 +3141,9 @@ if (copySheetBtn) {
 }
 
 const __camacParams = new URLSearchParams(location.search);
-if (__camacParams.get('sheet') === '1') {
+// var است تا در updateCalculation (که پیش از این نقطه اجرا می‌شود) خطای TDZ ندهد
+var SHEET_PANE = __camacParams.get('sheet') === '1';
+if (SHEET_PANE) {
   document.body.classList.add('sheet-pane');
   const wantedTab = __camacParams.get('tab');
   if (wantedTab && document.getElementById(`tab-${wantedTab}`)) {
@@ -3145,10 +3151,68 @@ if (__camacParams.get('sheet') === '1') {
   }
 }
 
-// تغییر تم از نوار کپی شیت روی همهٔ پنجره‌ها اعمال می‌شود
+function sheetInputsSnapshot() {
+  return { inputs: structuredClone(currentInputs) };
+}
+
+function applySheetInputs(payload) {
+  const inputs = payload && payload.inputs ? payload.inputs : {};
+  currentInputs = { ...buildInitialInputs(), ...withLegacyRail(structuredClone(inputs)) };
+  renderForm();
+  renderBomItems();
+  renderBomStages();
+  updateCalculation();
+  requestAnimationFrame(fitBomInputs);
+}
+
+let sheetBroadcastTimer = 0;
+function scheduleSheetBroadcast() {
+  if (!SHEET_PANE) return;
+  if (sheetBroadcastTimer) clearTimeout(sheetBroadcastTimer);
+  sheetBroadcastTimer = setTimeout(() => {
+    sheetBroadcastTimer = 0;
+    const ready = formReady();
+    window.parent.postMessage(
+      {
+        type: 'camac-sheet-state',
+        state: {
+          customerName: (currentInputs.customerName || '').trim(),
+          projectName: (currentInputs.projectName || '').trim(),
+          ready,
+          grandTotal: ready && lastResult ? lastResult.summary.grandTotal : null
+        }
+      },
+      '*'
+    );
+  }, 180);
+}
+
 window.addEventListener('message', (event) => {
-  const data = event.data;
-  if (data && data.type === 'camac-theme' && typeof data.light === 'boolean') {
+  const data = event.data || {};
+
+  if (data.type === 'camac-theme' && typeof data.light === 'boolean') {
     applyTheme(data.light);
+    return;
+  }
+
+  if (data.type === 'camac-sheet-source-request') {
+    // پنجرهٔ اصلی: مقادیر فاکتور فعلی به کپی شیت می‌رود تا شیت‌ها کپی آن باشند
+    event.source?.postMessage({ type: 'camac-sheet-source', state: sheetInputsSnapshot() }, '*');
+    return;
+  }
+
+  if (data.type === 'camac-sheet-export' && SHEET_PANE) {
+    event.source?.postMessage(
+      { type: 'camac-sheet-data', requestId: data.requestId, state: sheetInputsSnapshot() },
+      '*'
+    );
+    return;
+  }
+
+  if (data.type === 'camac-sheet-import' && SHEET_PANE) {
+    applySheetInputs(data.state);
+    scheduleSheetBroadcast();
   }
 });
+
+if (SHEET_PANE) scheduleSheetBroadcast();

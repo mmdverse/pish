@@ -1,5 +1,6 @@
-/* ===== ?v=235 — صفحهٔ «کپی شیت» =====
-   چیدمان ۴ صفحه (۴ تب) هم‌زمان، با بزرگ‌نمایی و حالت «همه در یک صفحه». */
+/* ===== ?v=237 — صفحهٔ «کپی شیت»: چند شیتِ فاکتور هم‌زمان =====
+   هر شیت یک نمونهٔ کامل و مستقل از برنامه است (iframe)، پس محاسبات هر شیت جداست.
+   چیدمان: ۱ شیت تک، ۲ شیت کنار هم، ۳ شیت (دومی‌ها + یکی تمام‌عرض)، ۴ شیت ۲×۲. */
 
 :root {
   --sheet-toolbar-h: 52px;
@@ -107,6 +108,11 @@ body.sheet-body.dark-sheet {
   transform: scale(0.96);
 }
 
+.sheet-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .sheet-btn-primary {
   background: var(--camac-yellow);
   color: #101418;
@@ -117,7 +123,7 @@ body.sheet-body.dark-sheet {
   background: #ffd24a;
 }
 
-.sheet-btn-primary.is-active {
+.sheet-btn.is-active {
   box-shadow: 0 0 0 2px rgba(255, 194, 14, 0.35);
 }
 
@@ -138,16 +144,54 @@ body.sheet-body.dark-sheet {
   background: transparent;
 }
 
-/* ── شبکهٔ چهار صفحه ── */
+.sheet-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 32px;
+  padding: 0 0.55rem;
+  border-radius: 9px;
+  background: rgba(255, 194, 14, 0.14);
+  border: 1px solid rgba(255, 194, 14, 0.35);
+  color: #ffd97a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sheet-total:empty {
+  display: none;
+}
+
+/* ── شبکهٔ شیت‌ها ── */
 .sheet-grid {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
   gap: var(--sheet-gap);
   padding: var(--sheet-gap);
   overflow: hidden;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.sheet-grid[data-count='2'] {
+  grid-template-columns: 1fr 1fr;
+}
+
+.sheet-grid[data-count='3'] {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.sheet-grid[data-count='3'] .sheet-pane:last-child {
+  grid-column: 1 / -1;
+}
+
+.sheet-grid[data-count='4'] {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
 }
 
 .sheet-pane {
@@ -169,14 +213,29 @@ body.sheet-body.dark-sheet .sheet-pane {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
-.sheet-pane.is-max {
-  grid-column: 1 / -1;
-  grid-row: 1 / -1;
+.sheet-pane.is-active {
+  box-shadow: 0 0 0 2px var(--camac-yellow), 0 2px 10px rgba(16, 20, 24, 0.1);
 }
 
-/* وقتی یک صفحه بزرگ شده، بقیه پنهان می‌شوند */
+.sheet-pane.is-active .sheet-pane-head {
+  background: #fff8e1;
+  border-bottom-color: #ffd873;
+}
+
+body.sheet-body.dark-sheet .sheet-pane.is-active .sheet-pane-head {
+  background: #2a2410;
+  border-bottom-color: #55430a;
+}
+
+.sheet-pane.is-max {
+  position: fixed;
+  inset: calc(var(--sheet-toolbar-h) + 4px) 8px 8px;
+  z-index: 40;
+  border-radius: 12px;
+}
+
 .sheet-grid.has-max .sheet-pane:not(.is-max) {
-  display: none;
+  visibility: hidden;
 }
 
 .sheet-pane-head {
@@ -190,6 +249,8 @@ body.sheet-body.dark-sheet .sheet-pane {
   background: #f3f5f7;
   border-bottom: 1px solid #dde2e7;
   font-size: 0.72rem;
+  cursor: pointer;
+  user-select: none;
 }
 
 body.sheet-body.dark-sheet .sheet-pane-head {
@@ -200,7 +261,7 @@ body.sheet-body.dark-sheet .sheet-pane-head {
 .sheet-pane-title {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
   font-weight: 800;
   color: #2f3338;
   white-space: nowrap;
@@ -214,6 +275,43 @@ body.sheet-body.dark-sheet .sheet-pane-title {
 
 .sheet-pane-title i {
   color: #b98700;
+}
+
+.sheet-pane-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ffc20e;
+  color: #191400;
+  font-size: 0.66rem;
+  font-weight: 900;
+}
+
+.sheet-pane-sub {
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.sheet-body.dark-sheet .sheet-pane-sub {
+  color: #93a1ae;
+}
+
+.sheet-pane-amount {
+  font-weight: 800;
+  color: #0f766e;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+body.sheet-body.dark-sheet .sheet-pane-amount {
+  color: #5eead4;
 }
 
 .sheet-pane-actions {
@@ -239,6 +337,11 @@ body.sheet-body.dark-sheet .sheet-pane-title {
 .sheet-pane-actions button:hover {
   border-color: #b98700;
   color: #b98700;
+}
+
+.sheet-pane-actions button[data-act='close']:hover {
+  border-color: #dc2626;
+  color: #dc2626;
 }
 
 body.sheet-body.dark-sheet .sheet-pane-actions button {
@@ -314,8 +417,8 @@ body.sheet-body.dark-sheet .sheet-loading {
   }
 }
 
-/* ── موبایل: نوار ابزار دو ردیفهٔ جمع‌وجور + یک ستون که با اسکرول می‌رود ── */
-@media (max-width: 700px) {
+/* ── موبایل ── */
+@media (max-width: 760px) {
   .sheet-sub {
     display: none;
   }
@@ -351,25 +454,37 @@ body.sheet-body.dark-sheet .sheet-loading {
     font-size: 0.86rem;
   }
 
-  .sheet-grid {
+  .sheet-grid,
+  .sheet-grid[data-count='2'],
+  .sheet-grid[data-count='3'],
+  .sheet-grid[data-count='4'] {
     grid-template-columns: 1fr;
     grid-template-rows: none;
-    grid-auto-rows: minmax(230px, 30vh);
+    grid-auto-rows: minmax(260px, 40vh);
     overflow-y: auto;
   }
 
-  .sheet-pane.is-max {
+  .sheet-grid[data-count='3'] .sheet-pane:last-child {
     grid-column: auto;
-    grid-row: auto;
   }
+
+  .sheet-pane.is-active {
+  box-shadow: 0 0 0 2px var(--camac-yellow), 0 2px 10px rgba(16, 20, 24, 0.1);
 }
 
-/* عنوان هر صفحه: کلیک = بزرگ‌نمایی همان صفحه */
-.sheet-pane-head {
-  cursor: pointer;
-  user-select: none;
+.sheet-pane.is-active .sheet-pane-head {
+  background: #fff8e1;
+  border-bottom-color: #ffd873;
 }
 
-.sheet-pane-head .sheet-pane-actions button {
-  cursor: pointer;
+body.sheet-body.dark-sheet .sheet-pane.is-active .sheet-pane-head {
+  background: #2a2410;
+  border-bottom-color: #55430a;
+}
+
+.sheet-pane.is-max {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+  }
 }
