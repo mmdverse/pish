@@ -537,6 +537,25 @@ body.sheet-body {
     display: none;
   }
 
+  /* ?v=245 — نام دکمه‌های «کپی شیت» و «شیت خالی» روی گوشی هم دیده شود */
+  .sheet-shell [data-role='add-clone'] .sheet-btn-label,
+  .sheet-shell [data-role='add-blank'] .sheet-btn-label,
+  .sheet-shell [data-role='close'] .sheet-btn-label {
+    display: inline;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .sheet-shell [data-role='add-clone'],
+  .sheet-shell [data-role='add-blank'] {
+    padding: 0 0.5rem;
+    gap: 0.25rem;
+  }
+
+  .sheet-shell [data-role='add-clone'] .sheet-btn-label {
+    color: #101418;
+  }
+
   .sheet-shell .sheet-toolbar {
     flex-wrap: wrap;
     row-gap: 0.3rem;
