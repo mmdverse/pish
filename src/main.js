@@ -1057,11 +1057,14 @@ function queueRingPaint() {
 function paintBomRings() {
   const host = document.getElementById('bom-items');
   if (!host) return;
-  const scroller = host.querySelector('.bom-ring-host');
   const layer = host.querySelector('.bom-rings');
+  if (layer) layer.textContent = '';
+  // ?v=229 — هر دسته دیگر جدول مستقل با قاب CSS خودش است؛ کادرهای اضافی لازم نیستند
+  return;
+  /* eslint-disable no-unreachable */
+  const scroller = host.querySelector('.bom-ring-host');
   const table = scroller && scroller.querySelector('.bom-table');
   if (!layer || !table || !table.tBodies || !table.tBodies[0]) return;
-  layer.textContent = '';
   const hr = host.getBoundingClientRect();
   const tr = table.getBoundingClientRect();
   if (!tr.width || !tr.height) return; // تب پنهان است
@@ -1244,22 +1247,37 @@ function renderBomItems() {
     )}</span><span class="bar-unit">تومان</span></td>`
   });
 
-  // نوار عمودی دسته‌بندی: هر گروه یک خانهٔ rowspan‌دار (مثل ستون کنارِ ردیف در اکسل)
-  const bodyRows = [];
+  // ?v=229 — هر دسته (ریل و متعلقات، درب، موتور، …) یک «جدول جدا» با قاب، گوشه‌های منحنی و
+  // نوار زرد مستقل خودش است؛ نه یک جدول واحد با ردیف خالی بین بخش‌ها.
+  const groups = [];
   for (let i = 0; i < rows.length; ) {
     let j = i;
     while (j < rows.length && rows[j].band === rows[i].band) j += 1;
-    const span = j - i;
-    for (let k = i; k < j; k += 1) {
-      const bandCell =
-        k === i ? `<td class="c-band" rowspan="${span}"><span>${rows[i].band || '—'}</span></td>` : '';
-      // ?v=195 — کلاس‌های مرزِ بخش: خط ضخیم روی همان خطوط موجود جدول کشیده می‌شود
-      const groupCls = `bom-group-row${k === i ? ' bom-group-first' : ''}${k === j - 1 ? ' bom-group-last' : ''}`;
-      bodyRows.push(`<tr class="${rows[k].cls}${rows[k].cls ? ' ' : ''}${groupCls}">${bandCell}${rows[k].cells}</tr>`);
-    }
-    if (j < rows.length) bodyRows.push(`<tr class="bom-spacer"><td colspan="10"></td></tr>`);
+    groups.push({ band: rows[i].band, rows: rows.slice(i, j) });
     i = j;
   }
+
+  const colgroupHTML = `<colgroup>
+            <col class="col-band"><col class="col-gap"><col class="col-no"><col class="col-name"><col class="col-qty">
+            <col class="col-unit"><col class="col-price"><col class="col-total"><col class="col-note"><col class="col-work">
+          </colgroup>`;
+  const headHTML = `<thead>
+            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد</th><th class="c-total">قیمت کل</th><th class="c-note">توضیحات</th><th class="c-work">کارگاهی</th></tr>
+          </thead>`;
+  const groupTables = groups
+    .map((group) => {
+      const body = group.rows
+        .map((row, k) => {
+          const bandCell =
+            k === 0 ? `<td class="c-band" rowspan="${group.rows.length}"><span>${group.band || '—'}</span></td>` : '';
+          return `<tr class="${row.cls}">${bandCell}${row.cells}</tr>`;
+        })
+        .join('');
+      // سرستون فقط برای دسته‌های اصلی تکرار می‌شود؛ کارت‌های کوچک (سود/مالیات/جمع) بدون سرستون می‌مانند
+      const head = group.rows.length >= 4 ? headHTML : '';
+      return `<table class="bom-table">${colgroupHTML}${head}<tbody>${body}</tbody></table>`;
+    })
+    .join('');
 
   const costGroups = [
     ["بدون استاندارد", [["نصب هر توقف", s.perStop], ["نصب کل", s.installCostProject]]],
@@ -1288,16 +1306,7 @@ function renderBomItems() {
   host.innerHTML = `
     <div class="bom-stage">
       <div class="bom-scroll bom-ring-host">
-        <table class="bom-table">
-          <colgroup>
-            <col class="col-band"><col class="col-gap"><col class="col-no"><col class="col-name"><col class="col-qty">
-            <col class="col-unit"><col class="col-price"><col class="col-total"><col class="col-note"><col class="col-work">
-          </colgroup>
-          <thead>
-            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد</th><th class="c-total">قیمت کل</th><th class="c-note">توضیحات</th><th class="c-work">کارگاهی</th></tr>
-          </thead>
-          <tbody>${bodyRows.join('')}</tbody>
-        </table>
+        ${groupTables}
       </div>
     </div>
     <div class="bom-rings" aria-hidden="true"></div>
@@ -1838,8 +1847,9 @@ function renderBomStages() {
         <td class="c-total" colspan="2"><span class="bar-value">${fmt(Math.round(stage.total || 0))}</span><span class="bar-unit">تومان</span></td>`
     ], 'bom-row-total bom-row-final');
 
-    const rowsHtml = groups
-      .map((group, groupIndex) => {
+    // ?v=229 — هر گروه داخل بخش تفکیکی هم جدول جدا با قاب و گوشه‌های منحنی خودش است
+    const tableHtml = groups
+      .map((group) => {
         const rows = group.rows
           .map(
             (cells, i) =>
@@ -1852,8 +1862,8 @@ function renderBomStages() {
               }${cells}</tr>`
           )
           .join('');
-        const spacer = groupIndex < groups.length - 1 ? '<tr class="bom-spacer"><td colspan="9"></td></tr>' : '';
-        return rows + spacer;
+        const head = group.rows.length >= 4 ? thead : '';
+        return `<table class="bom-table stage-table">${colgroup}${head}<tbody>${rows}</tbody></table>`;
       })
       .join('');
 
@@ -1867,7 +1877,7 @@ function renderBomStages() {
     return `<section class="stage-block" data-stage="${stage.key}">
         ${enCard}
         <div class="stage-table-wrap">
-          <table class="bom-table stage-table">${colgroup}${thead}<tbody>${rowsHtml}</tbody></table>
+          ${tableHtml}
         </div>
       </section>`;
   });

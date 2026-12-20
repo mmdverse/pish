@@ -7848,3 +7848,61 @@ body:not(.light-mode) #bom-stages .bom-table td.c-band span {
 #bom-stages .bom-table thead th:last-child {
   border-top-left-radius: 13px !important;
 }
+
+/* ===== ?v=229 — هر بخش یک جدولِ جدا با قاب و گوشه‌های منحنی مستقل =====
+   کارفرما: «کلِ جدول‌های بخش محاسبهٔ کامل را در یک جدول واحد گذاشتی، درحالی‌که باید جدا باشند؛
+   ریل و متعلقات گوشه‌های منحنی خودش را داشته باشد، درب هم مال خودش.»
+   رندر حالا برای هر دسته یک <table> جدا می‌سازد؛ اینجا فقط فاصلهٔ بین کارت‌ها و ریزتنظیم‌هاست. */
+
+#bom-items .bom-scroll > .bom-table + .bom-table,
+#bom-stages .stage-table-wrap > .bom-table + .bom-table {
+  margin-top: 18px !important;
+}
+
+/* چون هر کارت سرستون خودش را دارد، خط بالای ردیف اول و پایین ردیف آخر لازم نیست */
+#bom-items .bom-table tbody tr:first-child > td,
+#bom-items .bom-table tbody tr:last-child > td,
+#bom-stages .bom-table tbody tr:first-child > td,
+#bom-stages .bom-table tbody tr:last-child > td {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+/* نوار زرد هر کارت: گوشهٔ پایین سمت راست هم منحنی تا کارت بسته دیده شود */
+#bom-items .bom-table tbody tr:last-child td.c-band,
+#bom-stages .bom-table tbody tr:last-child td.c-band {
+  border-bottom-right-radius: 13px !important;
+}
+
+/* ── موبایل: عنوان «کارگاهی» کامل خوانده شود ──
+   در گوشی ستون‌ها بسیار باریک‌اند؛ ستون «کارگاهی» کمی پهن‌تر می‌شود (از «توضیحات» و «شرح» کم شده)
+   تا عنوانش افقی و کامل جا شود. */
+@media (max-width: 560px) {
+  #bom-items .bom-table thead th.c-work {
+    font-size: 8.5px !important;
+    letter-spacing: -0.2px !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  #bom-items .bom-table col.col-band,
+  #bom-items .bom-table .c-band { width: 7% !important; }
+  #bom-items .bom-table col.col-gap,
+  #bom-items .bom-table .c-gap { width: 0.8% !important; }
+  #bom-items .bom-table col.col-no,
+  #bom-items .bom-table .c-no { width: 4.2% !important; }
+  #bom-items .bom-table col.col-name,
+  #bom-items .bom-table .c-name { width: 24.2% !important; }
+  #bom-items .bom-table col.col-qty,
+  #bom-items .bom-table .c-qty { width: 9.4% !important; }
+  #bom-items .bom-table col.col-unit,
+  #bom-items .bom-table .c-unit { width: 6.2% !important; }
+  #bom-items .bom-table col.col-price,
+  #bom-items .bom-table .c-price { width: 12.6% !important; }
+  #bom-items .bom-table col.col-total,
+  #bom-items .bom-table .c-total { width: 13.4% !important; }
+  #bom-items .bom-table col.col-note,
+  #bom-items .bom-table .c-note { width: 13.2% !important; }
+  #bom-items .bom-table col.col-work,
+  #bom-items .bom-table .c-work { width: 9% !important; }
+}
