@@ -1059,8 +1059,6 @@ function paintBomRings() {
   if (!host) return;
   const scroller = host.querySelector('.bom-ring-host');
   const layer = host.querySelector('.bom-rings');
-  // ?v=225 — جلوهٔ «درخشش دور دسته‌ها» حذف شد؛ اگر لایه پنهان باشد کاری لازم نیست
-  if (!layer || !layer.offsetParent) return;
   const table = scroller && scroller.querySelector('.bom-table');
   if (!layer || !table || !table.tBodies || !table.tBodies[0]) return;
   layer.textContent = '';
@@ -1169,7 +1167,7 @@ function renderBomItems() {
         : `<td class="c-price"><input class="bom-input${mark(`F${it.row}`)}" data-override-cell="F${it.row}" data-override-type="number" inputmode="numeric" value="${formatMoney(it.unitPrice)}"></td>`;
     const note =
       it.row === undefined || it.row === null ? emptyExtra : noteCell(`C${it.row}`) + workshopCell(`B${it.row}`, it.qty);
-    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit"><span>${it.unit || '—'}</span></td>${priceCell}<td class="c-total">${fmt(it.total)}</td>${note}`;
+    return `<td class="c-gap"></td><td class="c-no">${toFa(n)}</td><td class="c-name">${it.name}</td>${qtyCell}<td class="c-unit">${it.unit}</td>${priceCell}<td class="c-total">${fmt(it.total)}</td>${note}`;
   };
   const profitCells = (label, base, rate, amount) => `<td class="c-gap"></td><td class="c-no">—</td><td class="c-name">${label}<span class="bom-row-sub">جمع: ${fmt(ceil100k(base + amount))}</span></td><td class="c-qty">${toFa(Math.round(rate * 10000) / 100)}٪</td><td class="c-unit">درصد</td><td class="c-price">${fmt(Math.round(base))}</td><td class="c-total">${fmt(Math.round(amount))}</td>${emptyExtra}`;
 
@@ -1247,22 +1245,19 @@ function renderBomItems() {
   });
 
   // نوار عمودی دسته‌بندی: هر گروه یک خانهٔ rowspan‌دار (مثل ستون کنارِ ردیف در اکسل)
-  // ?v=225 — به‌جای ستون باریکِ عمودیِ دسته در کنار جدول، مثل مدل کارفرما یک نوار افقی
-  // تمام‌عرض («عنوان دسته») بالای ردیف‌های همان دسته می‌آید؛ ساده و دوبعدی، بدون فاصله‌های خالی.
   const bodyRows = [];
   for (let i = 0; i < rows.length; ) {
     let j = i;
     while (j < rows.length && rows[j].band === rows[i].band) j += 1;
-    if (rows[i].band) {
-      bodyRows.push(
-        `<tr class="bom-group-head"><th colspan="9" scope="colgroup">${escapeHtml(rows[i].band)}</th></tr>`
-      );
-    }
+    const span = j - i;
     for (let k = i; k < j; k += 1) {
+      const bandCell =
+        k === i ? `<td class="c-band" rowspan="${span}"><span>${rows[i].band || '—'}</span></td>` : '';
       // ?v=195 — کلاس‌های مرزِ بخش: خط ضخیم روی همان خطوط موجود جدول کشیده می‌شود
       const groupCls = `bom-group-row${k === i ? ' bom-group-first' : ''}${k === j - 1 ? ' bom-group-last' : ''}`;
-      bodyRows.push(`<tr class="${rows[k].cls}${rows[k].cls ? ' ' : ''}${groupCls}">${rows[k].cells}</tr>`);
+      bodyRows.push(`<tr class="${rows[k].cls}${rows[k].cls ? ' ' : ''}${groupCls}">${bandCell}${rows[k].cells}</tr>`);
     }
+    if (j < rows.length) bodyRows.push(`<tr class="bom-spacer"><td colspan="10"></td></tr>`);
     i = j;
   }
 
@@ -1295,11 +1290,11 @@ function renderBomItems() {
       <div class="bom-scroll bom-ring-host">
         <table class="bom-table">
           <colgroup>
-            <col class="col-gap"><col class="col-no"><col class="col-name"><col class="col-qty">
+            <col class="col-band"><col class="col-gap"><col class="col-no"><col class="col-name"><col class="col-qty">
             <col class="col-unit"><col class="col-price"><col class="col-total"><col class="col-note"><col class="col-work">
           </colgroup>
           <thead>
-            <tr><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد</th><th class="c-total">قیمت کل</th><th class="c-note">توضیحات</th><th class="c-work">کارگاهی</th></tr>
+            <tr><th class="c-band" aria-label="دسته‌بندی"></th><th class="c-gap"></th><th class="c-no">ردیف</th><th class="c-name">شرح</th><th class="c-qty">تعداد</th><th class="c-unit">واحد</th><th class="c-price">قیمت واحد</th><th class="c-total">قیمت کل</th><th class="c-note">توضیحات</th><th class="c-work">کارگاهی</th></tr>
           </thead>
           <tbody>${bodyRows.join('')}</tbody>
         </table>
@@ -1718,11 +1713,12 @@ function renderBomStages() {
   }
 
   const colgroup = `<colgroup>
-      <col class="col-gap"><col class="col-no"><col class="col-name">
+      <col class="col-band"><col class="col-gap"><col class="col-no"><col class="col-name">
       <col class="col-qty"><col class="col-unit"><col class="col-price"><col class="col-total"><col class="col-note">
     </colgroup>`;
   const thead = `<thead>
       <tr>
+        <th class="c-band" aria-label="دسته‌بندی"></th>
         <th class="c-gap"></th>
         <th class="c-no">ردیف</th>
         <th class="c-name">شرح</th>
@@ -1758,7 +1754,7 @@ function renderBomStages() {
       return `<td class="c-gap"></td><td class="c-no">${toFa(counter)}</td>
         <td class="c-name">${escapeHtml(label)}${subLine}</td>
         <td class="c-qty">${qty === null || qty === undefined || qty === '' ? dash : qty}</td>
-        <td class="c-unit"><span>${unit || dash}</span></td>
+        <td class="c-unit">${unit || dash}</td>
         <td class="c-price">${unitPrice === null || unitPrice === undefined || unitPrice === '' ? dash : unitPrice}</td>
         <td class="c-total">${total === null || total === undefined || total === '' ? dash : total}</td>
         ${note || '<td class="c-note"></td>'}`;
@@ -1842,14 +1838,22 @@ function renderBomStages() {
         <td class="c-total" colspan="2"><span class="bar-value">${fmt(Math.round(stage.total || 0))}</span><span class="bar-unit">تومان</span></td>`
     ], 'bom-row-total bom-row-final');
 
-    // ?v=225 — همان طرح مدل کارفرما: نوار افقی عنوان دسته داخل جدول، بدون ستون عمودی و بدون ردیف خالی
     const rowsHtml = groups
-      .map((group) => {
-        const head = group.label
-          ? `<tr class="bom-group-head"><th colspan="8" scope="colgroup">${escapeHtml(group.label)}</th></tr>`
-          : '';
-        const body = group.rows.map((cells) => `<tr class="${group.cls}">${cells}</tr>`).join('');
-        return head + body;
+      .map((group, groupIndex) => {
+        const rows = group.rows
+          .map(
+            (cells, i) =>
+              `<tr class="${group.cls}">${
+                i === 0
+                  ? `<td class="c-band" rowspan="${group.rows.length}">${
+                      group.label ? `<span>${escapeHtml(group.label)}</span>` : ''
+                    }</td>`
+                  : ''
+              }${cells}</tr>`
+          )
+          .join('');
+        const spacer = groupIndex < groups.length - 1 ? '<tr class="bom-spacer"><td colspan="9"></td></tr>' : '';
+        return rows + spacer;
       })
       .join('');
 
