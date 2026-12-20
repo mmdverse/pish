@@ -8176,14 +8176,18 @@ body:not(.light-mode) #bom-items .bom-table tbody tr.bom-row-tax + tr.bom-row-no
   line-height: 1;
 }
 
+/* ?v=246 — نام دکمهٔ «کپی شیت» در صفحهٔ اصلی روی موبایل هم دیده شود */
 @media (max-width: 720px) {
   .copy-sheet-btn {
-    padding: 0 !important;
-    width: 34px !important;
+    padding: 0 0.45rem !important;
+    width: auto !important;
+    min-width: 0;
+    gap: 0.25rem;
+    font-size: 0.7rem !important;
   }
 
   .copy-sheet-btn .copy-sheet-label {
-    display: none;
+    display: inline;
   }
 }
 
