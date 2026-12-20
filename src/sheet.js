@@ -48,7 +48,6 @@ export function mountCopySheet(root, options = {}) {
           <i class="ri-add-line"></i>
           <span class="sheet-btn-label">شیت خالی</span>
         </button>
-        <span class="sheet-total" data-role="total" title="جمع شیت‌های باز"></span>
         <div class="sheet-zoom">
           <button type="button" class="sheet-btn" data-role="zoom-out" title="کوچک‌نمایی"><i class="ri-subtract-line"></i></button>
           <button type="button" class="sheet-btn sheet-zoom-label" data-role="zoom-label" title="بازگشت به ۱۰۰٪">—</button>
@@ -76,7 +75,6 @@ export function mountCopySheet(root, options = {}) {
   const fitBtn = el('fit');
   const themeBtn = el('theme');
   const themeIcon = el('theme-icon');
-  const totalEl = el('total');
   const addCloneBtn = el('add-clone');
   const addBlankBtn = el('add-blank');
   const reloadBtn = el('reload');
@@ -247,7 +245,6 @@ export function mountCopySheet(root, options = {}) {
     grid.classList.toggle('has-max', state.maxId !== null);
     syncGrid();
     layout();
-    updateTotal();
   }
 
   /* ── بزرگ‌نمایی شیت ── */
@@ -356,19 +353,6 @@ export function mountCopySheet(root, options = {}) {
       live && live.ready && typeof live.grandTotal === 'number' ? `${FA(live.grandTotal)} تومان` : '';
   }
 
-  function updateTotal() {
-    if (!totalEl) return;
-    const totals = sheets
-      .map((sheet) => (sheet.live && sheet.live.ready ? sheet.live.grandTotal : null))
-      .filter((value) => typeof value === 'number');
-    if (!totals.length) {
-      totalEl.textContent = '';
-      return;
-    }
-    const sum = totals.reduce((acc, value) => acc + value, 0);
-    totalEl.innerHTML = `<i class="ri-sum-machine-line"></i> جمع ${FA(totals.length)} شیت: ${FA(sum)} تومان`;
-  }
-
   /* ── تم ── */
   const currentThemeIsLight = () => localStorage.getItem('camac_theme') !== 'dark';
 
@@ -418,8 +402,7 @@ export function mountCopySheet(root, options = {}) {
       if (sheet.live && sheet.live.ready) state.activeId = sheet.id;
       renderSheetHead(sheet);
       sheets.forEach((item) => item.section.classList.toggle('is-active', item.id === state.activeId));
-      updateTotal();
-      return;
+        return;
     }
 
     if (data.type === 'camac-sheet-data') {
