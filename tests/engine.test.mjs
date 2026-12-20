@@ -9,6 +9,7 @@ import { SheetModel } from '../src/calculations/formulaEngine.js';
 import sheetGraph from '../src/calculations/sheetGraph.js';
 import sheetLiterals from '../src/calculations/sheetLiterals.js';
 import { DEFAULT_SETTINGS } from '../src/core/defaults.js';
+import { DOOR_PRICE_LIST, DOOR_PRICE_HEIGHTS } from '../src/calculations/doorPriceList.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -485,4 +486,38 @@ test('برند ریل بدون قیمت (M.F) اخطار می‌دهد و با �
   priced.unitPrices = { ...priced.unitPrices, P24: 20000000, P26: 40000000, P28: 60000000 };
   const fixed = calculateInvoice({ ...DEFAULT_INPUTS, railBrand: 'M.F' }, priced);
   assert.equal(fixed.railPriceWarning, '');
+});
+
+// ?v=221 — لیست قیمت درب‌های تب «جدول قیمت‌ها» باید عیناً از فرمول‌های N12/Q12 بیاید
+test('لیست قیمت درب‌ها با فرمول‌های اکسل یکی است', () => {
+  assert.deepEqual(DOOR_PRICE_HEIGHTS, [200, 210, 220, 230, 240]);
+  const groups = DOOR_PRICE_LIST['200'];
+  assert.equal(groups.length, 6);
+  const pick = (brand, type, w, l) => {
+    const group = groups.find((g) => g.brand === brand && g.type === type);
+    return group && group.rows.find((r) => r.w === w && r.l === l);
+  };
+  assert.deepEqual(pick('یاران', 'تلسکوپی', 80, 2), { w: 80, l: 2, floor: 35300000, cabin: 54700000 });
+  assert.deepEqual(pick('یاران', 'تلسکوپی', 110, 3), { w: 110, l: 3, floor: 42100000, cabin: 61000000 });
+  assert.deepEqual(pick('سماتیک', 'سانترال', 110, 2), { w: 110, l: 2, floor: 42250000, cabin: 61780000 });
+  assert.deepEqual(pick('سلکوم یاران', 'سانترال', 90, 2), { w: 90, l: 2, floor: 42100000, cabin: 60300000 });
+  // سماتیک سه‌لته در اکسل قیمت ندارد
+  assert.equal(pick('سماتیک', 'تلسکوپی', 80, 3), undefined);
+
+  // مقایسهٔ مستقیم با موتور فرمول (جلوگیری از قدیمی‌شدن فایل تولیدشده)
+  const samples = [
+    ['سماتیک', 'تلسکوپی', 70, 2],
+    ['یاران', 'سانترال', 120, 2],
+    ['سلکوم یاران', 'تلسکوپی', 100, 2]
+  ];
+  samples.forEach(([brand, type, width, leaves]) => {
+    const model = new SheetModel({
+      formulas: sheetGraph,
+      literals: sheetLiterals,
+      overrides: { N11: brand, O11: type, P11: width, Q11: leaves, R11: 200 }
+    });
+    const row = pick(brand, type, width, leaves);
+    assert.equal(row.floor, Math.round(Number(model.getCell('N12'))));
+    assert.equal(row.cabin, Math.round(Number(model.getCell('Q12'))));
+  });
 });

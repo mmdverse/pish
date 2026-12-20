@@ -7,6 +7,7 @@ import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from './core/options.js';
 import { modelPriceValue } from './core/modelPrices.js';
 import { workshopValue } from './core/workshopMirror.js';
 import sheetGraph from './calculations/sheetGraph.js';
+import { DOOR_PRICE_LIST, DOOR_PRICE_HEIGHTS } from './calculations/doorPriceList.js';
 
 // ستون‌های «توضیحات» (C) و «کارگاهی» (B) شیت اکسل، برای ردیف‌های ۳۵ تا ۱۷۹
 const SHEET_NOTES = {};
@@ -2186,16 +2187,6 @@ function renderRailMotorBlock(result) {
         model: row.model,
         cells: row.cells.map((cell) => ({ cell, value: modelPriceValue(cell, settings.unitPrices) }))
       }));
-  const motorRows = analysis
-    ? analysis.motor
-    : [
-        [{ label: 'برند موتور:', value: '' }, { label: 'ظرفیت:', value: '' }, { label: 'سرعت:', value: '' }, { label: 'نوع موتور:', value: '' }],
-        [{ label: 'قطر فلکه:', value: '' }, { label: 'توان:', value: '' }, { label: 'آمپر:', value: '' }, { label: 'تعداد شیار:', value: '' }],
-        [{ label: 'قطر سیم بکسل:', value: '' }, { label: 'نهایت کورس:', value: '' }, { label: 'گام فلکه:', value: '' }, { label: 'انکودر:', value: '' }]
-      ];
-  const motorBrand = String((analysis && analysis.motorBrand) || currentInputs.motorBrand || '');
-  const motorPrice = analysis ? analysis.motorPrice : Number((settings.motorPrices || {})[motorBrand] || 0);
-
   // ستون‌ها از راست به چپ: U، T، S، R (موتور) و Q، P، O، N (ریل)
   const rev = (list) => list.slice().reverse();
   // ?v=207 — خانه‌های بدون قیمت در اکسل خالی‌اند (مثلاً ستون M.F)
@@ -2203,7 +2194,6 @@ function renderRailMotorBlock(result) {
     const n = Number(value);
     return Number.isFinite(n) && n !== 0 ? formatMoney(n) : '';
   };
-  const value = (v) => (v === null || v === undefined ? '' : String(v));
   const railInput = (cell, cellValue) =>
     `<input class="ex-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}" value="${money(cellValue)}">`;
 
@@ -2230,175 +2220,75 @@ function renderRailMotorBlock(result) {
         </tbody>
       </table>`;
 
-  const labelRow = (row) => row.map((field) => `<td class="ex-label">${field.label}</td>`).join('');
-  const valueRow = (row) => row.map((field) => `<td class="ex-value">${value(field.value)}</td>`).join('');
-
-  const motorTable = `
-      <table class="excel-table ex-motor-table">
-        <colgroup>
-          <col class="ex-col-brand"><col class="ex-col-cap"><col class="ex-col-num"><col class="ex-col-type">
-        </colgroup>
-        <tbody>
-          <tr><th class="ex-head ex-head-motor" colspan="4">موتور</th></tr>
-          <tr class="ex-row-labels">${labelRow(motorRows[0])}</tr>
-          <tr class="ex-row-values">${valueRow(motorRows[0])}</tr>
-          <tr class="ex-row-labels">${labelRow(motorRows[1])}</tr>
-          <tr class="ex-row-values">${valueRow(motorRows[1])}</tr>
-          <tr class="ex-row-labels">${labelRow(motorRows[2])}</tr>
-          <tr class="ex-row-values">${valueRow(motorRows[2])}</tr>
-          <tr class="ex-row-total">
-            <th class="ex-label ex-total-label" colspan="2">قیمت:</th>
-            <td class="ex-total" colspan="2">
-              <input class="ex-input ex-input-total" type="text" inputmode="numeric" data-money="1" data-price-setting="E14" data-catalog="motorPrices" data-catalog-key="${motorBrand}" value="${motorPrice ? formatMoney(motorPrice) : ''}">
-            </td>
-          </tr>
-        </tbody>
-      </table>`;
-
+  // ?v=221 — کارفرما: «جدول‌های تحلیل حذف شوند، ریل بماند» → جدول موتور از تب قیمت‌ها برداشته شد
   return `
-    <div class="excel-block" data-excel-block="rail-motor">
+    <div class="excel-block" data-excel-block="rail">
       ${railTable}
-      ${motorTable}
     </div>`;
 }
 
-// ?v=213 — جدول‌های «استیل درب‌ها»، «درب»، «کابین» و «تابلو فرمان» به شکل برگهٔ اکسل (بدون عنوان انگلیسی)
-function renderPriceSheetTables(result) {
+// ?v=221 — لیست قیمت درب‌ها به سبک لیست قیمت کارخانه (سماتیک / یاران / سلکوم یاران × تلسکوپی/سانترال)
+// داده‌ها از فرمول‌های N12/Q12 فایل اکسل ۱۲۵ تولید می‌شود (src/calculations/doorPriceList.js)
+function renderDoorPriceLists(result) {
   const vals = (result && result.priceAnalysis && result.priceAnalysis.values) || {};
-  const money = (v) => {
-    const n = Number(v);
-    return Number.isFinite(n) && n !== 0 ? formatMoney(n) : n === 0 ? '0' : '';
+  const heightValue = Number(vals.R11);
+  const height = DOOR_PRICE_HEIGHTS.includes(heightValue) ? heightValue : 200;
+  const groups = DOOR_PRICE_LIST[String(height)] || DOOR_PRICE_LIST['200'] || [];
+  const brand = String(vals.N11 || currentInputs.landingDoorBrand || '');
+  const type = String(vals.O11 || currentInputs.doorType || '');
+  const width = Number(vals.P11);
+  const leaves = Number(vals.Q11);
+  const price = (v) => (v === null || v === undefined ? '—' : formatMoney(v));
+
+  return groups
+    .map((group) => {
+      const groupActive = group.brand === brand && group.type === type;
+      const rows = group.rows
+        .map((row) => {
+          const active = groupActive && row.w === width && row.l === leaves;
+          return `<tr class="ex-doorlist-row${active ? ' is-active' : ''}" data-door-brand="${escapeHtml(group.brand)}" data-door-type="${escapeHtml(group.type)}" data-door-w="${row.w}" data-door-l="${row.l}" title="این درب را برای پیش‌فاکتور انتخاب کن">
+            <th class="ex-model">${row.w} ${row.l === 2 ? 'دو لته' : 'سه لته'}</th>
+            <td class="ex-value ex-door-price">${price(row.floor)}</td>
+            <td class="ex-value ex-door-price">${price(row.cabin)}</td>
+          </tr>`;
+        })
+        .join('');
+      return `<table class="excel-table ex-doorlist-table${groupActive ? ' is-active' : ''}">
+        <thead>
+          <tr><th class="ex-head" colspan="3">${escapeHtml(group.brand)} — درب ${escapeHtml(group.type)}</th></tr>
+          <tr>
+            <th class="ex-head-sub">نوع درب (سانت)</th>
+            <th class="ex-head-sub">درب طبقه (تومان)</th>
+            <th class="ex-head-sub">درب کابین (تومان)</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    })
+    .join('');
+}
+
+// ?v=221 — با کلیک روی هر ردیف لیست قیمت، همان درب روی پیش‌فاکتور انتخاب می‌شود
+function applyDoorSelection(brand, type, width, leaves) {
+  const setField = (field, value) => {
+    currentInputs[field] = value;
+    const el = document.querySelector(`[data-field="${field}"]`);
+    if (!el) return;
+    el.value = String(value);
+    if (el.tagName === 'SELECT') {
+      syncPicked(el);
+      syncSelectDisplay(el);
+    }
   };
-  const text = (v) => (v === null || v === undefined ? '' : String(v));
-
-  // ?v=217 — یادداشت فرمول اکسل: اگر فرمول برای این ترکیب قیمت نداشت («نداریم»/«استعلام»)
-  const notes = (result && result.priceAnalysis && result.priceAnalysis.priceNotes) || {};
-
-  // خانهٔ قیمت ویرایش‌پذیر: هم unitPrices و هم کاتالوگ همان برند/نوع را ذخیره می‌کند
-  const priceInput = (cell, catalog, catalogKey) => {
-    // اگر کلید کاتالوگ خالی باشد فقط unitPrices نوشته می‌شود (وگرنه کلید خالی در تنظیمات ذخیره می‌شد)
-    const extra = catalog && catalogKey
-      ? ` data-catalog="${catalog}" data-catalog-key="${escapeHtml(catalogKey)}"`
-      : '';
-    const value = vals[cell];
-    const note = notes[cell]
-      ? `<span class="ex-price-note" title="فرمول اکسل برای این ترکیب قیمت ندارد؛ عدد کاتالوگ نمایش داده می‌شود">${escapeHtml(notes[cell])}</span>`
-      : '';
-
-    return `<input class="ex-input ex-input-price" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}"${extra} value="${value === null || value === undefined ? '' : formatMoney(value)}">${note}`;
-  };
-  const value = (cell, extraClass = '', span = 0) =>
-    `<td class="ex-value${extraClass ? ` ${extraClass}` : ''}"${span > 1 ? ` colspan="${span}"` : ''}>${money(vals[cell])}</td>`;
-  const word = (cell, span = 0) =>
-    `<td class="ex-value"${span > 1 ? ` colspan="${span}"` : ''}>${text(vals[cell])}</td>`;
-  const label = (txt, cls = 'ex-label', span = 0) =>
-    `<td class="${cls}"${span > 1 ? ` colspan="${span}"` : ''}>${txt}</td>`;
-
-  const opts = (result && result.priceAnalysis && result.priceAnalysis.options) || {};
-  const cabinStyle = opts.cabinStyle || currentInputs.cabinStyle || '';
-  const landingBrand = opts.landingDoorBrand || currentInputs.landingDoorBrand || '';
-  const doorType = opts.doorType || currentInputs.doorType || '';
-  const controllerBrand = opts.controllerBrand || currentInputs.controllerBrand || '';
-
-  const steelTable = `
-      <table class="excel-table ex-steel-table">
-        <colgroup>
-          <col class="c-h"><col class="c-leaves"><col class="c-width"><col class="c-type">
-          <col class="c-wage"><col class="c-glue"><col class="c-color"><col class="c-color">
-        </colgroup>
-        <tbody>
-          <tr><th class="ex-head" colspan="8">استیل درب‌ها</th></tr>
-          <tr class="ex-row-labels">
-            ${label('ارتفاع:')}${label('تعداد لته:')}${label('عرض درب:')}${label('نوع درب:')}
-            ${label('دستمزد:')}${label('کرایه و چسب:')}${label('رنگ استیل کابین:')}${label('رنگ استیل طبقه:')}
-          </tr>
-          <tr class="ex-row-values">
-            ${value('U16')}${value('T16')}${value('S16')}${word('R16')}
-            <td class="ex-price">${priceInput('Q16')}</td>
-            <td class="ex-price">${priceInput('P16')}</td>
-            ${word('O16')}${word('N16')}
-          </tr>
-          <tr>
-            ${label('قیمت ورق استیل درب کابین:', 'ex-label', 2)}${value('R17', 'ex-value-span', 2)}
-            ${label('قیمت ورق استیل درب طبقه:', 'ex-label', 2)}${value('N17', 'ex-value-span', 2)}
-          </tr>
-          <tr class="ex-row-labels">
-            ${label('مسی', 'ex-label', 2)}${label('دودی', 'ex-label', 2)}${label('طلایی', 'ex-label', 2)}${label('نقره ای', 'ex-label', 2)}
-          </tr>
-          <tr>
-            <td class="ex-price" colspan="2">${priceInput('N19')}</td>
-            <td class="ex-price" colspan="2">${priceInput('P19')}</td>
-            <td class="ex-price" colspan="2">${priceInput('R19')}</td>
-            <td class="ex-price" colspan="2">${priceInput('T19')}</td>
-          </tr>
-          <tr>
-            ${label('قیمت استیل درب کابین:', 'ex-label', 4)}
-            ${value('S20', 'ex-value-strong ex-value-price', 2)}
-            ${value('R20', 'ex-value-alt ex-value-price', 2)}
-          </tr>
-          <tr>
-            ${label('قیمت استیل درب طبقه:', 'ex-label', 4)}
-            ${value('O20', 'ex-value-strong ex-value-price', 2)}
-            ${value('N20', 'ex-value-alt ex-value-price', 2)}
-          </tr>
-        </tbody>
-      </table>`;
-
-  const doorTable = `
-      <table class="excel-table ex-door-table">
-        <tbody>
-          <tr><th class="ex-head" colspan="5">درب</th></tr>
-          <tr class="ex-row-labels">
-            ${label('سازنده:')}${label('نوع درب:')}${label('عرض درب:')}${label('تعداد لته:')}${label('ارتفاع:')}
-          </tr>
-          <tr class="ex-row-values">
-            ${word('N11')}${word('O11')}${value('P11')}${value('Q11')}${value('R11')}
-          </tr>
-          <tr>
-            ${label('درب کابین:')}
-            <td class="ex-price">${priceInput('E21', 'cabinDoorPrices', doorType)}</td>
-            ${label('درب طبقه:')}
-            <td class="ex-price" colspan="2">${priceInput('E20', 'landingDoorPrices', landingBrand)}</td>
-          </tr>
-        </tbody>
-      </table>`;
-
-  const cabinTable = `
-      <table class="excel-table ex-cabin-table">
-        <colgroup>
-          <col class="c-model"><col class="c-cap"><col class="c-rail"><col class="c-cheight">
-          <col class="c-ctype"><col class="c-light"><col class="c-color"><col class="c-color">
-        </colgroup>
-        <tbody>
-          <tr><th class="ex-head" colspan="8">کابین</th></tr>
-          <tr class="ex-row-labels">
-            ${label('مدل:')}${label('ظرفیت:')}${label('نوع ریل:')}${label('ارتفاع کابین:')}
-            ${label('نوع کابین:')}${label('لاین نوری:')}${label('رنگ استیل:', 'ex-label', 2)}
-          </tr>
-          <tr class="ex-row-values">
-            ${word('U6')}${value('T6')}${word('S6')}${word('R6')}${word('Q6')}${word('P6')}${word('O6', 2)}
-          </tr>
-          <tr>
-            ${label('قیمت کابین:', 'ex-label', 4)}
-            <td class="ex-price" colspan="4">${priceInput('E19', 'cabinPrices', cabinStyle)}</td>
-          </tr>
-        </tbody>
-      </table>`;
-
-  const controllerTable = `
-      <table class="excel-table ex-controller-table">
-        <tbody>
-          <tr><th class="ex-head" colspan="3">تابلو فرمان</th></tr>
-          <tr class="ex-row-labels">${label('توان:')}${label('درایو:')}${label('نوع آسانسور:')}</tr>
-          <tr class="ex-row-values">${word('U11')}${word('T11')}${word('S11')}</tr>
-          <tr>
-            ${label('قیمت:')}
-            <td class="ex-price" colspan="2">${priceInput('E27', 'controllerPrices', controllerBrand)}</td>
-          </tr>
-        </tbody>
-      </table>`;
-
-  return steelTable + doorTable + cabinTable + controllerTable;
+  // قیمت دستی قبلی درب‌ها پاک شود تا قیمت همین ردیف لیست اعمال شود
+  currentInputs.landingDoorPrice = null;
+  currentInputs.cabinDoorPrice = null;
+  setField('landingDoorBrand', brand);
+  setField('doorType', type);
+  setField('doorWidth', width);
+  setField('doorLeaves', leaves);
+  updateCalculation();
+  renderPriceTables();
 }
 
 function renderPriceTables() {
@@ -2419,7 +2309,7 @@ function renderPriceTables() {
       <span>${escapeHtml(railWarn)} قیمت را در ستون همان برند بنویس و «ذخیره قیمت‌ها» را بزن.</span>
     </div>` : ''}
     ${renderRailMotorBlock(lastResult)}
-    ${renderPriceSheetTables(lastResult)}
+    ${renderDoorPriceLists(lastResult)}
   `;
   bindPriceRowInputs();
 }
@@ -2439,6 +2329,13 @@ function bindPriceRowInputs() {
     cabinDoorPrices: 'cabinDoorPrice',
     controllerPrices: 'controllerPrice'
   };
+  // ?v=221 — انتخاب درب از روی لیست قیمت
+  container.addEventListener('click', (event) => {
+    const row = event.target.closest('[data-door-brand]');
+    if (!row) return;
+    applyDoorSelection(row.dataset.doorBrand, row.dataset.doorType, Number(row.dataset.doorW), Number(row.dataset.doorL));
+  });
+
   container.addEventListener('change', (event) => {
     const el = event.target.closest('[data-catalog]');
     if (!el) return;
