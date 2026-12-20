@@ -2302,7 +2302,6 @@ function renderDoorPriceLists(result) {
   return `
     <div class="ex-doorlist-head">
       <span class="ex-doorlist-title">لیست قیمت درب‌ها — ارتفاع ${toFa(height)} سانت</span>
-      <span class="ex-doorlist-hint">اعداد از فرمول اکسل می‌آیند؛ هر عدد را می‌توانی دستی عوض کنی. عدد دستی «دستی» می‌گیرد و روی پیش‌فاکتور همان درب اعمال می‌شود؛ کادر را خالی کنی، قیمت اکسل برمی‌گردد.</span>
       <span class="ex-doorlist-count">${countForHeight ? `${toFa(countForHeight)} ردیف دستی` : 'همه از اکسل'}${manualCount && !countForHeight ? '' : ''}</span>
       ${manualCount ? '<button type="button" class="btn btn-ghost ex-doorlist-reset" id="btn-reset-door-prices">پاک‌کردن همهٔ قیمت‌های دستی</button>' : ''}
     </div>

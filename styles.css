@@ -7508,14 +7508,8 @@ body:not(.light-mode) #price-tables .ex-doorlist-table tbody tr.ex-doorlist-row.
   color: #101418;
 }
 
-#price-tables .ex-doorlist-hint {
-  flex: 1 1 320px;
-  font-size: 0.78rem;
-  line-height: 1.6;
-  color: #2b3238;
-}
-
 #price-tables .ex-doorlist-count {
+  margin-inline-start: auto;
   font-size: 0.75rem;
   font-weight: 800;
   padding: 2px 8px;
@@ -7603,8 +7597,7 @@ body.dark-mode #price-tables .ex-doorlist-head {
   color: #e7edf3;
 }
 
-body.dark-mode #price-tables .ex-doorlist-title,
-body.dark-mode #price-tables .ex-doorlist-hint {
+body.dark-mode #price-tables .ex-doorlist-title {
   color: #e7edf3;
 }
 
