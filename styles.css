@@ -8050,3 +8050,70 @@ body:not(.light-mode) #bom-stages .stage-table td.c-note {
   border-width: 1px !important;
   border-color: rgba(207, 214, 221, 0.5) !important;
 }
+
+/* ===== ?v=233 — سرستون شناور (فریزشده) هم‌شکل با سرستون واقعی جدول ===== */
+.bom-fixed-head {
+  box-sizing: border-box;
+  padding: 3px 3px 0;
+  border-radius: 16px 16px 0 0;
+  background: #101418;
+  box-shadow: 0 10px 22px rgba(16, 20, 24, 0.28);
+  overflow: hidden;
+}
+
+body:not(.light-mode) .bom-fixed-head {
+  background: var(--camac-yellow);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+}
+
+.bom-fixed-head-row {
+  border-radius: 13px 13px 0 0;
+  overflow: hidden;
+  border-bottom: 2px solid #101418;
+}
+
+body:not(.light-mode) .bom-fixed-head-row {
+  border-bottom-color: var(--camac-yellow);
+}
+
+.bom-fixed-head-row {
+  position: relative;
+}
+
+.bom-fixed-head-cell {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-inline-start: 1px solid #101418;
+}
+
+body:not(.light-mode) .bom-fixed-head-cell {
+  border-inline-start-color: rgba(0, 0, 0, 0.35);
+}
+
+.bom-fixed-head-cell:first-child {
+  border-inline-start: 0;
+}
+
+/* خانهٔ نوار زرد در سرستون شناور هم زرد بماند و متنش دیده نشود */
+.bom-fixed-head-cell:first-child {
+  color: transparent;
+}
+
+/* ===== ?v=233 — یکدست‌کردن همهٔ خط‌های دو جدول =====
+   هر خانه فقط «خط چپ» مشکی می‌کشد؛ خط راستش شفاف می‌شود تا
+   ۱) روی ردیف‌های زرد (سود/مالیات/جمع) خطِ سفیدِ نازک دیده نشود،
+   ۲) در حالت شب مرزهای دوخطی (۲px) به ۱px برسند و مثل حالت روز شوند. */
+#bom-items .bom-table th,
+#bom-items .bom-table td,
+#bom-stages .bom-table th,
+#bom-stages .bom-table td {
+  border-right-color: transparent !important;
+}
+
+/* ردیف‌های زرد: خط پایین روشن روی زرد دیده می‌شد؛ همان سیاه بقیه می‌شود */
+#bom-items .bom-table tr.bom-row-note > td,
+#bom-items .bom-table tr.bom-row-tax > td,
+#bom-stages .bom-table tr.bom-row-note > td {
+  border-bottom-color: #101418 !important;
+}

@@ -1532,6 +1532,8 @@ function buildHeaderBars() {
       cell.style.fontWeight = cs.fontWeight;
       cell.style.fontFamily = cs.fontFamily;
       cell.style.textAlign = cs.textAlign;
+      cell.style.letterSpacing = cs.letterSpacing;
+      cell.style.padding = '0 1px';
       cell.textContent = th.textContent.trim();
       row.appendChild(cell);
       return cell;
@@ -1567,17 +1569,22 @@ function syncHeaderBars() {
     }
     state.bar.style.display = 'block';
     state.bar.style.top = `${top}px`;
+    // ?v=233 — نوار شناور دقیقاً روی سرستون واقعی می‌نشیند (قاب ۳px + خودِ ردیف سرستون)
+    const frame = 3;
     state.bar.style.left = `${Math.round(tableRect.left)}px`;
     state.bar.style.width = `${Math.round(tableRect.width)}px`;
-    state.bar.style.height = `${Math.round(headRect.height)}px`;
+    state.bar.style.height = `${Math.round(headRect.height + frame * 2)}px`;
     state.bar.style.direction = direction;
     const key = Math.round(tableRect.width);
     if (state.widthKey !== key) {
       state.widthKey = key;
-      const widths = state.ths.map((th) => th.getBoundingClientRect().width);
+      // ?v=233 — عرض هر خانه از «اختلاف موقعیت» خانه‌های واقعی حساب می‌شود تا خطوط
+      // سرستون شناور دقیقاً روی خطوط جدول بیفتد (گرد‌کردن عرض‌ها خطا را جمع می‌کرد).
+      const rects = state.ths.map((th) => th.getBoundingClientRect());
+      const rowLeft = state.row.getBoundingClientRect().left;
       state.cells.forEach((cell, i) => {
-        cell.style.flex = `0 0 ${widths[i]}px`;
-        cell.style.width = `${widths[i]}px`;
+        cell.style.left = `${rects[i].left - rowLeft}px`;
+        cell.style.width = `${rects[i].width}px`;
       });
     }
   });
