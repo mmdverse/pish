@@ -7654,12 +7654,12 @@ body.dark-mode #price-tables .ex-doorlist-table .ex-door-input.is-manual {
   letter-spacing: 0;
 }
 
-body.dark-mode .sections-grid .section-cell {
+body:not(.light-mode) .sections-grid .section-cell {
   border-color: #cfd6dd !important;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 10px 20px rgba(0, 0, 0, 0.4);
 }
 
-body.dark-mode .sections-grid .section-cell .section-head {
+body:not(.light-mode) .sections-grid .section-cell .section-head {
   border-bottom-color: #cfd6dd !important;
 }
 
@@ -7673,4 +7673,339 @@ body.dark-mode .sections-grid .section-cell .section-head {
     border-radius: 11px !important;
     box-shadow: 0 2px 0 rgba(16, 20, 24, 0.14), 0 6px 14px rgba(16, 20, 24, 0.1);
   }
+}
+
+/* ===== ?v=225 — جدول‌های «محاسبهٔ کامل» و «تفکیکی»: دوبعدی، تخت، خوانا (مدل کارفرما) =====
+   کارفرما: «دو بعدی دوست دارم، گرافیکی اصلاً نباشه، خوانا باشه».
+   ساختار از مدل او: سرستون سرمه‌ای، نوار افقی عنوان هر دسته داخل جدول، ردیف‌های شماره‌دار،
+   خط‌های نازک، سلول قیمت آبی روشن. بدون گرادیان/درخشش/سایه/انیمیشن. */
+#bom-items,
+#bom-stages {
+  --bom-navy: #16324f;
+  --bom-navy-2: #1f4a73;
+  --bom-line: #cfd8e3;
+  --bom-zebra: #f5f8fb;
+  --bom-cell: #e8f0f8;
+  --bom-cell-line: #b7cadb;
+  --bom-ink: #16202b;
+}
+
+/* قاب تخت و خوانا */
+#bom-items .bom-table,
+#bom-stages .bom-table {
+  border: 2px solid #101418 !important;
+  border-collapse: collapse !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+  font-size: 0.8rem !important;
+  table-layout: fixed;
+}
+
+#bom-items .bom-table *,
+#bom-stages .bom-table * {
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* سرستون: سرمه‌ای تخت */
+#bom-items .bom-table thead th,
+#bom-stages .bom-table thead th {
+  background: var(--bom-navy) !important;
+  color: #ffffff !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0;
+  padding: 0.45rem 0.3rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-bottom: 2px solid #0b1c2e !important;
+  border-radius: 0 !important;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* نوار افقی عنوان دسته، تمام‌عرض */
+#bom-items .bom-table tr.bom-group-head th,
+#bom-stages .bom-table tr.bom-group-head th {
+  background: var(--bom-navy-2) !important;
+  color: #ffffff !important;
+  text-align: right;
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  padding: 0.32rem 0.75rem !important;
+  border: none !important;
+  border-top: 2px solid #0b1c2e !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 0 !important;
+}
+
+#bom-items .bom-table tbody tr.bom-group-head:first-child th,
+#bom-stages .bom-table tbody tr.bom-group-head:first-child th {
+  border-top: none !important;
+}
+
+/* ردیف‌ها */
+#bom-items .bom-table tbody td,
+#bom-stages .bom-table tbody td {
+  background: #ffffff !important;
+  color: var(--bom-ink) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--bom-line) !important;
+  border-inline-start: 1px solid var(--bom-line) !important;
+  padding: 0.28rem 0.32rem !important;
+  font-size: 0.78rem !important;
+  vertical-align: middle;
+}
+
+#bom-items .bom-table tbody tr:nth-child(even) td,
+#bom-stages .bom-table tbody tr:nth-child(even) td {
+  background: var(--bom-zebra) !important;
+}
+
+/* ستون‌های عددی: خوانا و هم‌تراز */
+#bom-items .bom-table .c-no,
+#bom-stages .bom-table .c-no,
+#bom-items .bom-table .c-qty,
+#bom-stages .bom-table .c-qty,
+#bom-items .bom-table .c-price,
+#bom-stages .bom-table .c-price,
+#bom-items .bom-table .c-total,
+#bom-stages .bom-table .c-total,
+#bom-items .bom-table .c-unit,
+#bom-stages .bom-table .c-unit {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--bom-ink);
+  white-space: nowrap;
+}
+
+#bom-items .bom-table .c-no,
+#bom-stages .bom-table .c-no {
+  color: #4b5a68;
+  font-weight: 700;
+}
+
+#bom-items .bom-table .c-name,
+#bom-stages .bom-table .c-name {
+  text-align: right;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+#bom-items .bom-table .c-note,
+#bom-items .bom-table .c-work {
+  text-align: right;
+  font-size: 0.72rem !important;
+  color: #3c4a57;
+}
+
+/* کادر عدد (تعداد / قیمت واحد): تخت، آبی روشن، بدون درخشش */
+#bom-items .bom-table .bom-input,
+#bom-stages .bom-table .bom-input {
+  background: var(--bom-cell) !important;
+  border: 1px solid var(--bom-cell-line) !important;
+  border-radius: 4px !important;
+  color: #0f1a24 !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 0.12rem 0.2rem !important;
+  min-height: 0 !important;
+}
+
+#bom-items .bom-table .bom-input:focus,
+#bom-stages .bom-table .bom-input:focus {
+  background: #ffffff !important;
+  border: 2px solid var(--bom-navy) !important;
+  outline: none !important;
+}
+
+/* قیمتی که دستی عوض شده */
+#bom-items .bom-table .bom-input.is-override,
+#bom-stages .bom-table .bom-input.is-override {
+  background: #fff6da !important;
+  border-color: #e0a800 !important;
+  box-shadow: none !important;
+}
+
+/* توضیحات/کارگاهی: کادر ساده سفید */
+#bom-items .bom-table .c-note .bom-input,
+#bom-items .bom-table .c-work .bom-input {
+  background: #ffffff !important;
+  border: 1px solid #dbe3ec !important;
+  font-weight: 600 !important;
+  color: #22303d !important;
+}
+
+#bom-items .bom-table .c-work .bom-input.is-mirror {
+  color: #6b7784 !important;
+}
+
+#bom-items .bom-table .bom-note-static {
+  color: #56636f !important;
+}
+
+/* ردیف‌های سود/جمع */
+#bom-items .bom-table tr.bom-row-note td,
+#bom-stages .bom-table tr.bom-row-note td {
+  background: #eef2f7 !important;
+  color: #24313d !important;
+  font-weight: 700;
+}
+
+#bom-items .bom-table tr.bom-row-total td,
+#bom-stages .bom-table tr.bom-row-total td {
+  background: #e2eaf3 !important;
+  color: #0f1a24 !important;
+  font-weight: 800;
+  border-top: 2px solid var(--bom-navy) !important;
+}
+
+/* جمع کل: زرد امضای کاماک */
+#bom-items .bom-table tr.bom-row-final td,
+#bom-stages .bom-table tr.bom-row-final td {
+  background: var(--camac-yellow) !important;
+  color: #191400 !important;
+  font-weight: 900;
+  border-top: 2px solid #101418 !important;
+  letter-spacing: 0;
+}
+
+#bom-items .bom-table tr.bom-row-final .bar-value,
+#bom-stages .bom-table tr.bom-row-final .bar-value {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+/* لایهٔ «درخشش» دور دسته‌ها و نوارهای گرافیکی: حذف */
+#bom-items .bom-rings,
+.bom-rings {
+  display: none !important;
+}
+
+/* اسکرول افقی فقط در موبایل؛ در دسکتاپ نباید اسکرول‌باکس بسازد وگرنه سرستون چسبان جابه‌جا می‌شود */
+#bom-items .bom-stage > div.bom-scroll,
+#bom-stages .stage-block > .stage-table-wrap {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  overscroll-behavior-x: contain;
+}
+
+/* ستون باریک فاصله: نمایش داده می‌شود (حذفش ستون‌ها را جابه‌جا می‌کند) ولی عملاً عرضی ندارد */
+#bom-items .bom-table .c-gap,
+#bom-stages .bom-table .c-gap {
+  width: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* کادرهای توضیحات/کارگاهی تا وقتی سراغشان نرفته‌ایم، خط ندارند (تخت و آرام) */
+#bom-items .bom-table .c-note .bom-input,
+#bom-items .bom-table .c-work .bom-input {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+#bom-items .bom-table .c-note .bom-input:hover,
+#bom-items .bom-table .c-work .bom-input:hover,
+#bom-items .bom-table .c-note .bom-input:focus,
+#bom-items .bom-table .c-work .bom-input:focus {
+  background: #ffffff !important;
+  border-color: var(--bom-cell-line) !important;
+}
+
+/* ذخیرهٔ قیمت واحد زیر جدول */
+#bom-items .bom-save-price-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.6rem;
+}
+
+/* موبایل: ستون‌ها له نشوند؛ اسکرول افقی */
+@media (max-width: 900px) {
+  #bom-items .bom-table {
+    min-width: 640px;
+  }
+
+  #bom-stages .bom-table {
+    min-width: 580px;
+  }
+
+  /* در موبایل جدول افقی اسکرول می‌شود؛ سرستون چسبان غیرفعال تا سرِ جای خودش بماند */
+  #bom-items .bom-stage > div.bom-scroll,
+  #bom-items > .bom-stage > div,
+  #bom-stages .stage-block > .stage-table-wrap,
+  #bom-stages > .stage-block > .stage-table-wrap {
+    overflow-x: auto !important;
+  }
+
+  #bom-items .bom-table thead th,
+  #bom-stages .bom-table thead th {
+    position: static !important;
+  }
+
+  #bom-items .bom-table th,
+  #bom-items .bom-table td,
+  #bom-stages .bom-table th,
+  #bom-stages .bom-table td {
+    font-size: 0.72rem !important;
+    padding: 0.24rem 0.24rem !important;
+  }
+}
+
+/* دارک‌مود: همان طرح تخت، رنگ‌های تیره */
+body:not(.light-mode) #bom-items .bom-table,
+body:not(.light-mode) #bom-stages .bom-table {
+  background: #131a21 !important;
+  border-color: #cfd6dd !important;
+}
+
+body:not(.light-mode) #bom-items .bom-table tbody td,
+body:not(.light-mode) #bom-stages .bom-table tbody td {
+  background: #131a21 !important;
+  color: #e7edf3 !important;
+  border-bottom-color: #2a3541 !important;
+  border-inline-start-color: #2a3541 !important;
+}
+
+body:not(.light-mode) #bom-items .bom-table tbody tr:nth-child(even) td,
+body:not(.light-mode) #bom-stages .bom-table tbody tr:nth-child(even) td {
+  background: #1a222b !important;
+}
+
+body:not(.light-mode) #bom-items .bom-table .c-no,
+body:not(.light-mode) #bom-stages .bom-table .c-no,
+body:not(.light-mode) #bom-items .bom-table .c-name,
+body:not(.light-mode) #bom-stages .bom-table .c-name {
+  color: #e7edf3 !important;
+}
+
+body:not(.light-mode) #bom-items .bom-table .bom-input,
+body:not(.light-mode) #bom-stages .bom-table .bom-input {
+  background: #22303d !important;
+  border-color: #3c4c5e !important;
+  color: #f2f6fa !important;
+}
+
+body:not(.light-mode) #bom-items .bom-table tr.bom-row-note td,
+body:not(.light-mode) #bom-stages .bom-table tr.bom-row-note td {
+  background: #1e2833 !important;
+  color: #e7edf3 !important;
+}
+
+body:not(.light-mode) #bom-items .bom-table tr.bom-row-total td,
+body:not(.light-mode) #bom-stages .bom-table tr.bom-row-total td {
+  background: #24313d !important;
+  color: #ffffff !important;
+  border-top-color: #cfd6dd !important;
+}
+
+body:not(.light-mode) #bom-items .bom-table tr.bom-row-final td,
+body:not(.light-mode) #bom-stages .bom-table tr.bom-row-final td {
+  background: var(--camac-yellow) !important;
+  color: #191400 !important;
 }
