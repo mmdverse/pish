@@ -603,12 +603,56 @@ export function calculateInvoice(rawInputs, settings = {}) {
   // ?v=182 — هر اخطار اکسل به همراه فیلد فرمی که کاربر باید برای رفع آن بررسی کند
   const warningItems = [];
   WARNING_SPECS.forEach((spec) => {
+    // ?v=243 — اخطار «نوع ریل» (B32) پائین‌تر با متن دقیق و بر اساس دو فیلد جدا ساخته می‌شود
+    if (spec.cell === "B32") return;
     const value = get(spec.cell);
     if (typeof value !== "string") return;
     const text = value.trim();
     if (!text || text === "-") return;
     warningItems.push({ cell: spec.cell, label: spec.label, target: spec.target, text });
   });
+
+  // ?v=243 — «نوع ریل کابین و کادر وزنه» (سلول B32 اکسل ۱۲۵) با پیام گویا:
+  //   • در اکسل F29 یک مقدار ترکیبی («T5T16»/«T9T16»/«T5T9») است؛ بعد از جدا شدن
+  //     دو فیلد در ?v=200، همان قاعده باید با «کابین + کادر وزنه» ترجمه شود:
+  //     ظرفیت ۱۰ تا ۱۳ یا طول مسیر ۳۸ تا ۵۰ متر → کابین T5 + کادر وزنه T16
+  //     ظرفیت ≥ ۱۴ یا طول مسیر > ۵۰ متر → کابین T9 + کادر وزنه T16
+  //   • قبلاً اگر کادر وزنه T16 بود ولی کابین T5 نبود، اخطار می‌گفت «باید از ریل T16
+  //     برای کادر وزنه استفاده شود» — یعنی عیناً همان چیزی که کاربر انتخاب کرده بود
+  //     (این همان شکایت مالک بعد از عوض شدن برند ریل است).
+  //   • اگر نوع ریل انتخاب نشده باشد (فرم تازه) اخطار «ترکیب اشتباه» معنا ندارد؛
+  //     فقط راهنمای انتخاب داده می‌شود.
+  {
+    const capNum = num(get("E12"), num(inputs.capacity, 0));
+    const railLen = num(get("E11"), 0);
+    // انتخاب کاربر (فیلد فرم) از مقدار محاسبه‌شده جدا نگه داشته می‌شود؛ چون مدل اکسل
+    // برای این دو سلول مقدار پیش‌فرض دارد و «فرم دست‌نخورده» با «انتخاب اشتباه» یکی
+    // دیده می‌شد.
+    const cabinInput = String(inputs.railCabin ?? "").trim();
+    const cwInput = String(inputs.railCw ?? "").trim();
+    const cabinRail = cabinInput || String(get("E29") ?? "").trim();
+    const cwRail = cwInput || String(get("F29") ?? "").trim();
+    const isT16 = (value) => value === "T16T90" || value === "T16T89";
+    const midRange = (capNum >= 10 && capNum <= 13) || (railLen >= 38 && railLen <= 50);
+    const heavyRange = !midRange && (capNum >= 14 || railLen > 50);
+    if (midRange || heavyRange) {
+      const mustCabin = midRange ? "T5" : "T9";
+      const rangeText = midRange
+        ? "با ظرفیت ۱۰ تا ۱۳ نفر (یا طول مسیر ۳۸ تا ۵۰ متر)"
+        : "با ظرفیت ۱۴ نفر به بالا (یا طول مسیر بیش از ۵۰ متر)";
+      let text = "";
+      if (!cabinInput || !cwInput) {
+        text = `نوع ریل کابین و کادر وزنه را انتخاب کنید؛ ${rangeText} ریل کادر وزنه باید T16 (T16T90 یا T16T89) و ریل کابین ${mustCabin} باشد.`;
+      } else if (!isT16(cwRail)) {
+        text = `${rangeText} ریل کادر وزنه باید T16 باشد (T16T90 یا T16T89)؛ ریل کادر وزنهٔ فعلی ${cwRail} است.`;
+      } else if (cabinRail !== mustCabin) {
+        text = `ریل کادر وزنه (${cwRail}) درست است؛ ${rangeText} ریل کابین باید ${mustCabin} باشد و الان ${cabinRail} است.`;
+      }
+      if (text) {
+        warningItems.push({ cell: "B32", label: "نوع ریل", target: "railCabin", text });
+      }
+    }
+  }
   // ?v=219 — اخطار «قیمت برند ریل ثبت نشده»: اگر ردیف ریلی تعداد دارد ولی قیمت واحدش صفر است
   // (مثل برند M.F که ستونش در فایل اکسل کاملاً خالی است) هشدار می‌دهد تا پیش‌فاکتور با ریل صفر صادر نشود.
   const railBrandText = String(get("D29") || inputs.railBrand || "").trim();

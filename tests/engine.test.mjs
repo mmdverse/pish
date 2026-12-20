@@ -304,6 +304,42 @@ test('همهٔ هفت فیلد محاسباتی فرم، کادر ویرایش�
   });
 });
 
+test('اخطار «نوع ریل» (B32) مثل اکسل ۱۲۵ ولی با پیام درست', () => {
+  const b32 = (inputs) =>
+    calculateInvoice({ ...DEFAULT_INPUTS, ...inputs }, DEFAULT_SETTINGS).warningItems
+      .filter((w) => w.cell === 'B32')
+      .map((w) => w.text);
+
+  // ظرفیت ۱۲ + کابین T5 + کادر وزنه T16 → بدون اخطار
+  assert.deepEqual(b32({ capacity: 12, railCabin: 'T5', railCw: 'T16T90' }), []);
+  assert.deepEqual(b32({ capacity: 12, railCabin: 'T5', railCw: 'T16T89' }), []);
+
+  // ظرفیت ۱۲ + کادر وزنه T9 → باید کادر وزنه T16 شود
+  assert.match(b32({ capacity: 12, railCabin: 'T5', railCw: 'T9' })[0], /کادر وزنه باید T16/);
+
+  // ظرفیت ۱۲ + کادر وزنه T16 ولی کابین T9 → پیام باید «کابین T5» را بگوید، نه «T16 بگذار»
+  const cabinWrong = b32({ capacity: 12, railCabin: 'T9', railCw: 'T16T89' })[0];
+  assert.match(cabinWrong, /ریل کابین باید T5/);
+  assert.equal(/کادر وزنه باید T16/.test(cabinWrong), false);
+
+  // ظرفیت ۱۵ + کابین T9 + کادر وزنه T16 → بدون اخطار
+  assert.deepEqual(b32({ capacity: 15, railCabin: 'T9', railCw: 'T16T89' }), []);
+
+  // ظرفیت ۱۵ + کابین T5 → پیام باید «کابین T9» را بگوید
+  assert.match(b32({ capacity: 15, railCabin: 'T5', railCw: 'T16T89' })[0], /ریل کابین باید T9/);
+
+  // طول مسیر ۳۸ تا ۵۰ متر (۱۳ توقف × ۳٫۶ متر = ۴۹ متر) هم قاعدهٔ میانی را فعال می‌کند
+  const longRail = b32({ capacity: 6, stops: 13, floorToFloor: 3.6, railCabin: 'T5', railCw: 'T9' })[0];
+  assert.match(longRail, /T16/);
+
+  // فرم تازه (نوع ریل انتخاب نشده) → راهنمای انتخاب، نه اخطار «T16 بگذار»
+  const fresh = b32({ capacity: 12, railCabin: '', railCw: '' })[0];
+  assert.match(fresh, /انتخاب کنید/);
+
+  // ظرفیت ۶ و طول مسیر کوتاه → هیچ اخطاری
+  assert.deepEqual(b32({ capacity: 6, stops: 4, floorToFloor: 3.6, railCabin: 'T5', railCw: 'T9' }), []);
+});
+
 test('قیمت نهایی همان جمع گرد‌شدهٔ بخش‌هاست، نه جمع تخت اکسل', () => {
   const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
   assert.equal(result.summary.grandTotal, result.breakdownTotal);
