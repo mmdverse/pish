@@ -9,6 +9,7 @@ import { workshopValue } from './core/workshopMirror.js';
 import sheetGraph from './calculations/sheetGraph.js';
 import { DOOR_PRICE_LIST, DOOR_PRICE_HEIGHTS } from './calculations/doorPriceList.js';
 import { doorPriceKey } from './calculations/doorPriceOverrides.js';
+import { mountCopySheet } from './sheet.js';
 
 // ستون‌های «توضیحات» (C) و «کارگاهی» (B) شیت اکسل، برای ردیف‌های ۳۵ تا ۱۷۹
 const SHEET_NOTES = {};
@@ -3132,13 +3133,36 @@ if (themeBtn) {
    ۲) صدور/دریافت مقادیر یک شیت (کپی شیت از یک شیت به شیت دیگر)،
    ۳) فرستادن نام مشتری و جمع کل هر شیت به نوار بالای کپی شیت. */
 
+// دکمهٔ «کپی شیت»: لایهٔ تمام‌صفحه داخل همین صفحه باز می‌شود (بدون تب جدید)
 const copySheetBtn = document.getElementById('copy-sheet-btn');
-if (copySheetBtn) {
-  copySheetBtn.onclick = () => {
-    const sheetWindow = window.open('./copy-sheet.html', '_blank');
-    if (!sheetWindow) location.href = './copy-sheet.html';
-  };
+const sheetOverlay = document.getElementById('sheet-overlay');
+let copySheetView = null;
+
+function openCopySheet() {
+  if (!sheetOverlay) return;
+  document.body.classList.add('sheet-open');
+  sheetOverlay.classList.remove('hidden');
+  sheetOverlay.hidden = false;
+  copySheetBtn?.classList.add('is-on');
+  if (!copySheetView) {
+    copySheetView = mountCopySheet(sheetOverlay, {
+      getSourceState: () => ({ inputs: structuredClone(currentInputs) }),
+      onClose: () => {
+        document.body.classList.remove('sheet-open');
+        sheetOverlay.classList.add('hidden');
+        sheetOverlay.hidden = true;
+        copySheetBtn?.classList.remove('is-on');
+        // بعد از بسته‌شدن، اندازه‌گیری‌های برنامه دوباره درست انجام شوند
+        requestAnimationFrame(() => {
+          fitBomInputs();
+        });
+      }
+    });
+  }
+  copySheetView.open();
 }
+
+if (copySheetBtn) copySheetBtn.onclick = () => openCopySheet();
 
 const __camacParams = new URLSearchParams(location.search);
 // var است تا در updateCalculation (که پیش از این نقطه اجرا می‌شود) خطای TDZ ندهد
@@ -3186,6 +3210,11 @@ function scheduleSheetBroadcast() {
     );
   }, 180);
 }
+
+window.addEventListener('camac-theme-change', (event) => {
+  const light = event.detail && typeof event.detail.light === 'boolean' ? event.detail.light : null;
+  if (light !== null) applyTheme(light);
+});
 
 window.addEventListener('message', (event) => {
   const data = event.data || {};
