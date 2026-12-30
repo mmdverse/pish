@@ -8142,3 +8142,44 @@ body:not(.light-mode) .price-grid .ex-table-input:placeholder-shown {
 body:not(.light-mode) .price-mini .ex-table-input:placeholder-shown {
   border-color: rgba(255, 255, 255, 0.28);
 }
+
+/* ?v=254 — ردیف قیمتِ زیر ارتفاع‌های بلند درب (ردیف دوم جدول اکسل) */
+.price-height-prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(16, 20, 24, 0.22);
+}
+
+body:not(.light-mode) .price-height-prices {
+  border-top-color: rgba(255, 255, 255, 0.22);
+}
+
+.price-height-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: stretch;
+}
+
+.price-height-cell-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--camac-gray-600, #4b5563);
+  text-align: center;
+}
+
+body:not(.light-mode) .price-height-cell-label {
+  color: #c8d0d8;
+}
+
+.price-height-cell.is-active .price-height-cell-label {
+  color: #a67c00;
+}
+
+.price-height-cell .ex-table-input {
+  max-width: 100%;
+  text-align: center;
+}

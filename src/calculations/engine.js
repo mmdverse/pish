@@ -3,7 +3,7 @@ import sheetGraph from './sheetGraph.js';
 import sheetLiterals from './sheetLiterals.js';
 import itemMeta from './itemMeta.js';
 import { doorOverrideValue } from './doorPriceOverrides.js';
-import { controllerConfigPrice, railInstallFormula, mechanicFormula } from './priceTableWiring.js';
+import { controllerConfigPrice, railInstallFormula, mechanicFormula, heightAddonDelta } from './priceTableWiring.js';
 
 export const DEFAULT_INPUTS = {
   customerName: "",
@@ -415,6 +415,11 @@ function buildInputOverrides(inputs) {
     overrides[cell] = v;
   });
   const filled = (v) => v !== undefined && v !== null && v !== "";
+  /* ?v=254 — فیلد «ارتفاع درب» فرم در doorHeight است ولی شیت از B20 می‌خواند؛
+     تا قبل از این، انتخاب ۲۱۰/۲۲۰/۲۳۰/۲۴۰ هیچ اثری روی قیمت درب نداشت. */
+  if (!filled(inputs.landingDoorHeight) && filled(inputs.doorHeight)) {
+    overrides.B20 = num(inputs.doorHeight);
+  }
   if (filled(inputs.capacity)) overrides.E12 = num(inputs.capacity);
   if (filled(inputs.stops)) overrides.E9 = num(inputs.stops);
   if (inputs.speed !== undefined) overrides.E15 = inputs.speed === 1.6 || inputs.speed === "1.6" ? 1.6 : 1;
@@ -553,8 +558,12 @@ export function createModel(rawInputs, settings = {}) {
     }
     const numeric = typeof raw === "number" ? raw : Number(raw);
     if (Number.isFinite(numeric) && numeric > EXCEL_PRICE_MIN) {
-      if (info.value !== numeric) {
-        info.value = numeric;
+      /* ?v=254 — ردیف «قیمت اضافهٔ ارتفاع» جدول کارفرما، جای مبلغ سخت‌کد N12/Q12 */
+      const heightWhich = info.key === "landingDoor" ? "floor" : info.key === "cabinDoor" ? "cabin" : null;
+      const addonDelta = heightWhich ? heightAddonDelta(settings, sheetDoorKeyInputs.doorHeight, heightWhich) : 0;
+      const finalValue = numeric + addonDelta;
+      if (info.value !== finalValue) {
+        info.value = finalValue;
         info.source = "excel";
         changed = true;
       }

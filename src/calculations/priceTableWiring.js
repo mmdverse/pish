@@ -70,12 +70,38 @@ export function doorBasePrice(height, brand, type, width, leaves, which) {
   return Number.isFinite(value) && value > 0 ? value : null;
 }
 
+/* ── ارتفاع بلند درب: مبالغ اضافه‌ای که داخل فرمول‌های N12/Q12 اکسل سخت‌کد شده‌اند ── */
+export const DOOR_HEIGHT_EXCEL_ADDON = {
+  floor: { 200: 0, 210: 4000000, 220: 4000000, 230: 5500000, 240: 5500000 },
+  cabin: { 200: 0, 210: 4100000, 220: 4100000, 230: 4700000, 240: 4700000 }
+};
+
+/* ردیف مشترک «قیمت اضافهٔ ارتفاع» در جدول کارفرما؛ خالی = همان عدد اکسل */
+export function heightAddonOverride(settings, height) {
+  const table = (settings && settings.priceTables && settings.priceTables.heightAddon) || {};
+  const h = Number(height) > 0 ? Number(height) : 200;
+  const value = Number(table[String(h)]);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+/* اختلاف عددِ واردشده با عدد اکسل، برای همان ارتفاع و همان درب (طبقه/کابین) */
+export function heightAddonDelta(settings, height, which) {
+  const override = heightAddonOverride(settings, height);
+  if (override === null) return 0;
+  const h = Number(height) > 0 ? Number(height) : 200;
+  const excel = (DOOR_HEIGHT_EXCEL_ADDON[which] || {})[h] || 0;
+  return override - excel;
+}
+
 export function doorRowPrice(settings, height, cells, which) {
   const [brand, type, width, leaves] = cells;
   const key = doorPriceKey(height, brand, type, width, leaves);
   const manual = Number((((settings && settings.doorPriceOverrides) || {})[key] || {})[which]);
   if (Number.isFinite(manual) && manual > 0) return { value: manual, manual: true };
-  return { value: doorBasePrice(height, brand, type, width, leaves, which), manual: false };
+  const base = doorBasePrice(height, brand, type, width, leaves, which);
+  if (base === null) return { value: null, manual: false };
+  /* ?v=254 — عدد ردیف مشترک ارتفاع جای عدد اکسل می‌نشیند (جدول باید مثل فاکتور باشد) */
+  return { value: base + heightAddonDelta(settings, height, which), manual: false };
 }
 
 /* ── آهنکشی و ریل: فقط «قیمت پایه» در فرمول F153 نشسته است ── */
@@ -108,6 +134,7 @@ export function defaultPriceTables() {
     sheave: {},
     steelExtra: { glue: null, labor: null },
     steelRows: {},
+    heightAddon: {},
     railInstall: { ...RAIL_INSTALL_DEFAULTS },
     mechanic: { ...MECHANIC_DEFAULTS }
   };

@@ -18,6 +18,7 @@ import {
   railRowKey,
   controllerKey,
   doorRowPrice,
+  DOOR_HEIGHT_EXCEL_ADDON,
   defaultPriceTables
 } from '../calculations/priceTableWiring.js';
 import { mountCopySheet } from '../sheet.js';
@@ -2456,12 +2457,12 @@ export function createInvoiceApp(options = {}) {
     return DOOR_PRICE_HEIGHTS.includes(fromForm) ? fromForm : 200;
   }
 
-  function moneyInput(blockId, key, value, title, extra = '') {
+  function moneyInput(blockId, key, value, title, extra = '', placeholder = '—') {
     const n = Number(value);
     const shown = Number.isFinite(n) && n > 0 ? formatMoney(n) : '';
     return `<input class="ex-input ex-table-input${extra}" type="text" inputmode="numeric" data-money="1"
       data-table-price="${blockId}" data-table-key="${escapeHtml(String(key))}"
-      value="${shown}" placeholder="—" title="${escapeHtml(title || '')}">`;
+      value="${shown}" placeholder="${escapeHtml(placeholder)}" title="${escapeHtml(title || '')}">`;
   }
 
   function priceBlock(block, body, note = '') {
@@ -2534,16 +2535,38 @@ export function createInvoiceApp(options = {}) {
 
   function renderHeightsBlock(block) {
     const current = priceHeight();
+    const addons = (settings.priceTables || {}).heightAddon || {};
     const chips = [200, ...block.values]
       .map(
         (h) => `<button type="button" class="price-height-chip${Number(h) === current ? ' is-active' : ''}"
           data-price-height="${Number(h)}">${Number(h) === 200 ? `${toFa(h)} <small>استاندارد</small>` : toFa(h)}</button>`
       )
       .join('');
+    /* ?v=254 — ردیف دوم جدول کارفرما: یک عدد اضافهٔ قیمت برای هر ارتفاع (مشترک بین طبقه و کابین).
+       خالی بماند، همان مبلغی که داخل فرمول N12/Q12 اکسل هست استفاده می‌شود. */
+    const priceCells = block.values
+      .map((h) => {
+        const n = Number(h);
+        const excelFloor = formatMoney(DOOR_HEIGHT_EXCEL_ADDON.floor[n] || 0);
+        const excelCabin = formatMoney(DOOR_HEIGHT_EXCEL_ADDON.cabin[n] || 0);
+        return `<div class="price-height-cell${n === current ? ' is-active' : ''}">
+          <span class="price-height-cell-label">${toFa(n)}</span>
+          ${moneyInput(
+            'door-height',
+            String(n),
+            Number(addons[String(n)]),
+            `مبلغ اضافهٔ ارتفاع ${n} — خالی بمانَد یعنی مقدار اکسل (طبقه ${excelFloor} / کابین ${excelCabin})`,
+            '',
+            `${excelFloor} / ${excelCabin}`
+          )}
+        </div>`;
+      })
+      .join('');
     return priceBlock(
       block,
-      `<div class="price-height-row">${chips}</div>`,
-      'ارتفاع‌های بلند درب (سانتی‌متر). با انتخاب هر ارتفاع، قیمت‌های درب طبقه و درب کابین همان ارتفاع نشان داده می‌شود.'
+      `<div class="price-height-row">${chips}</div>
+       <div class="price-height-prices">${priceCells}</div>`,
+      'ارتفاع‌های بلند درب (سانتی‌متر). ردیف پایین همان ردیف قیمتِ جدول اکسل است: یک مبلغ اضافه برای هر ارتفاع که روی قیمت درب طبقه و کابین اضافه می‌شود. خالی بمانَد، مبلغ خودِ اکسل (طبقه ۴/۴/۵٫۵/۵٫۵ و کابین ۴٫۱/۴٫۱/۴٫۷/۴٫۷ میلیون) به کار می‌رود؛ هر عددی وارد کنید، برای هر دو درب همان حساب می‌شود.'
     );
   }
 
@@ -2780,6 +2803,9 @@ export function createInvoiceApp(options = {}) {
     } else if (blockId === 'mechanic') {
       if (!tables.mechanic) tables.mechanic = {};
       put(tables.mechanic, key);
+    } else if (blockId === 'door-height') {
+      if (!tables.heightAddon) tables.heightAddon = {};
+      put(tables.heightAddon, key);
     } else {
       return;
     }

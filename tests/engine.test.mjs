@@ -739,3 +739,54 @@ test('پیش‌فرض جدول‌ها همان قیمت‌های فعلی برن
   assert.deepEqual(DEFAULT_SETTINGS.priceTables.mechanic, { 'گیربکس': 2500000, 'گیرلس': 3000000, 'روملس': 5500000 });
   assert.deepEqual(DEFAULT_SETTINGS.priceTables.railInstall, { base: 6500000, angle: 750000, t5: 750000, t9: 1500000, above240: 750000 });
 });
+
+/* ── ?v=254 — ارتفاع بلند درب: فیلد فرم + ردیف قیمت مشترک (ردیف دوم جدول اکسل) ── */
+
+test('فیلد «ارتفاع درب» فرم واقعاً قیمت درب طبقه و کابین را عوض می‌کند', () => {
+  const at = (h) => calculateInvoice({ ...DEFAULT_INPUTS, doorHeight: h }, DEFAULT_SETTINGS);
+  const d200 = at(200);
+  const d210 = at(210);
+  const d230 = at(230);
+  const d240 = at(240);
+  assert.equal(Math.round(d200.priceInfo.landingDoor.value), 35300000);
+  assert.equal(Math.round(d210.priceInfo.landingDoor.value), 39300000); // +۴٬۰۰۰٬۰۰۰
+  assert.equal(Math.round(d230.priceInfo.landingDoor.value), 40800000); // +۵٬۵۰۰٬۰۰۰
+  assert.equal(Math.round(d240.priceInfo.landingDoor.value), 40800000); // ۲۴۰ = ۲۳۰
+  assert.equal(Math.round(d200.priceInfo.cabinDoor.value), 54700000);
+  assert.equal(Math.round(d210.priceInfo.cabinDoor.value), 58800000); // +۴٬۱۰۰٬۰۰۰
+  assert.equal(Math.round(d230.priceInfo.cabinDoor.value), 59400000); // +۴٬۷۰۰٬۰۰۰
+  // ۲۲۰ مثل ۲۱۰ و ۲۴۰ مثل ۲۳۰ (طبق فرمول اکسل)
+  assert.equal(Math.round(at(220).priceInfo.landingDoor.value), 39300000);
+  assert.ok(d230.summary.grandTotal > d200.summary.grandTotal);
+});
+
+test('ردیف قیمتِ ارتفاع (مشترک طبقه/کابین) جای مبلغ اکسل می‌نشیند', () => {
+  const settings = {
+    ...DEFAULT_SETTINGS,
+    priceTables: { ...DEFAULT_SETTINGS.priceTables, heightAddon: { '230': 8000000 } }
+  };
+  const base = calculateInvoice({ ...DEFAULT_INPUTS, doorHeight: 230 }, DEFAULT_SETTINGS);
+  const changed = calculateInvoice({ ...DEFAULT_INPUTS, doorHeight: 230 }, settings);
+  // طبقه: ۵٬۵۰۰٬۰۰۰ → ۸٬۰۰۰٬۰۰۰ و کابین: ۴٬۷۰۰٬۰۰۰ → ۸٬۰۰۰٬۰۰۰
+  assert.equal(Math.round(changed.priceInfo.landingDoor.value) - Math.round(base.priceInfo.landingDoor.value), 2500000);
+  assert.equal(Math.round(changed.priceInfo.cabinDoor.value) - Math.round(base.priceInfo.cabinDoor.value), 3300000);
+
+  // ارتفاع ۲۰۰ (استاندارد) اصلاً اضافه‌ای ندارد
+  const std = calculateInvoice({ ...DEFAULT_INPUTS, doorHeight: 200 }, settings);
+  const stdBase = calculateInvoice({ ...DEFAULT_INPUTS, doorHeight: 200 }, DEFAULT_SETTINGS);
+  assert.equal(std.priceInfo.landingDoor.value, stdBase.priceInfo.landingDoor.value);
+
+  // قیمت دستیِ همان ردیف درب همچنان بالاتر از همه است
+  const manual = calculateInvoice(
+    { ...DEFAULT_INPUTS, doorHeight: 230 },
+    { ...settings, doorPriceOverrides: { '230|یاران|تلسکوپی|80|2': { floor: 99000000 } } }
+  );
+  assert.equal(Math.round(manual.priceInfo.landingDoor.value), 99000000);
+});
+
+test('پیش‌فرض‌های v254 جمع کل را جابه‌جا نمی‌کنند', () => {
+  const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  assert.equal(result.summary.grandTotal, 1586300000);
+  assert.deepEqual(DEFAULT_SETTINGS.priceTables.heightAddon, {});
+  assert.equal(DEFAULT_INPUTS.doorHeight, 200);
+});
