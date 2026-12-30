@@ -2486,6 +2486,24 @@ export function createInvoiceApp(options = {}) {
     </table></div>`;
   }
 
+  /* ?v=259 — جدول تک‌ردیفی برای بلوک‌های پارامتری: سرتیتر مثل اکسل + یک ردیف ورودی قیمت
+     (ارتفاع بلند درب، ستون‌های استیل، آهنکشی و ریل، مکانیک) */
+  function paramTable(blockId, labels, keys, valueOf, hintOf, placeholderOf) {
+    const heads = labels.map((label) => `<th class="ex-head-sub">${escapeHtml(String(label))}</th>`).join('');
+    const cells = keys
+      .map((key, index) => {
+        const label = labels[index] !== undefined ? String(labels[index]) : String(key);
+        const hint = hintOf ? hintOf(key, label) : label;
+        const placeholder = placeholderOf ? String(placeholderOf(key, label)) : '—';
+        return `<td class="ex-price">${moneyInput(blockId, key, valueOf(key), hint, '', placeholder)}</td>`;
+      })
+      .join('');
+    return `<div class="price-table-wrap"><table class="price-grid price-grid-param">
+      <thead><tr>${heads}</tr></thead>
+      <tbody><tr class="price-row">${cells}</tr></tbody>
+    </table></div>`;
+  }
+
   function renderRailBlock(block) {
     const rows = block.rows
       .map((row, index) => {
@@ -2542,58 +2560,49 @@ export function createInvoiceApp(options = {}) {
   }
 
   function renderHeightsBlock(block) {
-    const current = priceHeight();
+    /* ?v=259 — چیپ‌های انتخاب ارتفاع حذف شدند؛ این بلوک فقط همان ردیف قیمتِ اکسل است.
+       ارتفاع فعالِ جدول‌های درب از فیلد «ارتفاع درب» در پیش‌فاکتور می‌آید. */
     const addons = (settings.priceTables || {}).heightAddon || {};
-    const chips = [200, ...block.values]
-      .map(
-        (h) => `<button type="button" class="price-height-chip${Number(h) === current ? ' is-active' : ''}"
-          data-price-height="${Number(h)}">${Number(h) === 200 ? `${toFa(h)} <small>استاندارد</small>` : toFa(h)}</button>`
-      )
-      .join('');
-    /* ?v=254 — ردیف دوم جدول کارفرما: یک عدد اضافهٔ قیمت برای هر ارتفاع (مشترک بین طبقه و کابین).
-       خالی بماند، همان مبلغی که داخل فرمول N12/Q12 اکسل هست استفاده می‌شود. */
-    const priceCells = block.values
-      .map((h) => {
-        const n = Number(h);
-        const excelFloor = formatMoney(DOOR_HEIGHT_EXCEL_ADDON.floor[n] || 0);
-        const excelCabin = formatMoney(DOOR_HEIGHT_EXCEL_ADDON.cabin[n] || 0);
-        return `<div class="price-height-cell${n === current ? ' is-active' : ''}">
-          <span class="price-height-cell-label">${toFa(n)}</span>
-          ${moneyInput(
-            'door-height',
-            String(n),
-            Number(addons[String(n)]),
-            `مبلغ اضافهٔ ارتفاع ${n} — خالی بمانَد یعنی مقدار اکسل (طبقه ${excelFloor} / کابین ${excelCabin})`,
-            '',
-            `${excelFloor} / ${excelCabin}`
-          )}
-        </div>`;
-      })
-      .join('');
+    const keys = block.values.map((h) => String(Number(h)));
+    const labels = block.values.map((h) => toFa(Number(h)));
     return priceBlock(
       block,
-      `<div class="price-height-row">${chips}</div>
-       <div class="price-height-prices">${priceCells}</div>`,
-      'ارتفاع‌های بلند درب (سانتی‌متر). ردیف پایین همان ردیف قیمتِ جدول اکسل است: یک مبلغ اضافه برای هر ارتفاع که روی قیمت درب طبقه و کابین اضافه می‌شود. خالی بمانَد، مبلغ خودِ اکسل (طبقه ۴/۴/۵٫۵/۵٫۵ و کابین ۴٫۱/۴٫۱/۴٫۷/۴٫۷ میلیون) به کار می‌رود؛ هر عددی وارد کنید، برای هر دو درب همان حساب می‌شود.'
+      paramTable(
+        'door-height',
+        labels,
+        keys,
+        (key) => Number(addons[key]),
+        (key) => {
+          const n = Number(key);
+          return `مبلغ اضافهٔ ارتفاع ${n} — خالی بمانَد یعنی مقدار اکسل (طبقه ${formatMoney(
+            DOOR_HEIGHT_EXCEL_ADDON.floor[n] || 0
+          )} / کابین ${formatMoney(DOOR_HEIGHT_EXCEL_ADDON.cabin[n] || 0)})`;
+        },
+        (key) =>
+          `${formatMoney(DOOR_HEIGHT_EXCEL_ADDON.floor[Number(key)] || 0)} / ${formatMoney(
+            DOOR_HEIGHT_EXCEL_ADDON.cabin[Number(key)] || 0
+          )}`
+      )
     );
   }
 
   function renderSteelBlock(block) {
     const stored = (settings.priceTables || {}).steelExtra || {};
-    const priceFields = block.prices
-      .map((label, index) => {
-        const key = STEEL_PRICE_KEYS[index] || `p${index}`;
+    /* ?v=259 — پنج ستون قیمت استیل مثل اکسل در یک ردیف جدول (نه پنج کادر جدا) */
+    const priceKeys = block.prices.map((label, index) => STEEL_PRICE_KEYS[index] || `p${index}`);
+    const priceFields = paramTable(
+      'steel-price',
+      block.prices,
+      priceKeys,
+      (key) => {
         const cell = STEEL_CELLS[key];
-        const value = cell ? Number(settings.unitPrices?.[cell]) : Number(stored[key]);
-        const hint = cell
-          ? `قیمت ورق استیل (متر مربع) — روی محاسبه اثر دارد`
-          : 'این عدد فعلاً ذخیره می‌شود؛ در فرمول‌های شیت جایی ندارد';
-        return `<div class="price-mini">
-          <span class="price-mini-label">${escapeHtml(label)}</span>
-          ${moneyInput('steel-price', key, value, hint)}
-        </div>`;
-      })
-      .join('');
+        return cell ? Number(settings.unitPrices?.[cell]) : Number(stored[key]);
+      },
+      (key) =>
+        STEEL_CELLS[key]
+          ? 'قیمت ورق استیل (متر مربع) — روی محاسبه اثر دارد'
+          : 'این عدد فعلاً ذخیره می‌شود؛ در فرمول‌های شیت جایی ندارد'
+    );
     const rows = block.rows
       .map((row) => {
         const key = row.cells.join('|');
@@ -2612,11 +2621,7 @@ export function createInvoiceApp(options = {}) {
     const table = `<div class="price-table-wrap"><table class="price-grid price-grid-steel">
       <thead><tr>${block.columns.map((c) => `<th class="ex-head-sub">${escapeHtml(c)}</th>`).join('')}</tr></thead>
       <tbody>${rows}</tbody></table></div>`;
-    return priceBlock(
-      block,
-      `<div class="price-mini-row">${priceFields}</div>${table}`,
-      'نقره‌ای/طلایی/دودی همان قیمت ورق استیل شیت است (روی محاسبه اثر دارد). «کرایه و چسب» و «دستمزد» و ستون قیمت این ردیف‌ها فعلاً فقط ذخیره می‌شوند.'
-    );
+    return priceBlock(block, `${priceFields}${table}`);
   }
 
   function renderControllerBlock(block) {
@@ -2673,17 +2678,12 @@ export function createInvoiceApp(options = {}) {
   }
 
   function renderParamsBlock(block, keys, storeOf, hintOf) {
-    const fields = block.columns
-      .map((label, index) => {
-        const key = keys ? keys[index] : label;
-        if (!key) return '';
-        return `<div class="price-mini">
-          <span class="price-mini-label">${escapeHtml(String(label))}</span>
-          ${moneyInput(block.id, key, storeOf(key), hintOf(key))}
-        </div>`;
-      })
-      .join('');
-    return priceBlock(block, `<div class="price-mini-row">${fields}</div>`);
+    const list = keys || block.columns;
+    const labels = block.columns;
+    return priceBlock(
+      block,
+      paramTable(block.id, labels, list, storeOf, (key) => hintOf(key))
+    );
   }
 
   function renderPriceTables() {

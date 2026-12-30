@@ -8252,3 +8252,47 @@ body:not(.light-mode) .price-grid tr.is-group-start > * {
 .price-grid tr.is-group-start > th.ex-model {
   font-weight: 900;
 }
+
+/* ?v=259 — جدول تک‌ردیفی پارامترها (ارتفاع درب / ستون‌های استیل / آهنکشی / مکانیک) */
+.price-grid-param {
+  table-layout: fixed;
+}
+
+.price-grid-param .ex-head-sub {
+  padding: 0.3rem 0.35rem;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.price-grid-param .price-row > * {
+  padding: 0.22rem 0.3rem;
+}
+
+.price-grid-param .ex-table-input {
+  max-width: 100%;
+  min-width: 0;
+  text-align: center;
+  direction: ltr;
+}
+
+@media (max-width: 560px) {
+  .price-grid-param .ex-head-sub {
+    font-size: 8.5px;
+    padding: 2px 2px;
+  }
+
+  .price-grid-param .ex-table-input {
+    font-size: 9.5px;
+    padding: 0.06rem 0.1rem;
+  }
+
+  .price-block .price-grid-param + .price-table-wrap {
+    margin-top: 0.35rem;
+  }
+}
+
+/* فاصلهٔ کوچک بین جدول ستون‌های قیمت و جدول ردیف‌ها (استیل) */
+.price-block-body > .price-table-wrap + .price-table-wrap {
+  margin-top: 0.45rem;
+}
