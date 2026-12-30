@@ -25,7 +25,8 @@ export function loadSettings() {
           overrides: { ...base.formDefaults.overrides, ...((parsed.formDefaults || {}).overrides || {}) }
         },
         priceOverrides: { ...base.priceOverrides, ...(parsed.priceOverrides || {}) },
-        doorPriceOverrides: { ...base.doorPriceOverrides, ...(parsed.doorPriceOverrides || {}) }
+        doorPriceOverrides: { ...base.doorPriceOverrides, ...(parsed.doorPriceOverrides || {}) },
+        priceTables: { ...base.priceTables, ...(parsed.priceTables || {}) }
       };
     }
     return {
@@ -47,7 +48,8 @@ export function loadSettings() {
       cabinPrices: { ...base.cabinPrices, ...(parsed.cabinPrices || {}) },
       landingDoorPrices: { ...base.landingDoorPrices, ...(parsed.landingDoorPrices || {}) },
       cabinDoorPrices: { ...base.cabinDoorPrices, ...(parsed.cabinDoorPrices || {}) },
-      controllerPrices: { ...base.controllerPrices, ...(parsed.controllerPrices || {}) }
+      controllerPrices: { ...base.controllerPrices, ...(parsed.controllerPrices || {}) },
+      priceTables: { ...base.priceTables, ...(parsed.priceTables || {}) }
     };
   } catch {
     return base;

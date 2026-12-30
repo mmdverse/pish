@@ -11,6 +11,7 @@ import sheetLiterals from '../src/calculations/sheetLiterals.js';
 import { DEFAULT_SETTINGS } from '../src/core/defaults.js';
 import { DOOR_PRICE_LIST, DOOR_PRICE_HEIGHTS } from '../src/calculations/doorPriceList.js';
 import { doorPriceKey } from '../src/calculations/doorPriceOverrides.js';
+import { RAIL_CELLS } from '../src/calculations/priceTableWiring.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -604,4 +605,137 @@ test('قیمت دستی لیست درب‌ها روی فاکتور اعمال م
     { ...DEFAULT_SETTINGS, doorPriceOverrides: { [key]: { floor: 40000000 } } }
   );
   assert.equal(otherWidth.priceInfo.landingDoor.source, 'excel');
+});
+
+/* ── ?v=253 — جدول قیمت‌های اکسل کارفرما (جدول.xlsx) و اتصالشان به محاسبه ── */
+
+test('ساختار جدول‌های قیمت دقیقاً از اکسل کارفرما و به همان ترتیب است', async () => {
+  const { PRICE_TABLE_BLOCKS } = await import('../src/data/priceTables.js');
+  assert.deepEqual(
+    PRICE_TABLE_BLOCKS.map((block) => block.id),
+    [
+      'rail',
+      'landing-door',
+      'cabin-door',
+      'door-height',
+      'steel',
+      'controller',
+      'sheave',
+      'travel-cable',
+      'rail-install',
+      'mechanic'
+    ]
+  );
+  const counts = Object.fromEntries(PRICE_TABLE_BLOCKS.map((b) => [b.id, (b.rows || []).length]));
+  assert.equal(counts.rail, 12);
+  assert.equal(counts['landing-door'], 49);
+  assert.equal(counts['cabin-door'], 49);
+  assert.equal(counts.steel, 21);
+  assert.equal(counts.controller, 50);
+  assert.equal(counts.sheave, 2);
+  assert.equal(counts['travel-cable'], 5);
+  const heights = PRICE_TABLE_BLOCKS.find((b) => b.id === 'door-height');
+  assert.deepEqual(heights.values, [210, 220, 230, 240]);
+  const railInstall = PRICE_TABLE_BLOCKS.find((b) => b.id === 'rail-install');
+  assert.deepEqual(railInstall.values, [6500000, 750000, 750000, 1500000, 750000]);
+  const mechanic = PRICE_TABLE_BLOCKS.find((b) => b.id === 'mechanic');
+  assert.deepEqual(mechanic.values, [2500000, 3000000, 5500000]);
+});
+
+test('قیمت هر ردیف ریل به سلول درست شیت وصل است', async () => {
+  const { railCellFor } = await import('../src/calculations/priceTableWiring.js');
+  assert.equal(railCellFor(['M.F', 'T5']), 'P24');
+  assert.equal(railCellFor(['M.F', 'T16T89']), 'P29');
+  assert.equal(railCellFor(['چیلیک', 'T9']), 'O26');
+  assert.equal(railCellFor(['سوپرساورا چین', 'T16T90']), 'N28');
+  // ۱۲ ترکیب جدول اکسل باید همه سلول داشته باشند
+  const { PRICE_TABLE_BLOCKS } = await import('../src/data/priceTables.js');
+  const rail = PRICE_TABLE_BLOCKS.find((b) => b.id === 'rail');
+  assert.equal(rail.rows.filter((row) => railCellFor(row.cells)).length, 12);
+});
+
+test('ویرایش قیمت ریل در جدول، جمع کل را عوض می‌کند', () => {
+  const base = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  const netCell = RAIL_CELLS['چیلیک|T5'];
+  const changed = calculateInvoice(
+    { ...DEFAULT_INPUTS },
+    { ...DEFAULT_SETTINGS, unitPrices: { ...DEFAULT_SETTINGS.unitPrices, [netCell]: 20000000 } }
+  );
+  assert.ok(changed.summary.grandTotal > base.summary.grandTotal, 'قیمت بالاتر ریل باید جمع کل را بالا ببرد');
+  assert.notEqual(changed.summary.partsSubtotal, base.summary.partsSubtotal);
+});
+
+test('قیمت تابلو فرمان به ترکیب سازنده/نوع/درایو/توان وصل است (E27)', () => {
+  const settings = {
+    ...DEFAULT_SETTINGS,
+    priceTables: {
+      ...DEFAULT_SETTINGS.priceTables,
+      controller: { 'آریان|گیربکس|HPmont|7.5 KW': 200000000 }
+    }
+  };
+  const withConfig = calculateInvoice({ ...DEFAULT_INPUTS }, settings);
+  const base = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  assert.equal(withConfig.priceInfo.controller.value, 200000000);
+  assert.equal(base.priceInfo.controller.value, 158000000);
+  assert.ok(withConfig.summary.grandTotal > base.summary.grandTotal);
+
+  // ترکیب دیگر همان قیمت را نمی‌گیرد (برمی‌گردد به قیمت کاتالوگ برند)
+  const otherConfig = calculateInvoice({ ...DEFAULT_INPUTS, drive: 'یاسکاوا' }, settings);
+  assert.equal(otherConfig.priceInfo.controller.value, 158000000);
+});
+
+test('قیمت تراول کابل هر برند در جدول، در F89 اثر می‌گذارد', () => {
+  const settings = {
+    ...DEFAULT_SETTINGS,
+    travelCablePrices: { ...DEFAULT_SETTINGS.travelCablePrices, 'گلشنی': 5000000 }
+  };
+  const base = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  const changed = calculateInvoice({ ...DEFAULT_INPUTS }, settings);
+  assert.ok(changed.summary.grandTotal > base.summary.grandTotal);
+  // برند دیگر دست نمی‌خورد
+  const otherBrand = calculateInvoice({ ...DEFAULT_INPUTS, travelCableBrand: 'MKS' }, settings);
+  const otherBrandBase = calculateInvoice({ ...DEFAULT_INPUTS, travelCableBrand: 'MKS' }, DEFAULT_SETTINGS);
+  assert.equal(otherBrand.summary.grandTotal, otherBrandBase.summary.grandTotal);
+});
+
+test('آهنکشی (F153) و مکانیک (F156) از جدول قیمت‌ها می‌آیند', () => {
+  const base = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  const railBase = calculateInvoice(
+    { ...DEFAULT_INPUTS },
+    { ...DEFAULT_SETTINGS, priceTables: { ...DEFAULT_SETTINGS.priceTables, railInstall: { ...DEFAULT_SETTINGS.priceTables.railInstall, base: 7000000 } } }
+  );
+  assert.ok(railBase.summary.installSubtotal > base.summary.installSubtotal, 'قیمت پایهٔ آهنکشی باید در اجرت نصب اثر کند');
+
+  const mechanic = calculateInvoice(
+    { ...DEFAULT_INPUTS },
+    { ...DEFAULT_SETTINGS, priceTables: { ...DEFAULT_SETTINGS.priceTables, mechanic: { 'گیربکس': 9000000, 'گیرلس': 3000000, 'روملس': 5500000 } } }
+  );
+  assert.ok(mechanic.summary.installSubtotal > base.summary.installSubtotal, 'اجرت مکانیک باید اثر کند');
+
+  // نوع آسانسور دیگر، پارامتر خودش را می‌گیرد
+  const roomless = calculateInvoice(
+    { ...DEFAULT_INPUTS, elevatorType: 'روملس' },
+    { ...DEFAULT_SETTINGS, priceTables: { ...DEFAULT_SETTINGS.priceTables, mechanic: { ...DEFAULT_SETTINGS.priceTables.mechanic, 'روملس': 12000000 } } }
+  );
+  const roomlessBase = calculateInvoice({ ...DEFAULT_INPUTS, elevatorType: 'روملس' }, DEFAULT_SETTINGS);
+  assert.ok(roomless.summary.installSubtotal > roomlessBase.summary.installSubtotal);
+});
+
+test('قیمت ورق استیل درب (نقره‌ای/طلایی/دودی) از جدول به T19/R19/P19 وصل است', () => {
+  const silver = { ...DEFAULT_INPUTS, doorStatus: 'همه درب ها استیل', landingDoorSteel: 'استیل نقره ای' };
+  const base = calculateInvoice(silver, DEFAULT_SETTINGS);
+  const changed = calculateInvoice(silver, { ...DEFAULT_SETTINGS, unitPrices: { ...DEFAULT_SETTINGS.unitPrices, T19: 40000000 } });
+  assert.ok(changed.summary.grandTotal > base.summary.grandTotal);
+
+  const smoke = { ...silver, landingDoorSteel: 'استیل دودی' };
+  const smokeBase = calculateInvoice(smoke, DEFAULT_SETTINGS);
+  const smokeChanged = calculateInvoice(smoke, { ...DEFAULT_SETTINGS, unitPrices: { ...DEFAULT_SETTINGS.unitPrices, P19: 60000000 } });
+  assert.ok(smokeChanged.summary.grandTotal > smokeBase.summary.grandTotal);
+});
+
+test('پیش‌فرض جدول‌ها همان قیمت‌های فعلی برنامه است (جمع کل دست‌نخورده)', () => {
+  const result = calculateInvoice({ ...DEFAULT_INPUTS }, DEFAULT_SETTINGS);
+  assert.equal(result.summary.grandTotal, 1586300000);
+  assert.deepEqual(DEFAULT_SETTINGS.priceTables.mechanic, { 'گیربکس': 2500000, 'گیرلس': 3000000, 'روملس': 5500000 });
+  assert.deepEqual(DEFAULT_SETTINGS.priceTables.railInstall, { base: 6500000, angle: 750000, t5: 750000, t9: 1500000, above240: 750000 });
 });

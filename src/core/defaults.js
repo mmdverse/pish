@@ -1,5 +1,6 @@
 import priceCatalog from './priceCatalog.js';
 import { DEFAULT_OPTIONS } from './options.js';
+import { defaultPriceTables } from '../calculations/priceTableWiring.js';
 
 const unitPrices = {};
 priceCatalog.forEach((entry) => {
@@ -32,7 +33,7 @@ const buildCatalog = (keys, value) => {
 };
 
 export const DEFAULT_SETTINGS = {
-  version: 4,
+  version: 5,
   company: {
     name: "شرکت آسانسور پارا اعتماد اوج آسانبر (کاماک)",
     website: "www.camaclift.ir",
@@ -56,6 +57,8 @@ export const DEFAULT_SETTINGS = {
   priceOverrides: {},
   // ?v=222 — قیمت دستی ردیف‌های لیست قیمت درب‌ها: "ارتفاع|برند|نوع|عرض|لته" → {floor, cabin}
   doorPriceOverrides: {},
+  // ?v=253 — جدول قیمت‌های اکسل کارفرما (تابلو فرمان به‌تفکیک درایو/توان، فلکه، استیل، آهنکشی، مکانیک)
+  priceTables: defaultPriceTables(),
   options: structuredClone(DEFAULT_OPTIONS),
   applyDefaults: true,
   formDefaults: {

@@ -3,6 +3,7 @@ import sheetGraph from './sheetGraph.js';
 import sheetLiterals from './sheetLiterals.js';
 import itemMeta from './itemMeta.js';
 import { doorOverrideValue } from './doorPriceOverrides.js';
+import { controllerConfigPrice, railInstallFormula, mechanicFormula } from './priceTableWiring.js';
 
 export const DEFAULT_INPUTS = {
   customerName: "",
@@ -231,13 +232,33 @@ export const PRICE_SPECS = [
 export function resolvePrices(inputs, settings = {}) {
   const unitPrices = settings.unitPrices || {};
   const result = {};
+  /* ?v=253 — فیلد خالیِ فرم یعنی «پیش‌فرض موتور»؛ کلید جدول تابلو فرمان هم باید
+     با همان مقدار مؤثر ساخته شود، وگرنه هیچ ترکیبی پیدا نمی‌شود. */
+  const effective = (key) => {
+    const value = inputs ? inputs[key] : undefined;
+    return value === undefined || value === null || value === "" ? DEFAULT_INPUTS[key] : value;
+  };
   PRICE_SPECS.forEach((spec) => {
     const manual = num(inputs[spec.field], 0);
     const catalog = spec.catalog ? settings[spec.catalog] || {} : {};
     const option = spec.optionKey ? inputs[spec.optionKey] : null;
     const catalogValue = option && catalog[option] !== undefined && catalog[option] !== null ? num(catalog[option], 0) : null;
     const fallback = num(unitPrices[spec.cell], 0);
-    const base = catalogValue !== null && catalogValue > 0 ? catalogValue : fallback;
+    /* ?v=253 — تابلو فرمان به‌تفکیک «نوع آسانسور + درایو + توان» قیمت می‌خورد (جدول کارفرما) */
+    const configPrice =
+      spec.key === "controller"
+        ? controllerConfigPrice(settings, {
+            controllerBrand: effective("controllerBrand"),
+            elevatorType: effective("elevatorType"),
+            drive: effective("drive"),
+            panelPower: effective("panelPower")
+          })
+        : null;
+    const base = configPrice !== null && configPrice > 0
+      ? configPrice
+      : catalogValue !== null && catalogValue > 0
+        ? catalogValue
+        : fallback;
     const value = manual > 0 ? manual : base;
     result[spec.key] = {
       key: spec.key,
@@ -429,9 +450,20 @@ export function createModel(rawInputs, settings = {}) {
 
   const manual = inputs.manualOverrides || {};
   const travelPrices = { ...DEFAULT_TRAVEL_PRICES, ...((settings && settings.travelCablePrices) || {}) };
+  /* ?v=253 — برند تراول کابل در فرم ممکن است خالی باشد؛ در آن حالت شیت خودش
+     برند پیش‌فرض (F26) را می‌گذارد، پس قیمتِ جدول باید برای همان برند اعمال شود. */
+  let travelBrandInput = inputs.travelCableBrand;
   // سه ردیف «اجناس اضافی» (۱۴۶–۱۴۸) مثل اکسل فرمول دارند: قیمت کل = تعداد × قیمت واحد
   // و جمع اقلام (F149) تا ۱۴۸ ادامه دارد تا این سه ردیف هم در سود و جمع کل بیایند.
-  const formulas = { ...sheetGraph, E150: "H150*F150", F151: "SUM(E37:E150)" };
+  const formulas = {
+    ...sheetGraph,
+    E150: "H150*F150",
+    F151: "SUM(E37:E150)",
+    /* ?v=253 — این دو ردیف از جدول قیمت‌های کارفرما مقدار می‌گیرند
+       (آهنکشی و ریل = F153، مکانیک = F156). با پیش‌فرض‌ها دقیقاً همان فرمول شیت است. */
+    F153: railInstallFormula(settings),
+    F156: mechanicFormula(settings)
+  };
 
   const buildModel = () => {
     const priceOverrides = {};
@@ -448,14 +480,27 @@ export function createModel(rawInputs, settings = {}) {
         overrides[cell] = num(value);
       }
     });
-    if (inputs.travelCableBrand && travelPrices[inputs.travelCableBrand] !== undefined) {
-      overrides.F89 = num(travelPrices[inputs.travelCableBrand]);
+    if (travelBrandInput && travelPrices[travelBrandInput] !== undefined) {
+      overrides.F89 = num(travelPrices[travelBrandInput]);
     }
     return new SheetModel({ formulas, literals, overrides });
   };
 
   // پاس اول با قیمت‌های کاتالوگ/دستی، تا خروجی فرمول‌های تحلیل اکسل خوانده شود
   let model = buildModel();
+
+  // ?v=253 — اگر فرم برند تراول کابل نداشت، برندِ خودِ شیت را بگیر و یک پاس دوباره بزن
+  if (!travelBrandInput) {
+    try {
+      const sheetBrand = model.getCell("F26");
+      if (sheetBrand) {
+        travelBrandInput = String(sheetBrand);
+        model = buildModel();
+      }
+    } catch (err) {
+      /* بی‌خیال: همان فرمول شیت جواب می‌دهد */
+    }
+  }
 
   // ?v=222 — کلید ردیف لیست قیمت درب‌ها از خودِ شیت خوانده می‌شود (N11/O11/P11/Q11/R11)؛
   // فیلدهای فرم ممکن است خالی باشند و در آن حالت مقدار پیش‌فرض مرورگر برند/نوع درست را نمی‌دهد.

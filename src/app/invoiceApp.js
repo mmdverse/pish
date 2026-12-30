@@ -9,6 +9,17 @@ import { workshopValue } from '../core/workshopMirror.js';
 import sheetGraph from '../calculations/sheetGraph.js';
 import { DOOR_PRICE_LIST, DOOR_PRICE_HEIGHTS } from '../calculations/doorPriceList.js';
 import { doorPriceKey } from '../calculations/doorPriceOverrides.js';
+import { PRICE_TABLE_BLOCKS } from '../data/priceTables.js';
+import {
+  RAIL_CELLS,
+  STEEL_CELLS,
+  STEEL_PRICE_KEYS,
+  railCellFor,
+  railRowKey,
+  controllerKey,
+  doorRowPrice,
+  defaultPriceTables
+} from '../calculations/priceTableWiring.js';
 import { mountCopySheet } from '../sheet.js';
 
 /* ===== ?v=239 — فاز ۱ مهاجرت «راه اصولی» =====
@@ -2367,116 +2378,6 @@ export function createInvoiceApp(options = {}) {
       <div data-role="form-defaults" class="defaults-list">${groups}</div>`;
   }
 
-  // ?v=210 — جدول‌های «ریل» و «موتور» با رنگ‌های پروژه (زرد/خاکستری/سفید)، موتور زیر ریل
-  function renderRailMotorBlock(result) {
-    const analysis = (result && result.priceAnalysis) || null;
-    const railRows = analysis
-      ? analysis.rail
-      : PRICE_ANALYSIS_RAIL.rows.map((row) => ({
-          model: row.model,
-          cells: row.cells.map((cell) => ({ cell, value: modelPriceValue(cell, settings.unitPrices) }))
-        }));
-    // ستون‌ها از راست به چپ: U، T، S، R (موتور) و Q، P، O، N (ریل)
-    const rev = (list) => list.slice().reverse();
-    // ?v=207 — خانه‌های بدون قیمت در اکسل خالی‌اند (مثلاً ستون M.F)
-    const money = (value) => {
-      const n = Number(value);
-      return Number.isFinite(n) && n !== 0 ? formatMoney(n) : '';
-    };
-    const railInput = (cell, cellValue) =>
-      `<input class="ex-input" type="text" inputmode="numeric" data-money="1" data-price-setting="${cell}" value="${money(cellValue)}">`;
-
-    const railTable = `
-        <table class="excel-table ex-rail-table">
-          <colgroup><col class="ex-col-model"><col class="ex-col-money"><col class="ex-col-money"><col class="ex-col-money"></colgroup>
-          <tbody>
-            <tr>
-              <th class="ex-head">ریل</th>
-              <th class="ex-head">M.F</th>
-              <th class="ex-head">چیلیک</th>
-              <th class="ex-head">سوپرساورا چین</th>
-            </tr>
-            ${railRows
-              .map(
-                (row) => `<tr>
-              <th class="ex-model">${row.model}</th>
-              ${rev(row.cells)
-                .map(({ cell, value: cellValue }) => `<td class="ex-price">${railInput(cell, cellValue)}</td>`)
-                .join('')}
-            </tr>`
-              )
-              .join('')}
-          </tbody>
-        </table>`;
-
-    // ?v=221 — کارفرما: «جدول‌های تحلیل حذف شوند، ریل بماند» → جدول موتور از تب قیمت‌ها برداشته شد
-    return `
-      <div class="excel-block" data-excel-block="rail">
-        ${railTable}
-      </div>`;
-  }
-
-  // ?v=221 — لیست قیمت درب‌ها به سبک لیست قیمت کارخانه (سماتیک / یاران / سلکوم یاران × تلسکوپی/سانترال)
-  // داده‌ها از فرمول‌های N12/Q12 فایل اکسل ۱۲۵ تولید می‌شود (src/calculations/doorPriceList.js)
-  // ?v=222 — هر عدد را می‌توان دستی عوض کرد (settings.doorPriceOverrides)؛ خالی‌کردن کادر یعنی برگشت به اکسل
-  function renderDoorPriceLists(result) {
-    const vals = (result && result.priceAnalysis && result.priceAnalysis.values) || {};
-    const heightValue = Number(vals.R11);
-    const height = DOOR_PRICE_HEIGHTS.includes(heightValue) ? heightValue : 200;
-    const groups = DOOR_PRICE_LIST[String(height)] || DOOR_PRICE_LIST['200'] || [];
-    const brand = String(vals.N11 || currentInputs.landingDoorBrand || '');
-    const type = String(vals.O11 || currentInputs.doorType || '');
-    const width = Number(vals.P11);
-    const leaves = Number(vals.Q11);
-    const overrides = settings.doorPriceOverrides || {};
-
-    const cellInput = (key, which, baseValue, baseLabel) => {
-      const entry = overrides[key] || {};
-      const raw = entry[which];
-      const manual = Number.isFinite(Number(raw)) && Number(raw) > 0;
-      const value = manual ? Number(raw) : baseValue;
-      const hint = manual
-        ? 'قیمت دستی (روی قیمت اکسل نوشته شده) — پاکش کنی قیمت اکسل برمی‌گردد'
-        : `قیمت از فرمول اکسل ${baseLabel} — می‌توانی دستی عوضش کنی`;
-      return `<input class="ex-input ex-door-input${manual ? ' is-manual' : ''}" type="text" inputmode="numeric"
-          data-money="1" data-door-price="${which}" data-door-key="${key}"
-          value="${value === null || value === undefined ? '' : formatMoney(value)}"
-          placeholder="—" title="${hint}">`;
-    };
-
-    const tables = groups
-      .map((group) => {
-        const groupActive = group.brand === brand && group.type === type;
-        const rows = group.rows
-          .map((row) => {
-            const active = groupActive && row.w === width && row.l === leaves;
-            const key = doorPriceKey(height, group.brand, group.type, row.w, row.l);
-            const entry = overrides[key] || {};
-            const edited = Number(entry.floor) > 0 || Number(entry.cabin) > 0;
-            return `<tr class="ex-doorlist-row${active ? ' is-active' : ''}" data-door-brand="${escapeHtml(group.brand)}" data-door-type="${escapeHtml(group.type)}" data-door-w="${row.w}" data-door-l="${row.l}" data-door-height="${height}" title="این درب را برای پیش‌فاکتور انتخاب کن">
-              <th class="ex-model">${row.w} ${row.l === 2 ? 'دو لته' : 'سه لته'}${edited ? ' <span class="ex-door-edited">دستی</span>' : ''}</th>
-              <td class="ex-price ex-door-price">${cellInput(key, 'floor', row.floor, 'N12')}</td>
-              <td class="ex-price ex-door-price">${cellInput(key, 'cabin', row.cabin, 'Q12')}</td>
-            </tr>`;
-          })
-          .join('');
-        return `<table class="excel-table ex-doorlist-table${groupActive ? ' is-active' : ''}">
-          <thead>
-            <tr><th class="ex-head" colspan="3">${escapeHtml(group.brand)} — درب ${escapeHtml(group.type)}</th></tr>
-            <tr>
-              <th class="ex-head-sub">نوع درب (سانت)</th>
-              <th class="ex-head-sub">درب طبقه (تومان)</th>
-              <th class="ex-head-sub">درب کابین (تومان)</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>`;
-      })
-      .join('');
-
-    return tables;
-  }
-
   // ?v=222 — ثبت/حذف قیمت دستی یک ردیف از لیست قیمت درب‌ها
   function setDoorPriceOverride(key, which, value) {
     if (!settings.doorPriceOverrides) settings.doorPriceOverrides = {};
@@ -2536,28 +2437,286 @@ export function createInvoiceApp(options = {}) {
     renderPriceTables();
   }
 
+  /* ?v=253 — «جدول قیمت‌ها» دقیقاً از فایل اکسل کارفرما (جدول.xlsx) ساخته می‌شود:
+     همان ۱۰ بلوک، همان ستون‌ها و همان ترتیب. دادهٔ ساختاری در src/data/priceTables.js
+     است و با tools/extract_price_tables.py از خودِ اکسل تولید می‌شود. */
+  let priceDoorHeight = null;
+
+  /* ?v=253 — مقدار «مؤثر» فیلد: اگر فرم خالی باشد، پیش‌فرض موتور حساب می‌شود
+     (همان کاری که calculateInvoice می‌کند) تا هایلایت/قیمت‌های جدول با محاسبه یکی باشند. */
+  function effectiveInput(field) {
+    const value = currentInputs[field];
+    if (value === '' || value === undefined || value === null) return DEFAULT_INPUTS[field];
+    return value;
+  }
+
+  function priceHeight() {
+    if (priceDoorHeight && DOOR_PRICE_HEIGHTS.includes(priceDoorHeight)) return priceDoorHeight;
+    const fromForm = Number(currentInputs.doorHeight);
+    return DOOR_PRICE_HEIGHTS.includes(fromForm) ? fromForm : 200;
+  }
+
+  function moneyInput(blockId, key, value, title, extra = '') {
+    const n = Number(value);
+    const shown = Number.isFinite(n) && n > 0 ? formatMoney(n) : '';
+    return `<input class="ex-input ex-table-input${extra}" type="text" inputmode="numeric" data-money="1"
+      data-table-price="${blockId}" data-table-key="${escapeHtml(String(key))}"
+      value="${shown}" placeholder="—" title="${escapeHtml(title || '')}">`;
+  }
+
+  function priceBlock(block, body, note = '') {
+    return `<section class="price-block" data-price-block="${block.id}">
+      <h4 class="price-block-title"><span>${escapeHtml(block.title)}</span>
+        <span class="price-block-count">${block.rows ? `${toFa(block.rows.length)} ردیف` : 'قیمت‌های پایه'}</span>
+      </h4>
+      ${note ? `<p class="price-block-note">${note}</p>` : ''}
+      ${body}
+    </section>`;
+  }
+
+  function blockTable(columns, headRow, rows, extraClass = '') {
+    return `<div class="price-table-wrap"><table class="price-grid ${extraClass}">
+      <thead><tr>${columns.map((c) => `<th class="ex-head-sub">${escapeHtml(c)}</th>`).join('')}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+  }
+
+  function renderRailBlock(block) {
+    const rows = block.rows
+      .map((row) => {
+        const cell = railCellFor(row.cells);
+        const value = cell ? Number(settings.unitPrices?.[cell]) : null;
+        const hint = cell
+          ? `قیمت ${row.cells[1]} ${row.cells[0]} — روی محاسبه اثر دارد`
+          : 'برای این ترکیب، سلول قیمتی در شیت نیست';
+        return `<tr class="price-row">
+          <th class="ex-model">${escapeHtml(row.cells[0])}</th>
+          <td class="ex-model">${escapeHtml(row.cells[1])}</td>
+          <td class="ex-price">${moneyInput('rail', railRowKey(row.cells), value, hint)}</td>
+        </tr>`;
+      })
+      .join('');
+    return priceBlock(block, blockTable(block.columns, null, rows, 'price-grid-rail'));
+  }
+
+  function renderDoorBlock(block, which) {
+    const height = priceHeight();
+    const rows = block.rows
+      .map((row) => {
+        const [brand, type, w, l] = row.cells;
+        const { value, manual } = doorRowPrice(settings, height, row.cells, which);
+        const active =
+          String(effectiveInput('landingDoorBrand')) === String(brand) &&
+          String(effectiveInput('doorType')) === String(type) &&
+          Number(effectiveInput('doorWidth')) === Number(w) &&
+          Number(effectiveInput('doorLeaves')) === Number(l);
+        const hint = manual
+          ? 'قیمت دستی — کادر را خالی کن تا قیمت محاسبه‌شده برگردد'
+          : `قیمت محاسبه‌شدهٔ درب برای ارتفاع ${toFa(height)} — می‌توانی دستی عوضش کنی`;
+        return `<tr class="price-row ex-doorlist-row${active ? ' is-active' : ''}"
+            data-door-brand="${escapeHtml(brand)}" data-door-type="${escapeHtml(type)}"
+            data-door-w="${Number(w)}" data-door-l="${Number(l)}"
+            title="کلیک = انتخاب همین درب برای پیش‌فاکتور">
+          <th class="ex-model">${escapeHtml(brand)}${manual ? ' <span class="ex-door-edited">دستی</span>' : ''}</th>
+          <td class="ex-model">${escapeHtml(type)}</td>
+          <td class="ex-model">${toFa(Number(w))}</td>
+          <td class="ex-model">${toFa(Number(l))}</td>
+          <td class="ex-price">${moneyInput(block.id, row.cells.join('|'), value, hint)}</td>
+        </tr>`;
+      })
+      .join('');
+    return priceBlock(
+      block,
+      blockTable(block.columns, null, rows, 'price-grid-door'),
+      `قیمت‌ها برای ارتفاع <b>${toFa(priceHeight())}</b> سانتی‌متر است؛ ارتفاع را از بلوک «ارتفاع بلند درب» عوض کن.`
+    );
+  }
+
+  function renderHeightsBlock(block) {
+    const current = priceHeight();
+    const chips = [200, ...block.values]
+      .map(
+        (h) => `<button type="button" class="price-height-chip${Number(h) === current ? ' is-active' : ''}"
+          data-price-height="${Number(h)}">${Number(h) === 200 ? `${toFa(h)} <small>استاندارد</small>` : toFa(h)}</button>`
+      )
+      .join('');
+    return priceBlock(
+      block,
+      `<div class="price-height-row">${chips}</div>`,
+      'ارتفاع‌های بلند درب (سانتی‌متر). با انتخاب هر ارتفاع، قیمت‌های درب طبقه و درب کابین همان ارتفاع نشان داده می‌شود.'
+    );
+  }
+
+  function renderSteelBlock(block) {
+    const stored = (settings.priceTables || {}).steelExtra || {};
+    const priceFields = block.prices
+      .map((label, index) => {
+        const key = STEEL_PRICE_KEYS[index] || `p${index}`;
+        const cell = STEEL_CELLS[key];
+        const value = cell ? Number(settings.unitPrices?.[cell]) : Number(stored[key]);
+        const hint = cell
+          ? `قیمت ورق استیل (متر مربع) — روی محاسبه اثر دارد`
+          : 'این عدد فعلاً ذخیره می‌شود؛ در فرمول‌های شیت جایی ندارد';
+        return `<div class="price-mini">
+          <span class="price-mini-label">${escapeHtml(label)}</span>
+          ${moneyInput('steel-price', key, value, hint)}
+        </div>`;
+      })
+      .join('');
+    const rows = block.rows
+      .map((row) => {
+        const key = row.cells.join('|');
+        const saved = ((settings.priceTables || {}).steelRows || {})[key] || {};
+        const coef = Number.isFinite(Number(saved.coef)) ? Number(saved.coef) : Number(row.coef);
+        const price = saved.price !== undefined && saved.price !== null ? saved.price : row.price;
+        return `<tr class="price-row">
+          <th class="ex-model">${escapeHtml(row.cells[0])}</th>
+          <td class="ex-model">${toFa(Number(row.cells[1]))}</td>
+          <td class="ex-model">${toFa(Number(row.cells[2]))}</td>
+          <td class="ex-price">${moneyInput('steel-row', `${key}|coef`, coef, 'ضریب مصرف')}</td>
+          <td class="ex-price">${moneyInput('steel-row', `${key}|price`, price, 'قیمت این ردیف')}</td>
+        </tr>`;
+      })
+      .join('');
+    const table = `<div class="price-table-wrap"><table class="price-grid price-grid-steel">
+      <thead><tr>${block.columns.map((c) => `<th class="ex-head-sub">${escapeHtml(c)}</th>`).join('')}</tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+    return priceBlock(
+      block,
+      `<div class="price-mini-row">${priceFields}</div>${table}`,
+      'نقره‌ای/طلایی/دودی همان قیمت ورق استیل شیت است (روی محاسبه اثر دارد). «کرایه و چسب» و «دستمزد» و ستون قیمت این ردیف‌ها فعلاً فقط ذخیره می‌شوند.'
+    );
+  }
+
+  function renderControllerBlock(block) {
+    const activeBrand = effectiveInput('controllerBrand');
+    const activeKey = controllerKey({
+      brand: activeBrand,
+      elevatorType: effectiveInput('elevatorType'),
+      drive: effectiveInput('drive'),
+      power: effectiveInput('panelPower')
+    });
+    const table = (settings.priceTables || {}).controller || {};
+    const brandFallback =
+      Number((settings.controllerPrices || {})[activeBrand]) || Number(settings.unitPrices?.E27) || null;
+    const rows = block.rows
+      .map((row) => {
+        const [brand, elevatorType, drive, power] = row.cells;
+        const key = [brand, elevatorType, drive, power].join('|');
+        const saved = Number(table[key]);
+        const isActive = key === activeKey;
+        const value = Number.isFinite(saved) && saved > 0 ? saved : isActive ? brandFallback : null;
+        const hint = isActive
+          ? 'همین ترکیب الان روی پیش‌فاکتور انتخاب شده — قیمتش روی محاسبه اثر دارد'
+          : 'قیمت این ترکیب — وقتی روی پیش‌فاکتور انتخاب شود اثر می‌گذارد';
+        return `<tr class="price-row${isActive ? ' is-active' : ''}">
+          <th class="ex-model">${escapeHtml(brand)}</th>
+          <td class="ex-model">${escapeHtml(elevatorType)}</td>
+          <td class="ex-model">${escapeHtml(drive)}</td>
+          <td class="ex-model">${escapeHtml(power)}</td>
+          <td class="ex-price">${moneyInput('controller', key, value, hint)}</td>
+        </tr>`;
+      })
+      .join('');
+    return priceBlock(
+      block,
+      blockTable(block.columns, null, rows, 'price-grid-controller'),
+      'قیمت تابلو فرمان به‌تفکیک نوع آسانسور، درایو و توان. ردیف فعال (زرد) همان انتخابی است که روی پیش‌فاکتور اثر دارد.'
+    );
+  }
+
+  function renderSimpleBlock(block, blockId, storeOf, hintOf) {
+    const rows = block.rows
+      .map((row) => {
+        const key = row.cells.join('|');
+        const value = storeOf(key);
+        return `<tr class="price-row">
+          ${row.cells.map((c) => `<th class="ex-model">${escapeHtml(String(c))}</th>`).join('')}
+          <td class="ex-price">${moneyInput(blockId, key, value, hintOf(key))}</td>
+        </tr>`;
+      })
+      .join('');
+    return priceBlock(block, blockTable(block.columns, null, rows));
+  }
+
+  function renderParamsBlock(block, keys, storeOf, hintOf) {
+    const fields = block.columns
+      .map((label, index) => {
+        const key = keys ? keys[index] : label;
+        if (!key) return '';
+        return `<div class="price-mini">
+          <span class="price-mini-label">${escapeHtml(String(label))}</span>
+          ${moneyInput(block.id, key, storeOf(key), hintOf(key))}
+        </div>`;
+      })
+      .join('');
+    return priceBlock(block, `<div class="price-mini-row">${fields}</div>`);
+  }
+
   function renderPriceTables() {
     const container = roleEl('price-tables');
     if (!container) return;
     const focused = document.activeElement;
     if (focused && focused.closest && focused.closest('[data-role="price-tables"]')) return;
 
-    // ?v=211 — عنوان اضافهٔ فارسی حذف شد؛ فقط کارت زرد انگلیسی (با همان انیمیشن نوری) بالای جدول‌ها
-    // ?v=219 — اگر برند ریل انتخاب‌شده قیمت نداشته باشد، همان‌جا بالای جدول ریل هم هشدار می‌دهیم
-    const railWarn = (lastResult && lastResult.railPriceWarning) || '';
+    const tables = settings.priceTables || (settings.priceTables = defaultPriceTables());
+    const blocks = PRICE_TABLE_BLOCKS.map((block) => {
+      switch (block.id) {
+        case 'rail':
+          return renderRailBlock(block);
+        case 'landing-door':
+          return renderDoorBlock(block, 'floor');
+        case 'cabin-door':
+          return renderDoorBlock(block, 'cabin');
+        case 'door-height':
+          return renderHeightsBlock(block);
+        case 'steel':
+          return renderSteelBlock(block);
+        case 'controller':
+          return renderControllerBlock(block);
+        case 'travel-cable':
+          return renderSimpleBlock(
+            block,
+            'travel-cable',
+            (key) => Number((settings.travelCablePrices || {})[key]),
+            () => 'قیمت تراول کابل این برند (متر) — روی محاسبه اثر دارد'
+          );
+        case 'sheave':
+          return renderSimpleBlock(
+            block,
+            'sheave',
+            (key) => Number((tables.sheave || {})[key]),
+            () => 'قیمت فلکه هرزگرد — فعلاً ذخیره می‌شود (سلول معادلی در شیت نیست)'
+          );
+        case 'rail-install':
+          return renderParamsBlock(
+            block,
+            ['base', 'angle', 't5', 't9', 'above240'],
+            (key) => Number((tables.railInstall || {})[key]),
+            (key) =>
+              key === 'base'
+                ? 'قیمت پایهٔ نصب آهنکشی و ریل — در فرمول محاسبه نشسته است'
+                : 'ذخیره می‌شود؛ فرمول اکسل برای این عدد تعریف نشده'
+          );
+        case 'mechanic':
+          return renderParamsBlock(
+            block,
+            null,
+            (key) => Number((tables.mechanic || {})[key]),
+            () => 'اجرت نصب مکانیکال برای این نوع آسانسور — روی محاسبه اثر دارد'
+          );
+        default:
+          return '';
+      }
+    }).join('');
+
     container.innerHTML = `
       <div class="stage-en-card price-en-card">
         <span class="stage-en-title">Price Analysis Of Important Parts</span>
       </div>
-      ${railWarn ? `<div class="price-warn" role="alert">
-        <i class="ri-alert-line" aria-hidden="true"></i>
-        <span>${escapeHtml(railWarn)} قیمت را در ستون همان برند بنویس و «ذخیره قیمت‌ها» را بزن.</span>
-      </div>` : ''}
-      ${renderRailMotorBlock(lastResult)}
-      ${renderDoorPriceLists(lastResult)}
+      ${blocks}
     `;
     bindPriceRowInputs();
-    // ?v=224 — دکمهٔ پاک‌کردن قیمت‌های دستی فقط وقتی قیمت دستی وجود دارد نشان داده می‌شود
     const clearBtn = roleEl('btn-clear-door-prices');
     if (clearBtn) {
       const hasManual = Object.keys(settings.doorPriceOverrides || {}).length > 0;
@@ -2565,92 +2724,98 @@ export function createInvoiceApp(options = {}) {
     }
   }
 
+  /* ?v=253 — ثبت قیمت هر خانهٔ جدول در مقصد درستش */
+  function setTablePrice(blockId, key, value) {
+    const n = Number(value);
+    const clean = Number.isFinite(n) && n > 0 ? Math.round(n) : null;
+    if (!settings.priceTables) settings.priceTables = defaultPriceTables();
+    const tables = settings.priceTables;
+    const put = (obj, objKey) => {
+      if (clean === null) delete obj[objKey];
+      else obj[objKey] = clean;
+    };
+
+    if (blockId === 'landing-door' || blockId === 'cabin-door') {
+      const which = blockId === 'landing-door' ? 'floor' : 'cabin';
+      setDoorPriceOverride(doorPriceKey(priceHeight(), ...key.split('|')), which, clean);
+      return;
+    }
+    if (blockId === 'rail') {
+      const cell = RAIL_CELLS[key];
+      if (!cell) return;
+      if (!settings.unitPrices) settings.unitPrices = {};
+      put(settings.unitPrices, cell);
+    } else if (blockId === 'travel-cable') {
+      if (!settings.travelCablePrices) settings.travelCablePrices = {};
+      put(settings.travelCablePrices, key);
+    } else if (blockId === 'sheave') {
+      if (!tables.sheave) tables.sheave = {};
+      put(tables.sheave, key);
+    } else if (blockId === 'controller') {
+      if (!tables.controller) tables.controller = {};
+      put(tables.controller, key);
+    } else if (blockId === 'steel-price') {
+      const cell = STEEL_CELLS[key];
+      if (cell) {
+        if (!settings.unitPrices) settings.unitPrices = {};
+        put(settings.unitPrices, cell);
+      } else {
+        if (!tables.steelExtra) tables.steelExtra = {};
+        if (clean === null) delete tables.steelExtra[key];
+        else tables.steelExtra[key] = clean;
+      }
+    } else if (blockId === 'steel-row') {
+      const parts = key.split('|');
+      const field = parts.pop();
+      const rowKey = parts.join('|');
+      if (!tables.steelRows) tables.steelRows = {};
+      const entry = { ...(tables.steelRows[rowKey] || {}) };
+      if (clean === null) delete entry[field];
+      else entry[field] = clean;
+      if (Object.keys(entry).length) tables.steelRows[rowKey] = entry;
+      else delete tables.steelRows[rowKey];
+    } else if (blockId === 'rail-install') {
+      if (!tables.railInstall) tables.railInstall = {};
+      put(tables.railInstall, key);
+    } else if (blockId === 'mechanic') {
+      if (!tables.mechanic) tables.mechanic = {};
+      put(tables.mechanic, key);
+    } else {
+      return;
+    }
+
+    if (persist) saveSettings(settings);
+    updateCalculation();
+    renderPriceTables();
+  }
+
   function bindPriceRowInputs() {
     const container = roleEl('price-tables');
     if (!container || container.dataset.rowsBound) return;
     container.dataset.rowsBound = '1';
 
-    // ?v=207 — «قیمت موتور» در بلوک اکسل: علاوه بر کاتالوگ برند، قیمت همان پیش‌فاکتور را هم
-    // به‌روز می‌کند تا عددِ نوشته‌شده بلافاصله روی محاسبه اثر بگذارد (مثل تغییر برند موتور).
-    // ?v=213 — همین رفتار برای کاتالوگ‌های کابین/درب‌ها/تابلو فرمان هم تکرار می‌شود
-    const CATALOG_FORM_FIELDS = {
-      motorPrices: 'motorPrice',
-      cabinPrices: 'cabinPrice',
-      landingDoorPrices: 'landingDoorPrice',
-      cabinDoorPrices: 'cabinDoorPrice',
-      controllerPrices: 'controllerPrice'
-    };
-    // ?v=221 — انتخاب درب از روی لیست قیمت
     container.addEventListener('click', (event) => {
-      // ?v=222 — کلیک روی کادر قیمت یعنی «ویرایش عدد»، نه انتخاب درب
       if (event.target.closest('input,button')) return;
       const row = event.target.closest('[data-door-brand]');
       if (!row) return;
       applyDoorSelection(row.dataset.doorBrand, row.dataset.doorType, Number(row.dataset.doorW), Number(row.dataset.doorL));
     });
 
-    // ?v=222 — ویرایش دستی قیمت در لیست قیمت درب‌ها (فقط رندر دوباره بعد از blur، وگرنه جدول بازسازی نمی‌شود)
+    /* ?v=253 — انتخاب ارتفاعِ قیمت درب‌ها */
+    const onHeight = (event) => {
+      const chip = event.target.closest('[data-price-height]');
+      if (!chip) return;
+      priceDoorHeight = Number(chip.dataset.priceHeight);
+      renderPriceTables();
+    };
+    container.addEventListener('click', onHeight);
+
     container.addEventListener('change', (event) => {
-      const el = event.target.closest('[data-door-price]');
+      const el = event.target.closest('[data-table-price]');
       if (!el) return;
       const value = parseMoney(el.value);
       el.blur();
-      setDoorPriceOverride(el.dataset.doorKey, el.dataset.doorPrice, value);
-    });
-
-
-    container.addEventListener('change', (event) => {
-      const el = event.target.closest('[data-catalog]');
-      if (!el) return;
-      const value = parseMoney(el.value);
-      const key = el.dataset.catalogKey;
-      // ?v=217 — کادر خالی یعنی «برو روی قیمت فرمول اکسل»: قیمت دستی پاک می‌شود
-      if (el.value.trim() === '') {
-        const emptyKey = CATALOG_FORM_FIELDS[el.dataset.catalog];
-        if (emptyKey) {
-          currentInputs[emptyKey] = null;
-          const field = root.querySelector(`[data-field="${emptyKey}"]`);
-          if (field) {
-            field.value = '';
-            field.closest('.cell')?.classList.remove('is-manual');
-          }
-          // فوکوس را بردار تا جدول دوباره رندر شود و عدد فرمول اکسل بنشیند
-          el.blur();
-          updateCalculation();
-          renderPriceTables();
-        }
-        return;
-      }
-      if (value === null || !key) return;
-      el.value = formatMoney(value);
-      const fieldKey = CATALOG_FORM_FIELDS[el.dataset.catalog];
-      if (!fieldKey) return;
-      currentInputs[fieldKey] = value;
-      const field = root.querySelector(`[data-field="${fieldKey}"]`);
-      if (field) {
-        field.value = formatMoney(value);
-        field.closest('.cell')?.classList.add('is-manual');
-      }
-      updateCalculation();
-    });
-    container.addEventListener('input', (event) => {
-      const el = event.target.closest('[data-price-row]');
-      if (!el) return;
-      const cell = el.dataset.priceRow;
-      const caretFromEnd = el.value.length - (el.selectionStart ?? el.value.length);
-      el.value = formatMoney(parseMoney(el.value) ?? '');
-      const pos = Math.max(0, el.value.length - caretFromEnd);
-      el.setSelectionRange(pos, pos);
-      const parsed = parseMoney(el.value);
-      if (!settings.priceOverrides) settings.priceOverrides = {};
-      if (parsed === null) delete settings.priceOverrides[cell];
-      else settings.priceOverrides[cell] = parsed;
-      updateCalculation();
-    });
-    container.addEventListener('focusout', (event) => {
-      const el = event.target.closest('[data-price-row]');
-      if (!el) return;
-      el.value = formatMoney(parseMoney(el.value) ?? '');
+      setTablePrice(el.dataset.tablePrice, el.dataset.tableKey, value);
     });
   }
 
