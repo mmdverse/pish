@@ -7883,7 +7883,9 @@ body:not(.light-mode) .price-block {
 .price-block-title {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  /* ?v=256 — عنوان بلوک دقیقاً وسط کادر کشویی */
+  justify-content: center;
+  position: relative;
   gap: 0.6rem;
   margin: 0;
   padding: 0.5rem 0.75rem;
@@ -7902,9 +7904,22 @@ body:not(.light-mode) .price-block {
 }
 
 .price-block-caret {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  margin-top: -0.4rem;
   font-size: 0.8rem;
   line-height: 1;
   transition: transform 0.18s ease;
+}
+
+[dir="rtl"] .price-block-caret,
+.price-block-caret {
+  left: 0.75rem;
+}
+
+.price-block-title .price-block-name {
+  text-align: center;
 }
 
 .price-block.is-open .price-block-caret {
