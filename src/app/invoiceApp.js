@@ -2537,14 +2537,13 @@ export function createInvoiceApp(options = {}) {
           String(effectiveInput('doorType')) === String(type) &&
           Number(effectiveInput('doorWidth')) === Number(w) &&
           Number(effectiveInput('doorLeaves')) === Number(l);
-        const hint = manual
-          ? 'قیمت دستی — کادر را خالی کن تا قیمت محاسبه‌شده برگردد'
-          : `قیمت محاسبه‌شدهٔ درب برای ارتفاع ${toFa(height)} — می‌توانی دستی عوضش کنی`;
+        /* ?v=260 — «هشدار دستی» نمایش داده نمی‌شود؛ چه قیمت اکسل باشد چه ویرایش‌شده */
+        const hint = `قیمت درب برای ارتفاع ${toFa(height)}`;
         return `<tr class="price-row ex-doorlist-row${groupStart ? ' is-group-start' : ''}${active ? ' is-active' : ''}"
             data-door-brand="${escapeHtml(brand)}" data-door-type="${escapeHtml(type)}"
             data-door-w="${Number(w)}" data-door-l="${Number(l)}"
             title="کلیک = انتخاب همین درب برای پیش‌فاکتور">
-          <th class="ex-model">${escapeHtml(brand)}${manual ? ' <span class="ex-door-edited">دستی</span>' : ''}</th>
+          <th class="ex-model">${escapeHtml(brand)}</th>
           <td class="ex-model">${escapeHtml(type)}</td>
           <td class="ex-model">${toFa(Number(w))}</td>
           <td class="ex-model">${toFa(Number(l))}</td>

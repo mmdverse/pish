@@ -8148,10 +8148,17 @@ body:not(.light-mode) .price-grid .ex-table-input:placeholder-shown {
   color: #7c8894;
 }
 
-.price-grid .ex-table-input.is-manual {
-  border-color: var(--camac-yellow, #facc15);
-  border-style: solid;
-  background: rgba(250, 204, 21, 0.14);
+/* ?v=260 — قیمت‌ها در جدول‌های تب قیمت‌ها قرمز */
+.price-grid input.ex-table-input {
+  color: #d32f2f;
+}
+
+body:not(.light-mode) .price-grid input.ex-table-input {
+  color: #ff6b6b;
+}
+
+.price-grid input.ex-table-input::placeholder {
+  color: #9aa3ad;
 }
 
 .price-mini .ex-table-input {
