@@ -2488,13 +2488,15 @@ export function createInvoiceApp(options = {}) {
 
   function renderRailBlock(block) {
     const rows = block.rows
-      .map((row) => {
+      .map((row, index) => {
+        /* ?v=258 — خط جداکنندهٔ بین سازنده‌ها (M.F / چیلیک / سوپرساورا چین) */
+        const groupStart = index > 0 && String(block.rows[index - 1].cells[0]) !== String(row.cells[0]);
         const cell = railCellFor(row.cells);
         const value = cell ? Number(settings.unitPrices?.[cell]) : null;
         const hint = cell
           ? `قیمت ${row.cells[1]} ${row.cells[0]} — روی محاسبه اثر دارد`
           : 'برای این ترکیب، سلول قیمتی در شیت نیست';
-        return `<tr class="price-row">
+        return `<tr class="price-row${groupStart ? ' is-group-start' : ''}">
           <th class="ex-model">${escapeHtml(row.cells[0])}</th>
           <td class="ex-model">${escapeHtml(row.cells[1])}</td>
           <td class="ex-price">${moneyInput('rail', railRowKey(row.cells), value, hint)}</td>
@@ -2629,8 +2631,10 @@ export function createInvoiceApp(options = {}) {
     const brandFallback =
       Number((settings.controllerPrices || {})[activeBrand]) || Number(settings.unitPrices?.E27) || null;
     const rows = block.rows
-      .map((row) => {
+      .map((row, index) => {
         const [brand, elevatorType, drive, power] = row.cells;
+        /* ?v=258 — خط جداکنندهٔ بین درایوها (HPmont EM / HPmont / بلولایت / Advance آریس / …) */
+        const groupStart = index > 0 && String(block.rows[index - 1].cells[2]) !== String(drive);
         const key = [brand, elevatorType, drive, power].join('|');
         const saved = Number(table[key]);
         const isActive = key === activeKey;
@@ -2638,7 +2642,7 @@ export function createInvoiceApp(options = {}) {
         const hint = isActive
           ? 'همین ترکیب الان روی پیش‌فاکتور انتخاب شده — قیمتش روی محاسبه اثر دارد'
           : 'قیمت این ترکیب — وقتی روی پیش‌فاکتور انتخاب شود اثر می‌گذارد';
-        return `<tr class="price-row${isActive ? ' is-active' : ''}">
+        return `<tr class="price-row${groupStart ? ' is-group-start' : ''}${isActive ? ' is-active' : ''}">
           <th class="ex-model">${escapeHtml(brand)}</th>
           <td class="ex-model">${escapeHtml(elevatorType)}</td>
           <td class="ex-model">${escapeHtml(drive)}</td>

@@ -8240,13 +8240,13 @@ body:not(.light-mode) .price-height-cell-label {
   }
 }
 
-/* ?v=257 — خط جداکنندهٔ بین سازنده‌ها در جدول درب طبقه/کابین */
+/* ?v=258 — خط جداکنندهٔ ضخیم بین گروه‌ها (سازنده در ریل/درب، درایو در تابلو فرمان) */
 .price-grid tr.is-group-start > * {
-  border-top: 2px dashed rgba(16, 20, 24, 0.55);
+  border-top: 5px solid rgba(16, 20, 24, 0.8);
 }
 
 body:not(.light-mode) .price-grid tr.is-group-start > * {
-  border-top-color: rgba(255, 255, 255, 0.42);
+  border-top-color: rgba(255, 255, 255, 0.62);
 }
 
 .price-grid tr.is-group-start > th.ex-model {
