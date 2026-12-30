@@ -2507,8 +2507,10 @@ export function createInvoiceApp(options = {}) {
   function renderDoorBlock(block, which) {
     const height = priceHeight();
     const rows = block.rows
-      .map((row) => {
+      .map((row, index) => {
         const [brand, type, w, l] = row.cells;
+        /* ?v=257 — خط جداکنندهٔ نازک بین هر سازنده (یاران / سلکوم یاران / سماتیک) */
+        const groupStart = index > 0 && String(block.rows[index - 1].cells[0]) !== String(brand);
         const { value, manual } = doorRowPrice(settings, height, row.cells, which);
         const active =
           String(effectiveInput('landingDoorBrand')) === String(brand) &&
@@ -2518,7 +2520,7 @@ export function createInvoiceApp(options = {}) {
         const hint = manual
           ? 'قیمت دستی — کادر را خالی کن تا قیمت محاسبه‌شده برگردد'
           : `قیمت محاسبه‌شدهٔ درب برای ارتفاع ${toFa(height)} — می‌توانی دستی عوضش کنی`;
-        return `<tr class="price-row ex-doorlist-row${active ? ' is-active' : ''}"
+        return `<tr class="price-row ex-doorlist-row${groupStart ? ' is-group-start' : ''}${active ? ' is-active' : ''}"
             data-door-brand="${escapeHtml(brand)}" data-door-type="${escapeHtml(type)}"
             data-door-w="${Number(w)}" data-door-l="${Number(l)}"
             title="کلیک = انتخاب همین درب برای پیش‌فاکتور">
