@@ -2442,6 +2442,9 @@ export function createInvoiceApp(options = {}) {
      همان ۱۰ بلوک، همان ستون‌ها و همان ترتیب. دادهٔ ساختاری در src/data/priceTables.js
      است و با tools/extract_price_tables.py از خودِ اکسل تولید می‌شود. */
   let priceDoorHeight = null;
+  /* ?v=255 — بلوک‌های «جدول قیمت‌ها» کشویی‌اند؛ وضعیت باز بودن اینجا نگه داشته می‌شود
+     تا با هر بار رندر شدن (ویرایش قیمت/تغییر ارتفاع) از دست نرود. */
+  const priceOpenBlocks = new Set();
 
   /* ?v=253 — مقدار «مؤثر» فیلد: اگر فرم خالی باشد، پیش‌فرض موتور حساب می‌شود
      (همان کاری که calculateInvoice می‌کند) تا هایلایت/قیمت‌های جدول با محاسبه یکی باشند. */
@@ -2465,13 +2468,14 @@ export function createInvoiceApp(options = {}) {
       value="${shown}" placeholder="${escapeHtml(placeholder)}" title="${escapeHtml(title || '')}">`;
   }
 
-  function priceBlock(block, body, note = '') {
-    return `<section class="price-block" data-price-block="${block.id}">
-      <h4 class="price-block-title"><span>${escapeHtml(block.title)}</span>
-        <span class="price-block-count">${block.rows ? `${toFa(block.rows.length)} ردیف` : 'قیمت‌های پایه'}</span>
+  function priceBlock(block, body) {
+    const open = priceOpenBlocks.has(block.id);
+    return `<section class="price-block ${open ? 'is-open' : 'is-collapsed'}" data-price-block="${block.id}">
+      <h4 class="price-block-title" data-price-toggle="1" role="button" tabindex="0" aria-expanded="${open ? 'true' : 'false'}">
+        <span class="price-block-name">${escapeHtml(block.title)}</span>
+        <span class="price-block-caret" aria-hidden="true">▾</span>
       </h4>
-      ${note ? `<p class="price-block-note">${note}</p>` : ''}
-      ${body}
+      <div class="price-block-body">${body}</div>
     </section>`;
   }
 
@@ -2820,7 +2824,24 @@ export function createInvoiceApp(options = {}) {
     if (!container || container.dataset.rowsBound) return;
     container.dataset.rowsBound = '1';
 
+    const toggleBlock = (head) => {
+      const section = head.closest('[data-price-block]');
+      if (!section) return;
+      const id = section.dataset.priceBlock;
+      const open = !section.classList.contains('is-open');
+      section.classList.toggle('is-open', open);
+      section.classList.toggle('is-collapsed', !open);
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) priceOpenBlocks.add(id);
+      else priceOpenBlocks.delete(id);
+    };
+
     container.addEventListener('click', (event) => {
+      const head = event.target.closest('[data-price-toggle]');
+      if (head) {
+        toggleBlock(head);
+        return;
+      }
       if (event.target.closest('input,button')) return;
       const row = event.target.closest('[data-door-brand]');
       if (!row) return;
@@ -2835,6 +2856,14 @@ export function createInvoiceApp(options = {}) {
       renderPriceTables();
     };
     container.addEventListener('click', onHeight);
+
+    container.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const head = event.target.closest('[data-price-toggle]');
+      if (!head) return;
+      event.preventDefault();
+      toggleBlock(head);
+    });
 
     container.addEventListener('change', (event) => {
       const el = event.target.closest('[data-table-price]');

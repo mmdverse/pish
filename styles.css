@@ -7886,57 +7886,67 @@ body:not(.light-mode) .price-block {
   justify-content: space-between;
   gap: 0.6rem;
   margin: 0;
-  padding: 0.45rem 0.7rem;
-  font-size: 0.86rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
   font-weight: 800;
   color: #101418;
   background: var(--camac-yellow, #facc15);
   border-bottom: 2px solid #101418;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.price-block-title:hover {
+  filter: brightness(1.04);
+}
+
+.price-block-caret {
+  font-size: 0.8rem;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.price-block.is-open .price-block-caret {
+  transform: rotate(180deg);
+}
+
+.price-block.is-collapsed .price-block-body {
+  display: none;
+}
+
+.price-block.is-collapsed .price-block-title {
+  border-bottom: 0;
 }
 
 body:not(.light-mode) .price-block-title {
   color: #101418;
 }
 
-.price-block-count {
-  font-size: 0.7rem;
-  font-weight: 700;
-  opacity: 0.75;
-}
-
-.price-block-note {
-  margin: 0;
-  padding: 0.4rem 0.7rem;
-  font-size: 0.7rem;
-  line-height: 1.7;
-  color: #4b5563;
-  background: rgba(16, 20, 24, 0.04);
-  border-bottom: 1px solid rgba(16, 20, 24, 0.12);
-}
-
-body:not(.light-mode) .price-block-note {
-  color: #aab4bf;
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
+/* ?v=255 — جدول‌ها کامل و تمام‌عرض: نه اسکرول افقی، نه اسکرول عمودی داخلی */
 .price-table-wrap {
-  max-height: 26rem;
-  overflow: auto;
-  overscroll-behavior: contain;
+  max-height: none;
+  overflow: visible;
 }
 
 .price-grid {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
+  /* ستون قیمت مثل اکسل سمت راست (آخرین ستون) بنشیند */
+  direction: ltr;
+}
+
+.price-grid th,
+.price-grid td {
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .price-grid .ex-head-sub {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  padding: 0.35rem 0.4rem;
+  padding: 0.4rem;
+  text-align: center;
   font-size: 0.72rem;
   font-weight: 800;
   color: #101418;
@@ -8182,4 +8192,35 @@ body:not(.light-mode) .price-height-cell-label {
 .price-height-cell .ex-table-input {
   max-width: 100%;
   text-align: center;
+  /* عدد و خط جداکنندهٔ «طبقه / کابین» باید چپ‌به‌راست خوانده شود */
+  direction: ltr;
+}
+
+/* ?v=255 — موبایل: ۵ ستون بدون اسکرول جا شود */
+@media (max-width: 560px) {
+  .price-grid {
+    font-size: 9.5px;
+  }
+
+  .price-grid th,
+  .price-grid td {
+    padding: 1px 2px;
+  }
+
+  .price-grid .ex-head-sub {
+    padding: 3px 2px;
+    font-size: 9.5px;
+    line-height: 1.15;
+  }
+
+  .price-grid .ex-table-input {
+    min-width: 0;
+    padding: 0.08rem 0.15rem;
+    font-size: 9.5px;
+  }
+
+  .price-block-title {
+    font-size: 0.9rem;
+    padding: 0.45rem 0.6rem;
+  }
 }
