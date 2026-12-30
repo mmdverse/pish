@@ -8148,9 +8148,12 @@ body:not(.light-mode) .price-grid .ex-table-input:placeholder-shown {
   color: #7c8894;
 }
 
-/* ?v=260 — قیمت‌ها در جدول‌های تب قیمت‌ها قرمز */
+/* ?v=261 — قیمت‌ها قرمز و پررنگ تا بهتر دیده شوند */
 .price-grid input.ex-table-input {
   color: #d32f2f;
+  font-weight: 900;
+  letter-spacing: 0.1px;
+  font-variant-numeric: tabular-nums;
 }
 
 body:not(.light-mode) .price-grid input.ex-table-input {
