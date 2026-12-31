@@ -5,7 +5,7 @@
 
 import { buildPlan } from './plan.js';
 import { bindingFor } from './bindings.js';
-import { renderTemplatePage, baseStyles, DEFAULT_DPI, FONT_STACK } from './renderer.js';
+import { renderTemplatePage, baseStyles, DEFAULT_DPI, FONT_STACK, substitutedFonts } from './renderer.js';
 
 /** ترتیب صفحات پیش‌فاکتور کاماک (عددی = شمارهٔ قالب PSD). */
 export const PAGE_ORDER = ['0', '1', '2', '3', '4', '5', '6', '7', 'plan', '10'];
@@ -77,6 +77,11 @@ ${baseStyles(opts.fontsCss || '')}
 ${pages.join('\n')}
 </body>
 </html>`;
+
+  // هر فونتی که فایل رسمی نداشته و با نگاشت صریح رندر شده، گزارش می‌شود.
+  for (const item of substitutedFonts()) {
+    if (!warnings.includes(`فونت جانشین: ${item}`)) warnings.push(`فونت جانشین: ${item}`);
+  }
 
   return { html, warnings, reports, pages };
 }

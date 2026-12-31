@@ -271,10 +271,22 @@ function layerAssetUrl(base, templateId, asset) {
   return `${base.replace(/\/$/, '')}/${templateId}/${asset}`;
 }
 
+/** فونت‌هایی که فایل رسمی ندارند و نگاشت صریح دارند (برای گزارش، نه جانشینی خاموش). */
+const SUBSTITUTIONS_SEEN = new Set();
+
+export function substitutedFonts() {
+  return [...SUBSTITUTIONS_SEEN];
+}
+
 function styleForRun(run) {
   // ران‌ها ممکن است به‌صورت {text, style} یا خودِ style بیایند؛ هر دو پشتیبانی می‌شوند.
   const source = run && run.style && typeof run.style === 'object' ? run.style : run;
   const mapped = WEIGHT_MAP[source.font] || WEIGHT_MAP['IRANSansX-Regular'];
+  if (!WEIGHT_MAP[source.font]) {
+    SUBSTITUTIONS_SEEN.add(`${source.font} → IRANSansX-Regular (نگاشت پیش‌فرض)`);
+  } else if (!mapped.exact) {
+    SUBSTITUTIONS_SEEN.add(`${source.font} → ${mapped.fallback || 'IRANSansX'} ${mapped.weight}`);
+  }
   return {
     font: source.font,
     weight: mapped.weight,
