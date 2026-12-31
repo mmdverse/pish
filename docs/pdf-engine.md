@@ -229,6 +229,8 @@ node --test tests/                           # آزمون‌های برنامه 
 python3 -m pytest engine/tests -q      →  29 passed
 node --test tests/                     →  57 passed
 python3 engine/test_browser_export.py  →  OK (۱۰ صفحه بدون نقشه، فونت loaded، بدون خطا)
+python3 engine/overlap_check.py        →  ۰ هم‌پوشانی در ۹ قالب
+python3 engine/live_check.py           →  OK روی نسخهٔ منتشرشده (۱۱ صفحه، A4، آپلودها، END)
 ```
 
 خروجی‌های نمونه: `engine/out/invoice.pdf` (۹ صفحهٔ واقعی)، `engine/out/qa-*.json`،
