@@ -38,7 +38,12 @@ export function railCellFor(cells) {
 
 /* ── استیل درب: پنج ستون قیمتِ اکسل (کرایه و چسب، دستمزد، نقره‌ای، طلابی، دودی) ── */
 export const STEEL_PRICE_KEYS = ['glue', 'labor', 'silver', 'gold', 'smoke'];
-export const STEEL_CELLS = { silver: 'T19', gold: 'R19', smoke: 'P19' };
+/* ?v=262 — «کرایه و چسب» و «دستمزد» هم سلول دارند (P16/Q16) و داخل فرمول قیمت درب استیل
+   (O20/S20) استفاده می‌شوند؛ پس مثل سه رنگ ورق، مستقیم به unitPrices وصل‌اند. */
+export const STEEL_CELLS = { glue: 'P16', labor: 'Q16', silver: 'T19', gold: 'R19', smoke: 'P19' };
+
+/* ?v=262 — عدد پیش‌فرض شیت برای سلول‌هایی که در تنظیمات قیمت واحد نیستند (P16/Q16) */
+export const STEEL_CELL_DEFAULTS = { P16: 1_000_000, Q16: 4_500_000 };
 
 /* ── تابلو فرمان: کلید هر ترکیب ── */
 export function controllerKey({ brand, elevatorType, drive, power } = {}) {

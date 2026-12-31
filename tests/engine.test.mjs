@@ -790,3 +790,29 @@ test('پیش‌فرض‌های v254 جمع کل را جابه‌جا نمی‌ک
   assert.deepEqual(DEFAULT_SETTINGS.priceTables.heightAddon, {});
   assert.equal(DEFAULT_INPUTS.doorHeight, 200);
 });
+
+test('کرایه و چسب (P16) و دستمزد (Q16) استیل، قیمت درب استیل را جابه‌جا می‌کنند', async () => {
+  const wiring = await import('../src/calculations/priceTableWiring.js');
+  assert.deepEqual(wiring.STEEL_CELLS, {
+    glue: 'P16',
+    labor: 'Q16',
+    silver: 'T19',
+    gold: 'R19',
+    smoke: 'P19'
+  });
+  assert.equal(wiring.STEEL_CELL_DEFAULTS.P16, 1000000);
+  assert.equal(wiring.STEEL_CELL_DEFAULTS.Q16, 4500000);
+
+  const inputs = { ...DEFAULT_INPUTS, doorStatus: 'همه درب ها استیل', landingDoorSteel: 'استیل نقره ای' };
+  const base = calculateInvoice(inputs, DEFAULT_SETTINGS);
+  const withGlue = calculateInvoice(inputs, {
+    ...DEFAULT_SETTINGS,
+    unitPrices: { ...DEFAULT_SETTINGS.unitPrices, P16: 3000000 }
+  });
+  const withLabor = calculateInvoice(inputs, {
+    ...DEFAULT_SETTINGS,
+    unitPrices: { ...DEFAULT_SETTINGS.unitPrices, Q16: 7000000 }
+  });
+  assert.ok(withGlue.summary.grandTotal > base.summary.grandTotal);
+  assert.ok(withLabor.summary.grandTotal > base.summary.grandTotal);
+});

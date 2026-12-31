@@ -13,6 +13,7 @@ import { PRICE_TABLE_BLOCKS } from '../data/priceTables.js';
 import {
   RAIL_CELLS,
   STEEL_CELLS,
+  STEEL_CELL_DEFAULTS,
   STEEL_PRICE_KEYS,
   railCellFor,
   railRowKey,
@@ -2595,12 +2596,18 @@ export function createInvoiceApp(options = {}) {
       priceKeys,
       (key) => {
         const cell = STEEL_CELLS[key];
-        return cell ? Number(settings.unitPrices?.[cell]) : Number(stored[key]);
+        /* ?v=262 — همهٔ ستون‌های قیمت سلول شیت دارند (P16/Q16 کرایه و دستمزد، T19/R19/P19 رنگ‌ها) */
+        if (!cell) return Number(stored[key]);
+        const value = Number(settings.unitPrices?.[cell]);
+        return Number.isFinite(value) ? value : STEEL_CELL_DEFAULTS[cell];
       },
-      (key) =>
-        STEEL_CELLS[key]
+      (key) => {
+        if (key === 'glue') return 'کرایه و چسب هر درب استیل — روی قیمت درب استیل اثر دارد';
+        if (key === 'labor') return 'دستمزد هر درب استیل — روی قیمت درب استیل اثر دارد';
+        return STEEL_CELLS[key]
           ? 'قیمت ورق استیل (متر مربع) — روی محاسبه اثر دارد'
-          : 'این عدد فعلاً ذخیره می‌شود؛ در فرمول‌های شیت جایی ندارد'
+          : 'این عدد فعلاً ذخیره می‌شود؛ در فرمول‌های شیت جایی ندارد';
+      }
     );
     const rows = block.rows
       .map((row) => {
@@ -2689,7 +2696,17 @@ export function createInvoiceApp(options = {}) {
     const container = roleEl('price-tables');
     if (!container) return;
     const focused = document.activeElement;
-    if (focused && focused.closest && focused.closest('[data-role="price-tables"]')) return;
+    /* ?v=262 — فقط وقتی کاربر داخل یک ورودیِ همین جدول‌ها تایپ می‌کند رندر را عقب بینداز
+       (تا فوکوس پرش نکند). قبلاً فوکوس روی سرتیتر کشویی هم باعث می‌شد جدول‌ها با تغییر
+       ارتفاع درب از فرم به‌روز نشوند و یک پله عقب بمانند. */
+    if (
+      focused &&
+      focused.closest &&
+      focused.closest('[data-role="price-tables"]') &&
+      focused.matches('input, textarea, select')
+    ) {
+      return;
+    }
 
     const tables = settings.priceTables || (settings.priceTables = defaultPriceTables());
     const blocks = PRICE_TABLE_BLOCKS.map((block) => {
