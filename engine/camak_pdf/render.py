@@ -64,22 +64,19 @@ def page_size(template: dict[str, Any], dpi: int = DEFAULT_DPI) -> tuple[float, 
 
 PAGE_JS = r"""
 import {{ buildDocument }} from '/src/pdf/psd/document.js';
-import {{ fontFacesFromUrls }} from '/src/pdf/psd/renderer.js';
+import {{ fontFacesFromBase, WEIGHT_FILES }} from '/src/pdf/psd/renderer.js';
 
-const fontsCss = await fontFacesFromUrls({{
-  regular: '/assets/fonts/IRANSansX-Regular.ttf',
-  bold: '/assets/fonts/IRANSansX-Bold.ttf'
-}});
+const fontsCss = await fontFacesFromBase('/assets/fonts');
 
 /* مرحلهٔ ۱ — فونت‌ها باید قبل از اندازه‌گیری متن بارگذاری شوند، وگرنه متریک‌ها
    از فونت جانشین می‌آید و جای‌گذاری متن با طراحی فرق می‌کند. */
 document.open();
 document.write(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>${{fontsCss}}</style></head><body></body></html>`);
 document.close();
-await Promise.all([
-  document.fonts.load('400 45px IRANSansX'),
-  document.fonts.load('700 45px IRANSansX')
-]);
+await Promise.all(
+  WEIGHT_FILES.map((def) => document.fonts.load(`${{def.weight}} 45px IRANSansX`))
+);
+
 await document.fonts.ready;
 
 const templateIds = {template_ids};

@@ -29,13 +29,30 @@ export const BASELINE_BIAS_PX = 0.069;
 /** فونت‌های طراحی و نگاشت وزن‌ها (به‌دلیل نبود فایل Medium/DemiBold/Black). */
 export const FONT_STACK = 'IRANSansX';
 
+/**
+ * نگاشت نام فونت PSD به وزن CSS. نُه وزن رسمی IRANSansX در پروژه هست و
+ * نام وزن در PSD مستقیماً به وزن عددی خودش می‌رود (بدون جانشینی).
+ * تنها استثنا BunueloCleanPro-Thin است که فایلش در دست نیست و صریحاً به
+ * نزدیک‌ترین وزن خودمان (Thin ۱۰۰) نگاشت می‌شود.
+ */
 export const WEIGHT_MAP = {
+  'IRANSansX-Thin': { weight: 100, exact: true },
+  'IRANSansX-UltraLight': { weight: 200, exact: true },
+  'IRANSansX-Light': { weight: 300, exact: true },
   'IRANSansX-Regular': { weight: 400, exact: true },
+  'IRANSansX-Medium': { weight: 500, exact: true },
+  'IRANSansX-DemiBold': { weight: 600, exact: true },
   'IRANSansX-Bold': { weight: 700, exact: true },
-  'IRANSansX-Medium': { weight: 400, exact: false, fallback: 'IRANSansX-Regular' },
-  'IRANSansX-DemiBold': { weight: 700, exact: false, fallback: 'IRANSansX-Bold' },
-  'IRANSansX-Black': { weight: 700, exact: false, fallback: 'IRANSansX-Bold' }
+  'IRANSansX-ExtraBold': { weight: 800, exact: true },
+  'IRANSansX-Black': { weight: 900, exact: true },
+  'BunueloCleanPro-Thin': { weight: 100, exact: false, fallback: 'IRANSansX-Thin' }
 };
+
+/** وزن‌ها → نام فایل فونت (منبع واحد؛ CLI و مرورگر از همین می‌سازند). */
+export const WEIGHT_FILES = Object.entries(WEIGHT_MAP)
+  .filter(([, def]) => def.exact)
+  .map(([name, def]) => ({ weight: def.weight, name, file: `${name}.ttf` }))
+  .sort((a, b) => a.weight - b.weight);
 
 const RTL_RE = /[\u0600-\u06FF\u0750-\u077F\u200c]/;
 
@@ -560,17 +577,35 @@ export function baseStyles(fontFacesCss = '') {
 
 /** فونت‌ها را به‌صورت base64 برای چاپ/PDF آماده می‌کند (بدون وابستگی به فونت نصب‌شده). */
 export async function fontFacesFromUrls(urls) {
+  // urls: نگاشت وزن→آدرس ({100: '...', 700: '...'}) یا شکل قدیمی {regular, bold}
+  const weightUrl = (weight) => {
+    if (urls && typeof urls === 'object' && urls[weight]) return urls[weight];
+    if (urls && typeof urls === 'object' && urls.regular && weight <= 500) return urls.regular;
+    if (urls && typeof urls === 'object' && urls.bold && weight > 500) return urls.bold;
+    return undefined;
+  };
+  return fontFaces(weightUrl);
+}
+
+/** همان کار، ولی از یک مسیر پایه (پیش‌فرض: پوشهٔ فونت‌های پروژه). */
+export async function fontFacesFromBase(basePath) {
+  const base = String(basePath || './assets/fonts').replace(/\/$/, '');
+  return fontFaces((weight) => {
+    const def = WEIGHT_FILES.find((item) => item.weight === weight);
+    return def ? `${base}/${def.file}` : undefined;
+  });
+}
+
+function fontFaces(urlFor) {
   const faces = [];
-  const defs = Object.entries(WEIGHT_MAP)
-    .filter(([, v]) => v.exact)
-    .map(([name, v]) => ({ name, weight: v.weight }));
-  for (const def of defs) {
-    const url = urls[def.weight === 700 ? 'bold' : 'regular'];
+  for (const def of WEIGHT_FILES) {
+    const url = urlFor(def.weight);
     if (!url) continue;
-    const css = `@font-face{font-family:"${FONT_STACK}";src:url("${url}") format("truetype");font-weight:${def.weight};font-style:normal;font-display:block}`;
-    faces.push(css);
+    faces.push(
+      `@font-face{font-family:"${FONT_STACK}";src:url("${url}") format("truetype");` +
+        `font-weight:${def.weight};font-style:normal;font-display:block}`
+    );
   }
   return faces.join('\n');
 }
 
-export const __internals = { measureRun, layoutLine, styleForRun };

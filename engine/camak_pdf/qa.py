@@ -165,10 +165,19 @@ def pdf_text_spans(pdf_path: str | Path, page_index: int) -> list[dict[str, Any]
     return spans
 
 
-def embedded_fonts(pdf_path: str | Path, page_index: int = 0) -> list[dict[str, Any]]:
+def embedded_fonts(pdf_path: str | Path, page_index: int | None = None) -> list[dict[str, Any]]:
+    """فهرست فونت‌های PDF؛ با `page_index=None` همهٔ صفحات یک‌تا می‌شوند."""
     doc = pymupdf.open(str(pdf_path))
+    pages = range(doc.page_count) if page_index is None else [page_index]
     fonts = []
-    for xref, ext, ftype, basefont, name, enc in doc.get_page_fonts(page_index):
+    seen = set()
+    rows = []
+    for index in pages:
+        rows.extend(doc.get_page_fonts(index))
+    for xref, ext, ftype, basefont, name, enc in rows:
+        if basefont in seen:
+            continue
+        seen.add(basefont)
         fonts.append(
             {
                 "basefont": basefont,

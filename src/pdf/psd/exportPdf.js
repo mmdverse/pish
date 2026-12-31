@@ -9,7 +9,7 @@
  */
 
 import { buildDocument } from './document.js';
-import { fontFacesFromUrls } from './renderer.js';
+import { fontFacesFromBase } from './renderer.js';
 
 const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
 
@@ -60,10 +60,8 @@ export async function buildInvoiceHtml(invoice, { include, onProgress = () => {}
 
   const templates = await loadTemplates(templateIds);
   onProgress(45, 'آماده‌سازی فونت و لایه‌ها');
-  const fontsCss = await fontFacesFromUrls({
-    regular: './assets/fonts/IRANSansX-Regular.ttf',
-    bold: './assets/fonts/IRANSansX-Bold.ttf'
-  });
+  const fontsCss = await fontFacesFromBase('./assets/fonts');
+
   onProgress(65, 'ساخت صفحات');
   const doc = buildDocument({
     templates,

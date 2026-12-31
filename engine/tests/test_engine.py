@@ -209,3 +209,67 @@ def test_text_geometry_matches_psd(rendered_pdf: Path):
     worst_y = max(max(abs(l["dTop"]), abs(l["dBottom"])) for l in checked)
     assert worst <= 8, f"بیشترین انحراف افقی {worst}px"
     assert worst_y <= 8, f"بیشترین انحراف عمودی {worst_y}px"
+
+
+def test_every_psd_font_is_mapped_and_available():
+    """هر فونت داخل PSD یا فایل رسمی دارد یا نگاشت صریح (بدون جانشینی خاموش)."""
+    script = """
+      const fs = require('node:fs');
+      (async () => {
+        const { WEIGHT_MAP } = await import('./src/pdf/psd/renderer.js');
+        const ids = JSON.parse(process.env.IDS);
+        const fonts = new Set();
+        for (const id of ids) {
+          const t = JSON.parse(fs.readFileSync(`assets/psd/templates/${id}.json`, 'utf8'));
+          (t.fonts || []).forEach((f) => fonts.add(f));
+        }
+        const out = [...fonts].map((name) => {
+          const def = WEIGHT_MAP[name];
+          return {
+            name,
+            mapped: Boolean(def),
+            exact: def ? Boolean(def.exact) : false,
+            weight: def ? def.weight : null,
+            file: def && def.exact ? `assets/fonts/${name}.ttf` : null
+          };
+        });
+        console.log(JSON.stringify(out));
+      })();
+    """
+    env = {"IDS": json.dumps(TEMPLATE_IDS), "PATH": "/usr/local/bin:/usr/bin:/bin"}
+    proc = subprocess.run(
+        ["node", "-e", script], cwd=ROOT, capture_output=True, text=True, env=env, check=True
+    )
+    rows = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert rows, "فهرست فونت قالب‌ها خالی است"
+    missing_files = []
+    unmapped = []
+    for row in rows:
+        if not row["mapped"]:
+            unmapped.append(row["name"])
+        if row["file"] and not (ROOT / row["file"]).exists():
+            missing_files.append(row["file"])
+    assert not unmapped, f"فونت نگاشت‌نشده: {unmapped}"
+    assert not missing_files, f"فایل فونت غایب: {missing_files}"
+
+
+def test_pdf_embeds_every_weight_used(rendered_pdf: Path):
+    """هر وزنی که در متن PDF دیده می‌شود، باید زیرمجموعهٔ خودش جاسازی شده باشد."""
+    import pymupdf
+
+    doc = pymupdf.open(str(rendered_pdf))
+    used = set()
+    for page in doc:
+        for font in page.get_fonts(full=True):
+            base = font[3]
+            if "IRANSansX" in base:
+                used.add(base.split("+")[-1])
+    doc.close()
+    expected = {
+        "IRANSansX-Regular",
+        "IRANSansX-Medium",
+        "IRANSansX-DemiBold",
+        "IRANSansX-Bold",
+        "IRANSansX-Black",
+    }
+    assert expected.issubset(used), f"وزن‌های جاسازی‌نشده: {sorted(expected - used)}"
