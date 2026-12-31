@@ -16,3 +16,7 @@ reference/
 assets/psd/reference/
 engine/out/
 engine/qa/refstate/
+
+__pycache__/
+*.pyc
+.pytest_cache/
