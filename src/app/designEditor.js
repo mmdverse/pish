@@ -473,6 +473,26 @@ export async function openDesignEditor(options = {}) {
 
   const pageElOf = (pageId) => fdoc().querySelector(`.psd-page[data-template="${pageId}"]`);
 
+  /**
+   * پیمایش به یک عنصر درون iframe.
+   * از getBoundingClientRect استفاده می‌کنیم (نه offsetTop) چون صفحات با CSS
+   * `zoom` مقیاس می‌شوند و offsetTop با زوم هم‌خوان نیست.
+   * topMargin = null ⇒ عنصر در وسط کادر دیده می‌شود.
+   */
+  function scrollToElement(target, topMargin = 12) {
+    if (!target) return;
+    const win = frame.contentWindow;
+    const frameRect = frame.getBoundingClientRect();
+    const rect = target.getBoundingClientRect();
+    const delta =
+      topMargin === null
+        ? rect.top - frameRect.top - (frameRect.height - rect.height) / 2
+        : rect.top - frameRect.top - topMargin;
+    if (Math.abs(delta) > 2) {
+      win.scrollBy({ top: delta, behavior: 'auto' });
+    }
+  }
+
   function layerElements(pageId, layerId) {
     const pageEl = pageElOf(pageId);
     if (!pageEl) return [];
@@ -586,15 +606,8 @@ export async function openDesignEditor(options = {}) {
     updateOverlay();
     const el0 = layerElements(pageId, layerId)[0];
     if (el0) {
-      const pageEl = pageElOf(pageId);
-      if (pageEl) {
-        const frameRect = frame.getBoundingClientRect();
-        const rect = el0.getBoundingClientRect();
-        const relTop = rect.top - frameRect.top;
-        if (relTop < 60 || relTop > frameRect.height - 80) {
-          frame.contentWindow.scrollBy({ top: relTop - frameRect.height / 3, behavior: 'smooth' });
-        }
-      }
+      scrollToElement(el0, null);
+      updateOverlay();
     }
   }
 
@@ -992,7 +1005,7 @@ export async function openDesignEditor(options = {}) {
         renderProps();
         markActivePage();
         const target = pageElOf(pageId);
-        if (target) frame.contentWindow.scrollTo({ top: target.offsetTop - 12, behavior: 'smooth' });
+        scrollToElement(target, 12);
         updateOverlay();
       };
       pagesBox.appendChild(chip);
@@ -1221,6 +1234,17 @@ export async function openDesignEditor(options = {}) {
       tracking.value = Math.round(Number(edit.tracking !== undefined ? edit.tracking : defaultTracking(node)));
       tracking.onchange = () => commit(pageId, layerId, { tracking: Number(tracking.value) }, 'فاصلهٔ حروف تغییر کرد.');
       props.appendChild(field('فاصلهٔ حروف (هزارم em)', tracking, 'عددی مثل ۵۰ حروف را بازتر می‌کند؛ منفی جمع‌تر.'));
+    }
+
+    if (kind === 'group') {
+      props.appendChild(
+        el(
+          'div',
+          { class: 'pf-note', style: 'margin-top:8px' },
+          'این یک گروه است؛ برای جابه‌جایی یا ویرایش، یکی از لایه‌های داخل آن را از فهرست انتخاب کنید. با چشمِ گروه می‌توانید همهٔ لایه‌هایش را با هم پنهان/نمایان کنید.'
+        )
+      );
+      return;
     }
 
     if (kind !== 'type') {

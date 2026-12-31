@@ -49,7 +49,37 @@ def main(argv: list[str]) -> int:
             "console",
             lambda msg: errors.append(f"console:{msg.text}") if msg.type == "error" else None,
         )
-        page.goto(f"{base}/{'' if base.endswith('app') else ''}", wait_until="networkidle")
+
+        # ویرایشگر چیدمان روی نسخهٔ منتشرشده (دکمهٔ واقعی برنامه)
+        page.goto(f"{base}/index.html", wait_until="networkidle")
+        page.wait_for_selector("#btn-edit-layout", timeout=60000)
+        page.click("#btn-edit-layout")
+        page.wait_for_selector("#pf-editor", timeout=120000)
+        page.wait_for_timeout(5000)
+        editor = page.evaluate(
+            """() => {
+              const f = document.querySelector('#pf-editor iframe');
+              const d = f.contentDocument;
+              return {
+                pages: d.querySelectorAll('.psd-page').length,
+                rows: document.querySelectorAll('#pf-editor .pf-layer').length,
+                boxes: d.querySelectorAll('[data-layer-id]').length
+              };
+            }"""
+        )
+        print(f"ویرایشگر چیدمان: {editor}")
+        if editor["pages"] < 10:
+            failures.append(f"ویرایشگر {editor['pages']} صفحه نشان داد.")
+        if editor["rows"] < 5:
+            failures.append("فهرست لایه‌های ویرایشگر خالی است.")
+        page.close()
+
+        page = browser.new_page(viewport={"width": 1200, "height": 900})
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        page.on(
+            "console",
+            lambda msg: errors.append(f"console:{msg.text}") if msg.type == "error" else None,
+        )
         page.goto(f"{base}/index.html", wait_until="networkidle")
 
         result = page.evaluate(
