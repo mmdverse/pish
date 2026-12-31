@@ -1,0 +1,1249 @@
+{
+ "schemaVersion": 1,
+ "id": "0",
+ "source": {
+  "file": "0.psd",
+  "sha256": "5bb2c14bd18636583f6d06534bd379a0918643e4493ef7a4f38b6947eabbe6f9",
+  "bytes": 2297538
+ },
+ "document": {
+  "widthPx": 2491,
+  "heightPx": 3519,
+  "depth": 8,
+  "channels": 4,
+  "colorMode": 3,
+  "resolution": null,
+  "planes": -11
+ },
+ "stats": {
+  "layers": 10,
+  "textLayers": 6
+ },
+ "fonts": [
+  "IRANSansX-Bold"
+ ],
+ "layers": [
+  {
+   "id": "L1",
+   "name": "ثابت",
+   "path": "ثابت",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    -1,
+    0,
+    2490,
+    3519
+   ],
+   "children": [
+    {
+     "id": "L2",
+     "name": "Layer 2",
+     "path": "ثابت/Layer 2",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      -1,
+      0,
+      2490,
+      3519
+     ],
+     "order": 1,
+     "asset": "o001.png"
+    },
+    {
+     "id": "L3",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      4,
+      4,
+      2487,
+      3515
+     ],
+     "order": 2,
+     "asset": "o002.png"
+    },
+    {
+     "id": "L4",
+     "name": "Layer 3",
+     "path": "ثابت/Layer 3",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      771,
+      2232,
+      1720,
+      2590
+     ],
+     "order": 3,
+     "asset": "o003.png"
+    },
+    {
+     "id": "L5",
+     "name": "تـــاریخ:",
+     "path": "ثابت/تـــاریخ:",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1399,
+      2490,
+      1607,
+      2571
+     ],
+     "order": 4,
+     "text": {
+      "raw": "تـــاریخ:",
+      "paragraphs": [
+       "تـــاریخ:"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 10,
+        "fontIndex": 0,
+        "font": "IRANSansX-Bold",
+        "size": 70.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 10,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1502.0,
+       2533.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Bold"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "تـــاریخ:",
+        "left": 1399.0,
+        "top": 2491.0,
+        "right": 1606.0,
+        "bottom": 2571.0,
+        "width": 207.0,
+        "height": 80.0,
+        "runs": [
+         {
+          "text": "تـــاریخ:",
+          "style": {
+           "font": "IRANSansX-Bold",
+           "size": 70.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1399.0,
+       2491.0,
+       1606.0,
+       2571.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L6",
+     "name": "پــــروژه:",
+     "path": "ثابت/پــــروژه:",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1397,
+      2373,
+      1614,
+      2445
+     ],
+     "order": 5,
+     "text": {
+      "raw": "پــــروژه:",
+      "paragraphs": [
+       "پــــروژه:"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 11,
+        "fontIndex": 0,
+        "font": "IRANSansX-Bold",
+        "size": 70.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 11,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1505.0,
+       2410.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Bold"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "پــــروژه:",
+        "left": 1398.0,
+        "top": 2374.0,
+        "right": 1614.0,
+        "bottom": 2444.0,
+        "width": 216.0,
+        "height": 70.0,
+        "runs": [
+         {
+          "text": "پــــروژه:",
+          "style": {
+           "font": "IRANSansX-Bold",
+           "size": 70.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1398.0,
+       2374.0,
+       1614.0,
+       2444.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L7",
+     "name": "آقــــــای:",
+     "path": "ثابت/آقــــــای:",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1401,
+      2252,
+      1627,
+      2328
+     ],
+     "order": 6,
+     "text": {
+      "raw": "آقــــــای:",
+      "paragraphs": [
+       "آقــــــای:"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 12,
+        "fontIndex": 0,
+        "font": "IRANSansX-Bold",
+        "size": 70.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": 0.0,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 12,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1512.0,
+       2311.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Bold"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "آقــــــای:",
+        "left": 1401.0,
+        "top": 2252.0,
+        "right": 1627.0,
+        "bottom": 2328.0,
+        "width": 226.0,
+        "height": 76.0,
+        "runs": [
+         {
+          "text": "آقــــــای:",
+          "style": {
+           "font": "IRANSansX-Bold",
+           "size": 70.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": 0.0,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1401.0,
+       2252.0,
+       1627.0,
+       2328.0
+      ],
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "name": "مهر ماه ۱۴۰۵",
+   "path": "مهر ماه ۱۴۰۵",
+   "kind": "type",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    882,
+    2495,
+    1248,
+    2569
+   ],
+   "order": 7,
+   "text": {
+    "raw": "مهر ماه ۱۴۰۵",
+    "paragraphs": [
+     "مهر ماه ۱۴۰۵"
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 1,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 2,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 3,
+      "length": 4,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 7,
+      "length": 3,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 10,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 11,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 12,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 13,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     878.9807,
+     2536.8476
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "مهر ماه ۱۴۰۵",
+      "left": 883.0,
+      "top": 2496.0,
+      "right": 1248.0,
+      "bottom": 2568.0,
+      "width": 365.0,
+      "height": 72.0,
+      "runs": [
+       {
+        "text": "مهر ماه ۱۴۰۵",
+        "style": {
+         "font": "IRANSansX-Bold",
+         "size": 70.0,
+         "cssColor": "#050000",
+         "color": [
+          0.01993,
+          0.0,
+          0.00045,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     883.0,
+     2496.0,
+     1248.0,
+     2568.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L9",
+   "name": "انسجام",
+   "path": "انسجام",
+   "kind": "type",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    883,
+    2367,
+    1090,
+    2448
+   ],
+   "order": 8,
+   "text": {
+    "raw": "انسجام",
+    "paragraphs": [
+     "انسجام"
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 1,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 2,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 3,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 4,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 5,
+      "length": 2,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 7,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     881.0483,
+     2409.0103
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "انسجام",
+      "left": 883.0,
+      "top": 2368.0,
+      "right": 1090.0,
+      "bottom": 2447.0,
+      "width": 207.0,
+      "height": 79.0,
+      "runs": [
+       {
+        "text": "انسجام",
+        "style": {
+         "font": "IRANSansX-Bold",
+         "size": 70.0,
+         "cssColor": "#050000",
+         "color": [
+          0.01993,
+          0.0,
+          0.00045,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     883.0,
+     2368.0,
+     1090.0,
+     2447.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L10",
+   "name": "حسینی مقدم",
+   "path": "حسینی مقدم",
+   "kind": "type",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    885,
+    2252,
+    1262,
+    2330
+   ],
+   "order": 9,
+   "text": {
+    "raw": "حسینی مقدم",
+    "paragraphs": [
+     "حسینی مقدم"
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 4,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 4,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 5,
+      "length": 5,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 10,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "IRANSansX-Bold",
+      "size": 70.0,
+      "color": [
+       0.01993,
+       0.0,
+       0.00045,
+       1.0
+      ],
+      "cssColor": "#050000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 11,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     883.029,
+     2291.1301
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold",
+     "IRANSansX-Bold"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "حسینی مقدم",
+      "left": 885.0,
+      "top": 2252.0,
+      "right": 1261.0,
+      "bottom": 2329.0,
+      "width": 376.0,
+      "height": 77.0,
+      "runs": [
+       {
+        "text": "حسینی مقدم",
+        "style": {
+         "font": "IRANSansX-Bold",
+         "size": 70.0,
+         "cssColor": "#050000",
+         "color": [
+          0.01993,
+          0.0,
+          0.00045,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     885.0,
+     2252.0,
+     1261.0,
+     2329.0
+    ],
+    "warnings": []
+   }
+  }
+ ],
+ "warnings": []
+}

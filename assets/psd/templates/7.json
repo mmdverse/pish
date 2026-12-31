@@ -1,0 +1,4054 @@
+{
+ "schemaVersion": 1,
+ "id": "7",
+ "source": {
+  "file": "7.psd",
+  "sha256": "4a01bf9868b872c67ff762d50246b6b5a87249708e52151008364ca06b7a2dfb",
+  "bytes": 3242127
+ },
+ "document": {
+  "widthPx": 2480,
+  "heightPx": 3507,
+  "depth": 8,
+  "channels": 3,
+  "colorMode": 3,
+  "resolution": null,
+  "planes": 43
+ },
+ "stats": {
+  "layers": 41,
+  "textLayers": 25
+ },
+ "fonts": [
+  "IRANSansX-Regular",
+  "IRANSansX-Medium",
+  "IRANSansX-Black"
+ ],
+ "layers": [
+  {
+   "id": "L1",
+   "name": "ثابت",
+   "path": "ثابت",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    2480,
+    3507
+   ],
+   "children": [
+    {
+     "id": "L2",
+     "name": "Layer 3",
+     "path": "ثابت/Layer 3",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "order": 1,
+     "asset": "o001.png"
+    },
+    {
+     "id": "L3",
+     "name": "Background",
+     "path": "ثابت/Background",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "order": 2,
+     "asset": "o002.png"
+    },
+    {
+     "id": "L4",
+     "name": "Layer 2",
+     "path": "ثابت/Layer 2",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      94,
+      1315,
+      2407,
+      2858
+     ],
+     "order": 3,
+     "asset": "o003.png"
+    },
+    {
+     "id": "L5",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1895,
+      2069,
+      2364,
+      2550
+     ],
+     "order": 4,
+     "asset": "o004.png"
+    },
+    {
+     "id": "L6",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      150,
+      1363,
+      1888,
+      1380
+     ],
+     "order": 5,
+     "asset": "o005.png"
+    },
+    {
+     "id": "L7",
+     "name": "موارد خاص",
+     "path": "ثابت/موارد خاص",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      2000,
+      2268,
+      2263,
+      2327
+     ],
+     "order": 6,
+     "text": {
+      "raw": "موارد خاص",
+      "paragraphs": [
+       "موارد خاص"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 10,
+        "fontIndex": 0,
+        "font": "IRANSansX-Regular",
+        "size": 58.33333,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 10,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       2131.599,
+       2298.9436
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "موارد خاص",
+        "left": 2000.0,
+        "top": 2269.0,
+        "right": 2263.0,
+        "bottom": 2327.0,
+        "width": 263.0,
+        "height": 58.0,
+        "runs": [
+         {
+          "text": "موارد خاص",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 58.33333,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       2000.0,
+       2269.0,
+       2263.0,
+       2327.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L8",
+     "name": "خدمات قبل از فروش",
+     "path": "ثابت/خدمات قبل از فروش",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1984,
+      1484,
+      2258,
+      1615
+     ],
+     "order": 7,
+     "text": {
+      "raw": "خدمات قبل\nاز فروش",
+      "paragraphs": [
+       "خدمات قبل",
+       "از فروش"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 18,
+        "fontIndex": 0,
+        "font": "IRANSansX-Regular",
+        "size": 58.33333,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 10,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       },
+       {
+        "start": 10,
+        "length": 8,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       2120.5314,
+       1516.9949
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "خدمات قبل",
+        "left": 1984.0,
+        "top": 1484.0,
+        "right": 2258.0,
+        "bottom": 1543.0,
+        "width": 274.0,
+        "height": 59.0,
+        "runs": [
+         {
+          "text": "خدمات قبل",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 58.33333,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "text": "از فروش",
+        "left": 2025.0,
+        "top": 1554.0,
+        "right": 2215.0,
+        "bottom": 1615.0,
+        "width": 190.0,
+        "height": 61.0,
+        "runs": [
+         {
+          "text": "از فروش",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 58.33333,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1984.0,
+       1484.0,
+       2258.0,
+       1615.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L9",
+     "name": "خدمات بعد از فروش",
+     "path": "ثابت/خدمات بعد از فروش",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1991,
+      1822,
+      2263,
+      1951
+     ],
+     "order": 8,
+     "text": {
+      "raw": "خدمات بعد\nاز فروش",
+      "paragraphs": [
+       "خدمات بعد",
+       "از فروش"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 18,
+        "fontIndex": 0,
+        "font": "IRANSansX-Regular",
+        "size": 58.33333,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 10,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       },
+       {
+        "start": 10,
+        "length": 8,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       2126.57,
+       1852.6974
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "خدمات بعد",
+        "left": 1991.0,
+        "top": 1823.0,
+        "right": 2262.0,
+        "bottom": 1864.0,
+        "width": 271.0,
+        "height": 41.0,
+        "runs": [
+         {
+          "text": "خدمات بعد",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 58.33333,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "text": "از فروش",
+        "left": 2055.0,
+        "top": 1869.0,
+        "right": 2063.0,
+        "bottom": 1877.0,
+        "width": 8.0,
+        "height": 8.0,
+        "runs": [
+         {
+          "text": "از فروش",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 58.33333,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       },
+       {
+        "index": 2,
+        "text": "",
+        "left": 2031.0,
+        "top": 1889.0,
+        "right": 2221.0,
+        "bottom": 1950.0,
+        "width": 190.0,
+        "height": 61.0,
+        "runs": []
+       }
+      ],
+      "inkBBox": [
+       1991.0,
+       1823.0,
+       2262.0,
+       1950.0
+      ],
+      "warnings": [
+       "تعداد خطوط متن (2) با تعداد باندهای جوهری (3) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود."
+      ]
+     }
+    },
+    {
+     "id": "L10",
+     "name": "۱۲ ماه",
+     "path": "ثابت/۱۲ ماه",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      200,
+      2002,
+      297,
+      2032
+     ],
+     "order": 9,
+     "text": {
+      "raw": "۱۲ ماه",
+      "paragraphs": [
+       "۱۲ ماه"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 7,
+        "fontIndex": 0,
+        "font": "IRANSansX-Medium",
+        "size": 40.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 7,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       198.5362,
+       2020.6051
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Medium"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "۱۲ ماه",
+        "left": 200.0,
+        "top": 2002.0,
+        "right": 297.0,
+        "bottom": 2032.0,
+        "width": 97.0,
+        "height": 30.0,
+        "runs": [
+         {
+          "text": "۱۲ ماه",
+          "style": {
+           "font": "IRANSansX-Medium",
+           "size": 40.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       200.0,
+       2002.0,
+       297.0,
+       2032.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L11",
+     "name": "۱۲۰ ماه",
+     "path": "ثابت/۱۲۰ ماه",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      200,
+      1879,
+      313,
+      1909
+     ],
+     "order": 10,
+     "text": {
+      "raw": "۱۲۰ ماه",
+      "paragraphs": [
+       "۱۲۰ ماه"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 8,
+        "fontIndex": 0,
+        "font": "IRANSansX-Medium",
+        "size": 40.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 8,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       198.5652,
+       1897.6974
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Medium"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "۱۲۰ ماه",
+        "left": 200.0,
+        "top": 1879.0,
+        "right": 313.0,
+        "bottom": 1909.0,
+        "width": 113.0,
+        "height": 30.0,
+        "runs": [
+         {
+          "text": "۱۲۰ ماه",
+          "style": {
+           "font": "IRANSansX-Medium",
+           "size": 40.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       200.0,
+       1879.0,
+       313.0,
+       1909.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L12",
+     "name": "۱۲ ماه",
+     "path": "ثابت/۱۲ ماه",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      200,
+      1777,
+      297,
+      1806
+     ],
+     "order": 11,
+     "text": {
+      "raw": "۱۲ ماه",
+      "paragraphs": [
+       "۱۲ ماه"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 7,
+        "fontIndex": 0,
+        "font": "IRANSansX-Medium",
+        "size": 40.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 7,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       198.5749,
+       1794.8
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Medium"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "۱۲ ماه",
+        "left": 200.0,
+        "top": 1777.0,
+        "right": 297.0,
+        "bottom": 1806.0,
+        "width": 97.0,
+        "height": 29.0,
+        "runs": [
+         {
+          "text": "۱۲ ماه",
+          "style": {
+           "font": "IRANSansX-Medium",
+           "size": 40.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       200.0,
+       1777.0,
+       297.0,
+       1806.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L13",
+     "name": "دارد",
+     "path": "ثابت/دارد",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      200,
+      1652,
+      266,
+      1697
+     ],
+     "order": 12,
+     "text": {
+      "raw": "دارد",
+      "paragraphs": [
+       "دارد"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 5,
+        "fontIndex": 0,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ],
+        "cssColor": "#000000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 5,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       199.0,
+       1673.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "دارد",
+        "left": 200.0,
+        "top": 1652.0,
+        "right": 266.0,
+        "bottom": 1697.0,
+        "width": 66.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "دارد",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#000000",
+           "color": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       200.0,
+       1652.0,
+       266.0,
+       1697.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L14",
+     "name": "دارد",
+     "path": "ثابت/دارد",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      200,
+      1532,
+      266,
+      1577
+     ],
+     "order": 13,
+     "text": {
+      "raw": "دارد",
+      "paragraphs": [
+       "دارد"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 5,
+        "fontIndex": 0,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ],
+        "cssColor": "#000000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 5,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       199.0,
+       1553.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "دارد",
+        "left": 200.0,
+        "top": 1532.0,
+        "right": 266.0,
+        "bottom": 1577.0,
+        "width": 66.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "دارد",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#000000",
+           "color": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       200.0,
+       1532.0,
+       266.0,
+       1577.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L15",
+     "name": "دارد",
+     "path": "ثابت/دارد",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      200,
+      1419,
+      266,
+      1464
+     ],
+     "order": 14,
+     "text": {
+      "raw": "دارد",
+      "paragraphs": [
+       "دارد"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 5,
+        "fontIndex": 0,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ],
+        "cssColor": "#000000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 5,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       199.0,
+       1440.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "دارد",
+        "left": 200.0,
+        "top": 1419.0,
+        "right": 266.0,
+        "bottom": 1464.0,
+        "width": 66.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "دارد",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#000000",
+           "color": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       200.0,
+       1419.0,
+       266.0,
+       1464.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L16",
+     "name": "مدت زمان گارانتی",
+     "path": "ثابت/مدت زمان گارانتی",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1574,
+      1998,
+      1853,
+      2043
+     ],
+     "order": 15,
+     "text": {
+      "raw": "مدت زمان گارانتی",
+      "paragraphs": [
+       "مدت زمان گارانتی"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 17,
+        "fontIndex": 0,
+        "font": "IRANSansX-Medium",
+        "size": 40.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 17,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1854.0,
+       2020.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Medium"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "مدت زمان گارانتی",
+        "left": 1574.0,
+        "top": 1998.0,
+        "right": 1853.0,
+        "bottom": 2043.0,
+        "width": 279.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "مدت زمان گارانتی",
+          "style": {
+           "font": "IRANSansX-Medium",
+           "size": 40.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1574.0,
+       1998.0,
+       1853.0,
+       2043.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L17",
+     "name": "مدت زمان پشتیبانی",
+     "path": "ثابت/مدت زمان پشتیبانی",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1535,
+      1879,
+      1853,
+      1921
+     ],
+     "order": 16,
+     "text": {
+      "raw": "مدت زمان پشتیبانی",
+      "paragraphs": [
+       "مدت زمان پشتیبانی"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 18,
+        "fontIndex": 0,
+        "font": "IRANSansX-Medium",
+        "size": 40.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 18,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1854.0,
+       1897.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Medium"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "مدت زمان پشتیبانی",
+        "left": 1535.0,
+        "top": 1879.0,
+        "right": 1853.0,
+        "bottom": 1920.0,
+        "width": 318.0,
+        "height": 41.0,
+        "runs": [
+         {
+          "text": "مدت زمان پشتیبانی",
+          "style": {
+           "font": "IRANSansX-Medium",
+           "size": 40.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1535.0,
+       1879.0,
+       1853.0,
+       1920.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L18",
+     "name": "بیمه مسئولیت رایگان",
+     "path": "ثابت/بیمه مسئولیت رایگان",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1515,
+      1772,
+      1853,
+      1817
+     ],
+     "order": 17,
+     "text": {
+      "raw": "بیمه مسئولیت رایگان",
+      "paragraphs": [
+       "بیمه مسئولیت رایگان"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 20,
+        "fontIndex": 0,
+        "font": "IRANSansX-Medium",
+        "size": 40.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 20,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1854.0,
+       1794.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Medium"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "بیمه مسئولیت رایگان",
+        "left": 1515.0,
+        "top": 1772.0,
+        "right": 1853.0,
+        "bottom": 1817.0,
+        "width": 338.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "بیمه مسئولیت رایگان",
+          "style": {
+           "font": "IRANSansX-Medium",
+           "size": 40.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1515.0,
+       1772.0,
+       1853.0,
+       1817.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L19",
+     "name": "لیست آهن‌آلات",
+     "path": "ثابت/لیست آهن‌آلات",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1613,
+      1652,
+      1853,
+      1696
+     ],
+     "order": 18,
+     "text": {
+      "raw": "لیست آهن‌آلات",
+      "paragraphs": [
+       "لیست آهن‌آلات"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 14,
+        "fontIndex": 0,
+        "font": "IRANSansX-Medium",
+        "size": 40.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 14,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1854.0,
+       1673.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Medium"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "لیست آهن‌آلات",
+        "left": 1613.0,
+        "top": 1652.0,
+        "right": 1853.0,
+        "bottom": 1696.0,
+        "width": 240.0,
+        "height": 44.0,
+        "runs": [
+         {
+          "text": "لیست آهن‌آلات",
+          "style": {
+           "font": "IRANSansX-Medium",
+           "size": 40.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1613.0,
+       1652.0,
+       1853.0,
+       1696.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L20",
+     "name": "طراحی آسانسور متناسب با پروژه",
+     "path": "ثابت/طراحی آسانسور متناسب با پروژه",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1340,
+      1533,
+      1853,
+      1578
+     ],
+     "order": 19,
+     "text": {
+      "raw": "طراحی آسانسور متناسب با پروژه",
+      "paragraphs": [
+       "طراحی آسانسور متناسب با پروژه"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 30,
+        "fontIndex": 0,
+        "font": "IRANSansX-Medium",
+        "size": 40.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 30,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1854.0,
+       1554.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Medium"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "طراحی آسانسور متناسب با پروژه",
+        "left": 1340.0,
+        "top": 1533.0,
+        "right": 1853.0,
+        "bottom": 1577.0,
+        "width": 513.0,
+        "height": 44.0,
+        "runs": [
+         {
+          "text": "طراحی آسانسور متناسب با پروژه",
+          "style": {
+           "font": "IRANSansX-Medium",
+           "size": 40.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1340.0,
+       1533.0,
+       1853.0,
+       1577.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L21",
+     "name": "بازدید از محل پروژه-مشاور قطعات متناسب با پروژه",
+     "path": "ثابت/بازدید از محل پروژه-مشاور قطعات متناسب با پروژه",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1039,
+      1419,
+      1853,
+      1464
+     ],
+     "order": 20,
+     "text": {
+      "raw": "بازدید از محل پروژه-مشاور قطعات متناسب با پروژه",
+      "paragraphs": [
+       "بازدید از محل پروژه-مشاور قطعات متناسب با پروژه"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 48,
+        "fontIndex": 0,
+        "font": "IRANSansX-Medium",
+        "size": 40.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 2
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 48,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1854.0,
+       1440.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Medium"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "بازدید از محل پروژه-مشاور قطعات متناسب با پروژه",
+        "left": 1039.0,
+        "top": 1420.0,
+        "right": 1853.0,
+        "bottom": 1463.0,
+        "width": 814.0,
+        "height": 43.0,
+        "runs": [
+         {
+          "text": "بازدید از محل پروژه-مشاور قطعات متناسب با پروژه",
+          "style": {
+           "font": "IRANSansX-Medium",
+           "size": 40.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1039.0,
+       1420.0,
+       1853.0,
+       1463.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L22",
+     "name": "خط طوسی چهارم",
+     "path": "ثابت/خط طوسی چهارم",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      156,
+      2572,
+      1886,
+      2575
+     ],
+     "order": 21,
+     "asset": "o021.png"
+    },
+    {
+     "id": "L23",
+     "name": "خط طوسی سوم",
+     "path": "ثابت/خط طوسی سوم",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      156,
+      2449,
+      1886,
+      2452
+     ],
+     "order": 22,
+     "asset": "o022.png"
+    },
+    {
+     "id": "L24",
+     "name": "خط طوسی دوم",
+     "path": "ثابت/خط طوسی دوم",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      156,
+      2327,
+      1886,
+      2330
+     ],
+     "order": 23,
+     "asset": "o023.png"
+    },
+    {
+     "id": "L25",
+     "name": "خط طوسی اول",
+     "path": "ثابت/خط طوسی اول",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      156,
+      2208,
+      1886,
+      2211
+     ],
+     "order": 24,
+     "asset": "o024.png"
+    }
+   ]
+  },
+  {
+   "id": "L26",
+   "name": "شماره صفحه",
+   "path": "شماره صفحه",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L27",
+     "name": "شماره صفحه 6",
+     "path": "شماره صفحه/شماره صفحه 6",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      191,
+      3199,
+      289,
+      3317
+     ],
+     "order": 25,
+     "asset": "o025.png"
+    },
+    {
+     "id": "L28",
+     "name": "شماره صفحه 5",
+     "path": "شماره صفحه/شماره صفحه 5",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      195,
+      3191,
+      288,
+      3322
+     ],
+     "order": 26,
+     "asset": "o026.png"
+    },
+    {
+     "id": "L29",
+     "name": "شماره صفحه 4",
+     "path": "شماره صفحه/شماره صفحه 4",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      183,
+      3194,
+      302,
+      3323
+     ],
+     "order": 27,
+     "asset": "o027.png"
+    },
+    {
+     "id": "L30",
+     "name": "شماره صفحه 3",
+     "path": "شماره صفحه/شماره صفحه 3",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      184,
+      3168,
+      299,
+      3330
+     ],
+     "order": 28,
+     "asset": "o028.png"
+    },
+    {
+     "id": "L31",
+     "name": "شماره صفحه 2",
+     "path": "شماره صفحه/شماره صفحه 2",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      194,
+      3193,
+      309,
+      3320
+     ],
+     "order": 29,
+     "asset": "o029.png"
+    }
+   ]
+  },
+  {
+   "id": "L32",
+   "name": "90 طلایی",
+   "path": "90 طلایی",
+   "kind": "type",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    768,
+    2497,
+    1854,
+    2538
+   ],
+   "order": 30,
+   "text": {
+    "raw": "۴. هزینه استیل هر درب ۹۰ خشدار طلایی ۹/۱۰۰/۰۰۰ تومان می‌باشد.",
+    "paragraphs": [
+     "۴. هزینه استیل هر درب ۹۰ خشدار طلایی ۹/۱۰۰/۰۰۰ تومان می‌باشد."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 62,
+      "fontIndex": 0,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 62,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1854.6614,
+     2515.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۴. هزینه استیل هر درب ۹۰ خشدار طلایی ۹/۱۰۰/۰۰۰ تومان می‌باشد.",
+      "left": 768.0,
+      "top": 2497.0,
+      "right": 1854.0,
+      "bottom": 2537.0,
+      "width": 1086.0,
+      "height": 40.0,
+      "runs": [
+       {
+        "text": "۴. هزینه استیل هر درب ۹۰ خشدار طلایی ۹/۱۰۰/۰۰۰ تومان می‌باشد.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     768.0,
+     2497.0,
+     1854.0,
+     2537.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L33",
+   "name": "90 نقره ای",
+   "path": "90 نقره ای",
+   "kind": "type",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    747,
+    2497,
+    1854,
+    2538
+   ],
+   "order": 31,
+   "text": {
+    "raw": "۴. هزینه استیل هر درب ۹۰ خشدار نقره‌ای ۸/۴۰۰/۰۰۰ تومان می‌باشد.",
+    "paragraphs": [
+     "۴. هزینه استیل هر درب ۹۰ خشدار نقره‌ای ۸/۴۰۰/۰۰۰ تومان می‌باشد."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 64,
+      "fontIndex": 0,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 64,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1854.6614,
+     2515.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۴. هزینه استیل هر درب ۹۰ خشدار نقره‌ای ۸/۴۰۰/۰۰۰ تومان می‌باشد.",
+      "left": 748.0,
+      "top": 2497.0,
+      "right": 1854.0,
+      "bottom": 2537.0,
+      "width": 1106.0,
+      "height": 40.0,
+      "runs": [
+       {
+        "text": "۴. هزینه استیل هر درب ۹۰ خشدار نقره‌ای ۸/۴۰۰/۰۰۰ تومان می‌باشد.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     748.0,
+     2497.0,
+     1854.0,
+     2537.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L34",
+   "name": "80 طلایی",
+   "path": "80 طلایی",
+   "kind": "type",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    752,
+    2497,
+    1854,
+    2538
+   ],
+   "order": 32,
+   "text": {
+    "raw": "۴. هزینه استیل هر درب ۸۰ خشدار طلایی ۸/۲۰۰/۰۰۰ تومان می‌باشد.",
+    "paragraphs": [
+     "۴. هزینه استیل هر درب ۸۰ خشدار طلایی ۸/۲۰۰/۰۰۰ تومان می‌باشد."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 62,
+      "fontIndex": 0,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 62,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1854.6614,
+     2515.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۴. هزینه استیل هر درب ۸۰ خشدار طلایی ۸/۲۰۰/۰۰۰ تومان می‌باشد.",
+      "left": 752.0,
+      "top": 2497.0,
+      "right": 1854.0,
+      "bottom": 2537.0,
+      "width": 1102.0,
+      "height": 40.0,
+      "runs": [
+       {
+        "text": "۴. هزینه استیل هر درب ۸۰ خشدار طلایی ۸/۲۰۰/۰۰۰ تومان می‌باشد.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     752.0,
+     2497.0,
+     1854.0,
+     2537.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L35",
+   "name": "80 نقره ای",
+   "path": "80 نقره ای",
+   "kind": "type",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    744,
+    2497,
+    1854,
+    2538
+   ],
+   "order": 33,
+   "text": {
+    "raw": "۴. هزینه استیل هر درب ۸۰ خشدار نقره‌ای ۷/۵۰۰/۰۰۰ تومان می‌باشد.",
+    "paragraphs": [
+     "۴. هزینه استیل هر درب ۸۰ خشدار نقره‌ای ۷/۵۰۰/۰۰۰ تومان می‌باشد."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 64,
+      "fontIndex": 0,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 64,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1854.6614,
+     2515.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۴. هزینه استیل هر درب ۸۰ خشدار نقره‌ای ۷/۵۰۰/۰۰۰ تومان می‌باشد.",
+      "left": 745.0,
+      "top": 2497.0,
+      "right": 1854.0,
+      "bottom": 2537.0,
+      "width": 1109.0,
+      "height": 40.0,
+      "runs": [
+       {
+        "text": "۴. هزینه استیل هر درب ۸۰ خشدار نقره‌ای ۷/۵۰۰/۰۰۰ تومان می‌باشد.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     745.0,
+     2497.0,
+     1854.0,
+     2537.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L36",
+   "name": "زنجیر جبران",
+   "path": "زنجیر جبران",
+   "kind": "type",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    839,
+    2362,
+    1854,
+    2406
+   ],
+   "order": 34,
+   "text": {
+    "raw": "۳. در صورت نیاز به زنجیر جبران هزینه آن جدا محاسبه می‌گردد.",
+    "paragraphs": [
+     "۳. در صورت نیاز به زنجیر جبران هزینه آن جدا محاسبه می‌گردد."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 19,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 19,
+      "length": 11,
+      "fontIndex": 0,
+      "font": "IRANSansX-Black",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 30,
+      "length": 30,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 60,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1854.4244,
+     2383.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular",
+     "IRANSansX-Black",
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۳. در صورت نیاز به زنجیر جبران هزینه آن جدا محاسبه می‌گردد.",
+      "left": 839.0,
+      "top": 2363.0,
+      "right": 1854.0,
+      "bottom": 2405.0,
+      "width": 1015.0,
+      "height": 42.0,
+      "runs": [
+       {
+        "text": "۳. در صورت نیاز به ",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": "زنجیر جبران",
+        "style": {
+         "font": "IRANSansX-Black",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": " هزینه آن جدا محاسبه می‌گردد.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     839.0,
+     2363.0,
+     1854.0,
+     2405.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L37",
+   "name": "استاندارد سازی",
+   "path": "استاندارد سازی",
+   "kind": "type",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    141,
+    2365,
+    1854,
+    2406
+   ],
+   "order": 35,
+   "text": {
+    "raw": "۳. هزینه استاندارد سازی نرده کابین، حفاظ موتور و کادروزنه و سکو‌های کف چاه ۲۵/۰۰۰/۰۰۰ تومان می‌باشد.",
+    "paragraphs": [
+     "۳. هزینه استاندارد سازی نرده کابین، حفاظ موتور و کادروزنه و سکو‌های کف چاه ۲۵/۰۰۰/۰۰۰ تومان می‌باشد."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 101,
+      "fontIndex": 0,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 101,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1854.4244,
+     2383.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۳. هزینه استاندارد سازی نرده کابین، حفاظ موتور و کادروزنه و سکو‌های کف چاه ۲۵/۰۰۰/۰۰۰ تومان می‌باشد.",
+      "left": 141.0,
+      "top": 2365.0,
+      "right": 1854.0,
+      "bottom": 2405.0,
+      "width": 1713.0,
+      "height": 40.0,
+      "runs": [
+       {
+        "text": "۳. هزینه استاندارد سازی نرده کابین، حفاظ موتور و کادروزنه و سکو‌های کف چاه ۲۵/۰۰۰/۰۰۰ تومان می‌باشد.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     141.0,
+     2365.0,
+     1854.0,
+     2405.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L38",
+   "name": "درب کابین و تمام طبقات",
+   "path": "درب کابین و تمام طبقات",
+   "kind": "type",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    309,
+    2242,
+    1854,
+    2289
+   ],
+   "order": 36,
+   "text": {
+    "raw": "۲. درب کابین و تمام درب طبقات استیل نقره‌ای در نظر گرفته شده و در قیمت لحاظ گردیده است.",
+    "paragraphs": [
+     "۲. درب کابین و تمام درب طبقات استیل نقره‌ای در نظر گرفته شده و در قیمت لحاظ گردیده است."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 30,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 30,
+      "length": 5,
+      "fontIndex": 0,
+      "font": "IRANSansX-Black",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 35,
+      "length": 1,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 36,
+      "length": 7,
+      "fontIndex": 0,
+      "font": "IRANSansX-Black",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 43,
+      "length": 45,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 88,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1854.4244,
+     2263.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular",
+     "IRANSansX-Black",
+     "IRANSansX-Regular",
+     "IRANSansX-Black",
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۲. درب کابین و تمام درب طبقات استیل نقره‌ای در نظر گرفته شده و در قیمت لحاظ گردیده است.",
+      "left": 309.0,
+      "top": 2242.0,
+      "right": 1854.0,
+      "bottom": 2285.0,
+      "width": 1545.0,
+      "height": 43.0,
+      "runs": [
+       {
+        "text": "۲. درب کابین و تمام درب طبقات ",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": "استیل",
+        "style": {
+         "font": "IRANSansX-Black",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": " ",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": "نقره‌ای",
+        "style": {
+         "font": "IRANSansX-Black",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": " در نظر گرفته شده و در قیمت لحاظ گردیده است.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     309.0,
+     2242.0,
+     1854.0,
+     2285.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L39",
+   "name": "درب کابین و یک درب طبقه",
+   "path": "درب کابین و یک درب طبقه",
+   "kind": "type",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    194,
+    2242,
+    1854,
+    2286
+   ],
+   "order": 37,
+   "text": {
+    "raw": "۲. درب کابین و پیلوت برای زیبایی بیشتر استیل نقره‌ای در نظر گرفته شده و در قیمت لحاظ گردیده است.",
+    "paragraphs": [
+     "۲. درب کابین و پیلوت برای زیبایی بیشتر استیل نقره‌ای در نظر گرفته شده و در قیمت لحاظ گردیده است."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 39,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 39,
+      "length": 5,
+      "fontIndex": 0,
+      "font": "IRANSansX-Black",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 44,
+      "length": 1,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 45,
+      "length": 7,
+      "fontIndex": 0,
+      "font": "IRANSansX-Black",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 52,
+      "length": 45,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 97,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1854.4244,
+     2263.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular",
+     "IRANSansX-Black",
+     "IRANSansX-Regular",
+     "IRANSansX-Black",
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۲. درب کابین و پیلوت برای زیبایی بیشتر استیل نقره‌ای در نظر گرفته شده و در قیمت لحاظ گردیده است.",
+      "left": 194.0,
+      "top": 2242.0,
+      "right": 1854.0,
+      "bottom": 2285.0,
+      "width": 1660.0,
+      "height": 43.0,
+      "runs": [
+       {
+        "text": "۲. درب کابین و پیلوت برای زیبایی بیشتر ",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": "استیل",
+        "style": {
+         "font": "IRANSansX-Black",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": " ",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": "نقره‌ای",
+        "style": {
+         "font": "IRANSansX-Black",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": " در نظر گرفته شده و در قیمت لحاظ گردیده است.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     194.0,
+     2242.0,
+     1854.0,
+     2285.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L40",
+   "name": "فقط درب کابین",
+   "path": "فقط درب کابین",
+   "kind": "type",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    621,
+    2242,
+    1854,
+    2286
+   ],
+   "order": 38,
+   "text": {
+    "raw": "۲. درب کابین استیل نقره‌ای در نظر گرفته شده و در قیمت لحاظ گردیده است.",
+    "paragraphs": [
+     "۲. درب کابین استیل نقره‌ای در نظر گرفته شده و در قیمت لحاظ گردیده است."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 13,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 13,
+      "length": 5,
+      "fontIndex": 0,
+      "font": "IRANSansX-Black",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 18,
+      "length": 1,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 19,
+      "length": 7,
+      "fontIndex": 0,
+      "font": "IRANSansX-Black",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 26,
+      "length": 45,
+      "fontIndex": 1,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 71,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1854.4244,
+     2263.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular",
+     "IRANSansX-Black",
+     "IRANSansX-Regular",
+     "IRANSansX-Black",
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۲. درب کابین استیل نقره‌ای در نظر گرفته شده و در قیمت لحاظ گردیده است.",
+      "left": 621.0,
+      "top": 2242.0,
+      "right": 1854.0,
+      "bottom": 2285.0,
+      "width": 1233.0,
+      "height": 43.0,
+      "runs": [
+       {
+        "text": "۲. درب کابین ",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": "استیل",
+        "style": {
+         "font": "IRANSansX-Black",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": " ",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": "نقره‌ای",
+        "style": {
+         "font": "IRANSansX-Black",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       },
+       {
+        "text": " در نظر گرفته شده و در قیمت لحاظ گردیده است.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     621.0,
+     2242.0,
+     1854.0,
+     2285.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L41",
+   "name": "۱. خرید آهن آلات به عهده کارفرما می‌باشد.",
+   "path": "۱. خرید آهن آلات به عهده کارفرما می‌باشد.",
+   "kind": "type",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    1168,
+    2130,
+    1847,
+    2173
+   ],
+   "order": 39,
+   "text": {
+    "raw": "۱. خرید آهن آلات به عهده کارفرما می‌باشد.",
+    "paragraphs": [
+     "۱. خرید آهن آلات به عهده کارفرما می‌باشد."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 42,
+      "fontIndex": 0,
+      "font": "IRANSansX-Regular",
+      "size": 40.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 0.0,
+      "autoLeading": true,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 42,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1851.3966,
+     2150.0
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-Regular"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "۱. خرید آهن آلات به عهده کارفرما می‌باشد.",
+      "left": 1169.0,
+      "top": 2130.0,
+      "right": 1847.0,
+      "bottom": 2173.0,
+      "width": 678.0,
+      "height": 43.0,
+      "runs": [
+       {
+        "text": "۱. خرید آهن آلات به عهده کارفرما می‌باشد.",
+        "style": {
+         "font": "IRANSansX-Regular",
+         "size": 40.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     1169.0,
+     2130.0,
+     1847.0,
+     2173.0
+    ],
+    "warnings": []
+   }
+  }
+ ],
+ "warnings": [
+  "ثابت/خدمات بعد از فروش: تعداد خطوط متن (2) با تعداد باندهای جوهری (3) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود."
+ ]
+}

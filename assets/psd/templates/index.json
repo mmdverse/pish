@@ -1,0 +1,143 @@
+{
+ "templates": [
+  {
+   "id": "0",
+   "file": "0.psd",
+   "size": [
+    2491,
+    3519
+   ],
+   "layers": 10,
+   "textLayers": 6,
+   "fonts": [
+    "IRANSansX-Bold"
+   ],
+   "warnings": 0
+  },
+  {
+   "id": "1",
+   "file": "1.psd",
+   "size": [
+    2480,
+    3507
+   ],
+   "layers": 75,
+   "textLayers": 62,
+   "fonts": [
+    "IRANSansX-DemiBold",
+    "IRANSansX-Medium",
+    "IRANSansX-Regular"
+   ],
+   "warnings": 4
+  },
+  {
+   "id": "2",
+   "file": "2.psd",
+   "size": [
+    2480,
+    3507
+   ],
+   "layers": 102,
+   "textLayers": 69,
+   "fonts": [
+    "IRANSansX-Medium",
+    "IRANSansX-DemiBold",
+    "IRANSansX-Regular",
+    "IRANSansX-Black"
+   ],
+   "warnings": 2
+  },
+  {
+   "id": "3",
+   "file": "3.psd",
+   "size": [
+    2480,
+    3507
+   ],
+   "layers": 157,
+   "textLayers": 95,
+   "fonts": [
+    "IRANSansX-Medium",
+    "IRANSansX-Black",
+    "IRANSansX-Regular"
+   ],
+   "warnings": 0
+  },
+  {
+   "id": "4",
+   "file": "4.psd",
+   "size": [
+    2480,
+    3507
+   ],
+   "layers": 43,
+   "textLayers": 23,
+   "fonts": [
+    "IRANSansX-Regular",
+    "IRANSansX-Black"
+   ],
+   "warnings": 0
+  },
+  {
+   "id": "5",
+   "file": "5.psd",
+   "size": [
+    2480,
+    3507
+   ],
+   "layers": 68,
+   "textLayers": 19,
+   "fonts": [
+    "IRANSansX-Regular",
+    "IRANSansX-Black"
+   ],
+   "warnings": 2
+  },
+  {
+   "id": "6",
+   "file": "6.psd",
+   "size": [
+    2484,
+    3506
+   ],
+   "layers": 42,
+   "textLayers": 21,
+   "fonts": [
+    "IRANSansX-Regular",
+    "IRANSansX-Black"
+   ],
+   "warnings": 1
+  },
+  {
+   "id": "7",
+   "file": "7.psd",
+   "size": [
+    2480,
+    3507
+   ],
+   "layers": 41,
+   "textLayers": 25,
+   "fonts": [
+    "IRANSansX-Regular",
+    "IRANSansX-Medium",
+    "IRANSansX-Black"
+   ],
+   "warnings": 1
+  },
+  {
+   "id": "10",
+   "file": "10.psd",
+   "size": [
+    2484,
+    3506
+   ],
+   "layers": 7,
+   "textLayers": 4,
+   "fonts": [
+    "BunueloCleanPro-Thin",
+    "IRANSansX-DemiBold"
+   ],
+   "warnings": 1
+  }
+ ]
+}

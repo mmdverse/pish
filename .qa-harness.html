@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8" /><title>qa-harness</title></head>
+<body>
+<script type="module">
+  /* صفحهٔ آزمون موقت: مسیر مرورگریِ خروجی PDF را همان‌طور که در برنامه اجرا
+     می‌شود صدا می‌زند (بدون چاپ واقعی). پس از آزمون حذف می‌شود. */
+  import { calculateInvoice, DEFAULT_INPUTS } from './src/calculations/engine.js';
+  import { DEFAULT_SETTINGS } from './src/core/defaults.js';
+  import { buildInvoiceHtml } from './src/pdf/psd/exportPdf.js';
+
+  const inputs = {
+    ...DEFAULT_INPUTS,
+    customerName: 'آقای شاکری',
+    projectName: 'الغدیر',
+    location: 'قم',
+    month: 'آذر',
+    year: 1405,
+    capacity: 6,
+    stops: 4,
+    floorToFloor: 3.6
+  };
+  const result = calculateInvoice(inputs, DEFAULT_SETTINGS);
+
+  window.__qaReady = (async () => {
+    const { html, reports, warnings } = await buildInvoiceHtml({ inputs, result, files: {}, createdAt: new Date().toISOString() });
+    const frame = document.createElement('iframe');
+    frame.style.cssText = 'position:fixed;left:-20000px;top:0;width:210mm;height:297mm;border:0';
+    document.body.appendChild(frame);
+    const fdoc = frame.contentDocument;
+    fdoc.open();
+    fdoc.write(html);
+    fdoc.close();
+    await new Promise((resolve) => {
+      const start = Date.now();
+      const check = () => {
+        const ok = (fdoc.fonts ? fdoc.fonts.status === 'loaded' : true) && [...fdoc.images].every((i) => i.complete);
+        if (ok || Date.now() - start > 15000) resolve();
+        else setTimeout(check, 100);
+      };
+      check();
+    });
+    const pages = fdoc.querySelectorAll('.psd-page');
+    const firstText = fdoc.querySelector('.psd-text');
+    return {
+      pages: pages.length,
+      textNodes: fdoc.querySelectorAll('.psd-text').length,
+      images: fdoc.images.length,
+      sample: firstText ? firstText.textContent.trim().slice(0, 40) : null,
+      fontStatus: fdoc.fonts ? fdoc.fonts.status : 'n/a',
+      fontFamily: firstText ? getComputedStyle(firstText).fontFamily : null,
+      reports,
+      warnings,
+      bodyHtmlBytes: html.length
+    };
+  })();
+</script>
+</body>
+</html>

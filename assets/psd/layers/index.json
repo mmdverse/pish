@@ -1,0 +1,2152 @@
+{
+ "templates": [
+  {
+   "id": "0",
+   "canvas": [
+    2491,
+    3519
+   ],
+   "layers": [
+    {
+     "order": 1,
+     "asset": "o001.png",
+     "name": "Layer 2",
+     "path": "ثابت/Layer 2",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      -1,
+      0,
+      2490,
+      3519
+     ],
+     "width": 2491,
+     "height": 3519,
+     "bytes": 42478
+    },
+    {
+     "order": 2,
+     "asset": "o002.png",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      4,
+      4,
+      2487,
+      3515
+     ],
+     "width": 2483,
+     "height": 3511,
+     "bytes": 87713
+    },
+    {
+     "order": 3,
+     "asset": "o003.png",
+     "name": "Layer 3",
+     "path": "ثابت/Layer 3",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      771,
+      2232,
+      1720,
+      2590
+     ],
+     "width": 949,
+     "height": 358,
+     "bytes": 1527
+    }
+   ],
+   "bytes": 131718,
+   "reference": {
+    "file": "0.png",
+    "size": [
+     2491,
+     3519
+    ],
+    "bytes": 88436,
+    "layersUsed": 9,
+    "includeText": true
+   }
+  },
+  {
+   "id": "1",
+   "canvas": [
+    2480,
+    3507
+   ],
+   "layers": [
+    {
+     "order": 1,
+     "asset": "o001.png",
+     "name": "Layer 3",
+     "path": "ثابت/Layer 3",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "width": 2480,
+     "height": 3507,
+     "bytes": 99862
+    },
+    {
+     "order": 2,
+     "asset": "o002.png",
+     "name": "Layer 8",
+     "path": "ثابت/Layer 8",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      336,
+      1050,
+      2144,
+      2343
+     ],
+     "width": 1808,
+     "height": 1293,
+     "bytes": 12187
+    },
+    {
+     "order": 3,
+     "asset": "o003.png",
+     "name": "Layer 5",
+     "path": "ثابت/Layer 5",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      314,
+      531,
+      1485,
+      3265
+     ],
+     "width": 1171,
+     "height": 2734,
+     "bytes": 61133
+    },
+    {
+     "order": 4,
+     "asset": "o004.png",
+     "name": "Layer 2",
+     "path": "ثابت/Layer 2",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1554,
+      2335,
+      2020,
+      2639
+     ],
+     "width": 466,
+     "height": 304,
+     "bytes": 1086
+    },
+    {
+     "order": 18,
+     "asset": "o018.png",
+     "name": "Layer 1",
+     "path": "متغیر ها/موارد اضافه/Layer 1",
+     "groupPath": [
+      "متغیر ها",
+      "موارد اضافه"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1069,
+      2977,
+      1434,
+      3276
+     ],
+     "width": 365,
+     "height": 299,
+     "bytes": 27054
+    },
+    {
+     "order": 23,
+     "asset": "o023.png",
+     "name": "ستاره دوم",
+     "path": "متغیر ها/موارد اضافه/ستاره دوم",
+     "groupPath": [
+      "متغیر ها",
+      "موارد اضافه"
+     ],
+     "depth": 2,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1952,
+      2814,
+      1983,
+      2845
+     ],
+     "width": 31,
+     "height": 31,
+     "bytes": 729
+    },
+    {
+     "order": 25,
+     "asset": "o025.png",
+     "name": "ستاره اول",
+     "path": "متغیر ها/موارد اضافه/ستاره اول",
+     "groupPath": [
+      "متغیر ها",
+      "موارد اضافه"
+     ],
+     "depth": 2,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1952,
+      2676,
+      1983,
+      2707
+     ],
+     "width": 31,
+     "height": 31,
+     "bytes": 729
+    }
+   ],
+   "bytes": 202780,
+   "reference": {
+    "file": "1.png",
+    "size": [
+     2480,
+     3507
+    ],
+    "bytes": 295648,
+    "layersUsed": 24,
+    "includeText": true
+   }
+  },
+  {
+   "id": "2",
+   "canvas": [
+    2480,
+    3507
+   ],
+   "layers": [
+    {
+     "order": 1,
+     "asset": "o001.png",
+     "name": "Background",
+     "path": "ثابت/Background",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "width": 2480,
+     "height": 3507,
+     "bytes": 119560
+    },
+    {
+     "order": 2,
+     "asset": "o002.png",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      152,
+      997,
+      1890,
+      1014
+     ],
+     "width": 1738,
+     "height": 17,
+     "bytes": 288
+    },
+    {
+     "order": 18,
+     "asset": "o018.png",
+     "name": "شماره صفحه 7",
+     "path": "شماره صفحه/شماره صفحه 7",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      187,
+      3198,
+      292,
+      3323
+     ],
+     "width": 105,
+     "height": 125,
+     "bytes": 2852
+    },
+    {
+     "order": 19,
+     "asset": "o019.png",
+     "name": "شماره صفحه 6",
+     "path": "شماره صفحه/شماره صفحه 6",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      191,
+      3199,
+      289,
+      3317
+     ],
+     "width": 98,
+     "height": 118,
+     "bytes": 9047
+    },
+    {
+     "order": 20,
+     "asset": "o020.png",
+     "name": "شماره صفحه 5",
+     "path": "شماره صفحه/شماره صفحه 5",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      195,
+      3191,
+      288,
+      3322
+     ],
+     "width": 93,
+     "height": 131,
+     "bytes": 2854
+    },
+    {
+     "order": 21,
+     "asset": "o021.png",
+     "name": "شماره صفحه 4",
+     "path": "شماره صفحه/شماره صفحه 4",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      183,
+      3194,
+      302,
+      3323
+     ],
+     "width": 119,
+     "height": 129,
+     "bytes": 2842
+    },
+    {
+     "order": 22,
+     "asset": "o022.png",
+     "name": "شماره صفحه 3",
+     "path": "شماره صفحه/شماره صفحه 3",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      184,
+      3168,
+      299,
+      3330
+     ],
+     "width": 115,
+     "height": 162,
+     "bytes": 3191
+    }
+   ],
+   "bytes": 140634,
+   "reference": {
+    "file": "2.png",
+    "size": [
+     2480,
+     3507
+    ],
+    "bytes": 240103,
+    "layersUsed": 24,
+    "includeText": true
+   }
+  },
+  {
+   "id": "3",
+   "canvas": [
+    2480,
+    3507
+   ],
+   "layers": [
+    {
+     "order": 1,
+     "asset": "o001.png",
+     "name": "Background",
+     "path": "ثابت/Background",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "width": 2480,
+     "height": 3507,
+     "bytes": 138493
+    },
+    {
+     "order": 2,
+     "asset": "o002.png",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      162,
+      997,
+      1900,
+      1014
+     ],
+     "width": 1738,
+     "height": 17,
+     "bytes": 288
+    },
+    {
+     "order": 14,
+     "asset": "o014.png",
+     "name": "شماره صفحه 7",
+     "path": "شماره صفحه/شماره صفحه 7",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      187,
+      3198,
+      292,
+      3323
+     ],
+     "width": 105,
+     "height": 125,
+     "bytes": 2852
+    },
+    {
+     "order": 15,
+     "asset": "o015.png",
+     "name": "شماره صفحه 6",
+     "path": "شماره صفحه/شماره صفحه 6",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      191,
+      3199,
+      289,
+      3317
+     ],
+     "width": 98,
+     "height": 118,
+     "bytes": 9047
+    },
+    {
+     "order": 16,
+     "asset": "o016.png",
+     "name": "شماره صفحه 5",
+     "path": "شماره صفحه/شماره صفحه 5",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      195,
+      3191,
+      288,
+      3322
+     ],
+     "width": 93,
+     "height": 131,
+     "bytes": 2854
+    },
+    {
+     "order": 17,
+     "asset": "o017.png",
+     "name": "شماره صفحه 4",
+     "path": "شماره صفحه/شماره صفحه 4",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      183,
+      3194,
+      302,
+      3323
+     ],
+     "width": 119,
+     "height": 129,
+     "bytes": 2842
+    },
+    {
+     "order": 18,
+     "asset": "o018.png",
+     "name": "شماره صفحه 2",
+     "path": "شماره صفحه/شماره صفحه 2",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      194,
+      3193,
+      309,
+      3320
+     ],
+     "width": 115,
+     "height": 127,
+     "bytes": 2998
+    }
+   ],
+   "bytes": 159374,
+   "reference": {
+    "file": "3.png",
+    "size": [
+     2480,
+     3507
+    ],
+    "bytes": 283046,
+    "layersUsed": 80,
+    "includeText": true
+   }
+  },
+  {
+   "id": "4",
+   "canvas": [
+    2480,
+    3507
+   ],
+   "layers": [
+    {
+     "order": 1,
+     "asset": "o001.png",
+     "name": "Background",
+     "path": "ثابت/Background",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "width": 2480,
+     "height": 3507,
+     "bytes": 114186
+    },
+    {
+     "order": 2,
+     "asset": "o002.png",
+     "name": "Layer 4",
+     "path": "ثابت/Layer 4",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      67,
+      987,
+      2332,
+      2217
+     ],
+     "width": 2265,
+     "height": 1230,
+     "bytes": 14776
+    },
+    {
+     "order": 3,
+     "asset": "o003.png",
+     "name": "Layer 3",
+     "path": "ثابت/Layer 3",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      131,
+      2438,
+      1609,
+      2916
+     ],
+     "width": 1478,
+     "height": 478,
+     "bytes": 27147
+    },
+    {
+     "order": 4,
+     "asset": "o004.png",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      60,
+      1831,
+      2320,
+      2492
+     ],
+     "width": 2260,
+     "height": 661,
+     "bytes": 7708
+    },
+    {
+     "order": 5,
+     "asset": "o005.png",
+     "name": "Layer 2",
+     "path": "ثابت/Layer 2",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      110,
+      1000,
+      1894,
+      1189
+     ],
+     "width": 1784,
+     "height": 189,
+     "bytes": 1938
+    },
+    {
+     "order": 17,
+     "asset": "o017.png",
+     "name": "شماره صفحه 7",
+     "path": "شماره صفحه/شماره صفحه 7",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      187,
+      3198,
+      292,
+      3323
+     ],
+     "width": 105,
+     "height": 125,
+     "bytes": 2852
+    },
+    {
+     "order": 18,
+     "asset": "o018.png",
+     "name": "شماره صفحه 6",
+     "path": "شماره صفحه/شماره صفحه 6",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      191,
+      3199,
+      289,
+      3317
+     ],
+     "width": 98,
+     "height": 118,
+     "bytes": 9047
+    },
+    {
+     "order": 19,
+     "asset": "o019.png",
+     "name": "شماره صفحه 5",
+     "path": "شماره صفحه/شماره صفحه 5",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      195,
+      3191,
+      288,
+      3322
+     ],
+     "width": 93,
+     "height": 131,
+     "bytes": 2854
+    },
+    {
+     "order": 20,
+     "asset": "o020.png",
+     "name": "شماره صفحه 3",
+     "path": "شماره صفحه/شماره صفحه 3",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      184,
+      3168,
+      299,
+      3330
+     ],
+     "width": 115,
+     "height": 162,
+     "bytes": 3191
+    },
+    {
+     "order": 21,
+     "asset": "o021.png",
+     "name": "شماره صفحه 2",
+     "path": "شماره صفحه/شماره صفحه 2",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      194,
+      3193,
+      309,
+      3320
+     ],
+     "width": 115,
+     "height": 127,
+     "bytes": 2998
+    }
+   ],
+   "bytes": 186697,
+   "reference": {
+    "file": "4.png",
+    "size": [
+     2480,
+     3507
+    ],
+    "bytes": 230455,
+    "layersUsed": 21,
+    "includeText": true
+   }
+  },
+  {
+   "id": "5",
+   "canvas": [
+    2480,
+    3507
+   ],
+   "layers": [
+    {
+     "order": 1,
+     "asset": "o001.png",
+     "name": "Background",
+     "path": "ثابت/Background",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "width": 2480,
+     "height": 3507,
+     "bytes": 45667
+    },
+    {
+     "order": 2,
+     "asset": "o002.png",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      148,
+      2582,
+      1886,
+      2599
+     ],
+     "width": 1738,
+     "height": 17,
+     "bytes": 288
+    },
+    {
+     "order": 3,
+     "asset": "o003.png",
+     "name": "Layer 10",
+     "path": "ثابت/Layer 10",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "MULTIPLY",
+     "bbox": [
+      276,
+      2211,
+      615,
+      2507
+     ],
+     "width": 339,
+     "height": 296,
+     "bytes": 50436
+    },
+    {
+     "order": 4,
+     "asset": "o004.png",
+     "name": "Layer 4",
+     "path": "ثابت/Layer 4",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      552,
+      269,
+      1806,
+      589
+     ],
+     "width": 1254,
+     "height": 320,
+     "bytes": 58129
+    },
+    {
+     "order": 5,
+     "asset": "o005.png",
+     "name": "Layer 6",
+     "path": "ثابت/Layer 6",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      662,
+      560,
+      1822,
+      2224
+     ],
+     "width": 1160,
+     "height": 1664,
+     "bytes": 11315
+    },
+    {
+     "order": 6,
+     "asset": "o006.png",
+     "name": "Layer 8",
+     "path": "ثابت/Layer 8",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      629,
+      1838,
+      1964,
+      2473
+     ],
+     "width": 1335,
+     "height": 635,
+     "bytes": 68350
+    },
+    {
+     "order": 7,
+     "asset": "o007.png",
+     "name": "Layer 9",
+     "path": "ثابت/Layer 9",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1171,
+      26,
+      2189,
+      1152
+     ],
+     "width": 1018,
+     "height": 1126,
+     "bytes": 27144
+    },
+    {
+     "order": 8,
+     "asset": "o008.png",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      152,
+      2587,
+      2323,
+      3088
+     ],
+     "width": 2171,
+     "height": 501,
+     "bytes": 6262
+    },
+    {
+     "order": 12,
+     "asset": "o012.png",
+     "name": "شماره صفحه 7",
+     "path": "شماره صفحه/شماره صفحه 7",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      182,
+      3194,
+      287,
+      3319
+     ],
+     "width": 105,
+     "height": 125,
+     "bytes": 2852
+    },
+    {
+     "order": 13,
+     "asset": "o013.png",
+     "name": "شماره صفحه 6",
+     "path": "شماره صفحه/شماره صفحه 6",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      186,
+      3195,
+      284,
+      3313
+     ],
+     "width": 98,
+     "height": 118,
+     "bytes": 9047
+    },
+    {
+     "order": 14,
+     "asset": "o014.png",
+     "name": "شماره صفحه 4",
+     "path": "شماره صفحه/شماره صفحه 4",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      186,
+      3190,
+      305,
+      3319
+     ],
+     "width": 119,
+     "height": 129,
+     "bytes": 2842
+    },
+    {
+     "order": 15,
+     "asset": "o015.png",
+     "name": "شماره صفحه 3",
+     "path": "شماره صفحه/شماره صفحه 3",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      179,
+      3164,
+      294,
+      3326
+     ],
+     "width": 115,
+     "height": 162,
+     "bytes": 3191
+    },
+    {
+     "order": 16,
+     "asset": "o016.png",
+     "name": "شماره صفحه 2",
+     "path": "شماره صفحه/شماره صفحه 2",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      189,
+      3189,
+      304,
+      3316
+     ],
+     "width": 115,
+     "height": 127,
+     "bytes": 2998
+    },
+    {
+     "order": 18,
+     "asset": "o018.png",
+     "name": "عکس امرالد طبقه",
+     "path": "کارا/پریما/عکس امرالد طبقه",
+     "groupPath": [
+      "کارا",
+      "پریما"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1268,
+      1311,
+      1545,
+      2196
+     ],
+     "width": 277,
+     "height": 885,
+     "bytes": 174783
+    },
+    {
+     "order": 19,
+     "asset": "o019.png",
+     "name": "عکس پریما کابین",
+     "path": "کارا/پریما/عکس پریما کابین",
+     "groupPath": [
+      "کارا",
+      "پریما"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      692,
+      470,
+      1002,
+      2420
+     ],
+     "width": 310,
+     "height": 1950,
+     "bytes": 285922
+    },
+    {
+     "order": 21,
+     "asset": "o021.png",
+     "name": "عکس شاسی لوندر",
+     "path": "کارا/لوندر/عکس شاسی لوندر",
+     "groupPath": [
+      "کارا",
+      "لوندر"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      685,
+      493,
+      1116,
+      2424
+     ],
+     "width": 431,
+     "height": 1931,
+     "bytes": 578852
+    },
+    {
+     "order": 24,
+     "asset": "o024.png",
+     "name": "عکس امرالد T5",
+     "path": "کارا/لوندر/عکس امرالد T5",
+     "groupPath": [
+      "کارا",
+      "لوندر"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1240,
+      1071,
+      1695,
+      2201
+     ],
+     "width": 455,
+     "height": 1130,
+     "bytes": 127758
+    },
+    {
+     "order": 26,
+     "asset": "o026.png",
+     "name": "سورت ۱۷۵",
+     "path": "مدیا/پایا تاچ/سورت ۱۷۵",
+     "groupPath": [
+      "مدیا",
+      "پایا تاچ"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1140,
+      618,
+      1340,
+      2376
+     ],
+     "width": 200,
+     "height": 1758,
+     "bytes": 216267
+    },
+    {
+     "order": 28,
+     "asset": "o028.png",
+     "name": "پایا تاچ",
+     "path": "مدیا/پایا تاچ/پایا تاچ",
+     "groupPath": [
+      "مدیا",
+      "پایا تاچ"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      698,
+      467,
+      1030,
+      2393
+     ],
+     "width": 332,
+     "height": 1926,
+     "bytes": 380193
+    },
+    {
+     "order": 30,
+     "asset": "o030.png",
+     "name": "عکس پرستیژ کابین",
+     "path": "مدیا/پرستیژ/عکس پرستیژ کابین",
+     "groupPath": [
+      "مدیا",
+      "پرستیژ"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      598,
+      595,
+      1150,
+      2300
+     ],
+     "width": 552,
+     "height": 1705,
+     "bytes": 587254
+    },
+    {
+     "order": 32,
+     "asset": "o032.png",
+     "name": "عکس پرستیژ طبقه",
+     "path": "مدیا/پرستیژ/عکس پرستیژ طبقه",
+     "groupPath": [
+      "مدیا",
+      "پرستیژ"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1464,
+      1163,
+      1753,
+      2136
+     ],
+     "width": 289,
+     "height": 973,
+     "bytes": 155268
+    },
+    {
+     "order": 34,
+     "asset": "o034.png",
+     "name": "IMG_20241231_212214",
+     "path": "مدیا/درسا/IMG_20241231_212214",
+     "groupPath": [
+      "مدیا",
+      "درسا"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      723,
+      505,
+      1240,
+      2407
+     ],
+     "width": 517,
+     "height": 1902,
+     "bytes": 698755
+    },
+    {
+     "order": 37,
+     "asset": "o037.png",
+     "name": "عکس تمام شیشه",
+     "path": "پنتا/تمام شیشه/عکس تمام شیشه",
+     "groupPath": [
+      "پنتا",
+      "تمام شیشه"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      758,
+      485,
+      1089,
+      2404
+     ],
+     "width": 331,
+     "height": 1919,
+     "bytes": 96637
+    },
+    {
+     "order": 38,
+     "asset": "o038.png",
+     "name": "عکس طبقه PH-230",
+     "path": "پنتا/تمام شیشه/عکس طبقه PH-230",
+     "groupPath": [
+      "پنتا",
+      "تمام شیشه"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1318,
+      1278,
+      1590,
+      2174
+     ],
+     "width": 272,
+     "height": 896,
+     "bytes": 40730
+    },
+    {
+     "order": 40,
+     "asset": "o040.png",
+     "name": "PH-230",
+     "path": "پنتا/رستا/PH-230",
+     "groupPath": [
+      "پنتا",
+      "رستا"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1499,
+      1472,
+      1748,
+      2208
+     ],
+     "width": 249,
+     "height": 736,
+     "bytes": 40344
+    },
+    {
+     "order": 41,
+     "asset": "o041.png",
+     "name": "رستا",
+     "path": "پنتا/رستا/رستا",
+     "groupPath": [
+      "پنتا",
+      "رستا"
+     ],
+     "depth": 2,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      742,
+      487,
+      1140,
+      2393
+     ],
+     "width": 398,
+     "height": 1906,
+     "bytes": 183707
+    }
+   ],
+   "bytes": 3854991,
+   "reference": {
+    "file": "5.png",
+    "size": [
+     2480,
+     3507
+    ],
+    "bytes": 983110,
+    "layersUsed": 40,
+    "includeText": true
+   }
+  },
+  {
+   "id": "6",
+   "canvas": [
+    2484,
+    3506
+   ],
+   "layers": [
+    {
+     "order": 1,
+     "asset": "o001.png",
+     "name": "Background",
+     "path": "ثابت/Background",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      -333,
+      -289,
+      2520,
+      3518
+     ],
+     "width": 2853,
+     "height": 3807,
+     "bytes": 52919
+    },
+    {
+     "order": 2,
+     "asset": "o002.png",
+     "name": "Layer 7",
+     "path": "ثابت/Layer 7",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      128,
+      2495,
+      2413,
+      3408
+     ],
+     "width": 2285,
+     "height": 913,
+     "bytes": 14762
+    },
+    {
+     "order": 3,
+     "asset": "o003.png",
+     "name": "Layer 5",
+     "path": "ثابت/Layer 5",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      555,
+      269,
+      1809,
+      589
+     ],
+     "width": 1254,
+     "height": 320,
+     "bytes": 58129
+    },
+    {
+     "order": 4,
+     "asset": "o004.png",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "MULTIPLY",
+     "bbox": [
+      1849,
+      227,
+      2188,
+      523
+     ],
+     "width": 339,
+     "height": 296,
+     "bytes": 50436
+    },
+    {
+     "order": 12,
+     "asset": "o012.png",
+     "name": "شماره صفحه 7",
+     "path": "شماره صفحه/شماره صفحه 7",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      164,
+      299,
+      269,
+      424
+     ],
+     "width": 105,
+     "height": 125,
+     "bytes": 2852
+    },
+    {
+     "order": 13,
+     "asset": "o013.png",
+     "name": "شماره صفحه 6",
+     "path": "شماره صفحه/شماره صفحه 6",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      168,
+      300,
+      266,
+      418
+     ],
+     "width": 98,
+     "height": 118,
+     "bytes": 9047
+    },
+    {
+     "order": 14,
+     "asset": "o014.png",
+     "name": "شماره صفحه 4",
+     "path": "شماره صفحه/شماره صفحه 4",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      160,
+      295,
+      279,
+      424
+     ],
+     "width": 119,
+     "height": 129,
+     "bytes": 2842
+    },
+    {
+     "order": 15,
+     "asset": "o015.png",
+     "name": "شماره صفحه 3",
+     "path": "شماره صفحه/شماره صفحه 3",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      161,
+      269,
+      276,
+      431
+     ],
+     "width": 115,
+     "height": 162,
+     "bytes": 3191
+    },
+    {
+     "order": 16,
+     "asset": "o016.png",
+     "name": "شماره صفحه 2",
+     "path": "شماره صفحه/شماره صفحه 2",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      171,
+      294,
+      286,
+      421
+     ],
+     "width": 115,
+     "height": 127,
+     "bytes": 2998
+    },
+    {
+     "order": 17,
+     "asset": "o017.png",
+     "name": "Screenshot_2024-10-15-15-06-13-169_cn.wps.moffice_eng-edit",
+     "path": "عکس کابین/Screenshot_2024-10-15-15-06-13-169_cn.wps.moffice_eng-edit",
+     "groupPath": [
+      "عکس کابین"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      662,
+      559,
+      1823,
+      2313
+     ],
+     "width": 1161,
+     "height": 1754,
+     "bytes": 642885
+    },
+    {
+     "order": 18,
+     "asset": "o018.png",
+     "name": "Cabin13",
+     "path": "عکس کابین/Cabin13",
+     "groupPath": [
+      "عکس کابین"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      612,
+      554,
+      1824,
+      2376
+     ],
+     "width": 1212,
+     "height": 1822,
+     "bytes": 694617
+    },
+    {
+     "order": 19,
+     "asset": "o019.png",
+     "name": "Layer 6",
+     "path": "عکس کابین/Layer 6",
+     "groupPath": [
+      "عکس کابین"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      632,
+      1838,
+      1967,
+      2473
+     ],
+     "width": 1335,
+     "height": 635,
+     "bytes": 68350
+    }
+   ],
+   "bytes": 1603028,
+   "reference": {
+    "file": "6.png",
+    "size": [
+     2484,
+     3506
+    ],
+    "bytes": 848939,
+    "layersUsed": 16,
+    "includeText": true
+   }
+  },
+  {
+   "id": "7",
+   "canvas": [
+    2480,
+    3507
+   ],
+   "layers": [
+    {
+     "order": 1,
+     "asset": "o001.png",
+     "name": "Layer 3",
+     "path": "ثابت/Layer 3",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "width": 2480,
+     "height": 3507,
+     "bytes": 41897
+    },
+    {
+     "order": 2,
+     "asset": "o002.png",
+     "name": "Background",
+     "path": "ثابت/Background",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "width": 2480,
+     "height": 3507,
+     "bytes": 170455
+    },
+    {
+     "order": 3,
+     "asset": "o003.png",
+     "name": "Layer 2",
+     "path": "ثابت/Layer 2",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      94,
+      1315,
+      2407,
+      2858
+     ],
+     "width": 2313,
+     "height": 1543,
+     "bytes": 18472
+    },
+    {
+     "order": 4,
+     "asset": "o004.png",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      1895,
+      2069,
+      2364,
+      2550
+     ],
+     "width": 469,
+     "height": 481,
+     "bytes": 1635
+    },
+    {
+     "order": 5,
+     "asset": "o005.png",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      150,
+      1363,
+      1888,
+      1380
+     ],
+     "width": 1738,
+     "height": 17,
+     "bytes": 288
+    },
+    {
+     "order": 21,
+     "asset": "o021.png",
+     "name": "خط طوسی چهارم",
+     "path": "ثابت/خط طوسی چهارم",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      156,
+      2572,
+      1886,
+      2575
+     ],
+     "width": 1730,
+     "height": 3,
+     "bytes": 126
+    },
+    {
+     "order": 22,
+     "asset": "o022.png",
+     "name": "خط طوسی سوم",
+     "path": "ثابت/خط طوسی سوم",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      156,
+      2449,
+      1886,
+      2452
+     ],
+     "width": 1730,
+     "height": 3,
+     "bytes": 126
+    },
+    {
+     "order": 23,
+     "asset": "o023.png",
+     "name": "خط طوسی دوم",
+     "path": "ثابت/خط طوسی دوم",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      156,
+      2327,
+      1886,
+      2330
+     ],
+     "width": 1730,
+     "height": 3,
+     "bytes": 126
+    },
+    {
+     "order": 24,
+     "asset": "o024.png",
+     "name": "خط طوسی اول",
+     "path": "ثابت/خط طوسی اول",
+     "groupPath": [
+      "ثابت"
+     ],
+     "depth": 1,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      156,
+      2208,
+      1886,
+      2211
+     ],
+     "width": 1730,
+     "height": 3,
+     "bytes": 126
+    },
+    {
+     "order": 25,
+     "asset": "o025.png",
+     "name": "شماره صفحه 6",
+     "path": "شماره صفحه/شماره صفحه 6",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      191,
+      3199,
+      289,
+      3317
+     ],
+     "width": 98,
+     "height": 118,
+     "bytes": 9047
+    },
+    {
+     "order": 26,
+     "asset": "o026.png",
+     "name": "شماره صفحه 5",
+     "path": "شماره صفحه/شماره صفحه 5",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      195,
+      3191,
+      288,
+      3322
+     ],
+     "width": 93,
+     "height": 131,
+     "bytes": 2854
+    },
+    {
+     "order": 27,
+     "asset": "o027.png",
+     "name": "شماره صفحه 4",
+     "path": "شماره صفحه/شماره صفحه 4",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      183,
+      3194,
+      302,
+      3323
+     ],
+     "width": 119,
+     "height": 129,
+     "bytes": 2842
+    },
+    {
+     "order": 28,
+     "asset": "o028.png",
+     "name": "شماره صفحه 3",
+     "path": "شماره صفحه/شماره صفحه 3",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      184,
+      3168,
+      299,
+      3330
+     ],
+     "width": 115,
+     "height": 162,
+     "bytes": 3191
+    },
+    {
+     "order": 29,
+     "asset": "o029.png",
+     "name": "شماره صفحه 2",
+     "path": "شماره صفحه/شماره صفحه 2",
+     "groupPath": [
+      "شماره صفحه"
+     ],
+     "depth": 1,
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      194,
+      3193,
+      309,
+      3320
+     ],
+     "width": 115,
+     "height": 127,
+     "bytes": 2998
+    }
+   ],
+   "bytes": 254183,
+   "reference": {
+    "file": "7.png",
+    "size": [
+     2480,
+     3507
+    ],
+    "bytes": 215619,
+    "layersUsed": 22,
+    "includeText": true
+   }
+  },
+  {
+   "id": "10",
+   "canvas": [
+    2484,
+    3506
+   ],
+   "layers": [
+    {
+     "order": 1,
+     "asset": "o001.png",
+     "name": "صفحه 10",
+     "path": "صفحه 10",
+     "groupPath": [],
+     "depth": 0,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      0,
+      0,
+      2484,
+      3506
+     ],
+     "width": 2484,
+     "height": 3506,
+     "bytes": 42708
+    },
+    {
+     "order": 2,
+     "asset": "o002.png",
+     "name": "Layer 1",
+     "path": "Layer 1",
+     "groupPath": [],
+     "depth": 0,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      0,
+      0,
+      2484,
+      3506
+     ],
+     "width": 2484,
+     "height": 3506,
+     "bytes": 1752708
+    },
+    {
+     "order": 7,
+     "asset": "o007.png",
+     "name": "صفحه 9",
+     "path": "صفحه 9",
+     "groupPath": [],
+     "depth": 0,
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "bbox": [
+      196,
+      3205,
+      282,
+      3317
+     ],
+     "width": 86,
+     "height": 112,
+     "bytes": 7235
+    }
+   ],
+   "bytes": 1802651,
+   "reference": {
+    "file": "10.png",
+    "size": [
+     2484,
+     3506
+    ],
+    "bytes": 1617567,
+    "layersUsed": 7,
+    "includeText": true
+   }
+  }
+ ]
+}

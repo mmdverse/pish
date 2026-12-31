@@ -1,0 +1,1013 @@
+{
+ "schemaVersion": 1,
+ "id": "10",
+ "source": {
+  "file": "10.psd",
+  "sha256": "ca8d90c364149868030e42dbc8744ab102f5f1d4f4bb604251352ce1421f2425",
+  "bytes": 9341821
+ },
+ "document": {
+  "widthPx": 2484,
+  "heightPx": 3506,
+  "depth": 8,
+  "channels": 3,
+  "colorMode": 3,
+  "resolution": null,
+  "planes": 7
+ },
+ "stats": {
+  "layers": 7,
+  "textLayers": 4
+ },
+ "fonts": [
+  "BunueloCleanPro-Thin",
+  "IRANSansX-DemiBold"
+ ],
+ "layers": [
+  {
+   "id": "L1",
+   "name": "صفحه 10",
+   "path": "صفحه 10",
+   "kind": "pixel",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    2484,
+    3506
+   ],
+   "order": 1,
+   "asset": "o001.png"
+  },
+  {
+   "id": "L2",
+   "name": "Layer 1",
+   "path": "Layer 1",
+   "kind": "pixel",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    2484,
+    3506
+   ],
+   "order": 2,
+   "asset": "o002.png"
+  },
+  {
+   "id": "L3",
+   "name": "about us",
+   "path": "about us",
+   "kind": "type",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    1696,
+    950,
+    2051,
+    1026
+   ],
+   "order": 3,
+   "text": {
+    "raw": "about us",
+    "paragraphs": [
+     "about us"
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 1,
+      "fontIndex": 0,
+      "font": "BunueloCleanPro-Thin",
+      "size": 45.0,
+      "color": [
+       0.65881,
+       0.67059,
+       0.67844,
+       1.0
+      ],
+      "cssColor": "#a8abad",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 83.33334,
+      "autoLeading": false,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 2
+     },
+     {
+      "start": 1,
+      "length": 8,
+      "fontIndex": 0,
+      "font": "BunueloCleanPro-Thin",
+      "size": 45.0,
+      "color": [
+       0.65881,
+       0.67059,
+       0.67844,
+       1.0
+      ],
+      "cssColor": "#a8abad",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 83.33334,
+      "autoLeading": false,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 0
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 9,
+      "justification": 6,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     2.3056,
+     0.0,
+     0.0,
+     2.3056,
+     1692.3142,
+     925.4671
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "BunueloCleanPro-Thin",
+     "BunueloCleanPro-Thin"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "about us",
+      "left": 1696.0,
+      "top": 950.0,
+      "right": 2051.0,
+      "bottom": 1026.0,
+      "width": 355.0,
+      "height": 76.0,
+      "runs": [
+       {
+        "text": "about us",
+        "style": {
+         "font": "BunueloCleanPro-Thin",
+         "size": 45.0,
+         "cssColor": "#a8abad",
+         "color": [
+          0.65881,
+          0.67059,
+          0.67844,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     1696.0,
+     950.0,
+     2051.0,
+     1026.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L4",
+   "name": " خدمات شرکت کاماک: طراحی و نصب انواع آسانسورهای کششی، گیرلس، رو",
+   "path": " خدمات شرکت کاماک: طراحی و نصب انواع آسانسورهای کششی، گیرلس، رو",
+   "kind": "type",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    133,
+    1762,
+    2358,
+    2392
+   ],
+   "order": 4,
+   "text": {
+    "raw": "\nخدمات شرکت کاماک:\nطراحی و نصب انواع آسانسورهای کششی، گیرلس، روملس، هیدرولیک، پانوراما، باربر می‌باشد.\n- نصب و راه اندازی پله برقی                                                    -ارائه خدمات سرویس و نگهداری دوره‌ای و ۲۴ ساعته آسانسور\n- تعممیرات تخصصی آسانسور                                                 -مشاوره و ارائه راهکارهای مناسب برای انتخاب آسانسور\n- اخذ استانداردهای لازم برای آسانسور                                      -طراحی آسانسور قبل از اجرا\n- استفاده از قطعات باکیفیت و مرغوب                                     -بهره‌گیری از تکنولوژی‌های روز دنیا\n- تیم متخصص و مجرب با سابقه طولانی در صنعت آسانسور    -ارائه خدمات با قیمت‌های رقابتی\n-گارانتی و خدمات پس از فروش                                               -سابقه درخشان در اجرای پروژه‌های موفق",
+    "paragraphs": [
+     "",
+     "خدمات شرکت کاماک:",
+     "طراحی و نصب انواع آسانسورهای کششی، گیرلس، روملس، هیدرولیک، پانوراما، باربر می‌باشد.",
+     "- نصب و راه اندازی پله برقی                                                    -ارائه خدمات سرویس و نگهداری دوره‌ای و ۲۴ ساعته آسانسور",
+     "- تعممیرات تخصصی آسانسور                                                 -مشاوره و ارائه راهکارهای مناسب برای انتخاب آسانسور",
+     "- اخذ استانداردهای لازم برای آسانسور                                      -طراحی آسانسور قبل از اجرا",
+     "- استفاده از قطعات باکیفیت و مرغوب                                     -بهره‌گیری از تکنولوژی‌های روز دنیا",
+     "- تیم متخصص و مجرب با سابقه طولانی در صنعت آسانسور    -ارائه خدمات با قیمت‌های رقابتی",
+     "-گارانتی و خدمات پس از فروش                                               -سابقه درخشان در اجرای پروژه‌های موفق"
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 769,
+      "fontIndex": 0,
+      "font": "IRANSansX-DemiBold",
+      "size": 45.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 83.33334,
+      "autoLeading": false,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 0
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 1,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 1,
+      "length": 18,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 19,
+      "length": 84,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 103,
+      "length": 135,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 238,
+      "length": 125,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 363,
+      "length": 101,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 464,
+      "length": 107,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 571,
+      "length": 86,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 657,
+      "length": 112,
+      "justification": 0,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     105.199,
+     1667.0086
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-DemiBold"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "خدمات شرکت کاماک:",
+      "left": 1974.0,
+      "top": 1763.0,
+      "right": 2358.0,
+      "bottom": 1795.0,
+      "width": 384.0,
+      "height": 32.0,
+      "runs": [
+       {
+        "text": "خدمات شرکت کاماک:",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "text": "طراحی و نصب انواع آسانسورهای کششی، گیرلس، روملس، هیدرولیک، پانوراما، باربر می‌باشد.",
+      "left": 2163.0,
+      "top": 1802.0,
+      "right": 2174.0,
+      "bottom": 1804.0,
+      "width": 11.0,
+      "height": 2.0,
+      "runs": [
+       {
+        "text": "طراحی و نصب انواع آسانسورهای کششی، گیرلس، روملس، هیدرولیک، پانوراما، باربر می‌باشد.",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "text": "- نصب و راه اندازی پله برقی                                                    -ارائه خدمات سرویس و نگهداری دوره‌ای و ۲۴ ساعته آسانسور",
+      "left": 701.0,
+      "top": 1843.0,
+      "right": 2358.0,
+      "bottom": 1895.0,
+      "width": 1657.0,
+      "height": 52.0,
+      "runs": [
+       {
+        "text": "- نصب و راه اندازی پله برقی                                                    -ارائه خدمات سرویس و نگهداری دوره‌ای و ۲۴ ساعته آسانسور",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "text": "- تعممیرات تخصصی آسانسور                                                 -مشاوره و ارائه راهکارهای مناسب برای انتخاب آسانسور",
+      "left": 133.0,
+      "top": 1926.0,
+      "right": 2358.0,
+      "bottom": 1974.0,
+      "width": 2225.0,
+      "height": 48.0,
+      "runs": [
+       {
+        "text": "- تعممیرات تخصصی آسانسور                                                 -مشاوره و ارائه راهکارهای مناسب برای انتخاب آسانسور",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "text": "- اخذ استانداردهای لازم برای آسانسور                                      -طراحی آسانسور قبل از اجرا",
+      "left": 258.0,
+      "top": 2010.0,
+      "right": 2358.0,
+      "bottom": 2058.0,
+      "width": 2100.0,
+      "height": 48.0,
+      "runs": [
+       {
+        "text": "- اخذ استانداردهای لازم برای آسانسور                                      -طراحی آسانسور قبل از اجرا",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "text": "- استفاده از قطعات باکیفیت و مرغوب                                     -بهره‌گیری از تکنولوژی‌های روز دنیا",
+      "left": 745.0,
+      "top": 2093.0,
+      "right": 2358.0,
+      "bottom": 2141.0,
+      "width": 1613.0,
+      "height": 48.0,
+      "runs": [
+       {
+        "text": "- استفاده از قطعات باکیفیت و مرغوب                                     -بهره‌گیری از تکنولوژی‌های روز دنیا",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 6,
+      "text": "- تیم متخصص و مجرب با سابقه طولانی در صنعت آسانسور    -ارائه خدمات با قیمت‌های رقابتی",
+      "left": 628.0,
+      "top": 2176.0,
+      "right": 2358.0,
+      "bottom": 2224.0,
+      "width": 1730.0,
+      "height": 48.0,
+      "runs": [
+       {
+        "text": "- تیم متخصص و مجرب با سابقه طولانی در صنعت آسانسور    -ارائه خدمات با قیمت‌های رقابتی",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 7,
+      "text": "-گارانتی و خدمات پس از فروش                                               -سابقه درخشان در اجرای پروژه‌های موفق",
+      "left": 652.0,
+      "top": 2260.0,
+      "right": 2358.0,
+      "bottom": 2308.0,
+      "width": 1706.0,
+      "height": 48.0,
+      "runs": [
+       {
+        "text": "-گارانتی و خدمات پس از فروش                                               -سابقه درخشان در اجرای پروژه‌های موفق",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 8,
+      "text": "",
+      "left": 497.0,
+      "top": 2342.0,
+      "right": 2358.0,
+      "bottom": 2391.0,
+      "width": 1861.0,
+      "height": 49.0,
+      "runs": []
+     }
+    ],
+    "inkBBox": [
+     138.0,
+     1763.0,
+     2358.0,
+     2391.0
+    ],
+    "warnings": [
+     "تعداد خطوط متن (8) با تعداد باندهای جوهری (9) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود."
+    ]
+   }
+  },
+  {
+   "id": "L5",
+   "name": "شرکت آسانسور پارا اعتماد اوج آسانبر با برند اختصاصی کاماک با بی",
+   "path": "شرکت آسانسور پارا اعتماد اوج آسانبر با برند اختصاصی کاماک با بی",
+   "kind": "type",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    139,
+    1477,
+    2346,
+    1695
+   ],
+   "order": 5,
+   "text": {
+    "raw": "شرکت آسانسور پارا اعتماد اوج آسانبر با برند اختصاصی کاماک با بیش از ۱۰ سال سابقه درخشان در صنعت آسانسور و \nپله برقی به عنوان یکی از معتبرترین و شناخته شده‌ترین شرکت‌های داری پروانه طراحی و مونتاژ استان قم می‌باشد.\nما با اتکا به دانش فنی و تجربه متخصصان خود، همواره در تلاش ارائه بهترین خدمات به مشتریان خود بوده‌ایم.",
+    "paragraphs": [
+     "شرکت آسانسور پارا اعتماد اوج آسانبر با برند اختصاصی کاماک با بیش از ۱۰ سال سابقه درخشان در صنعت آسانسور و ",
+     "پله برقی به عنوان یکی از معتبرترین و شناخته شده‌ترین شرکت‌های داری پروانه طراحی و مونتاژ استان قم می‌باشد.",
+     "ما با اتکا به دانش فنی و تجربه متخصصان خود، همواره در تلاش ارائه بهترین خدمات به مشتریان خود بوده‌ایم."
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 317,
+      "fontIndex": 0,
+      "font": "IRANSansX-DemiBold",
+      "size": 45.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 83.33334,
+      "autoLeading": false,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 0
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 107,
+      "justification": 6,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 107,
+      "length": 107,
+      "justification": 6,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     },
+     {
+      "start": 214,
+      "length": 103,
+      "justification": 6,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     136.6439,
+     1467.2571
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-DemiBold"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "شرکت آسانسور پارا اعتماد اوج آسانبر با برند اختصاصی کاماک با بیش از ۱۰ سال سابقه درخشان در صنعت آسانسور و ",
+      "left": 139.0,
+      "top": 1477.0,
+      "right": 2345.0,
+      "bottom": 1529.0,
+      "width": 2206.0,
+      "height": 52.0,
+      "runs": [
+       {
+        "text": "شرکت آسانسور پارا اعتماد اوج آسانبر با برند اختصاصی کاماک با بیش از ۱۰ سال سابقه درخشان در صنعت آسانسور و ",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 1,
+      "text": "پله برقی به عنوان یکی از معتبرترین و شناخته شده‌ترین شرکت‌های داری پروانه طراحی و مونتاژ استان قم می‌باشد.",
+      "left": 141.0,
+      "top": 1560.0,
+      "right": 2346.0,
+      "bottom": 1608.0,
+      "width": 2205.0,
+      "height": 48.0,
+      "runs": [
+       {
+        "text": "پله برقی به عنوان یکی از معتبرترین و شناخته شده‌ترین شرکت‌های داری پروانه طراحی و مونتاژ استان قم می‌باشد.",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "text": "ما با اتکا به دانش فنی و تجربه متخصصان خود، همواره در تلاش ارائه بهترین خدمات به مشتریان خود بوده‌ایم.",
+      "left": 141.0,
+      "top": 1646.0,
+      "right": 2345.0,
+      "bottom": 1691.0,
+      "width": 2204.0,
+      "height": 45.0,
+      "runs": [
+       {
+        "text": "ما با اتکا به دانش فنی و تجربه متخصصان خود، همواره در تلاش ارائه بهترین خدمات به مشتریان خود بوده‌ایم.",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     139.0,
+     1477.0,
+     2346.0,
+     1691.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L6",
+   "name": "درباره ما",
+   "path": "درباره ما",
+   "kind": "type",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    1780,
+    872,
+    1970,
+    917
+   ],
+   "order": 6,
+   "text": {
+    "raw": "درباره ما",
+    "paragraphs": [
+     "درباره ما"
+    ],
+    "runs": [
+     {
+      "start": 0,
+      "length": 10,
+      "fontIndex": 0,
+      "font": "IRANSansX-DemiBold",
+      "size": 45.0,
+      "color": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "cssColor": "#000000",
+      "tracking": 0.0,
+      "kerning": 0.0,
+      "autoKerning": true,
+      "leading": 83.33334,
+      "autoLeading": false,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "baselineShift": -10.64113,
+      "fauxBold": false,
+      "fauxItalic": false,
+      "underline": false,
+      "strikethrough": false,
+      "ligatures": true,
+      "fontCaps": 0
+     }
+    ],
+    "paragraphRuns": [
+     {
+      "start": 0,
+      "length": 10,
+      "justification": 6,
+      "align": "left",
+      "firstLineIndent": 0.0,
+      "startIndent": 0.0,
+      "endIndent": 0.0,
+      "spaceBefore": 0.0,
+      "spaceAfter": 0.0,
+      "autoLeadingRatio": 1.2,
+      "everyLineComposer": false
+     }
+    ],
+    "transform": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1777.7716,
+     859.2571
+    ],
+    "writingDirection": 0,
+    "fonts": [
+     "IRANSansX-DemiBold"
+    ],
+    "lines": [
+     {
+      "index": 0,
+      "text": "درباره ما",
+      "left": 1780.0,
+      "top": 872.0,
+      "right": 1970.0,
+      "bottom": 917.0,
+      "width": 190.0,
+      "height": 45.0,
+      "runs": [
+       {
+        "text": "درباره ما",
+        "style": {
+         "font": "IRANSansX-DemiBold",
+         "size": 45.0,
+         "cssColor": "#000000",
+         "color": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ],
+         "tracking": 0.0,
+         "baselineShift": -10.64113,
+         "fauxBold": false,
+         "fauxItalic": false
+        }
+       }
+      ]
+     }
+    ],
+    "inkBBox": [
+     1780.0,
+     872.0,
+     1970.0,
+     917.0
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "L7",
+   "name": "صفحه 9",
+   "path": "صفحه 9",
+   "kind": "pixel",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "NORMAL",
+   "clipping": false,
+   "bbox": [
+    196,
+    3205,
+    282,
+    3317
+   ],
+   "order": 7,
+   "asset": "o007.png"
+  }
+ ],
+ "warnings": [
+  " خدمات شرکت کاماک: طراحی و نصب انواع آسانسورهای کششی، گیرلس، رو: تعداد خطوط متن (8) با تعداد باندهای جوهری (9) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود."
+ ]
+}

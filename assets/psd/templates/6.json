@@ -1,0 +1,3774 @@
+{
+ "schemaVersion": 1,
+ "id": "6",
+ "source": {
+  "file": "6.psd",
+  "sha256": "2924bbcc61d4c3e4382e11d4f87c1e2d1b01156aee079dc26674ee40510afc99",
+  "bytes": 14955380
+ },
+ "document": {
+  "widthPx": 2484,
+  "heightPx": 3506,
+  "depth": 8,
+  "channels": 3,
+  "colorMode": 3,
+  "resolution": null,
+  "planes": 51
+ },
+ "stats": {
+  "layers": 42,
+  "textLayers": 21
+ },
+ "fonts": [
+  "IRANSansX-Regular",
+  "IRANSansX-Black"
+ ],
+ "layers": [
+  {
+   "id": "L1",
+   "name": "ثابت",
+   "path": "ثابت",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    -333,
+    -289,
+    2520,
+    3518
+   ],
+   "children": [
+    {
+     "id": "L2",
+     "name": "Background",
+     "path": "ثابت/Background",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      -333,
+      -289,
+      2520,
+      3518
+     ],
+     "order": 1,
+     "asset": "o001.png"
+    },
+    {
+     "id": "L3",
+     "name": "Layer 7",
+     "path": "ثابت/Layer 7",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      128,
+      2495,
+      2413,
+      3408
+     ],
+     "order": 2,
+     "asset": "o002.png"
+    },
+    {
+     "id": "L4",
+     "name": "Layer 5",
+     "path": "ثابت/Layer 5",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      555,
+      269,
+      1809,
+      589
+     ],
+     "order": 3,
+     "asset": "o003.png"
+    },
+    {
+     "id": "L5",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "MULTIPLY",
+     "clipping": false,
+     "bbox": [
+      1849,
+      227,
+      2188,
+      523
+     ],
+     "order": 4,
+     "asset": "o004.png"
+    },
+    {
+     "id": "L6",
+     "name": "ارتفاع کابین",
+     "path": "ثابت/ارتفاع کابین",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1689,
+      3281,
+      1892,
+      3331
+     ],
+     "order": 5,
+     "text": {
+      "raw": "ارتفاع کابین",
+      "paragraphs": [
+       "ارتفاع کابین"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 13,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ],
+        "cssColor": "#000000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": 0.0,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 13,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1895.0,
+       3314.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ارتفاع کابین",
+        "left": 1689.0,
+        "top": 3282.0,
+        "right": 1892.0,
+        "bottom": 3331.0,
+        "width": 203.0,
+        "height": 49.0,
+        "runs": [
+         {
+          "text": "ارتفاع کابین",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#000000",
+           "color": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": 0.0,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1689.0,
+       3282.0,
+       1892.0,
+       3331.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L7",
+     "name": "ابعاد مفید",
+     "path": "ثابت/ابعاد مفید",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1706,
+      3173,
+      1892,
+      3216
+     ],
+     "order": 6,
+     "text": {
+      "raw": "ابعاد مفید",
+      "paragraphs": [
+       "ابعاد مفید"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 11,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ],
+        "cssColor": "#000000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": 0.0,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 11,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1895.0,
+       3205.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ابعاد مفید",
+        "left": 1707.0,
+        "top": 3173.0,
+        "right": 1892.0,
+        "bottom": 3206.0,
+        "width": 185.0,
+        "height": 33.0,
+        "runs": [
+         {
+          "text": "ابعاد مفید",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#000000",
+           "color": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": 0.0,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "text": "",
+        "left": 1729.0,
+        "top": 3209.0,
+        "right": 1876.0,
+        "bottom": 3216.0,
+        "width": 147.0,
+        "height": 7.0,
+        "runs": []
+       }
+      ],
+      "inkBBox": [
+       1707.0,
+       3173.0,
+       1892.0,
+       3216.0
+      ],
+      "warnings": [
+       "تعداد خطوط متن (1) با تعداد باندهای جوهری (2) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود."
+      ]
+     }
+    },
+    {
+     "id": "L8",
+     "name": "کف",
+     "path": "ثابت/کف",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1833,
+      3045,
+      1892,
+      3079
+     ],
+     "order": 7,
+     "text": {
+      "raw": "کف",
+      "paragraphs": [
+       "کف"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 3,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ],
+        "cssColor": "#000000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": 0.0,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 3,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1892.0,
+       3078.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "کف",
+        "left": 1834.0,
+        "top": 3046.0,
+        "right": 1892.0,
+        "bottom": 3079.0,
+        "width": 58.0,
+        "height": 33.0,
+        "runs": [
+         {
+          "text": "کف",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#000000",
+           "color": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": 0.0,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1834.0,
+       3046.0,
+       1892.0,
+       3079.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L9",
+     "name": "تزئینات کابین",
+     "path": "ثابت/تزئینات کابین",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1657,
+      2924,
+      1892,
+      2970
+     ],
+     "order": 8,
+     "text": {
+      "raw": "تزئینات کابین",
+      "paragraphs": [
+       "تزئینات کابین"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 14,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ],
+        "cssColor": "#000000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": 0.0,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 14,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1892.0,
+       2957.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "تزئینات کابین",
+        "left": 1657.0,
+        "top": 2925.0,
+        "right": 1891.0,
+        "bottom": 2970.0,
+        "width": 234.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "تزئینات کابین",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#000000",
+           "color": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": 0.0,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1657.0,
+       2925.0,
+       1891.0,
+       2970.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L10",
+     "name": "بدنه کابین",
+     "path": "ثابت/بدنه کابین",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1709,
+      2694,
+      1892,
+      2740
+     ],
+     "order": 9,
+     "text": {
+      "raw": "بدنه کابین",
+      "paragraphs": [
+       "بدنه کابین"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 11,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ],
+        "cssColor": "#000000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": 0.0,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 11,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1893.0,
+       2727.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "بدنه کابین",
+        "left": 1709.0,
+        "top": 2695.0,
+        "right": 1891.0,
+        "bottom": 2740.0,
+        "width": 182.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "بدنه کابین",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#000000",
+           "color": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": 0.0,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1709.0,
+       2695.0,
+       1891.0,
+       2740.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L11",
+     "name": "مدل کابین",
+     "path": "ثابت/مدل کابین",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1706,
+      2568,
+      1892,
+      2613
+     ],
+     "order": 10,
+     "text": {
+      "raw": "مدل کابین",
+      "paragraphs": [
+       "مدل کابین"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 10,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 10,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1893.0,
+       2589.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "مدل کابین",
+        "left": 1706.0,
+        "top": 2568.0,
+        "right": 1892.0,
+        "bottom": 2613.0,
+        "width": 186.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "مدل کابین",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1706.0,
+       2568.0,
+       1892.0,
+       2613.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L12",
+     "name": "کابی‍ــــن",
+     "path": "ثابت/کابی‍ــــن",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      2059,
+      2886,
+      2204,
+      2937
+     ],
+     "order": 11,
+     "text": {
+      "raw": "کابی‍ــــن",
+      "paragraphs": [
+       "کابی‍ــــن"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 11,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 50.0,
+        "color": [
+         0.0,
+         0.0,
+         0.0,
+         1.0
+        ],
+        "cssColor": "#000000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": 0.0,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 11,
+        "justification": 0,
+        "align": "left",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       2204.0,
+       2922.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "کابی‍ــــن",
+        "left": 2059.0,
+        "top": 2886.0,
+        "right": 2204.0,
+        "bottom": 2937.0,
+        "width": 145.0,
+        "height": 51.0,
+        "runs": [
+         {
+          "text": "کابی‍ــــن",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 50.0,
+           "cssColor": "#000000",
+           "color": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": 0.0,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       2059.0,
+       2886.0,
+       2204.0,
+       2937.0
+      ],
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "name": "شماره صفحه",
+   "path": "شماره صفحه",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    168,
+    300,
+    266,
+    418
+   ],
+   "children": [
+    {
+     "id": "L14",
+     "name": "شماره صفحه 7",
+     "path": "شماره صفحه/شماره صفحه 7",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      164,
+      299,
+      269,
+      424
+     ],
+     "order": 12,
+     "asset": "o012.png"
+    },
+    {
+     "id": "L15",
+     "name": "شماره صفحه 6",
+     "path": "شماره صفحه/شماره صفحه 6",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      168,
+      300,
+      266,
+      418
+     ],
+     "order": 13,
+     "asset": "o013.png"
+    },
+    {
+     "id": "L16",
+     "name": "شماره صفحه 4",
+     "path": "شماره صفحه/شماره صفحه 4",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      160,
+      295,
+      279,
+      424
+     ],
+     "order": 14,
+     "asset": "o014.png"
+    },
+    {
+     "id": "L17",
+     "name": "شماره صفحه 3",
+     "path": "شماره صفحه/شماره صفحه 3",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      161,
+      269,
+      276,
+      431
+     ],
+     "order": 15,
+     "asset": "o015.png"
+    },
+    {
+     "id": "L18",
+     "name": "شماره صفحه 2",
+     "path": "شماره صفحه/شماره صفحه 2",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      171,
+      294,
+      286,
+      421
+     ],
+     "order": 16,
+     "asset": "o016.png"
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "name": "عکس کابین",
+   "path": "عکس کابین",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    632,
+    559,
+    1967,
+    2473
+   ],
+   "children": [
+    {
+     "id": "L20",
+     "name": "Screenshot_2024-10-15-15-06-13-169_cn.wps.moffice_eng-edit",
+     "path": "عکس کابین/Screenshot_2024-10-15-15-06-13-169_cn.wps.moffice_eng-edit",
+     "kind": "smartobject",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      662,
+      559,
+      1823,
+      2313
+     ],
+     "order": 17,
+     "asset": "o017.png"
+    },
+    {
+     "id": "L21",
+     "name": "Cabin13",
+     "path": "عکس کابین/Cabin13",
+     "kind": "smartobject",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      612,
+      554,
+      1824,
+      2376
+     ],
+     "order": 18,
+     "asset": "o018.png"
+    },
+    {
+     "id": "L22",
+     "name": "Layer 6",
+     "path": "عکس کابین/Layer 6",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      632,
+      1838,
+      1967,
+      2473
+     ],
+     "mask": {
+      "disabled": false
+     },
+     "order": 19,
+     "asset": "o019.png"
+    }
+   ]
+  },
+  {
+   "id": "L23",
+   "name": "ارتفاع کابین",
+   "path": "ارتفاع کابین",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L24",
+     "name": "260",
+     "path": "ارتفاع کابین/260",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      183,
+      3279,
+      505,
+      3334
+     ],
+     "order": 20,
+     "text": {
+      "raw": "ارتفاع بلند ۲۶۰cm",
+      "paragraphs": [
+       "ارتفاع بلند ۲۶۰cm"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 18,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 18,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       181.549,
+       3304.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Black"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ارتفاع بلند ۲۶۰cm",
+        "left": 183.0,
+        "top": 3279.0,
+        "right": 505.0,
+        "bottom": 3333.0,
+        "width": 322.0,
+        "height": 54.0,
+        "runs": [
+         {
+          "text": "ارتفاع بلند ۲۶۰cm",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       183.0,
+       3279.0,
+       505.0,
+       3333.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L25",
+     "name": "255",
+     "path": "ارتفاع کابین/255",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      183,
+      3279,
+      516,
+      3334
+     ],
+     "order": 21,
+     "text": {
+      "raw": "ارتفاع بلند ۲۵۵cm",
+      "paragraphs": [
+       "ارتفاع بلند ۲۵۵cm"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 18,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 18,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       181.549,
+       3304.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Black"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ارتفاع بلند ۲۵۵cm",
+        "left": 183.0,
+        "top": 3279.0,
+        "right": 516.0,
+        "bottom": 3333.0,
+        "width": 333.0,
+        "height": 54.0,
+        "runs": [
+         {
+          "text": "ارتفاع بلند ۲۵۵cm",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       183.0,
+       3279.0,
+       516.0,
+       3333.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L26",
+     "name": "245",
+     "path": "ارتفاع کابین/245",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      183,
+      3279,
+      518,
+      3334
+     ],
+     "order": 22,
+     "text": {
+      "raw": "ارتفاع بلند ۲۴۵cm",
+      "paragraphs": [
+       "ارتفاع بلند ۲۴۵cm"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 18,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 18,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       181.549,
+       3304.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Black"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ارتفاع بلند ۲۴۵cm",
+        "left": 183.0,
+        "top": 3279.0,
+        "right": 518.0,
+        "bottom": 3333.0,
+        "width": 335.0,
+        "height": 54.0,
+        "runs": [
+         {
+          "text": "ارتفاع بلند ۲۴۵cm",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       183.0,
+       3279.0,
+       518.0,
+       3333.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L27",
+     "name": "235",
+     "path": "ارتفاع کابین/235",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      183,
+      3279,
+      519,
+      3334
+     ],
+     "order": 23,
+     "text": {
+      "raw": "ارتفاع بلند ۲۳۵cm",
+      "paragraphs": [
+       "ارتفاع بلند ۲۳۵cm"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 18,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 18,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       181.549,
+       3304.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Black"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ارتفاع بلند ۲۳۵cm",
+        "left": 183.0,
+        "top": 3279.0,
+        "right": 519.0,
+        "bottom": 3333.0,
+        "width": 336.0,
+        "height": 54.0,
+        "runs": [
+         {
+          "text": "ارتفاع بلند ۲۳۵cm",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       183.0,
+       3279.0,
+       519.0,
+       3333.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L28",
+     "name": "225",
+     "path": "ارتفاع کابین/225",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      183,
+      3279,
+      511,
+      3334
+     ],
+     "order": 24,
+     "text": {
+      "raw": "ارتفاع بلند ۲۲۵cm",
+      "paragraphs": [
+       "ارتفاع بلند ۲۲۵cm"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 18,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 18,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       181.549,
+       3304.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Black"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ارتفاع بلند ۲۲۵cm",
+        "left": 183.0,
+        "top": 3279.0,
+        "right": 511.0,
+        "bottom": 3333.0,
+        "width": 328.0,
+        "height": 54.0,
+        "runs": [
+         {
+          "text": "ارتفاع بلند ۲۲۵cm",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       183.0,
+       3279.0,
+       511.0,
+       3333.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L29",
+     "name": "210",
+     "path": "ارتفاع کابین/210",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      183,
+      3279,
+      494,
+      3334
+     ],
+     "order": 25,
+     "text": {
+      "raw": "ارتفاع بلند ۲۱۰cm",
+      "paragraphs": [
+       "ارتفاع بلند ۲۱۰cm"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 18,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 18,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       181.549,
+       3304.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Black"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ارتفاع بلند ۲۱۰cm",
+        "left": 183.0,
+        "top": 3279.0,
+        "right": 494.0,
+        "bottom": 3333.0,
+        "width": 311.0,
+        "height": 54.0,
+        "runs": [
+         {
+          "text": "ارتفاع بلند ۲۱۰cm",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       183.0,
+       3279.0,
+       494.0,
+       3333.0
+      ],
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "L30",
+   "name": "ابعاد مفید",
+   "path": "ابعاد مفید",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    181,
+    3172,
+    1104,
+    3219
+   ],
+   "children": [
+    {
+     "id": "L31",
+     "name": "با توجه به ابعاد موجود چاهک طبق ",
+     "path": "ابعاد مفید/با توجه به ابعاد موجود چاهک طبق ",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      181,
+      3172,
+      1104,
+      3219
+     ],
+     "order": 26,
+     "text": {
+      "raw": "با توجه به ابعاد موجود چاهک طبق نقشه صفحه ۸",
+      "paragraphs": [
+       "با توجه به ابعاد موجود چاهک طبق نقشه صفحه ۸"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 44,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 44,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       180.4946,
+       3194.1593
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "با توجه به ابعاد موجود چاهک طبق نقشه صفحه ۸",
+        "left": 182.0,
+        "top": 3173.0,
+        "right": 1104.0,
+        "bottom": 3218.0,
+        "width": 922.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "با توجه به ابعاد موجود چاهک طبق نقشه صفحه ۸",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       182.0,
+       3173.0,
+       1104.0,
+       3218.0
+      ],
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "L32",
+   "name": "کف",
+   "path": "کف",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    182,
+    3042,
+    825,
+    3091
+   ],
+   "children": [
+    {
+     "id": "L33",
+     "name": "زیر سنگ ورق ۲mm و سنگ یک تکه",
+     "path": "کف/زیر سنگ ورق ۲mm و سنگ یک تکه",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      182,
+      3042,
+      825,
+      3091
+     ],
+     "order": 27,
+     "text": {
+      "raw": "زیر سنگ ورق ۲mm و سنگ یک تکه",
+      "paragraphs": [
+       "زیر سنگ ورق ۲mm و سنگ یک تکه"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 29,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 29,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       180.6324,
+       3067.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "زیر سنگ ورق ۲mm و سنگ یک تکه",
+        "left": 182.0,
+        "top": 3043.0,
+        "right": 825.0,
+        "bottom": 3091.0,
+        "width": 643.0,
+        "height": 48.0,
+        "runs": [
+         {
+          "text": "زیر سنگ ورق ۲mm و سنگ یک تکه",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       182.0,
+       3043.0,
+       825.0,
+       3091.0
+      ],
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "L34",
+   "name": "تزِینات کابین",
+   "path": "تزِینات کابین",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L35",
+     "name": "مطابق عکس بالا با لاین نوری",
+     "path": "تزِینات کابین/مطابق عکس بالا با لاین نوری",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      182,
+      2922,
+      699,
+      2971
+     ],
+     "order": 28,
+     "text": {
+      "raw": "مطابق عکس بالا با لاین نوری",
+      "paragraphs": [
+       "مطابق عکس بالا با لاین نوری"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 14,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 14,
+        "length": 14,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 28,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       180.6397,
+       2947.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular",
+       "IRANSansX-Black"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "مطابق عکس بالا با لاین نوری",
+        "left": 182.0,
+        "top": 2923.0,
+        "right": 699.0,
+        "bottom": 2971.0,
+        "width": 517.0,
+        "height": 48.0,
+        "runs": [
+         {
+          "text": "مطابق عکس بالا",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": " با لاین نوری",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       182.0,
+       2923.0,
+       699.0,
+       2971.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L36",
+     "name": "مطابق عکس بالا بدون لاین نوری",
+     "path": "تزِینات کابین/مطابق عکس بالا بدون لاین نوری",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      182,
+      2925,
+      775,
+      2971
+     ],
+     "order": 29,
+     "text": {
+      "raw": "مطابق عکس بالا بدون لاین نوری",
+      "paragraphs": [
+       "مطابق عکس بالا بدون لاین نوری"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 30,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 30,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       180.6397,
+       2947.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "مطابق عکس بالا بدون لاین نوری",
+        "left": 182.0,
+        "top": 2926.0,
+        "right": 775.0,
+        "bottom": 2971.0,
+        "width": 593.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "مطابق عکس بالا بدون لاین نوری",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       182.0,
+       2926.0,
+       775.0,
+       2971.0
+      ],
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "L37",
+   "name": "بدنه کابین",
+   "path": "بدنه کابین",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L38",
+     "name": "رنگ کوره",
+     "path": "بدنه کابین/رنگ کوره",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      184,
+      2685,
+      1650,
+      2852
+     ],
+     "order": 30,
+     "text": {
+      "raw": "ساخت شده از ورق فولادی پوشیده شده با رنگ کوره به ضخامت ۱.۵mm جهت\n\nجلوگیری از پوسیدگی به صورت پانچ و پیچ و مهره به یکدیگر متصل شده است",
+      "paragraphs": [
+       "ساخت شده از ورق فولادی پوشیده شده با رنگ کوره به ضخامت ۱.۵mm جهت",
+       "",
+       "جلوگیری از پوسیدگی به صورت پانچ و پیچ و مهره به یکدیگر متصل شده است"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 12,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 12,
+        "length": 3,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 15,
+        "length": 1,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 16,
+        "length": 6,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 22,
+        "length": 1,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 23,
+        "length": 6,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 29,
+        "length": 1,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 30,
+        "length": 3,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 33,
+        "length": 1,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 34,
+        "length": 2,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 36,
+        "length": 1,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 37,
+        "length": 3,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 40,
+        "length": 1,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 41,
+        "length": 4,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 45,
+        "length": 89,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 65,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       },
+       {
+        "start": 65,
+        "length": 1,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       },
+       {
+        "start": 66,
+        "length": 68,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       182.549,
+       2717.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular",
+       "IRANSansX-Black",
+       "IRANSansX-Regular",
+       "IRANSansX-Black",
+       "IRANSansX-Regular",
+       "IRANSansX-Black",
+       "IRANSansX-Regular",
+       "IRANSansX-Black",
+       "IRANSansX-Regular",
+       "IRANSansX-Black",
+       "IRANSansX-Regular",
+       "IRANSansX-Black",
+       "IRANSansX-Regular",
+       "IRANSansX-Black",
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ساخت شده از ورق فولادی پوشیده شده با رنگ کوره به ضخامت ۱.۵mm جهت",
+        "left": 184.0,
+        "top": 2688.0,
+        "right": 1650.0,
+        "bottom": 2742.0,
+        "width": 1466.0,
+        "height": 54.0,
+        "runs": [
+         {
+          "text": "ساخت شده از ",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": "ورق",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": " ",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": "فولادی",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": " ",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": "پوشیده",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": " ",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": "شده",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": " ",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": "با",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": " ",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": "رنگ",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": " ",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": "کوره",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         },
+         {
+          "text": " به ضخامت ۱.۵mm جهت",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "text": "جلوگیری از پوسیدگی به صورت پانچ و پیچ و مهره به یکدیگر متصل شده است",
+        "left": 184.0,
+        "top": 2800.0,
+        "right": 1580.0,
+        "bottom": 2852.0,
+        "width": 1396.0,
+        "height": 52.0,
+        "runs": [
+         {
+          "text": "جلوگیری از پوسیدگی به صورت پانچ و پیچ و مهره به یکدیگر متصل شده است",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       184.0,
+       2688.0,
+       1650.0,
+       2852.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L39",
+     "name": "گالوانیزه",
+     "path": "بدنه کابین/گالوانیزه",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      182,
+      2692,
+      1372,
+      2852
+     ],
+     "order": 31,
+     "text": {
+      "raw": "ساخت شده از ورق گالوانیزه به ضخامت ۱.۵mm جهت جلوگیری از\n\nپوسیدگی به صورت پانچ و پیچ و مهره به یکدیگر متصل شده است",
+      "paragraphs": [
+       "ساخت شده از ورق گالوانیزه به ضخامت ۱.۵mm جهت جلوگیری از",
+       "",
+       "پوسیدگی به صورت پانچ و پیچ و مهره به یکدیگر متصل شده است"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 114,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 56,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       },
+       {
+        "start": 56,
+        "length": 1,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       },
+       {
+        "start": 57,
+        "length": 57,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       182.549,
+       2717.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ساخت شده از ورق گالوانیزه به ضخامت ۱.۵mm جهت جلوگیری از",
+        "left": 182.0,
+        "top": 2692.0,
+        "right": 1366.0,
+        "bottom": 2741.0,
+        "width": 1184.0,
+        "height": 49.0,
+        "runs": [
+         {
+          "text": "ساخت شده از ورق گالوانیزه به ضخامت ۱.۵mm جهت جلوگیری از",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "text": "پوسیدگی به صورت پانچ و پیچ و مهره به یکدیگر متصل شده است",
+        "left": 184.0,
+        "top": 2800.0,
+        "right": 1372.0,
+        "bottom": 2852.0,
+        "width": 1188.0,
+        "height": 52.0,
+        "runs": [
+         {
+          "text": "پوسیدگی به صورت پانچ و پیچ و مهره به یکدیگر متصل شده است",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       183.0,
+       2692.0,
+       1372.0,
+       2852.0
+      ],
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "L40",
+   "name": "مدل کابین",
+   "path": "مدل کابین",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L41",
+     "name": "ادونس Advance",
+     "path": "مدل کابین/ادونس Advance",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      179,
+      2564,
+      495,
+      2613
+     ],
+     "order": 32,
+     "text": {
+      "raw": "ادونس Advance",
+      "paragraphs": [
+       "ادونس Advance"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 13,
+        "fontIndex": 0,
+        "font": "IRANSansX-Black",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       },
+       {
+        "start": 13,
+        "length": 1,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 14,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       179.7729,
+       2589.1077
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Black",
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "ادونس Advance",
+        "left": 180.0,
+        "top": 2565.0,
+        "right": 494.0,
+        "bottom": 2613.0,
+        "width": 314.0,
+        "height": 48.0,
+        "runs": [
+         {
+          "text": "ادونس Advance",
+          "style": {
+           "font": "IRANSansX-Black",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       180.0,
+       2565.0,
+       494.0,
+       2613.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L42",
+     "name": "اکونومی Economy",
+     "path": "مدل کابین/اکونومی Economy",
+     "kind": "type",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      183,
+      2567,
+      518,
+      2613
+     ],
+     "order": 33,
+     "text": {
+      "raw": "اکونومی Economy",
+      "paragraphs": [
+       "اکونومی Economy"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 16,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 16,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       179.7729,
+       2589.1077
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "اکونومی Economy",
+        "left": 183.0,
+        "top": 2568.0,
+        "right": 517.0,
+        "bottom": 2613.0,
+        "width": 334.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "اکونومی Economy",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       183.0,
+       2568.0,
+       517.0,
+       2613.0
+      ],
+      "warnings": []
+     }
+    }
+   ]
+  }
+ ],
+ "warnings": [
+  "ثابت/ابعاد مفید: تعداد خطوط متن (1) با تعداد باندهای جوهری (2) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود."
+ ]
+}

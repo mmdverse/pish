@@ -1,0 +1,576 @@
+/**
+ * موتور رندر قالب‌های PSD با متن واقعی — نسخهٔ مشترک وب/CLI.
+ *
+ * ورودی: ساختار استخراج‌شده از PSD (assets/psd/templates/<id>.json)
+ * خروجی: HTML با مختصات مطلق که در چاپ (Chromium) دقیقاً صفحهٔ PSD را بازمی‌سازد.
+ *
+ * اصول:
+ *  • مختصات هر لایه مستقیماً از PSD می‌آید (پیکسل سند) و با ضریب ثابت
+ *    `ptPerPx = 72 / dpi` به پوینت تبدیل می‌شود؛ هیچ مقیاس‌کردن ثانویه‌ای نیست.
+ *  • گرافیک ثابت = همان رستر لایه‌های PSD (کیفیت اصلی، بدون بازسازی).
+ *  • متن‌ها همیشه متن واقعی‌اند: یک div برای هر خط، با فونت/وزن/اندازه/رنگ/
+ *    tracking از دادهٔ موتور متنی PSD.
+ *  • جای‌گذاری بر پایهٔ «باند جوهر» اندازه‌گیری‌شده از رستر خودِ لایه است؛
+ *    با متریک‌های واقعی فونت در مرورگر به baseline و لبهٔ جوهر تبدیل می‌شود.
+ */
+
+export const DEFAULT_DPI = 300;
+
+/** ابعاد کاغذ نهایی (A4) به پوینت. همهٔ صفحات به این اندازه نرمال می‌شوند. */
+export const PAGE_PT = { width: 595.276, height: 841.89 };
+
+/**
+ * کالیبراسیون خط پایه (نسبت به اندازهٔ فونت). از مقایسهٔ رستر PDF با رستر PSD
+ * اندازه‌گیری شده است: جوهر Photoshop حدود ۰٫۰۶۷em بالاتر از خط پایهٔ محاسباتی
+ * ما می‌افتد؛ این ضریب همان اختلاف را جبران می‌کند.
+ */
+export const BASELINE_BIAS_PX = 0.069;
+
+/** فونت‌های طراحی و نگاشت وزن‌ها (به‌دلیل نبود فایل Medium/DemiBold/Black). */
+export const FONT_STACK = 'IRANSansX';
+
+export const WEIGHT_MAP = {
+  'IRANSansX-Regular': { weight: 400, exact: true },
+  'IRANSansX-Bold': { weight: 700, exact: true },
+  'IRANSansX-Medium': { weight: 400, exact: false, fallback: 'IRANSansX-Regular' },
+  'IRANSansX-DemiBold': { weight: 700, exact: false, fallback: 'IRANSansX-Bold' },
+  'IRANSansX-Black': { weight: 700, exact: false, fallback: 'IRANSansX-Bold' }
+};
+
+const RTL_RE = /[\u0600-\u06FF\u0750-\u077F\u200c]/;
+
+export function isRtlText(text) {
+  return RTL_RE.test(text);
+}
+
+export function toFaDigits(value) {
+  return String(value ?? '').replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+export function formatToman(value, suffix = ' تومان') {
+  const n = Number(value ?? 0);
+  if (!Number.isFinite(n)) return '—';
+  return toFaDigits(Math.round(n).toLocaleString('en-US')) + suffix;
+}
+
+/* ─────────────────────────── اندازه‌گیری متن ─────────────────────────── */
+
+let inkCanvas = null;
+
+/**
+ * جوهر متن را با رستر کردن واقعی روی canvas اندازه می‌گیرد (لبه‌های جوهر، نه
+ * متریک‌های نظری). دلیل: Chromium برای متن راست‌به‌چپ `actualBoundingBoxRight`
+ * را برابر انتهای پیشروی برمی‌گرداند و همین باعث چند پیکسل خطا می‌شد.
+ * خروجی در «پیکسل طراحی».
+ */
+export function measureInk(text, style, sizePx, cssPerDesign) {
+  const cssSize = sizePx * cssPerDesign;
+  const scale = 2; // برای دقت زیرپیکسلی
+  if (!inkCanvas) {
+    inkCanvas = document.createElement('canvas');
+  }
+  const ctx = inkCanvas.getContext('2d', { willReadFrequently: true });
+  ctx.font = `${style.weight} ${cssSize * scale}px "${FONT_STACK}"`;
+  ctx.direction = style.rtl ? 'rtl' : 'ltr';
+  ctx.textAlign = 'left';
+  const m = ctx.measureText(text);
+  const advance = m.width;
+  const padX = Math.ceil(cssSize * scale);
+  const width = Math.ceil(advance + padX * 2);
+  const height = Math.ceil(cssSize * scale * 2.2);
+  const baseline = Math.ceil(cssSize * scale * 1.6);
+  inkCanvas.width = width;
+  inkCanvas.height = height;
+  ctx.clearRect(0, 0, width, height);
+  ctx.font = `${style.weight} ${cssSize * scale}px "${FONT_STACK}"`;
+  ctx.direction = style.rtl ? 'rtl' : 'ltr';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#000';
+  const originX = style.rtl ? padX + advance : padX;
+  ctx.fillText(text, originX, baseline);
+  const data = ctx.getImageData(0, 0, width, height).data;
+  let minX = width;
+  let maxX = -1;
+  let minY = height;
+  let maxY = -1;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      if (data[(y * width + x) * 4 + 3] > 24) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  const unit = scale * cssPerDesign;
+  if (maxX < 0) {
+    return { advance: advance / cssPerDesign, inkLeft: 0, inkRight: 0, inkAscent: 0, inkDescent: 0 };
+  }
+  return {
+    advance: advance / cssPerDesign,
+    inkLeft: (minX - padX) / unit,
+    inkRight: (maxX - padX) / unit,
+    inkAscent: (baseline - minY) / unit,
+    inkDescent: (maxY - baseline) / unit
+  };
+}
+
+let measureCanvas = null;
+
+function ctxFor(weight, sizePx) {
+  if (!measureCanvas) {
+    measureCanvas = document.createElement('canvas');
+    measureCanvas.width = 8;
+    measureCanvas.height = 8;
+  }
+  const ctx = measureCanvas.getContext('2d');
+  ctx.font = `${weight} ${sizePx}px "${FONT_STACK}"`;
+  return ctx;
+}
+
+/**
+ * متریک‌های یک رشته در فونت طراحی.
+ * بر اساس آزمون واقعی در Chromium:  ink_left = x0 − abbLeft ، ink_right = x0 + abbRight
+ * و baseline درون جعبهٔ خط = (lineHeight − (fbAsc+fbDesc))/2 + fbAsc
+ */
+export function measureRun(text, style, sizePx, cssPxPerDesignPx = 1) {
+  // اندازه‌گیری در همان اندازهٔ نهایی (px کاغذ) انجام می‌شود تا hinting و
+  // گِردکردن پیکسلیِ Chromium دقیقاً مثل چاپ باشد؛ سپس به پیکسل طراحی برمی‌گردد.
+  const measureSize = sizePx * cssPxPerDesignPx;
+  const ctx = ctxFor(style.weight, measureSize);
+  ctx.direction = style.rtl ? 'rtl' : 'ltr';
+  ctx.textAlign = 'left';
+  const m = ctx.measureText(text);
+  const unit = cssPxPerDesignPx || 1;
+  return {
+    advance: m.width / unit,
+    inkLeft: -m.actualBoundingBoxLeft / unit, // نسبت به مبدأ پیشروی
+    inkRight: m.actualBoundingBoxRight / unit,
+    inkAscent: m.actualBoundingBoxAscent / unit,
+    inkDescent: m.actualBoundingBoxDescent / unit,
+    fontAscent: m.fontBoundingBoxAscent / unit,
+    fontDescent: m.fontBoundingBoxDescent / unit
+  };
+}
+
+/**
+ * چیدمان چند ران استایل روی یک خط را از خود مرورگر می‌پرسد.
+ * دلیل: ترتیب بصری ران‌ها در متن دوجهته (فارسی + لاتین + عدد) فقط با الگوریتم
+ * bidi مرورگر درست می‌شود؛ ما همان را اندازه می‌گیریم و سپس ران‌ها را به‌صورت
+ * divهای مستقل می‌چینیم (چون span داخل یک div در چاپ Chromium گاهی فاصله‌گذاری
+ * را خراب می‌کند).
+ */
+let probeHost = null;
+
+export function measureRunsLayout(runs, style, sizePx) {
+  if (!probeHost) {
+    probeHost = document.createElement('div');
+    probeHost.setAttribute('aria-hidden', 'true');
+    probeHost.style.cssText =
+      'position:absolute;left:-100000px;top:-100000px;visibility:hidden;pointer-events:none;white-space:nowrap';
+    document.body.appendChild(probeHost);
+  }
+  const host = document.createElement('div');
+  host.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;font-family:"${FONT_STACK}";font-size:${sizePx}px;font-weight:${style.weight};direction:${style.rtl ? 'rtl' : 'ltr'}`;
+  const spans = runs.map((run) => {
+    const el = document.createElement('span');
+    el.textContent = run.text;
+    const rs = styleForRun(run);
+    el.style.fontWeight = String(rs.weight);
+    el.style.color = rs.color;
+    host.appendChild(el);
+    return el;
+  });
+  probeHost.appendChild(host);
+  const base = host.getBoundingClientRect();
+  const offsets = spans.map((el) => el.getBoundingClientRect().left - base.left);
+  const width = base.width;
+  probeHost.removeChild(host);
+  return { offsets, width };
+}
+
+/**
+ * عرض پیشروی (advance) یک خط را با خود مرورگر و در اندازهٔ نهایی می‌سنجد.
+ * چون همان DOM چاپ می‌شود، این عدد دقیقاً همان عرضی است که در PDF می‌نشیند.
+ * خروجی: پیکسل طراحی.
+ */
+let advanceHost = null;
+
+export function measureAdvanceDom(innerHtml, style, sizePx, k) {
+  if (!advanceHost) {
+    advanceHost = document.createElement('div');
+    advanceHost.setAttribute('aria-hidden', 'true');
+    advanceHost.style.cssText =
+      'position:absolute;left:-100000px;top:-100000px;visibility:hidden;pointer-events:none';
+    document.body.appendChild(advanceHost);
+  }
+  const ptSize = sizePx * k;
+  const el = document.createElement('div');
+  el.style.cssText =
+    `position:absolute;left:0;top:0;white-space:pre;font-family:"${FONT_STACK}";font-size:${ptSize}pt;` +
+    `font-weight:${style.weight};direction:${style.rtl ? 'rtl' : 'ltr'};` +
+    'font-kerning:normal;font-variant-ligatures:normal;text-rendering:geometricPrecision';
+  el.innerHTML = innerHtml;
+  advanceHost.appendChild(el);
+  const widthCss = el.getBoundingClientRect().width; // px کاغذ (96dpi)
+  advanceHost.removeChild(el);
+  const cssPerDesign = (k * 96) / 72;
+  return widthCss / cssPerDesign;
+}
+
+/* ─────────────────────────── ساخت لایه‌ها ─────────────────────────── */
+
+function traverse(nodes, visit, inheritedVisible = true, path = []) {
+  for (const node of nodes) {
+    const effective = inheritedVisible && node.visible !== false;
+    const nodePath = [...path, node.name];
+    visit(node, { path: nodePath, psdVisible: effective });
+    if (node.children && node.children.length) traverse(node.children, visit, effective, nodePath);
+  }
+}
+
+export function flatten(nodes) {
+  const out = [];
+  traverse(nodes, (node, ctx) => out.push({ node, ...ctx }));
+  return out;
+}
+
+/* ─────────────────────────── رندر صفحه ─────────────────────────── */
+
+function px(value, k) {
+  return `${(value * k).toFixed(3)}pt`;
+}
+
+function escapeHtml(text) {
+  return String(text ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function layerAssetUrl(base, templateId, asset) {
+  return `${base.replace(/\/$/, '')}/${templateId}/${asset}`;
+}
+
+function styleForRun(run) {
+  // ران‌ها ممکن است به‌صورت {text, style} یا خودِ style بیایند؛ هر دو پشتیبانی می‌شوند.
+  const source = run && run.style && typeof run.style === 'object' ? run.style : run;
+  const mapped = WEIGHT_MAP[source.font] || WEIGHT_MAP['IRANSansX-Regular'];
+  return {
+    font: source.font,
+    weight: mapped.weight,
+    exact: mapped.exact,
+    size: Number(source.size) || 0,
+    color: source.cssColor || '#000000',
+    tracking: Number(source.tracking) || 0,
+    rtl: isRtlText((run && run.text) ?? '')
+  };
+}
+
+/**
+ * یک خط متن را به یک یا چند div (به‌ازای هر ران استایل) تبدیل می‌کند و
+ * مختصات را طوری می‌چیند که جوهر متن روی باند PSD بیفتد.
+ */
+function layoutLine(line, k, warnings, path, layerInfo) {
+  const runs = (line.runs && line.runs.length
+    ? line.runs
+    : [{ text: line.text, style: { font: 'IRANSansX-Regular', size: 45, cssColor: '#000000', tracking: 0 } }]
+  ).filter((r) => (r.text ?? '').length);
+
+  if (!runs.length) return '';
+
+  // خطِ با باند جوهر تباهیده (عرض نزدیک صفر) در PSD اندازه‌گیری نشده و اگر
+  // رندر شود روی متن‌های همسایه می‌افتد؛ رد می‌شود و در گزارش ثبت می‌گردد.
+  const bandWidthPx = line.right - line.left;
+  const bandSize = Number((runs[0].style && runs[0].style.size) || 45);
+  if (bandWidthPx < bandSize * 0.4) {
+    warnings.push({ path, message: 'خط با باند جوهر نامعتبر نادیده گرفته شد.', text: String(line.text || '').slice(0, 40) });
+    return '';
+  }
+
+  const dominant = runs.reduce((a, b) => ((b.text || '').length > (a.text || '').length ? b : a), runs[0]);
+  const style = styleForRun({ ...dominant.style, text: line.text });
+  const sizePx = style.size || 45;
+  const lineHeight = sizePx * 1.2;
+
+  const cssPerDesign = (k * 96) / 72;
+  const metrics = measureRun(line.text, style, sizePx, cssPerDesign);
+
+  // ── عمودی: مرکز جوهر خط روی مرکز باند جوهر PSD + کالیبراسیون اندازه‌گیری‌شده ──
+  // BASELINE_BIAS_PX نسبتِ «اختلاف سیستماتیک» است که از مقایسهٔ رستر خروجی با
+  // رستر PSD اندازه‌گیری شده (نه حدس)؛ با اندازهٔ فونت مقیاس می‌گیرد.
+  const targetCenter = (line.top + line.bottom) / 2;
+  const baseline =
+    targetCenter + (metrics.inkAscent - metrics.inkDescent) / 2 + BASELINE_BIAS_PX * sizePx;
+  const fontMetrics = measureRun(line.text, style, sizePx, cssPerDesign);
+  const baselineFromTop =
+    (lineHeight - (fontMetrics.fontAscent + fontMetrics.fontDescent)) / 2 + fontMetrics.fontAscent;
+  const topPx = baseline - baselineFromTop;
+
+  // ── افقی: لنگَر افقی از PSD یا از باند جوهر ──
+  const inner = runs
+    .map((run) => {
+      const rs = styleForRun(run);
+      const css = [
+        rs.weight !== style.weight ? `font-weight:${rs.weight}` : '',
+        rs.color !== style.color ? `color:${rs.color}` : ''
+      ]
+        .filter(Boolean)
+        .join(';');
+      return css ? `<span style="${css}">${escapeHtml(run.text)}</span>` : escapeHtml(run.text);
+    })
+    .join('');
+
+  // فاصله‌های ابتدا/انتهای متن نباید در لنگر افقی حساب شوند (در PSD هم نیستند)
+  const trimmedRuns = runs.map((run, index) => ({
+    ...run,
+    text:
+      (index === 0 ? String(run.text).replace(/^\s+/, '') : run.text).replace(
+        index === runs.length - 1 ? /\s+$/ : /$^/,
+        ''
+      )
+  }));
+  const innerTrimmed = trimmedRuns
+    .map((run) => {
+      const rs = styleForRun(run);
+      const css = [rs.weight !== style.weight ? `font-weight:${rs.weight}` : '', rs.color !== style.color ? `color:${rs.color}` : '']
+        .filter(Boolean)
+        .join(';');
+      return css ? `<span style="${css}">${escapeHtml(run.text)}</span>` : escapeHtml(run.text);
+    })
+    .join('');
+  const advancePx = measureAdvanceDom(innerTrimmed, style, sizePx, k);
+  const anchor = (layerInfo && layerInfo.anchor) || {};
+  // ── عرض فاصله‌ها: Photoshop فاصله‌های تایپی طرح را پهن‌تر از Chromium می‌چیند
+  //    (خطوط دوستونی با فاصله‌های پرکننده). اختلاف را با word-spacing جبران
+  //    می‌کنیم تا عرض خط دقیقاً روی باند جوهر خودِ PSD بیفتد.
+  const bandWidth = line.right - line.left;
+  const spaceCount = (line.text.match(/ /g) || []).length;
+  const delta = bandWidth - advancePx;
+  const wordSpacingPx = spaceCount > 0 && Math.abs(delta) > 0.5 ? delta / spaceCount : 0;
+  let leftPx;
+  if (wordSpacingPx) {
+    leftPx = line.left;
+  } else if (anchor.mode === 'center') {
+    // پاراگراف وسط‌چین: مرکز باند جوهر PSD
+    leftPx = (line.left + line.right) / 2 - advancePx / 2;
+  } else if (style.rtl) {
+    // پاراگراف راست‌چین: لبهٔ راست پیشروی روی لبهٔ راست باند جوهر PSD
+    leftPx = line.right - advancePx;
+  } else {
+    leftPx = line.left;
+  }
+
+  if (runs.length > 1) {
+    const sizes = new Set(runs.map((r) => Number(r.style.size)));
+    if (sizes.size > 1) {
+      warnings.push({ path, message: 'اندازهٔ فونت ران‌های یک خط متفاوت است؛ اندازه‌گیری با ران غالب انجام شد.' });
+    }
+  }
+
+  const letterSpacing = (style.tracking / 1000) * sizePx;
+  const css = [
+    `left:${px(leftPx, k)}`,
+    `top:${px(topPx, k)}`,
+    `font-size:${(sizePx * k).toFixed(3)}pt`,
+    `line-height:${(lineHeight * k).toFixed(3)}pt`,
+    `font-weight:${style.weight}`,
+    `color:${style.color}`,
+    letterSpacing ? `letter-spacing:${(letterSpacing * k).toFixed(3)}pt` : '',
+    wordSpacingPx ? `word-spacing:${(wordSpacingPx * k).toFixed(3)}pt` : '',
+    `direction:${style.rtl ? 'rtl' : 'ltr'}`
+  ]
+    .filter(Boolean)
+    .join(';');
+  return `<div class="psd-text" style="${css}">${inner}</div>`;
+}
+
+function layerLayoutInfo(node) {
+  const text = node.text;
+  const transform = text.transform || [1, 0, 0, 1, 0, 0];
+  const justification = (text.paragraphRuns && text.paragraphRuns[0] && text.paragraphRuns[0].justification) ?? 0;
+  const firstLine = text.lines && text.lines[0];
+  const rtl = isRtlText(firstLine ? firstLine.text : text.raw || '');
+  let anchor = { mode: 'paragraph' };
+  if (justification === 2) anchor = { mode: 'center', x: transform[4] };
+  else if (justification === 0 || justification === 3 || justification === 4) anchor = { mode: 'point', x: transform[4] };
+  return {
+    baselineTy: transform[5],
+    firstLineBottom: firstLine ? firstLine.bottom : null,
+    anchor,
+    rtl,
+    justification
+  };
+}
+
+function renderTextField(node, k, warnings) {
+  const text = node.text;
+  if (!text || !text.lines || !text.lines.length) return '';
+  const info = layerLayoutInfo(node);
+  return text.lines.map((line) => layoutLine(line, k, warnings, node.path, info)).join('');
+}
+
+/**
+ * رندر کامل یک صفحه.
+ *
+ * @param {object} template ساختار PSD (assets/psd/templates/<id>.json)
+ * @param {object} options
+ *   layersBase  آدرس پایهٔ دارایی‌های لایه
+ *   dpi         تفکیک پذیری مبنا (پیش‌فرض ۳۰۰)
+ *   decide      تابع (node, ctx) => boolean|undefined برای خاموش/روشن کردن لایه‌ها
+ *   override    تابع (node) => string|undefined برای جایگزینی متن یک لایه
+ *   pageClass   کلاس اضافی
+ */
+export function renderTemplatePage(template, options = {}) {
+  const dpi = options.dpi || DEFAULT_DPI;
+  const page = options.page || PAGE_PT;
+  // مقیاس یکنواخت: طرح PSD بدون تغییر نسبت، در کاغذ نهایی جا می‌شود
+  const k = Math.min(page.width / template.document.widthPx, page.height / template.document.heightPx);
+  const canvasW = template.document.widthPx * k;
+  const canvasH = template.document.heightPx * k;
+  const offsetX = (page.width - canvasW) / 2;
+  const offsetY = (page.height - canvasH) / 2;
+  const widthPt = page.width.toFixed(3);
+  const heightPt = page.height.toFixed(3);
+  const warnings = options.warnings || [];
+  const base = options.layersBase || '../assets/psd/layers';
+  const decide = options.decide || (() => undefined);
+  const override = options.override || (() => undefined);
+
+  const graphics = [];
+  const texts = [];
+
+  for (const item of flatten(template.layers)) {
+    const { node } = item;
+    if (node.kind === 'group') continue;
+    const decision = decide(node, item);
+    const visible = decision === undefined ? item.psdVisible : Boolean(decision);
+    if (!visible) continue;
+
+    if (node.kind === 'type') {
+      const replaced = override(node, item);
+      if (replaced !== undefined && replaced !== null) {
+        texts.push(renderTextOverride(node, replaced, k, warnings));
+      } else {
+        texts.push(renderTextField(node, k, warnings));
+      }
+      continue;
+    }
+
+    const [x0, y0, x1, y1] = node.bbox;
+    if (x1 <= x0 || y1 <= y0) continue;
+    const asset = item.node.asset || null;
+    const src = asset
+      ? `${base.replace(/\/$/, '')}/${template.id}/${asset}`
+      : layerAssetUrl(base, template.id, `o${String(node.order || 0).padStart(3, '0')}.png`);
+    const style = [
+      `left:${px(x0, k)}`,
+      `top:${px(y0, k)}`,
+      `width:${px(x1 - x0, k)}`,
+      `height:${px(y1 - y0, k)}`,
+      node.opacity !== undefined && node.opacity < 1 ? `opacity:${node.opacity}` : '',
+      node.blendMode === 'MULTIPLY' ? 'mix-blend-mode:multiply' : ''
+    ]
+      .filter(Boolean)
+      .join(';');
+    graphics.push(`<img class="psd-layer" src="${src}" style="${style}" alt="" />`);
+  }
+
+  return `<div class="psd-page" data-template="${template.id}" style="width:${widthPt}pt;height:${heightPt}pt">
+    <div class="psd-canvas" style="left:${offsetX.toFixed(3)}pt;top:${offsetY.toFixed(3)}pt;width:${canvasW.toFixed(3)}pt;height:${canvasH.toFixed(3)}pt">
+    ${graphics.join('\n')}
+    ${texts.join('\n')}
+    </div>
+  </div>`;
+}
+
+/** جایگزینی متن یک لایهٔ متنی با مقدار واقعی (یک خط، راست‌چین/چپ‌چین بر پایهٔ باند اصلی). */
+export function renderTextOverride(node, value, k, warnings) {
+  const text = node.text;
+  const line = (text.lines && text.lines[0]) || null;
+  if (!line) return '';
+  const run = (line.runs && line.runs[0]) || {
+    text: line.text,
+    style: { font: 'IRANSansX-Regular', size: 45, cssColor: '#000000', tracking: 0 }
+  };
+  const block = {
+    run: { text: String(value), style: run.style },
+    style: styleForRun({ ...run.style, text: String(value) }),
+    sizePx: Number(run.style.size) || 45
+  };
+  block.metrics = measureRun(String(value), block.style, block.sizePx, (k * 96) / 72);
+  const lineRtl = block.style.rtl;
+  const baseline =
+    (line.top + line.bottom) / 2 + (block.metrics.inkAscent - block.metrics.inkDescent) / 2;
+  const lineHeight = block.sizePx * 1.2;
+  const baselineFromTop =
+    (lineHeight - (block.metrics.fontAscent + block.metrics.fontDescent)) / 2 +
+    block.metrics.fontAscent;
+  const topPx = baseline - baselineFromTop;
+  const leftPx = lineRtl
+    ? line.right - block.metrics.inkRight
+    : line.left + block.metrics.inkLeft;
+  const letterSpacing = (block.style.tracking / 1000) * block.sizePx;
+  const css = [
+    `left:${px(leftPx, k)}`,
+    `top:${px(topPx, k)}`,
+    `font-size:${(block.sizePx * k).toFixed(3)}pt`,
+    `line-height:${(lineHeight * k).toFixed(3)}pt`,
+    `font-weight:${block.style.weight}`,
+    `color:${block.style.color}`,
+    letterSpacing ? `letter-spacing:${(letterSpacing * k).toFixed(3)}pt` : '',
+    `direction:${lineRtl ? 'rtl' : 'ltr'}`
+  ]
+    .filter(Boolean)
+    .join(';');
+  return `<div class="psd-text" style="${css}">${escapeHtml(String(value))}</div>`;
+}
+
+/** CSS مشترک صفحه‌ها + فونت‌ها. */
+export function baseStyles(fontFacesCss = '') {
+  return `${fontFacesCss}
+  @page { size: ${PAGE_PT.width}pt ${PAGE_PT.height}pt; margin: 0 }
+  html, body { margin: 0; padding: 0; background: #fff }
+  .psd-page {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    page-break-after: always;
+    break-after: page;
+  }
+  .psd-page:last-child { page-break-after: auto; break-after: auto }
+  .psd-canvas { position: absolute; overflow: hidden }
+  .psd-layer { position: absolute; display: block; }
+  .psd-text {
+    position: absolute;
+    /* فاصله‌های تکراری طرح باید حفظ شوند؛ Photoshop آن‌ها را برای هم‌ترازی
+       تایپ می‌کند و حذف‌شان عرض خط را کوتاه می‌کند. */
+    white-space: pre;
+    font-family: "${FONT_STACK}", sans-serif;
+    font-kerning: normal;
+    font-variant-ligatures: normal;
+    text-rendering: geometricPrecision;
+    margin: 0;
+    padding: 0;
+  }
+  @media print { .psd-page { box-shadow: none } }`;
+}
+
+/** فونت‌ها را به‌صورت base64 برای چاپ/PDF آماده می‌کند (بدون وابستگی به فونت نصب‌شده). */
+export async function fontFacesFromUrls(urls) {
+  const faces = [];
+  const defs = Object.entries(WEIGHT_MAP)
+    .filter(([, v]) => v.exact)
+    .map(([name, v]) => ({ name, weight: v.weight }));
+  for (const def of defs) {
+    const url = urls[def.weight === 700 ? 'bold' : 'regular'];
+    if (!url) continue;
+    const css = `@font-face{font-family:"${FONT_STACK}";src:url("${url}") format("truetype");font-weight:${def.weight};font-style:normal;font-display:block}`;
+    faces.push(css);
+  }
+  return faces.join('\n');
+}
+
+export const __internals = { measureRun, layoutLine, styleForRun };

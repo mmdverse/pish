@@ -2,6 +2,20 @@ import { calculateInvoice, DEFAULT_INPUTS, PRICE_ANALYSIS_RAIL } from '../calcul
 import { loadSettings, saveSettings, resetSettings, loadInvoices, saveInvoice, deleteInvoice } from '../storage/invoiceStore.js';
 import { exportInvoiceToExcel } from '../excel/exporter.js';
 import { generateInvoicePDF } from '../pdf/generator.js';
+import { printInvoicePdf } from '../pdf/psd/exportPdf.js';
+
+/* ?v=263 — PDF از موتور PSD (متن واقعی + فونت جاسازی‌شده).
+   مسیر قدیمی (رستر روی PNG) به‌عنوان پشتیبان باقی می‌ماند تا اگر قالب/فونت
+   بارگذاری نشد، خروجی PDF کاربر هرگز از کار نیفتد. */
+async function exportInvoicePDF(invoice, onProgress = () => {}) {
+  try {
+    return await printInvoicePdf(invoice, { onProgress });
+  } catch (error) {
+    console.warn('موتور PSD ناموفق بود؛ خروجی پشتیبان:', error);
+    onProgress(0, 'تولید نسخهٔ پشتیبان');
+    return generateInvoicePDF(invoice, (pct) => onProgress(pct, 'تولید نسخهٔ پشتیبان'));
+  }
+}
 import { initFooterFlame } from '../components/footerFlame.js';
 import { LAYOUTS, MONTHS, REMOVED_OPTIONS } from '../core/options.js';
 import { modelPriceValue } from '../core/modelPrices.js';
@@ -3088,7 +3102,7 @@ export function createInvoiceApp(options = {}) {
     container.querySelectorAll('[data-pdf-id]').forEach((btn) => {
       btn.onclick = () => {
         const inv = loadInvoices().find((x) => x.id === btn.dataset.pdfId);
-        if (inv) generateInvoicePDF(inv);
+        if (inv) exportInvoicePDF(inv);
       };
     });
     container.querySelectorAll('[data-xls-id]').forEach((btn) => {
@@ -3326,15 +3340,17 @@ export function createInvoiceApp(options = {}) {
 
   roleEl('btn-export-pdf').onclick = async () => {
     const prog = roleEl('pdf-progress');
-    prog.textContent = 'در حال تولید PDF چندصفحه‌ای...';
-    await generateInvoicePDF({
+    prog.textContent = 'در حال ساخت صفحات از قالب‌های PSD...';
+    await exportInvoicePDF({
       id: 'LIVE',
       createdAt: new Date().toISOString(),
       inputs: buildPdfInputs(),
       result: lastResult,
       files: uploadedFiles
-    }, (pct) => { prog.textContent = `در حال رندر صفحات: ${pct}%`; });
-    prog.textContent = 'PDF با موفقیت آماده و دانلود شد.';
+    }, (pct, label) => {
+      prog.textContent = `${label || 'در حال آماده‌سازی'}${pct ? ` — ${pct}%` : ''}`;
+    });
+    prog.textContent = 'پنجرهٔ چاپ باز شد: «Save as PDF» را بزنید (متن قابل انتخاب و فونت جاسازی‌شده).';
   };
 
   function syncUiRatesFromSettings() {

@@ -1,0 +1,211 @@
+"""آزمون‌های موتور PDF از روی PSD.
+
+اجرا:  python3 -m pytest engine/tests -q
+
+هر آزمون یا مستقل از رندر است (استخراج، داده، اتصال) یا خروجی واقعی PDF را
+بازمی‌کند و متن/فونت/مختصات را می‌سنجد. هیچ عددی برای «قبول شدن» نرم نشده است.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+ENGINE = ROOT / "engine"
+TEMPLATES = ROOT / "assets" / "psd" / "templates"
+FIXTURE_DATA = ENGINE / "data" / "sample_invoice.json"
+TEMPLATE_IDS = ["0", "1", "2", "3", "4", "5", "6", "7", "10"]
+
+sys.path.insert(0, str(ENGINE))
+
+
+@pytest.fixture(scope="session")
+def data() -> dict:
+    return json.loads(FIXTURE_DATA.read_text(encoding="utf-8"))
+
+
+def walk_leaves(nodes):
+    for node in nodes:
+        if node.get("children"):
+            yield from walk_leaves(node["children"])
+        else:
+            yield node
+
+
+# ─────────────────────────── ساختار استخراج‌شده ───────────────────────────
+
+
+@pytest.mark.parametrize("template_id", TEMPLATE_IDS)
+def test_template_structure(template_id: str):
+    template = json.loads((TEMPLATES / f"{template_id}.json").read_text(encoding="utf-8"))
+    doc_info = template["document"]
+    assert doc_info["widthPx"] > 2000 and doc_info["heightPx"] > 2000
+    # PSD خودش DPI ندارد (مستندشده در گزارش)؛ نسبت صفحه باید A4 باشد.
+    ratio = doc_info["heightPx"] / doc_info["widthPx"]
+    assert abs(ratio - (297 / 210)) < 0.02, ratio
+    leaves = list(walk_leaves(template["layers"]))
+    assert leaves, "قالب بدون لایه"
+    for leaf in leaves:
+        box = leaf.get("bbox")
+        assert isinstance(box, list) and len(box) == 4, leaf.get("path")
+        assert box[2] >= box[0] and box[3] >= box[1], leaf.get("path")
+
+
+@pytest.mark.parametrize("template_id", TEMPLATE_IDS)
+def test_text_layers_have_full_typography(template_id: str):
+    template = json.loads((TEMPLATES / f"{template_id}.json").read_text(encoding="utf-8"))
+    text_leaves = [leaf for leaf in walk_leaves(template["layers"]) if leaf.get("text")]
+    assert text_leaves, "قالب بدون لایهٔ متنی"
+    for leaf in text_leaves:
+        text = leaf["text"]
+        assert text["lines"], leaf["path"]
+        non_empty = [line for line in text["lines"] if line["runs"]]
+        assert non_empty, f"{leaf['path']}: هیچ خطی ران ندارد"
+        for line in non_empty:
+            for run in line["runs"]:
+                style = run["style"]
+                assert style["font"], leaf["path"]
+                assert style["size"] > 0, leaf["path"]
+                assert isinstance(style["cssColor"], str) and style["cssColor"].startswith("#")
+
+
+def test_assets_exist_for_every_graphic():
+    for template_id in TEMPLATE_IDS:
+        template = json.loads((TEMPLATES / f"{template_id}.json").read_text(encoding="utf-8"))
+        for leaf in walk_leaves(template["layers"]):
+            if leaf.get("text"):
+                continue
+            asset = leaf.get("asset")
+            if not asset:
+                continue
+            path = ROOT / "assets" / "psd" / "layers" / template_id / asset
+            assert path.exists(), f"{leaf['path']} → {path}"
+
+
+# ─────────────────────────── اتصال داده ───────────────────────────
+
+
+def test_bindings_resolve_without_missing_fields():
+    data = json.loads(FIXTURE_DATA.read_text(encoding="utf-8"))
+    script = """
+      const fs = require('node:fs');
+      (async () => {
+        const { buildPlan } = await import('./src/pdf/psd/plan.js');
+        const { bindingFor } = await import('./src/pdf/psd/bindings.js');
+        const data = JSON.parse(fs.readFileSync(process.env.DATA_PATH, 'utf8'));
+        const ids = JSON.parse(process.env.IDS);
+        const out = {};
+        for (const id of ids) {
+          const t = JSON.parse(fs.readFileSync(`assets/psd/templates/${id}.json`, 'utf8'));
+          const p = buildPlan(t, bindingFor(id), data);
+          out[id] = {
+            fields: p.report.appliedFields.length,
+            missing: p.report.missingFields,
+            unresolved: p.report.unresolvedVariants,
+            unmatched: p.report.unmatchedRules
+          };
+        }
+        console.log(JSON.stringify(out));
+      })();
+    """
+    env = {
+        "DATA_PATH": str(FIXTURE_DATA),
+        "IDS": json.dumps(TEMPLATE_IDS),
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+    }
+    proc = subprocess.run(
+        ["node", "-e", script], cwd=ROOT, capture_output=True, text=True, env=env, check=True
+    )
+    report = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert report["0"]["fields"] == 3, "صفحهٔ جلد: نام کارفرما/پروژه/تاریخ باید پر شوند"
+    assert report["1"]["fields"] >= 1, "قیمت پیشنهادی صفحهٔ مشخصات باید پر شود"
+    for template_id, item in report.items():
+        assert item["missing"] == [], f"قالب {template_id}: فیلد پیدا نشد → {item['missing']}"
+        assert item["unresolved"] == [], f"قالب {template_id}: واریانت حل‌نشده → {item['unresolved']}"
+
+
+# ─────────────────────────── خروجی واقعی PDF ───────────────────────────
+
+
+@pytest.fixture(scope="session")
+def rendered_pdf(tmp_path_factory) -> Path:
+    from camak_pdf import render
+
+    out = tmp_path_factory.mktemp("pdf") / "invoice.pdf"
+    data = json.loads(FIXTURE_DATA.read_text(encoding="utf-8"))
+    info = render.render_pdf(TEMPLATE_IDS, data, out)
+    assert info["page_errors"] == [], info["page_errors"]
+    return out
+
+
+def test_pdf_has_real_text(rendered_pdf: Path):
+    import pymupdf
+
+    doc = pymupdf.open(str(rendered_pdf))
+    assert doc.page_count == len(TEMPLATE_IDS)
+    total = sum(len(page.get_text().strip()) for page in doc)
+    assert total > 2000, f"متن واقعی بسیار کم: {total} نویسه"
+    # هر صفحه باید متن واقعی داشته باشد، نه فقط تصویر
+    for index, page in enumerate(doc):
+        assert len(page.get_text().strip()) > 20, f"صفحهٔ {index} متن ندارد"
+    doc.close()
+
+
+def test_pdf_fonts_are_embedded(rendered_pdf: Path):
+    from camak_pdf import qa
+
+    fonts = qa.embedded_fonts(rendered_pdf)
+    assert fonts, "هیچ فونتی در PDF نیست"
+    names = " ".join(f["basefont"] for f in fonts)
+    assert "IRANSansX" in names, names
+    assert all(f["embedded"] for f in fonts), fonts
+
+
+def test_pdf_page_size_is_a4(rendered_pdf: Path):
+    import pymupdf
+
+    doc = pymupdf.open(str(rendered_pdf))
+    for page in doc:
+        width, height = page.rect.width, page.rect.height
+        assert abs(width - 595.276) < 1.5, width
+        assert abs(height - 841.89) < 1.5, height
+    doc.close()
+
+
+def test_invoice_values_reach_the_pdf(rendered_pdf: Path, data: dict):
+    import pymupdf
+
+    doc = pymupdf.open(str(rendered_pdf))
+    page = doc[1]  # صفحهٔ مشخصات
+    # ترتیب متن استخراج‌شده بصری/معکوس است؛ پس فقط حضور ارقام و کلمات را می‌سنجیم.
+    text = page.get_text()
+    for needle in ["کاربری", "ظرفیت", "توقف", "سرعت"]:
+        assert needle in text, needle
+    assert data["totalText"].split()[0].replace(",", "")[:3] in text.replace(",", "")
+    doc.close()
+
+
+def test_text_geometry_matches_psd(rendered_pdf: Path):
+    """انحراف هر خط متن از باند جوهر PSD (در ۳۰۰dpi) باید زیر ۸ پیکسل باشد."""
+    from camak_pdf import qa
+    import pymupdf
+    from PIL import Image
+
+    template = json.loads((TEMPLATES / "4.json").read_text(encoding="utf-8"))
+    doc = pymupdf.open(str(rendered_pdf))
+    page_index = TEMPLATE_IDS.index("4")
+    pix = doc[page_index].get_pixmap(matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False)
+    render_img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    reference = Image.open(ENGINE / "qa" / "reference" / "4.png").convert("RGB")
+    report = qa.band_shift_report(render_img, reference, template, visible_ids=None)
+    checked = [line for line in report["lines"] if line.get("ok") and line.get("visible")]
+    assert len(checked) >= 15, len(checked)
+    worst = max(max(abs(l["dLeft"]), abs(l["dRight"])) for l in checked)
+    worst_y = max(max(abs(l["dTop"]), abs(l["dBottom"])) for l in checked)
+    assert worst <= 8, f"بیشترین انحراف افقی {worst}px"
+    assert worst_y <= 8, f"بیشترین انحراف عمودی {worst_y}px"

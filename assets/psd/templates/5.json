@@ -1,0 +1,6309 @@
+{
+ "schemaVersion": 1,
+ "id": "5",
+ "source": {
+  "file": "5.psd",
+  "sha256": "112401f282562c62a79f545f93645a5e45a73f6cc3514d83a3e22497f1942565",
+  "bytes": 21355958
+ },
+ "document": {
+  "widthPx": 2480,
+  "heightPx": 3507,
+  "depth": 8,
+  "channels": 3,
+  "colorMode": 3,
+  "resolution": null,
+  "planes": 91
+ },
+ "stats": {
+  "layers": 68,
+  "textLayers": 19
+ },
+ "fonts": [
+  "IRANSansX-Regular",
+  "IRANSansX-Black"
+ ],
+ "layers": [
+  {
+   "id": "L1",
+   "name": "ثابت",
+   "path": "ثابت",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    2480,
+    3507
+   ],
+   "children": [
+    {
+     "id": "L2",
+     "name": "Background",
+     "path": "ثابت/Background",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      2480,
+      3507
+     ],
+     "order": 1,
+     "asset": "o001.png"
+    },
+    {
+     "id": "L3",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      148,
+      2582,
+      1886,
+      2599
+     ],
+     "order": 2,
+     "asset": "o002.png"
+    },
+    {
+     "id": "L4",
+     "name": "Layer 10",
+     "path": "ثابت/Layer 10",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "MULTIPLY",
+     "clipping": false,
+     "bbox": [
+      276,
+      2211,
+      615,
+      2507
+     ],
+     "order": 3,
+     "asset": "o003.png"
+    },
+    {
+     "id": "L5",
+     "name": "Layer 4",
+     "path": "ثابت/Layer 4",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      552,
+      269,
+      1806,
+      589
+     ],
+     "order": 4,
+     "asset": "o004.png"
+    },
+    {
+     "id": "L6",
+     "name": "Layer 6",
+     "path": "ثابت/Layer 6",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      662,
+      560,
+      1822,
+      2224
+     ],
+     "order": 5,
+     "asset": "o005.png"
+    },
+    {
+     "id": "L7",
+     "name": "Layer 8",
+     "path": "ثابت/Layer 8",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      629,
+      1838,
+      1964,
+      2473
+     ],
+     "order": 6,
+     "asset": "o006.png"
+    },
+    {
+     "id": "L8",
+     "name": "Layer 9",
+     "path": "ثابت/Layer 9",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1171,
+      26,
+      2189,
+      1152
+     ],
+     "mask": {
+      "disabled": false
+     },
+     "order": 7,
+     "asset": "o007.png"
+    },
+    {
+     "id": "L9",
+     "name": "Layer 1",
+     "path": "ثابت/Layer 1",
+     "kind": "pixel",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      152,
+      2587,
+      2323,
+      3088
+     ],
+     "mask": {
+      "disabled": false
+     },
+     "order": 8,
+     "asset": "o008.png"
+    },
+    {
+     "id": "L10",
+     "name": "شستی کابین",
+     "path": "ثابت/شستی کابین",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1657,
+      2881,
+      1882,
+      2927
+     ],
+     "order": 9,
+     "text": {
+      "raw": "شستی کابین",
+      "paragraphs": [
+       "شستی کابین"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 11,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 11,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1656.0,
+       2903.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "شستی کابین",
+        "left": 1658.0,
+        "top": 2881.0,
+        "right": 1881.0,
+        "bottom": 2927.0,
+        "width": 223.0,
+        "height": 46.0,
+        "runs": [
+         {
+          "text": "شستی کابین",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1658.0,
+       2881.0,
+       1881.0,
+       2927.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L11",
+     "name": "شستی طبقات",
+     "path": "ثابت/شستی طبقات",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1634,
+      2645,
+      1882,
+      2690
+     ],
+     "order": 10,
+     "text": {
+      "raw": "شستی طبقات",
+      "paragraphs": [
+       "شستی طبقات"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 11,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 11,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       1633.0,
+       2666.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "شستی طبقات",
+        "left": 1635.0,
+        "top": 2645.0,
+        "right": 1882.0,
+        "bottom": 2689.0,
+        "width": 247.0,
+        "height": 44.0,
+        "runs": [
+         {
+          "text": "شستی طبقات",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1635.0,
+       2645.0,
+       1882.0,
+       2689.0
+      ],
+      "warnings": []
+     }
+    },
+    {
+     "id": "L12",
+     "name": "سیستـم احضار کابیـــــن",
+     "path": "ثابت/سیستـم احضار کابیـــــن",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      1992,
+      2793,
+      2255,
+      2892
+     ],
+     "order": 11,
+     "text": {
+      "raw": "سیستـم احضار\nکابیـــــن",
+      "paragraphs": [
+       "سیستـم احضار",
+       "کابیـــــن"
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 24,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ],
+        "cssColor": "#ffffff",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 13,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       },
+       {
+        "start": 13,
+        "length": 11,
+        "justification": 2,
+        "align": "center",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       2124.0,
+       2814.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "سیستـم احضار",
+        "left": 1992.0,
+        "top": 2793.0,
+        "right": 2255.0,
+        "bottom": 2841.0,
+        "width": 263.0,
+        "height": 48.0,
+        "runs": [
+         {
+          "text": "سیستـم احضار",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#ffffff",
+           "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "text": "کابیـــــن",
+        "left": 2055.0,
+        "top": 2847.0,
+        "right": 2194.0,
+        "bottom": 2892.0,
+        "width": 139.0,
+        "height": 45.0,
+        "runs": [
+         {
+          "text": "کابیـــــن",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#ffffff",
+           "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       }
+      ],
+      "inkBBox": [
+       1992.0,
+       2793.0,
+       2255.0,
+       2892.0
+      ],
+      "warnings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "name": "شماره صفحه",
+   "path": "شماره صفحه",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L14",
+     "name": "شماره صفحه 7",
+     "path": "شماره صفحه/شماره صفحه 7",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      182,
+      3194,
+      287,
+      3319
+     ],
+     "order": 12,
+     "asset": "o012.png"
+    },
+    {
+     "id": "L15",
+     "name": "شماره صفحه 6",
+     "path": "شماره صفحه/شماره صفحه 6",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      186,
+      3195,
+      284,
+      3313
+     ],
+     "order": 13,
+     "asset": "o013.png"
+    },
+    {
+     "id": "L16",
+     "name": "شماره صفحه 4",
+     "path": "شماره صفحه/شماره صفحه 4",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      186,
+      3190,
+      305,
+      3319
+     ],
+     "order": 14,
+     "asset": "o014.png"
+    },
+    {
+     "id": "L17",
+     "name": "شماره صفحه 3",
+     "path": "شماره صفحه/شماره صفحه 3",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      179,
+      3164,
+      294,
+      3326
+     ],
+     "order": 15,
+     "asset": "o015.png"
+    },
+    {
+     "id": "L18",
+     "name": "شماره صفحه 2",
+     "path": "شماره صفحه/شماره صفحه 2",
+     "kind": "pixel",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      189,
+      3189,
+      304,
+      3316
+     ],
+     "order": 16,
+     "asset": "o016.png"
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "name": "کارا",
+   "path": "کارا",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L20",
+     "name": "کاپریس",
+     "path": "کارا/کاپریس",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    },
+    {
+     "id": "L21",
+     "name": "پریما",
+     "path": "کارا/پریما",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "id": "L22",
+       "name": "پریما کابین",
+       "path": "کارا/پریما/پریما کابین",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        184,
+        2879,
+        1527,
+        3038
+       ],
+       "order": 17,
+       "text": {
+        "raw": "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،\n\nOpen Door و Close Door نمایشگر سون سگمنت برند کارا مدل پریما",
+        "paragraphs": [
+         "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،",
+         "",
+         "Open Door و Close Door نمایشگر سون سگمنت برند کارا مدل پریما"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 117,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 117,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 121,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 126,
+          "length": 6,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 70,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 70,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 71,
+          "length": 61,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         183.5514,
+         2903.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،",
+          "left": 186.0,
+          "top": 2880.0,
+          "right": 1526.0,
+          "bottom": 2930.0,
+          "width": 1340.0,
+          "height": 50.0,
+          "runs": [
+           {
+            "text": "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "Open Door و Close Door نمایشگر سون سگمنت برند کارا مدل پریما",
+          "left": 185.0,
+          "top": 2987.0,
+          "right": 1451.0,
+          "bottom": 3035.0,
+          "width": 1266.0,
+          "height": 48.0,
+          "runs": [
+           {
+            "text": "Open Door و Close Door نمایشگر سون سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "کارا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "پریما",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         185.0,
+         2880.0,
+         1525.0,
+         3035.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L23",
+       "name": "عکس امرالد طبقه",
+       "path": "کارا/پریما/عکس امرالد طبقه",
+       "kind": "pixel",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        1268,
+        1311,
+        1545,
+        2196
+       ],
+       "order": 18,
+       "asset": "o018.png"
+      },
+      {
+       "id": "L24",
+       "name": "عکس پریما کابین",
+       "path": "کارا/پریما/عکس پریما کابین",
+       "kind": "pixel",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        692,
+        470,
+        1002,
+        2420
+       ],
+       "order": 19,
+       "asset": "o019.png"
+      },
+      {
+       "id": "L25",
+       "name": "امرالد طبقه",
+       "path": "کارا/پریما/امرالد طبقه",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        185,
+        2643,
+        1106,
+        2800
+       ],
+       "order": 20,
+       "text": {
+        "raw": "تمام استیل با پوش باتن های LED و نمایشگر سون\n\nسگمنت برند کارا مدل امرالد",
+        "paragraphs": [
+         "تمام استیل با پوش باتن های LED و نمایشگر سون",
+         "",
+         "سگمنت برند کارا مدل امرالد"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 57,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 57,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 61,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 66,
+          "length": 7,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 45,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 45,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 46,
+          "length": 27,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         184.63,
+         2668.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+          "left": 186.0,
+          "top": 2644.0,
+          "right": 1105.0,
+          "bottom": 2695.0,
+          "width": 919.0,
+          "height": 51.0,
+          "runs": [
+           {
+            "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "سگمنت برند کارا مدل امرالد",
+          "left": 186.0,
+          "top": 2752.0,
+          "right": 697.0,
+          "bottom": 2799.0,
+          "width": 511.0,
+          "height": 47.0,
+          "runs": [
+           {
+            "text": "سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "کارا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "امرالد",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         186.0,
+         2644.0,
+         1105.0,
+         2799.0
+        ],
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "id": "L26",
+     "name": "فلورا",
+     "path": "کارا/فلورا",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    },
+    {
+     "id": "L27",
+     "name": "تیتانیوم",
+     "path": "کارا/تیتانیوم",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    },
+    {
+     "id": "L28",
+     "name": "کایا",
+     "path": "کارا/کایا",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    },
+    {
+     "id": "L29",
+     "name": "BSD",
+     "path": "کارا/BSD",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    },
+    {
+     "id": "L30",
+     "name": "کارینا",
+     "path": "کارا/کارینا",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    },
+    {
+     "id": "L31",
+     "name": "اسکای لاین",
+     "path": "کارا/اسکای لاین",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    },
+    {
+     "id": "L32",
+     "name": "موکا",
+     "path": "کارا/موکا",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    },
+    {
+     "id": "L33",
+     "name": "لوندر",
+     "path": "کارا/لوندر",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "id": "L34",
+       "name": "عکس شاسی لوندر",
+       "path": "کارا/لوندر/عکس شاسی لوندر",
+       "kind": "smartobject",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        685,
+        493,
+        1116,
+        2424
+       ],
+       "order": 21,
+       "asset": "o021.png"
+      },
+      {
+       "id": "L35",
+       "name": "کابین لوندر",
+       "path": "کارا/لوندر/کابین لوندر",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        183,
+        2879,
+        1553,
+        3035
+       ],
+       "order": 22,
+       "text": {
+        "raw": "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،\n\nOpen Door و Close Door نمایشگر سون سگمنت برند کارالیفت مدل لوندر",
+        "paragraphs": [
+         "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،",
+         "",
+         "Open Door و Close Door نمایشگر سون سگمنت برند کارالیفت مدل لوندر"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 117,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 117,
+          "length": 8,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 125,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 130,
+          "length": 6,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 70,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 70,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 71,
+          "length": 65,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         183.5514,
+         2903.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،",
+          "left": 186.0,
+          "top": 2880.0,
+          "right": 1526.0,
+          "bottom": 2930.0,
+          "width": 1340.0,
+          "height": 50.0,
+          "runs": [
+           {
+            "text": "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "Open Door و Close Door نمایشگر سون سگمنت برند کارالیفت مدل لوندر",
+          "left": 184.0,
+          "top": 2987.0,
+          "right": 1552.0,
+          "bottom": 3035.0,
+          "width": 1368.0,
+          "height": 48.0,
+          "runs": [
+           {
+            "text": "Open Door و Close Door نمایشگر سون سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "کارالیفت",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "لوندر",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         184.0,
+         2880.0,
+         1552.0,
+         3035.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L36",
+       "name": "طبقه اپال",
+       "path": "کارا/لوندر/طبقه اپال",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        185,
+        2643,
+        1106,
+        2800
+       ],
+       "order": 23,
+       "text": {
+        "raw": "تمام استیل با پوش باتن های LED و نمایشگر سون\n\nسگمنت برند کارالیفت مدل امرالد T5",
+        "paragraphs": [
+         "تمام استیل با پوش باتن های LED و نمایشگر سون",
+         "",
+         "سگمنت برند کارالیفت مدل امرالد T5"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 57,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 57,
+          "length": 8,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 65,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 70,
+          "length": 10,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 45,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 45,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 46,
+          "length": 34,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         184.63,
+         2668.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+          "left": 186.0,
+          "top": 2644.0,
+          "right": 1105.0,
+          "bottom": 2695.0,
+          "width": 919.0,
+          "height": 51.0,
+          "runs": [
+           {
+            "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "سگمنت برند کارالیفت مدل امرالد T5",
+          "left": 185.0,
+          "top": 2752.0,
+          "right": 853.0,
+          "bottom": 2800.0,
+          "width": 668.0,
+          "height": 48.0,
+          "runs": [
+           {
+            "text": "سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "کارالیفت",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "امرالد T5",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         185.0,
+         2644.0,
+         1105.0,
+         2800.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L37",
+       "name": "عکس امرالد T5",
+       "path": "کارا/لوندر/عکس امرالد T5",
+       "kind": "smartobject",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        1240,
+        1071,
+        1695,
+        2201
+       ],
+       "order": 24,
+       "asset": "o024.png"
+      }
+     ]
+    },
+    {
+     "id": "L38",
+     "name": "ایرن",
+     "path": "کارا/ایرن",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    },
+    {
+     "id": "L39",
+     "name": "ویژن",
+     "path": "کارا/ویژن",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "L40",
+   "name": "مدیا",
+   "path": "مدیا",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L41",
+     "name": "پایا تاچ",
+     "path": "مدیا/پایا تاچ",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "id": "L42",
+       "name": "سورت",
+       "path": "مدیا/پایا تاچ/سورت",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        186,
+        2643,
+        1116,
+        2803
+       ],
+       "order": 25,
+       "text": {
+        "raw": "تمام پلکسی با پوش باتن های LED و نمایشگر سون\n\nسگمنت ارتفاع ۱۷۵cm برند مدیا مدل سورت",
+        "paragraphs": [
+         "تمام پلکسی با پوش باتن های LED و نمایشگر سون",
+         "",
+         "سگمنت ارتفاع ۱۷۵cm برند مدیا مدل سورت"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 59,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 59,
+          "length": 5,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 64,
+          "length": 6,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 70,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 74,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 79,
+          "length": 5,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 45,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 45,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 46,
+          "length": 38,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         184.63,
+         2668.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام پلکسی با پوش باتن های LED و نمایشگر سون",
+          "left": 186.0,
+          "top": 2644.0,
+          "right": 1116.0,
+          "bottom": 2694.0,
+          "width": 930.0,
+          "height": 50.0,
+          "runs": [
+           {
+            "text": "تمام پلکسی با پوش باتن های LED و نمایشگر سون",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "سگمنت ارتفاع ۱۷۵cm برند مدیا مدل سورت",
+          "left": 186.0,
+          "top": 2752.0,
+          "right": 996.0,
+          "bottom": 2803.0,
+          "width": 810.0,
+          "height": 51.0,
+          "runs": [
+           {
+            "text": "سگمنت ارتفاع ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "۱۷۵cm",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "مدیا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "سورت",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         186.0,
+         2644.0,
+         1115.0,
+         2803.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L43",
+       "name": "سورت ۱۷۵",
+       "path": "مدیا/پایا تاچ/سورت ۱۷۵",
+       "kind": "smartobject",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        1140,
+        618,
+        1340,
+        2376
+       ],
+       "order": 26,
+       "asset": "o026.png"
+      },
+      {
+       "id": "L44",
+       "name": "پایا تاچ",
+       "path": "مدیا/پایا تاچ/پایا تاچ",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        185,
+        2879,
+        1583,
+        3041
+       ],
+       "order": 27,
+       "text": {
+        "raw": "ترکیب پلکسی و استیل نقره‌ای با پوش باتن های LED دار دکمه های آلارم، فن،\n\nOpen Door و Close Door نمایشگر سون سگمنت برند مدیا مدل پایاتاچ",
+        "paragraphs": [
+         "ترکیب پلکسی و استیل نقره‌ای با پوش باتن های LED دار دکمه های آلارم، فن،",
+         "",
+         "Open Door و Close Door نمایشگر سون سگمنت برند مدیا مدل پایاتاچ"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 119,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 119,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 123,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 128,
+          "length": 8,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 72,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 72,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 73,
+          "length": 63,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         183.5514,
+         2903.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "ترکیب پلکسی و استیل نقره‌ای با پوش باتن های LED دار دکمه های آلارم، فن،",
+          "left": 186.0,
+          "top": 2880.0,
+          "right": 1582.0,
+          "bottom": 2927.0,
+          "width": 1396.0,
+          "height": 47.0,
+          "runs": [
+           {
+            "text": "ترکیب پلکسی و استیل نقره‌ای با پوش باتن های LED دار دکمه های آلارم، فن،",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "Open Door و Close Door نمایشگر سون سگمنت برند مدیا مدل پایاتاچ",
+          "left": 185.0,
+          "top": 2987.0,
+          "right": 1508.0,
+          "bottom": 3040.0,
+          "width": 1323.0,
+          "height": 53.0,
+          "runs": [
+           {
+            "text": "Open Door و Close Door نمایشگر سون سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "مدیا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "پایاتاچ",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         185.0,
+         2880.0,
+         1582.0,
+         3040.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L45",
+       "name": "پایا تاچ",
+       "path": "مدیا/پایا تاچ/پایا تاچ",
+       "kind": "smartobject",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        698,
+        467,
+        1030,
+        2393
+       ],
+       "order": 28,
+       "asset": "o028.png"
+      }
+     ]
+    },
+    {
+     "id": "L46",
+     "name": "پرستیژ",
+     "path": "مدیا/پرستیژ",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "id": "L47",
+       "name": "پرستیژ کابین",
+       "path": "مدیا/پرستیژ/پرستیژ کابین",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        183,
+        2879,
+        1583,
+        3038
+       ],
+       "order": 29,
+       "text": {
+        "raw": "ترکیب پلکسی و استیل نقره‌ای با پوش باتن های LED دار دکمه های آلارم، فن،\n\nOpen Door و Close Door نمایشگر سون سگمنت برند مدیا مدل پرستیژ",
+        "paragraphs": [
+         "ترکیب پلکسی و استیل نقره‌ای با پوش باتن های LED دار دکمه های آلارم، فن،",
+         "",
+         "Open Door و Close Door نمایشگر سون سگمنت برند مدیا مدل پرستیژ"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 119,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 119,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 123,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 128,
+          "length": 7,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 72,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 72,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 73,
+          "length": 62,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         183.5514,
+         2903.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "ترکیب پلکسی و استیل نقره‌ای با پوش باتن های LED دار دکمه های آلارم، فن،",
+          "left": 186.0,
+          "top": 2880.0,
+          "right": 1582.0,
+          "bottom": 2927.0,
+          "width": 1396.0,
+          "height": 47.0,
+          "runs": [
+           {
+            "text": "ترکیب پلکسی و استیل نقره‌ای با پوش باتن های LED دار دکمه های آلارم، فن،",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "Open Door و Close Door نمایشگر سون سگمنت برند مدیا مدل پرستیژ",
+          "left": 184.0,
+          "top": 2987.0,
+          "right": 1505.0,
+          "bottom": 3035.0,
+          "width": 1321.0,
+          "height": 48.0,
+          "runs": [
+           {
+            "text": "Open Door و Close Door نمایشگر سون سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "مدیا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "پرستیژ",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         184.0,
+         2880.0,
+         1582.0,
+         3035.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L48",
+       "name": "عکس پرستیژ کابین",
+       "path": "مدیا/پرستیژ/عکس پرستیژ کابین",
+       "kind": "pixel",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        598,
+        595,
+        1150,
+        2300
+       ],
+       "order": 30,
+       "asset": "o030.png"
+      },
+      {
+       "id": "L49",
+       "name": "پرستیژ طبقه",
+       "path": "مدیا/پرستیژ/پرستیژ طبقه",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        184,
+        2643,
+        1106,
+        2803
+       ],
+       "order": 31,
+       "text": {
+        "raw": "تمام استیل با پوش باتن های LED و نمایشگر سون\n\nسگمنت برند مدیا مدل پرستیژ",
+        "paragraphs": [
+         "تمام استیل با پوش باتن های LED و نمایشگر سون",
+         "",
+         "سگمنت برند مدیا مدل پرستیژ"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 57,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 57,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 61,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 66,
+          "length": 7,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 45,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 45,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 46,
+          "length": 27,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         184.63,
+         2668.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+          "left": 186.0,
+          "top": 2644.0,
+          "right": 1105.0,
+          "bottom": 2695.0,
+          "width": 919.0,
+          "height": 51.0,
+          "runs": [
+           {
+            "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "سگمنت برند مدیا مدل پرستیژ",
+          "left": 185.0,
+          "top": 2752.0,
+          "right": 739.0,
+          "bottom": 2801.0,
+          "width": 554.0,
+          "height": 49.0,
+          "runs": [
+           {
+            "text": "سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "مدیا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "پرستیژ",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         185.0,
+         2644.0,
+         1105.0,
+         2801.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L50",
+       "name": "عکس پرستیژ طبقه",
+       "path": "مدیا/پرستیژ/عکس پرستیژ طبقه",
+       "kind": "pixel",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        1464,
+        1163,
+        1753,
+        2136
+       ],
+       "order": 32,
+       "asset": "o032.png"
+      }
+     ]
+    },
+    {
+     "id": "L51",
+     "name": "درسا",
+     "path": "مدیا/درسا",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "id": "L52",
+       "name": "درسا کابین",
+       "path": "مدیا/درسا/درسا کابین",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        183,
+        2879,
+        1832,
+        3038
+       ],
+       "order": 33,
+       "text": {
+        "raw": "تمام استیل نقره‌ای ارتفاع ۲m عرض ۲۵cm با پوش باتن های LED دار\n\nدکمه های آلارم، فن،Open Door و Close Door نمایشگر سون سگمنت برند مدیا مدل درسا",
+        "paragraphs": [
+         "تمام استیل نقره‌ای ارتفاع ۲m عرض ۲۵cm با پوش باتن های LED دار",
+         "",
+         "دکمه های آلارم، فن،Open Door و Close Door نمایشگر سون سگمنت برند مدیا مدل درسا"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 26,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 26,
+          "length": 2,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 28,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 33,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 37,
+          "length": 91,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 128,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 132,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 137,
+          "length": 5,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 62,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 62,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 63,
+          "length": 79,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         183.5514,
+         2903.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام استیل نقره‌ای ارتفاع ۲m عرض ۲۵cm با پوش باتن های LED دار",
+          "left": 184.0,
+          "top": 2880.0,
+          "right": 1441.0,
+          "bottom": 2930.0,
+          "width": 1257.0,
+          "height": 50.0,
+          "runs": [
+           {
+            "text": "تمام استیل نقره‌ای ارتفاع ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "۲m",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " عرض ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "۲۵cm",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " با پوش باتن های LED دار",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "دکمه های آلارم، فن،Open Door و Close Door نمایشگر سون سگمنت برند مدیا مدل درسا",
+          "left": 185.0,
+          "top": 2987.0,
+          "right": 1831.0,
+          "bottom": 3035.0,
+          "width": 1646.0,
+          "height": 48.0,
+          "runs": [
+           {
+            "text": "دکمه های آلارم، فن،Open Door و Close Door نمایشگر سون سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "مدیا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "درسا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         184.0,
+         2880.0,
+         1831.0,
+         3035.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L53",
+       "name": "IMG_20241231_212214",
+       "path": "مدیا/درسا/IMG_20241231_212214",
+       "kind": "smartobject",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        723,
+        505,
+        1240,
+        2407
+       ],
+       "order": 34,
+       "asset": "o034.png"
+      },
+      {
+       "id": "L54",
+       "name": "درسا طبقه",
+       "path": "مدیا/درسا/درسا طبقه",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        186,
+        2643,
+        1106,
+        2800
+       ],
+       "order": 35,
+       "text": {
+        "raw": "تمام استیل با پوش باتن های LED و نمایشگر سون\n\nسگمنت برند مدیا مدل G07",
+        "paragraphs": [
+         "تمام استیل با پوش باتن های LED و نمایشگر سون",
+         "",
+         "سگمنت برند مدیا مدل G07"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 57,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 57,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 61,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 66,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 45,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 45,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 46,
+          "length": 24,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         184.63,
+         2668.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+          "left": 186.0,
+          "top": 2644.0,
+          "right": 1105.0,
+          "bottom": 2695.0,
+          "width": 919.0,
+          "height": 51.0,
+          "runs": [
+           {
+            "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "سگمنت برند مدیا مدل G07",
+          "left": 186.0,
+          "top": 2752.0,
+          "right": 700.0,
+          "bottom": 2799.0,
+          "width": 514.0,
+          "height": 47.0,
+          "runs": [
+           {
+            "text": "سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "مدیا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "G07",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         186.0,
+         2644.0,
+         1105.0,
+         2799.0
+        ],
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L55",
+   "name": "پنتا",
+   "path": "پنتا",
+   "kind": "group",
+   "visible": true,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L56",
+     "name": "تمام شیشه",
+     "path": "پنتا/تمام شیشه",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "id": "L57",
+       "name": "تمام شیشه کابین",
+       "path": "پنتا/تمام شیشه/تمام شیشه کابین",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        185,
+        2879,
+        1570,
+        3041
+       ],
+       "order": 36,
+       "text": {
+        "raw": "تمام شیشه ۲ متری با پوش باتن های لمسی دکمه های آلارم، فن،\n\nOpen Door و Close Door نمایشگر سون سگمنت برند پنتا مدل تمام شیشه",
+        "paragraphs": [
+         "تمام شیشه ۲ متری با پوش باتن های لمسی دکمه های آلارم، فن،",
+         "",
+         "Open Door و Close Door نمایشگر سون سگمنت برند پنتا مدل تمام شیشه"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 105,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 105,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 109,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 114,
+          "length": 10,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 58,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 58,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 59,
+          "length": 65,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         183.5514,
+         2903.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام شیشه ۲ متری با پوش باتن های لمسی دکمه های آلارم، فن،",
+          "left": 186.0,
+          "top": 2880.0,
+          "right": 1361.0,
+          "bottom": 2930.0,
+          "width": 1175.0,
+          "height": 50.0,
+          "runs": [
+           {
+            "text": "تمام شیشه ۲ متری با پوش باتن های لمسی دکمه های آلارم، فن،",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "Open Door و Close Door نمایشگر سون سگمنت برند پنتا مدل تمام شیشه",
+          "left": 185.0,
+          "top": 2987.0,
+          "right": 1569.0,
+          "bottom": 3039.0,
+          "width": 1384.0,
+          "height": 52.0,
+          "runs": [
+           {
+            "text": "Open Door و Close Door نمایشگر سون سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "پنتا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "تمام شیشه",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         185.0,
+         2880.0,
+         1569.0,
+         3039.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L58",
+       "name": "عکس تمام شیشه",
+       "path": "پنتا/تمام شیشه/عکس تمام شیشه",
+       "kind": "pixel",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        758,
+        485,
+        1089,
+        2404
+       ],
+       "order": 37,
+       "asset": "o037.png"
+      },
+      {
+       "id": "L59",
+       "name": "عکس طبقه PH-230",
+       "path": "پنتا/تمام شیشه/عکس طبقه PH-230",
+       "kind": "pixel",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        1318,
+        1278,
+        1590,
+        2174
+       ],
+       "order": 38,
+       "asset": "o038.png"
+      },
+      {
+       "id": "L60",
+       "name": "PH-230 طبقه",
+       "path": "پنتا/تمام شیشه/PH-230 طبقه",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        186,
+        2643,
+        1128,
+        2803
+       ],
+       "order": 39,
+       "text": {
+        "raw": "تمام شیشه با پوش باتن های لمسی و نمایشگر سون\n\nسگمنت برند پنتا مدل PH-230",
+        "paragraphs": [
+         "تمام شیشه با پوش باتن های لمسی و نمایشگر سون",
+         "",
+         "سگمنت برند پنتا مدل PH-230"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 57,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 57,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 61,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 66,
+          "length": 7,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 45,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 45,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 46,
+          "length": 27,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         184.63,
+         2668.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام شیشه با پوش باتن های لمسی و نمایشگر سون",
+          "left": 186.0,
+          "top": 2644.0,
+          "right": 1127.0,
+          "bottom": 2695.0,
+          "width": 941.0,
+          "height": 51.0,
+          "runs": [
+           {
+            "text": "تمام شیشه با پوش باتن های لمسی و نمایشگر سون",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "سگمنت برند پنتا مدل PH-230",
+          "left": 187.0,
+          "top": 2752.0,
+          "right": 757.0,
+          "bottom": 2801.0,
+          "width": 570.0,
+          "height": 49.0,
+          "runs": [
+           {
+            "text": "سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "پنتا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "PH-230",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         186.0,
+         2644.0,
+         1127.0,
+         2801.0
+        ],
+        "warnings": []
+       }
+      }
+     ]
+    },
+    {
+     "id": "L61",
+     "name": "رستا",
+     "path": "پنتا/رستا",
+     "kind": "group",
+     "visible": false,
+     "opacity": 1.0,
+     "blendMode": "PASS_THROUGH",
+     "clipping": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "id": "L62",
+       "name": "PH-230",
+       "path": "پنتا/رستا/PH-230",
+       "kind": "smartobject",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        1499,
+        1472,
+        1748,
+        2208
+       ],
+       "order": 40,
+       "asset": "o040.png"
+      },
+      {
+       "id": "L63",
+       "name": "رستا",
+       "path": "پنتا/رستا/رستا",
+       "kind": "smartobject",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        742,
+        487,
+        1140,
+        2393
+       ],
+       "order": 41,
+       "asset": "o041.png"
+      },
+      {
+       "id": "L64",
+       "name": "پنتا کابین",
+       "path": "پنتا/رستا/پنتا کابین",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        184,
+        2879,
+        1527,
+        3038
+       ],
+       "order": 42,
+       "text": {
+        "raw": "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،\n\nOpen Door و Close Door نمایشگر سون سگمنت برند پنتا مدل آناهیتا",
+        "paragraphs": [
+         "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،",
+         "",
+         "Open Door و Close Door نمایشگر سون سگمنت برند پنتا مدل آناهیتا"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 117,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 117,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 121,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 126,
+          "length": 8,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 70,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 70,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 71,
+          "length": 63,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         183.5514,
+         2903.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،",
+          "left": 186.0,
+          "top": 2880.0,
+          "right": 1526.0,
+          "bottom": 2930.0,
+          "width": 1340.0,
+          "height": 50.0,
+          "runs": [
+           {
+            "text": "تمام استیل نقره‌ای ۲ متری با پوش باتن های LED دار دکمه های آلارم، فن،",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "Open Door و Close Door نمایشگر سون سگمنت برند پنتا مدل آناهیتا",
+          "left": 185.0,
+          "top": 2984.0,
+          "right": 1483.0,
+          "bottom": 3035.0,
+          "width": 1298.0,
+          "height": 51.0,
+          "runs": [
+           {
+            "text": "Open Door و Close Door نمایشگر سون سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "پنتا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "آناهیتا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         185.0,
+         2880.0,
+         1525.0,
+         3035.0
+        ],
+        "warnings": []
+       }
+      },
+      {
+       "id": "L65",
+       "name": "پنتا طبقه",
+       "path": "پنتا/رستا/پنتا طبقه",
+       "kind": "type",
+       "visible": true,
+       "opacity": 1.0,
+       "blendMode": "NORMAL",
+       "clipping": false,
+       "bbox": [
+        186,
+        2643,
+        1106,
+        2803
+       ],
+       "order": 43,
+       "text": {
+        "raw": "تمام استیل با پوش باتن های LED و نمایشگر سون\n\nسگمنت برند پنتا مدل پلاتین",
+        "paragraphs": [
+         "تمام استیل با پوش باتن های LED و نمایشگر سون",
+         "",
+         "سگمنت برند پنتا مدل پلاتین"
+        ],
+        "runs": [
+         {
+          "start": 0,
+          "length": 57,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 57,
+          "length": 4,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 61,
+          "length": 5,
+          "fontIndex": 1,
+          "font": "IRANSansX-Regular",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         },
+         {
+          "start": 66,
+          "length": 7,
+          "fontIndex": 0,
+          "font": "IRANSansX-Black",
+          "size": 45.0,
+          "color": [
+           0.01993,
+           0.0,
+           0.00045,
+           1.0
+          ],
+          "cssColor": "#050000",
+          "tracking": 0.0,
+          "kerning": 0.0,
+          "autoKerning": true,
+          "leading": 0.0,
+          "autoLeading": true,
+          "horizontalScale": 1.0,
+          "verticalScale": 1.0,
+          "baselineShift": -10.64113,
+          "fauxBold": false,
+          "fauxItalic": false,
+          "underline": false,
+          "strikethrough": false,
+          "ligatures": true,
+          "fontCaps": 0
+         }
+        ],
+        "paragraphRuns": [
+         {
+          "start": 0,
+          "length": 45,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 45,
+          "length": 1,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         },
+         {
+          "start": 46,
+          "length": 27,
+          "justification": 1,
+          "align": "right",
+          "firstLineIndent": 0.0,
+          "startIndent": 0.0,
+          "endIndent": 0.0,
+          "spaceBefore": 0.0,
+          "spaceAfter": 0.0,
+          "autoLeadingRatio": 1.2,
+          "everyLineComposer": false
+         }
+        ],
+        "transform": [
+         1.0,
+         0.0,
+         0.0,
+         1.0,
+         184.63,
+         2668.0
+        ],
+        "writingDirection": 0,
+        "fonts": [
+         "IRANSansX-Regular",
+         "IRANSansX-Black",
+         "IRANSansX-Regular",
+         "IRANSansX-Black"
+        ],
+        "lines": [
+         {
+          "index": 0,
+          "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+          "left": 186.0,
+          "top": 2644.0,
+          "right": 1105.0,
+          "bottom": 2695.0,
+          "width": 919.0,
+          "height": 51.0,
+          "runs": [
+           {
+            "text": "تمام استیل با پوش باتن های LED و نمایشگر سون",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         },
+         {
+          "index": 1,
+          "text": "سگمنت برند پنتا مدل پلاتین",
+          "left": 186.0,
+          "top": 2752.0,
+          "right": 717.0,
+          "bottom": 2802.0,
+          "width": 531.0,
+          "height": 50.0,
+          "runs": [
+           {
+            "text": "سگمنت برند ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "پنتا",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": " مدل ",
+            "style": {
+             "font": "IRANSansX-Regular",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           },
+           {
+            "text": "پلاتین",
+            "style": {
+             "font": "IRANSansX-Black",
+             "size": 45.0,
+             "cssColor": "#050000",
+             "color": [
+              0.01993,
+              0.0,
+              0.00045,
+              1.0
+             ],
+             "tracking": 0.0,
+             "baselineShift": -10.64113,
+             "fauxBold": false,
+             "fauxItalic": false
+            }
+           }
+          ]
+         }
+        ],
+        "inkBBox": [
+         186.0,
+         2644.0,
+         1105.0,
+         2802.0
+        ],
+        "warnings": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L66",
+   "name": "محاسبه نشده",
+   "path": "محاسبه نشده",
+   "kind": "group",
+   "visible": false,
+   "opacity": 1.0,
+   "blendMode": "PASS_THROUGH",
+   "clipping": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "id": "L67",
+     "name": "کابین",
+     "path": "محاسبه نشده/کابین",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      180,
+      2873,
+      542,
+      2915
+     ],
+     "order": 44,
+     "text": {
+      "raw": "محاسبه نشده است.",
+      "paragraphs": [
+       "محاسبه نشده است."
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 17,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 17,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       175.5514,
+       2893.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "محاسبه نشده است.",
+        "left": 180.0,
+        "top": 2873.0,
+        "right": 542.0,
+        "bottom": 2904.0,
+        "width": 362.0,
+        "height": 31.0,
+        "runs": [
+         {
+          "text": "محاسبه نشده است.",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "text": "",
+        "left": 423.0,
+        "top": 2909.0,
+        "right": 429.0,
+        "bottom": 2914.0,
+        "width": 6.0,
+        "height": 5.0,
+        "runs": []
+       }
+      ],
+      "inkBBox": [
+       180.0,
+       2873.0,
+       542.0,
+       2914.0
+      ],
+      "warnings": [
+       "تعداد خطوط متن (1) با تعداد باندهای جوهری (2) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود."
+      ]
+     }
+    },
+    {
+     "id": "L68",
+     "name": "طبقه",
+     "path": "محاسبه نشده/طبقه",
+     "kind": "type",
+     "visible": true,
+     "opacity": 1.0,
+     "blendMode": "NORMAL",
+     "clipping": false,
+     "bbox": [
+      184,
+      2634,
+      546,
+      2676
+     ],
+     "order": 45,
+     "text": {
+      "raw": "محاسبه نشده است.",
+      "paragraphs": [
+       "محاسبه نشده است."
+      ],
+      "runs": [
+       {
+        "start": 0,
+        "length": 17,
+        "fontIndex": 1,
+        "font": "IRANSansX-Regular",
+        "size": 45.0,
+        "color": [
+         0.01993,
+         0.0,
+         0.00045,
+         1.0
+        ],
+        "cssColor": "#050000",
+        "tracking": 0.0,
+        "kerning": 0.0,
+        "autoKerning": true,
+        "leading": 0.0,
+        "autoLeading": true,
+        "horizontalScale": 1.0,
+        "verticalScale": 1.0,
+        "baselineShift": -10.64113,
+        "fauxBold": false,
+        "fauxItalic": false,
+        "underline": false,
+        "strikethrough": false,
+        "ligatures": true,
+        "fontCaps": 0
+       }
+      ],
+      "paragraphRuns": [
+       {
+        "start": 0,
+        "length": 17,
+        "justification": 1,
+        "align": "right",
+        "firstLineIndent": 0.0,
+        "startIndent": 0.0,
+        "endIndent": 0.0,
+        "spaceBefore": 0.0,
+        "spaceAfter": 0.0,
+        "autoLeadingRatio": 1.2,
+        "everyLineComposer": false
+       }
+      ],
+      "transform": [
+       1.0,
+       0.0,
+       0.0,
+       1.0,
+       179.63,
+       2654.0
+      ],
+      "writingDirection": 0,
+      "fonts": [
+       "IRANSansX-Regular"
+      ],
+      "lines": [
+       {
+        "index": 0,
+        "text": "محاسبه نشده است.",
+        "left": 184.0,
+        "top": 2634.0,
+        "right": 546.0,
+        "bottom": 2665.0,
+        "width": 362.0,
+        "height": 31.0,
+        "runs": [
+         {
+          "text": "محاسبه نشده است.",
+          "style": {
+           "font": "IRANSansX-Regular",
+           "size": 45.0,
+           "cssColor": "#050000",
+           "color": [
+            0.01993,
+            0.0,
+            0.00045,
+            1.0
+           ],
+           "tracking": 0.0,
+           "baselineShift": -10.64113,
+           "fauxBold": false,
+           "fauxItalic": false
+          }
+         }
+        ]
+       },
+       {
+        "index": 1,
+        "text": "",
+        "left": 427.0,
+        "top": 2670.0,
+        "right": 433.0,
+        "bottom": 2675.0,
+        "width": 6.0,
+        "height": 5.0,
+        "runs": []
+       }
+      ],
+      "inkBBox": [
+       184.0,
+       2634.0,
+       546.0,
+       2675.0
+      ],
+      "warnings": [
+       "تعداد خطوط متن (1) با تعداد باندهای جوهری (2) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "warnings": [
+  "محاسبه نشده/کابین: تعداد خطوط متن (1) با تعداد باندهای جوهری (2) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود.",
+  "محاسبه نشده/طبقه: تعداد خطوط متن (1) با تعداد باندهای جوهری (2) یکی نیست؛ جای‌گذاری خطوط بر پایهٔ leading انجام می‌شود."
+ ]
+}

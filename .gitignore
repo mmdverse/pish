@@ -7,3 +7,12 @@ node_modules/
 .env
 .env.*
 *.pem
+
+# ── موتور PDF (v263) ──
+# تصاویر مرجع مرجع QA در موتور لازم‌اند (آزمون‌ها)، اما تصویر مرجعِ داخل
+# assets از PSD ساخته می‌شود و نسخهٔ کامیت‌شده لازم نیست.
+reference/
+!/engine/qa/reference/
+assets/psd/reference/
+engine/out/
+engine/qa/refstate/
