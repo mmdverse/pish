@@ -64,6 +64,7 @@ def page_size(template: dict[str, Any], dpi: int = DEFAULT_DPI) -> tuple[float, 
 
 PAGE_JS = r"""
 import {{ buildDocument }} from '/src/pdf/psd/document.js';
+import {{ fitWrappedText }} from '/src/pdf/psd/renderer.js';
 import {{ fontFacesFromBase, WEIGHT_FILES }} from '/src/pdf/psd/renderer.js';
 
 const fontsCss = await fontFacesFromBase('/assets/fonts');
@@ -93,7 +94,8 @@ const doc = buildDocument({{
   layersBase: '/assets/psd/layers',
   fontsCss,
   dpi: {dpi},
-  designState: {design_state}
+  designState: {design_state},
+  staticEndPage: {static_end_page}
 }});
 
 document.open();
@@ -102,6 +104,8 @@ document.close();
 
 await document.fonts.ready;
 await Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => {{ img.onload = r; img.onerror = r; }}))));
+
+fitWrappedText(document, doc.warnings);
 
 window.__render = {{
   warnings: doc.warnings,
@@ -135,6 +139,7 @@ def build_html(
     width=width,
     height=height,
     design_state=json.dumps(bool(design_state)),
+    static_end_page=json.dumps('/assets/templates/page_end.png'),
 )}
 </script>
 </body>

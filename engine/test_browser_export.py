@@ -45,8 +45,8 @@ def main() -> int:
 
     if errors:
         failures.append(f"خطای صفحه: {errors[:3]}")
-    # ۹ صفحه: قالب‌های ۰..۷ + ۱۰ (صفحهٔ نقشه فقط وقتی تصویری آپلود شده باشد)
-    if result["pages"] not in (9, 10):
+    # ۱۰ صفحه بدون نقشه (۰..۷ + درباره ما + END) و ۱۱ صفحه با نقشه
+    if result["pages"] not in (10, 11):
         failures.append(f"تعداد صفحات نامنتظر: {result['pages']}")
     if result["textNodes"] < 40:
         failures.append(f"گرهٔ متنی слишком کم: {result['textNodes']}")

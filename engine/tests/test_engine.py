@@ -147,12 +147,15 @@ def test_pdf_has_real_text(rendered_pdf: Path):
     import pymupdf
 
     doc = pymupdf.open(str(rendered_pdf))
-    assert doc.page_count == len(TEMPLATE_IDS)
+    # ۸ قالب پیش‌فاکتور + درباره ما (۱۰) + صفحهٔ پایانی ثابت (END)
+    assert doc.page_count == len(TEMPLATE_IDS) + 1
     total = sum(len(page.get_text().strip()) for page in doc)
     assert total > 2000, f"متن واقعی بسیار کم: {total} نویسه"
-    # هر صفحه باید متن واقعی داشته باشد، نه فقط تصویر
-    for index, page in enumerate(doc):
+    # همهٔ صفحه‌ها به‌جز صفحهٔ پایانیِ ثابت باید متن واقعی داشته باشند
+    for index, page in enumerate(doc[:-1]):
         assert len(page.get_text().strip()) > 20, f"صفحهٔ {index} متن ندارد"
+    end_page = doc[-1]
+    assert end_page.get_images(), "صفحهٔ پایانی تصویر ندارد"
     doc.close()
 
 
@@ -273,3 +276,69 @@ def test_pdf_embeds_every_weight_used(rendered_pdf: Path):
         "IRANSansX-Black",
     }
     assert expected.issubset(used), f"وزن‌های جاسازی‌نشده: {sorted(expected - used)}"
+
+
+
+@pytest.fixture(scope="session")
+def rendered_pdf_with_uploads(tmp_path_factory) -> Path:
+    """همان سند، این بار با نقشه و «تصاویر آپلودی رنگی» تا حضورشان قابل‌سنجش باشد."""
+    from camak_pdf import render
+    import base64
+    import io
+
+    from PIL import Image
+
+    tmp = tmp_path_factory.mktemp("uploads")
+    magenta = io.BytesIO()
+    Image.new("RGB", (240, 320), (255, 0, 255)).save(magenta, format="PNG")
+    url = "data:image/png;base64," + base64.b64encode(magenta.getvalue()).decode()
+
+    data = json.loads(FIXTURE_DATA.read_text(encoding="utf-8"))
+    data.update(planImage=url, panelImage=url, cabinImage=url)
+    out = tmp / "invoice-uploads.pdf"
+    info = render.render_pdf(TEMPLATE_IDS, data, out)
+    assert info["page_errors"] == [], info["page_errors"]
+    return out
+
+
+def test_pages_order_and_static_end_page(rendered_pdf: Path, rendered_pdf_with_uploads: Path):
+    """۱۰ صفحه بدون نقشه، ۱۱ صفحه با نقشه؛ درباره ما (۱۰) پیش از END ثابت."""
+    import pymupdf
+
+    base = pymupdf.open(str(rendered_pdf))
+    assert base.page_count == len(TEMPLATE_IDS) + 1, base.page_count  # ۰..۷ + ۱۰ + END
+    assert base[-1].get_images(), "صفحهٔ پایانی (END) باید تصویر ثابت داشته باشد"
+    base.close()
+
+    full = pymupdf.open(str(rendered_pdf_with_uploads))
+    assert full.page_count == len(TEMPLATE_IDS) + 2, full.page_count  # + نقشه
+    # صفحهٔ نهم (index 8) = نقشه: صفحه‌ای که فقط یک تصویر تمام‌صفحه دارد و متن ندارد
+    plan_page = full[8]
+    assert plan_page.get_images(), "صفحهٔ نقشه تصویر ندارد"
+    assert len(plan_page.get_text().strip()) < 5, "صفحهٔ نقشه نباید متن طرح داشته باشد"
+    assert full[-2].get_text().strip(), "صفحهٔ درباره ما باید متن واقعی داشته باشد"
+    assert full[-1].get_images(), "آخرین صفحه باید صفحهٔ ثابت END باشد"
+    full.close()
+
+
+def test_uploaded_images_land_in_the_document(rendered_pdf_with_uploads: Path):
+    """تصویر آپلودی باید واقعاً در جای خودش (صفحهٔ ۵ و ۶) دیده شود."""
+    import numpy as np
+    import pymupdf
+    from PIL import Image
+
+    # کادر جای‌گاه تصاویر در مختصات طرح (هم‌ارز UPLOAD_SLOTS)
+    # در سند، صفحات ۰..۷ به‌ترتیب قالب‌های ۰..۷ هستند ⇒ شاخص صفحه = شمارهٔ قالب
+    slots = {5: (598, 467, 1160, 2424), 6: (612, 554, 1824, 2376)}
+    doc = pymupdf.open(str(rendered_pdf_with_uploads))
+    for page_index, box in slots.items():
+        pix = doc[page_index].get_pixmap(matrix=pymupdf.Matrix(300 / 72, 300 / 72), alpha=False)
+        image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        scale = image.width / 2480
+        crop = np.asarray(
+            image.crop(tuple(int(v * scale) for v in box)), dtype=np.int16
+        )
+        magenta = (crop[:, :, 0] > 200) & (crop[:, :, 1] < 60) & (crop[:, :, 2] > 200)
+        share = float(magenta.mean())
+        assert share > 0.10, f"صفحهٔ {page_index + 1}: تصویر آپلودی دیده نمی‌شود (سهم {share:.2f})"
+    doc.close()

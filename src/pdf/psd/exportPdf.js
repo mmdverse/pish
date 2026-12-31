@@ -9,6 +9,7 @@
  */
 
 import { buildDocument } from './document.js';
+import { fitWrappedText } from './renderer.js';
 import { fontFacesFromBase } from './renderer.js';
 
 const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
@@ -68,7 +69,7 @@ export async function buildInvoiceHtml(invoice, { include, onProgress = () => {}
     data,
     layersBase: './assets/psd/layers',
     fontsCss,
-    include: [...templateIds, 'plan'],
+    include: [...templateIds, 'plan', 'end'],
     title: 'پیش‌فاکتور کاماک'
   });
   onProgress(90, 'چیدمان متن و لایه‌ها');
@@ -101,6 +102,13 @@ export async function printInvoicePdf(invoice, { onProgress = () => {} } = {}) {
     };
     check();
   });
+
+  // متن‌های دو‌سطری پس از چیدمان واقعی دوباره تنظیم می‌شوند (بدون بریدگی).
+  try {
+    fitWrappedText(frame.contentDocument || frame.contentWindow.document, warnings);
+  } catch (err) {
+    console.warn('fitWrappedText failed', err);
+  }
 
   onProgress(100, 'آمادهٔ چاپ');
   const win = frame.contentWindow;

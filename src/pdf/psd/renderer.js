@@ -467,6 +467,8 @@ export function renderTemplatePage(template, options = {}) {
   const base = options.layersBase || '../assets/psd/layers';
   const decide = options.decide || (() => undefined);
   const override = options.override || (() => undefined);
+  const hideIds = options.hideIds instanceof Set ? options.hideIds : new Set(options.hideIds || []);
+  const overlays = Array.isArray(options.overlays) ? options.overlays : [];
 
   const graphics = [];
   const texts = [];
@@ -474,6 +476,7 @@ export function renderTemplatePage(template, options = {}) {
   for (const item of flatten(template.layers)) {
     const { node } = item;
     if (node.kind === 'group') continue;
+    if (node.id && hideIds.has(node.id)) continue;
     const decision = decide(node, item);
     const visible = decision === undefined ? item.psdVisible : Boolean(decision);
     if (!visible) continue;
@@ -510,12 +513,20 @@ export function renderTemplatePage(template, options = {}) {
   return `<div class="psd-page" data-template="${template.id}" style="width:${widthPt}pt;height:${heightPt}pt">
     <div class="psd-canvas" style="left:${offsetX.toFixed(3)}pt;top:${offsetY.toFixed(3)}pt;width:${canvasW.toFixed(3)}pt;height:${canvasH.toFixed(3)}pt">
     ${graphics.join('\n')}
+    ${overlays.join('\n')}
     ${texts.join('\n')}
     </div>
   </div>`;
 }
 
-/** جایگزینی متن یک لایهٔ متنی با مقدار واقعی (یک خط، راست‌چین/چپ‌چین بر پایهٔ باند اصلی). */
+/**
+ * جایگزینی متن یک لایهٔ متنی با مقدار واقعی.
+ *
+ * همان روشِ خطوط ثابت به کار می‌رود (اندازه‌گیری با عنصر پنهان، لنگر روی باند
+ * جوهر PSD، خط پایه با همان کالیبراسیون) و علاوه بر آن اگر مقدار جدید از عرض
+ * باند پهن‌تر باشد، فونت به‌قدر لازم کوچک می‌شود تا روی برچسب/گرافیک همسایه
+ * نیفتد. کوچک‌شدن در warnings گزارش می‌شود.
+ */
 export function renderTextOverride(node, value, k, warnings) {
   const text = node.text;
   const line = (text.lines && text.lines[0]) || null;
@@ -524,54 +535,143 @@ export function renderTextOverride(node, value, k, warnings) {
     text: line.text,
     style: { font: 'IRANSansX-Regular', size: 45, cssColor: '#000000', tracking: 0 }
   };
-  const block = {
-    run: { text: String(value), style: run.style },
-    style: styleForRun({ ...run.style, text: String(value) }),
-    sizePx: Number(run.style.size) || 45
-  };
-  block.metrics = measureRun(String(value), block.style, block.sizePx, (k * 96) / 72);
-  const lineRtl = block.style.rtl;
+  const style = styleForRun({ ...run.style, text: String(value) });
+  const cssPerDesign = (k * 96) / 72;
+  const content = escapeHtml(String(value));
+  const bandWidth = Math.max(1, line.right - line.left);
+
+  let sizePx = Number(run.style.size) || 45;
+  let advance = measureAdvanceDom(content, style, sizePx, k);
+  const MIN_SCALE = 0.55;
+  const SINGLE_OK = 0.8; // زیر این نسبت، یک‌سطری خوانا نیست ⇒ دو سطر
+  let lines = 1;
+  if (advance > bandWidth * 1.005) {
+    const scaleSingle = bandWidth / advance;
+    if (scaleSingle >= SINGLE_OK) {
+      sizePx *= scaleSingle;
+      advance = measureAdvanceDom(content, style, sizePx, k);
+      warnings.push({
+        path: node.path,
+        message: `مقدار جایگزین از عرض طرح پهن‌تر بود؛ فونت تا ${(scaleSingle * 100).toFixed(0)}٪ کوچک شد.`,
+        value: String(value).slice(0, 40)
+      });
+    } else {
+      // دو سطر: کل عرض طراحی (۲×باند) را در اختیار می‌گیریم و به‌جای ریزکردن
+      // بی‌رویهٔ فونت، متن را می‌شکنیم تا از ستون طراحی بیرون نزند.
+      const scale = Math.max(MIN_SCALE, Math.min(1, (bandWidth * 2) / advance));
+      sizePx *= scale;
+      advance = measureAdvanceDom(content, style, sizePx, k);
+      lines = advance > bandWidth * 1.02 ? 2 : 1;
+      warnings.push({
+        path: node.path,
+        message:
+          lines > 1
+            ? `مقدار جایگزین در یک سطر جا نمی‌شد؛ در دو سطر و با فونت ${(scale * 100).toFixed(0)}٪ چیده شد.`
+            : `مقدار جایگزین از عرض طرح پهن‌تر بود؛ فونت تا ${(scale * 100).toFixed(0)}٪ کوچک شد.`,
+        value: String(value).slice(0, 40)
+      });
+      if (lines > 1 && advance > bandWidth * 2 * 1.02) {
+        warnings.push({
+          path: node.path,
+          message: 'مقدار جایگزین حتی در دو سطر هم از ستون طراحی پهن‌تر است و بریده می‌شود.',
+          value: String(value).slice(0, 40)
+        });
+      }
+    }
+  }
+
+  const metrics = measureRun(String(value), style, sizePx, cssPerDesign);
   const baseline =
-    (line.top + line.bottom) / 2 + (block.metrics.inkAscent - block.metrics.inkDescent) / 2;
-  const lineHeight = block.sizePx * 1.2;
+    (line.top + line.bottom) / 2 +
+    (metrics.inkAscent - metrics.inkDescent) / 2 +
+    BASELINE_BIAS_PX * sizePx;
+  const lineHeight = sizePx * 1.2;
   const baselineFromTop =
-    (lineHeight - (block.metrics.fontAscent + block.metrics.fontDescent)) / 2 +
-    block.metrics.fontAscent;
-  const topPx = baseline - baselineFromTop;
-  const leftPx = lineRtl
-    ? line.right - block.metrics.inkRight
-    : line.left + block.metrics.inkLeft;
-  const letterSpacing = (block.style.tracking / 1000) * block.sizePx;
+    (lineHeight - (metrics.fontAscent + metrics.fontDescent)) / 2 + metrics.fontAscent;
+  const topPx =
+    lines > 1
+      ? (line.top + line.bottom) / 2 - (lines * lineHeight) / 2 + BASELINE_BIAS_PX * sizePx * 0.5
+      : baseline - baselineFromTop;
+  const leftPx = lines > 1 || style.rtl ? line.right - (lines > 1 ? bandWidth : advance) : line.left;
+
+  const letterSpacing = (style.tracking / 1000) * sizePx;
   const css = [
     `left:${px(leftPx, k)}`,
     `top:${px(topPx, k)}`,
-    `font-size:${(block.sizePx * k).toFixed(3)}pt`,
+    `font-size:${(sizePx * k).toFixed(3)}pt`,
     `line-height:${(lineHeight * k).toFixed(3)}pt`,
-    `font-weight:${block.style.weight}`,
-    `color:${block.style.color}`,
+    `font-weight:${style.weight}`,
+    `color:${style.color}`,
     letterSpacing ? `letter-spacing:${(letterSpacing * k).toFixed(3)}pt` : '',
-    `direction:${lineRtl ? 'rtl' : 'ltr'}`
+    `direction:${style.rtl ? 'rtl' : 'ltr'}`,
+    lines > 1 ? `width:${px(bandWidth, k)}` : '',
+    lines > 1 ? 'white-space:normal' : '',
+    lines > 1 ? `text-align:${style.rtl ? 'right' : 'left'}` : '',
+    lines > 1 ? `max-height:${px(lines * lineHeight, k)}` : '',
+    lines > 1 ? 'overflow:hidden' : ''
   ]
     .filter(Boolean)
     .join(';');
-  return `<div class="psd-text" style="${css}">${escapeHtml(String(value))}</div>`;
+  const attrs = lines > 1 ? ` data-lines="${lines}" data-maxh="${px(lines * lineHeight, k)}"` : '';
+  return `<div class="psd-text"${attrs} style="${css}">${content}</div>`;
+}
+
+/**
+ * تصحیح پس از چیدمان برای متن‌های دو‌سطری.
+ *
+ * تخمین تعداد سطر با اندازه‌گیری پیشروی است؛ اگر Chromium سطر بیشتری شکست،
+ * فونت را پله‌پله کوچک می‌کنیم تا دقیقاً در همان تعداد سطرِ پیش‌بینی‌شده جا شود
+ * (وگرنه متنِ اضافه بریده می‌شود).
+ */
+export function fitWrappedText(root = document, warnings = null) {
+  const scope = root && root.querySelectorAll ? root : document;
+  scope.querySelectorAll('.psd-text[data-lines]').forEach((el) => {
+    // data-maxh بر حسب pt است؛ scrollHeight بر حسب px CSS (۹۶dpi) ⇒ تبدیل لازم است
+    const maxH = parseFloat(el.dataset.maxh || '0') * (96 / 72);
+    if (!maxH) return;
+    let size = parseFloat(el.style.fontSize) || 12;
+    for (let i = 0; i < 8 && el.scrollHeight > maxH + 0.5; i += 1) {
+      const ratio = Math.max(0.7, maxH / el.scrollHeight);
+      size *= Math.min(0.96, ratio);
+      el.style.fontSize = `${size.toFixed(3)}pt`;
+    }
+    if (el.scrollHeight > maxH + 0.5 && warnings) {
+      warnings.push({
+        path: el.closest('.psd-page')?.dataset.template || '',
+        message: 'متن دو‌سطری در کادر خود جا نشد و بریده شد.',
+        value: el.textContent.slice(0, 40)
+      });
+    }
+  });
 }
 
 /** CSS مشترک صفحه‌ها + فونت‌ها. */
 export function baseStyles(fontFacesCss = '') {
   return `${fontFacesCss}
-  @page { size: ${PAGE_PT.width}pt ${PAGE_PT.height}pt; margin: 0 }
-  html, body { margin: 0; padding: 0; background: #fff }
+  @page { size: A4 portrait; margin: 0 }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    /* رنگ‌های طراحی (زرد/خاکستری) در چاپ حذف نشوند */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .psd-page {
     position: relative;
     overflow: hidden;
     background: #fff;
     page-break-after: always;
     break-after: page;
+    /* اندازهٔ قطعی صفحه تا در هر کاغذی (A4/Letter) بدون کشیدگی چاپ شود */
+    width: 210mm;
+    height: 297mm;
+    break-inside: avoid;
   }
   .psd-page:last-child { page-break-after: auto; break-after: auto }
   .psd-canvas { position: absolute; overflow: hidden }
   .psd-layer { position: absolute; display: block; }
+  .psd-upload { position: absolute; object-fit: contain; background: #fff; }
   .psd-text {
     position: absolute;
     /* فاصله‌های تکراری طرح باید حفظ شوند؛ Photoshop آن‌ها را برای هم‌ترازی
@@ -584,7 +684,10 @@ export function baseStyles(fontFacesCss = '') {
     margin: 0;
     padding: 0;
   }
-  @media print { .psd-page { box-shadow: none } }`;
+  @media print {
+    .psd-page { box-shadow: none }
+    html, body { width: 210mm }
+  }`;
 }
 
 /** فونت‌ها را به‌صورت base64 برای چاپ/PDF آماده می‌کند (بدون وابستگی به فونت نصب‌شده). */
