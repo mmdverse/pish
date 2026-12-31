@@ -342,3 +342,80 @@ def test_uploaded_images_land_in_the_document(rendered_pdf_with_uploads: Path):
         share = float(magenta.mean())
         assert share > 0.10, f"صفحهٔ {page_index + 1}: تصویر آپلودی دیده نمی‌شود (سهم {share:.2f})"
     doc.close()
+
+
+# ─────────────────── ویرایش دستی چیدمان (patch) ───────────────────
+
+
+@pytest.fixture(scope="session")
+def rendered_pdf_with_edits(tmp_path_factory, data: dict) -> Path:
+    """همان دادهٔ نمونه، اما با یک patch دستی: جابه‌جایی نام مشتری و یک متن دستی."""
+    from camak_pdf import render  # noqa: PLC0415
+
+    out = tmp_path_factory.mktemp("edits") / "edits.pdf"
+    edits = {
+        "version": 1,
+        "pages": {
+            "0": {
+                "layers": {
+                    "L10": {"dy": 300, "fontSize": 120, "weight": 900},  # نام مشتری
+                    "L9": {"text": "پروژهٔ دستی", "align": "left"},  # متن جایگزین دستی
+                    "L6": {"hidden": True},  # برچسب «پروژه:» پنهان
+                }
+            }
+        },
+    }
+    render.render_pdf(list(TEMPLATE_IDS), data, out, edits=edits)
+    return out
+
+
+def _span_y(pdf_path: Path, needle: str) -> float | None:
+    import pymupdf  # noqa: PLC0415
+
+    with pymupdf.open(pdf_path) as doc:
+        for page in doc:
+            for block in page.get_text("dict")["blocks"]:
+                for line in block.get("lines", []):
+                    for span in line.get("spans", []):
+                        if needle in span["text"]:
+                            return span["bbox"][1]
+    return None
+
+
+def test_layout_edits_move_text_and_keep_page_count(rendered_pdf: Path, rendered_pdf_with_edits: Path):
+    import pymupdf  # noqa: PLC0415
+
+    with pymupdf.open(rendered_pdf) as a, pymupdf.open(rendered_pdf_with_edits) as b:
+        assert b.page_count == a.page_count, "ویرایش دستی نباید تعداد صفحات را عوض کند"
+        assert (b[0].rect.width, b[0].rect.height) == (a[0].rect.width, a[0].rect.height)
+
+    before = _span_y(rendered_pdf, "شاکری")
+    after = _span_y(rendered_pdf_with_edits, "شاکری")
+    assert before is not None and after is not None
+    # ۳۰۰ پیکسل سند ≈ ۷۲ پوینت پایین‌تر
+    assert after - before > 40, f"متن جابه‌جا نشد (before={before}, after={after})"
+
+
+def test_layout_edits_manual_text_and_hidden_layer(rendered_pdf: Path, rendered_pdf_with_edits: Path):
+    """متن استخراج‌شدهٔ PDF به ترتیب بصری (bidi) است؛ پس کلمه‌به‌کلمه سنجیده می‌شود."""
+    import pymupdf  # noqa: PLC0415
+
+    page_base = pymupdf.open(rendered_pdf)[0].get_text()
+    page_edit = pymupdf.open(rendered_pdf_with_edits)[0].get_text()
+
+    assert "دستی" in page_edit, "متن دستی در PDF نیامد"
+    assert "الغدیر" in page_base and "الغدیر" not in page_edit, "مقدار فرم باید با متن دستی جایگزین شود"
+
+    # لایهٔ پنهان‌شده: برچسب «پــــــروژه:» کشیده‌هایش (U+0640) باید کمتر شده باشد
+    tatweel = "\u0640"
+    assert page_base.count(tatweel) - page_edit.count(tatweel) >= 4, "لایهٔ پنهان‌شده هنوز در PDF هست"
+
+
+def test_layout_edits_do_not_touch_other_pages(rendered_pdf: Path, rendered_pdf_with_edits: Path):
+    import pymupdf  # noqa: PLC0415
+
+    with pymupdf.open(rendered_pdf) as a, pymupdf.open(rendered_pdf_with_edits) as b:
+        # صفحهٔ ۲ (اندیس ۱) ویرایش نشده است ⇒ متنش باید یکسان باشد
+        assert a[1].get_text().strip() == b[1].get_text().strip()
+        # صفحهٔ END ثابت است
+        assert a[a.page_count - 1].get_text().strip() == b[b.page_count - 1].get_text().strip()

@@ -95,7 +95,8 @@ const doc = buildDocument({{
   fontsCss,
   dpi: {dpi},
   designState: {design_state},
-  staticEndPage: {static_end_page}
+  staticEndPage: {static_end_page},
+  edits: {edits_json}
 }});
 
 document.open();
@@ -123,6 +124,7 @@ def build_html(
     out_path: Path | None = None,
     *,
     design_state: bool = False,
+    edits: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     templates = {tid: load_template(tid) for tid in template_ids}
     primary = templates[template_ids[0]]
@@ -140,6 +142,7 @@ def build_html(
     height=height,
     design_state=json.dumps(bool(design_state)),
     static_end_page=json.dumps('/assets/templates/page_end.png'),
+    edits_json=json.dumps(edits or None, ensure_ascii=False),
 )}
 </script>
 </body>
@@ -163,6 +166,7 @@ def render_pdf(
     screenshot_dir: Path | None = None,
     html_out: Path | None = None,
     design_state: bool = False,
+    edits: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
 
@@ -173,7 +177,7 @@ def render_pdf(
         staging_dir = Path(root) / "engine" / "out" / ".stage"
         staging_dir.mkdir(parents=True, exist_ok=True)
         staging = staging_dir / f"{out_pdf.stem}.html"
-        info = build_html(template_ids, data, dpi, staging, design_state=design_state)
+        info = build_html(template_ids, data, dpi, staging, design_state=design_state, edits=edits)
         width, height = info["size"]
         url = f"http://127.0.0.1:{port}/{staging.relative_to(root).as_posix()}"
         with sync_playwright() as pw:

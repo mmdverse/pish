@@ -12,12 +12,15 @@
 import { buildPlan } from './plan.js';
 import { bindingFor } from './bindings.js';
 import { renderTemplatePage, baseStyles, DEFAULT_DPI, FONT_STACK } from './renderer.js';
+import { editsForPage } from './edits.js';
 
 /** ترتیب صفحات پیش‌فاکتور کاماک (عددی = شمارهٔ قالب PSD). */
 export const PAGE_ORDER = ['0', '1', '2', '3', '4', '5', '6', '7', 'plan', '10', 'end'];
 
 /** صفحهٔ پایانی ثابت (PSD آن در دست نیست؛ همان تصویر تأییدشدهٔ نسخهٔ قبلی). */
-export const STATIC_END_PAGE = './assets/templates/page_end.png';
+/* مسیرها بر پایهٔ خودِ ماژول تا مستقل از آدرس صفحه باشند (برنامه، ویرایشگر، iframe چاپ). */
+const ASSETS_ROOT = new URL('../../../assets/', import.meta.url).pathname.replace(/\/$/, '');
+export const STATIC_END_PAGE = `${ASSETS_ROOT}/templates/page_end.png`;
 
 /**
  * جای‌گاه تصاویر آپلودی در قالب‌ها (مختصات طرح PSD).
@@ -92,11 +95,13 @@ export function buildDocument(opts) {
   const data = opts.data || {};
   const dpi = opts.dpi || DEFAULT_DPI;
   const include = opts.include || PAGE_ORDER;
-  const layersBase = opts.layersBase || '../assets/psd/layers';
+  const layersBase = opts.layersBase || `${ASSETS_ROOT}/psd/layers`;
   const warnings = [];
   const reports = [];
   const pages = [];
   const staticEndPage = opts.staticEndPage || data.endPageImage || STATIC_END_PAGE;
+  // ویرایش‌های دستی چیدمان (از «ویرایشگر طرح») — شکل: {version, pages:{id:{layers:{...}}}}
+  const layoutEdits = opts.edits || null;
 
   const uploads = opts.uploads || {
     ...(data.panelImage ? { 5: data.panelImage } : {}),
@@ -143,7 +148,9 @@ export function buildDocument(opts) {
         decide: plan.decide,
         override: plan.override,
         hideIds: hideIds || undefined,
-        overlays
+        overlays,
+        // ویرایش دستی چیدمان (پنل ویرایشگر) — اگر نباشد خروجی خودکار است
+        edits: layoutEdits ? editsForPage(layoutEdits, template.id) : undefined
       })
     );
   }

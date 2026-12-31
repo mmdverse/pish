@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>harness — ویرایشگر چیدمان</title>
+<style>
+  body { font-family: Tahoma, sans-serif; margin: 0; }
+  #log { padding: 8px; font-size: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="log">…</div>
+<script type="module">
+  import { openDesignEditor } from '/src/app/designEditor.js';
+  import { buildInvoiceHtml } from '/src/pdf/psd/exportPdf.js';
+
+  const log = (msg) => {
+    const box = document.getElementById('log');
+    box.textContent += `\n${msg}`;
+  };
+
+  window.__saved = null;
+  window.__printed = null;
+
+  window.__openEditor = async (edits = null) => {
+    const data = await (await fetch('/engine/data/sample_invoice.json')).json();
+    const invoice = {
+      id: 'QA',
+      createdAt: new Date().toISOString(),
+      inputs: data,
+      result: { summary: { grandTotal: 1586300000 }, meta: {} },
+      files: {}
+    };
+    window.__editor = await openDesignEditor({
+      invoice,
+      edits,
+      onSave: (next) => {
+        window.__saved = next;
+        log(`saved ${JSON.stringify(next).length} bytes`);
+      },
+      onClose: (next) => {
+        window.__saved = next;
+      },
+      onPrint: async (next) => {
+        const doc = await buildInvoiceHtml({ ...invoice, layoutEdits: next });
+        window.__printed = {
+          pages: (doc.html.match(/class="psd-page"/g) || []).length,
+          warnings: doc.warnings.length
+        };
+      }
+    });
+    return true;
+  };
+
+  window.__ready = true;
+  log('ready');
+</script>
+</body>
+</html>

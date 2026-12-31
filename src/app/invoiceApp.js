@@ -3,6 +3,7 @@ import { loadSettings, saveSettings, resetSettings, loadInvoices, saveInvoice, d
 import { exportInvoiceToExcel } from '../excel/exporter.js';
 import { generateInvoicePDF } from '../pdf/generator.js';
 import { printInvoicePdf } from '../pdf/psd/exportPdf.js';
+import { normalizeEdits, hasEdits } from '../pdf/psd/edits.js';
 
 /* ?v=263 — PDF از موتور PSD (متن واقعی + فونت جاسازی‌شده).
    مسیر قدیمی (رستر روی PNG) به‌عنوان پشتیبان باقی می‌ماند تا اگر قالب/فونت
@@ -118,6 +119,11 @@ export function createInvoiceApp(options = {}) {
     panelImage: null,
     planImage: null
   };
+
+  /* ?v=267 — ویرایش چیدمان: patch کوچکی که روی قالب‌ها می‌نشیند و همراه خودِ
+     پیش‌فاکتور ذخیره می‌شود. برای پیش‌فاکتور ذخیره‌شده در بایگانی، همین مقدار
+     در رکورد `layoutEdits` نگه داشته می‌شود. */
+  let layoutEdits = normalizeEdits({});
 
   const REQUIRED_FIELDS = ['location', 'capacity', 'stops', 'floorToFloor'];
 
@@ -3054,6 +3060,8 @@ export function createInvoiceApp(options = {}) {
     const inv = loadInvoices().find((x) => x.id === id);
     if (!inv) return;
     currentInputs = { ...buildInitialInputs(), ...withLegacyRail(structuredClone(inv.inputs)) };
+    // ویرایش چیدمانِ همان پیش‌فاکتور همراه آن بارگذاری می‌شود
+    layoutEdits = normalizeEdits(inv.layoutEdits || {});
     if (inv.settingsSnapshot) settings = structuredClone(inv.settingsSnapshot);
     syncUiRatesFromSettings();
     renderForm();
@@ -3083,6 +3091,7 @@ export function createInvoiceApp(options = {}) {
               <td style="display:flex;gap:0.4rem;flex-wrap:nowrap;">              <button class="btn" style="padding:0.25rem 0.6rem;font-size:0.8rem;background:var(--camac-yellow);color:#191400;font-weight:800;" data-view-id="${inv.id}">مشاهده</button>
                 <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;" data-pdf-id="${inv.id}">PDF</button>
                 <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;" data-xls-id="${inv.id}">Excel</button>
+                <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;" data-layout-id="${inv.id}" title="ویرایش چیدمان همین پیش‌فاکتور">چیدمان</button>
                 <button class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.8rem;color:#dc2626;" data-del-id="${inv.id}">حذف</button></td>
               <td style="font-size:0.78rem;">${inv.id}</td>
               <td>${escapeHtml(inv.inputs.projectName || '-')}</td>
@@ -3103,6 +3112,20 @@ export function createInvoiceApp(options = {}) {
       btn.onclick = () => {
         const inv = loadInvoices().find((x) => x.id === btn.dataset.pdfId);
         if (inv) exportInvoicePDF(inv);
+      };
+    });
+    container.querySelectorAll('[data-layout-id]').forEach((btn) => {
+      btn.onclick = () => {
+        const inv = loadInvoices().find((x) => x.id === btn.dataset.layoutId);
+        if (!inv) return;
+        openLayoutEditor(inv, (next) => {
+          const list = loadInvoices();
+          const index = list.findIndex((x) => x.id === inv.id);
+          if (index >= 0) {
+            list[index].layoutEdits = next;
+            saveInvoice(list[index]);
+          }
+        });
       };
     });
     container.querySelectorAll('[data-xls-id]').forEach((btn) => {
@@ -3323,7 +3346,8 @@ export function createInvoiceApp(options = {}) {
       inputs: structuredClone(currentInputs),
       settingsSnapshot: structuredClone(settings),
       result: structuredClone(lastResult),
-      files: structuredClone(uploadedFiles)
+      files: structuredClone(uploadedFiles),
+      layoutEdits: structuredClone(layoutEdits)
     };
     saveInvoice(record);
     alert(`پیش‌فاکتور با شماره ${id} با موفقیت ذخیره شد.`);
@@ -3338,6 +3362,50 @@ export function createInvoiceApp(options = {}) {
     });
   };
 
+  /* ?v=267 — بازکردن «ویرایشگر چیدمان» (مینی‌فتوشاپ روی همان سند چاپی). */
+  async function openLayoutEditor(invoiceOverride = null, persist = null) {
+    const prog = roleEl('pdf-progress');
+    const invoice =
+      invoiceOverride || {
+        id: 'LIVE',
+        createdAt: new Date().toISOString(),
+        inputs: buildPdfInputs(),
+        result: lastResult,
+        files: uploadedFiles,
+        layoutEdits
+      };
+    if (prog) prog.textContent = 'در حال بازکردن ویرایشگر چیدمان…';
+    try {
+      const { openDesignEditor } = await import('./designEditor.js');
+      const save = (next) => {
+        if (persist) persist(next);
+        else layoutEdits = next;
+        invoice.layoutEdits = next;
+      };
+      await openDesignEditor({
+        invoice,
+        edits: invoice.layoutEdits || normalizeEdits({}),
+        onSave: save,
+        onClose: save,
+        onPrint: async (next) => {
+          save(next);
+          await exportInvoicePDF({ ...invoice, layoutEdits: next });
+        },
+        onChange: (next) => {
+          save(next);
+        }
+      });
+      if (prog) prog.textContent = hasEdits(invoice.layoutEdits) ? 'ویرایش چیدمان ذخیره شد.' : 'ویرایشگر بسته شد.';
+    } catch (error) {
+      console.error(error);
+      if (prog) prog.textContent = `بازکردن ویرایشگر ناموفق بود: ${error.message}`;
+      alert(`بازکردن ویرایشگر چیدمان ناموفق بود:\n${error.message}`);
+    }
+  }
+
+  const editLayoutBtn = roleEl('btn-edit-layout');
+  if (editLayoutBtn) editLayoutBtn.onclick = () => openLayoutEditor();
+
   roleEl('btn-export-pdf').onclick = async () => {
     const prog = roleEl('pdf-progress');
     prog.textContent = 'در حال ساخت صفحات از قالب‌های PSD...';
@@ -3346,7 +3414,8 @@ export function createInvoiceApp(options = {}) {
       createdAt: new Date().toISOString(),
       inputs: buildPdfInputs(),
       result: lastResult,
-      files: uploadedFiles
+      files: uploadedFiles,
+      layoutEdits
     }, (pct, label) => {
       prog.textContent = `${label || 'در حال آماده‌سازی'}${pct ? ` — ${pct}%` : ''}`;
     });

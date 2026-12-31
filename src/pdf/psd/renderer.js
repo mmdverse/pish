@@ -54,6 +54,94 @@ export const WEIGHT_FILES = Object.entries(WEIGHT_MAP)
   .map(([name, def]) => ({ weight: def.weight, name, file: `${name}.ttf` }))
   .sort((a, b) => a.weight - b.weight);
 
+/* ───────────────────────── کمکی‌های ویرایش چیدمان ───────────────────────── */
+
+/** نام رسمی فونت برای یک وزن CSS (برای ویرایش دستی ضخامت). */
+export function fontForWeight(weight, fallback = 'IRANSansX-Regular') {
+  const wanted = Number(weight);
+  if (!Number.isFinite(wanted)) return fallback;
+  const match = Object.entries(WEIGHT_MAP).find(([, def]) => def.exact && def.weight === wanted);
+  return match ? match[0] : fallback;
+}
+
+/** CSS جابه‌جایی/مقیاس یک لایهٔ ویرایش‌شده (واحد: پوینت کاغذ). */
+function editTransformCss(edit, k) {
+  if (!edit) return '';
+  const dx = Number(edit.dx) || 0;
+  const dy = Number(edit.dy) || 0;
+  const scale = Number(edit.scale) || 1;
+  const parts = [];
+  if (dx || dy) parts.push(`translate(${px(dx, k)}, ${px(dy, k)})`);
+  if (scale !== 1) parts.push(`scale(${scale.toFixed(4)})`);
+  return parts.length ? `transform:${parts.join(' ')};transform-origin:center center` : '';
+}
+
+/** استایل لایهٔ متنی پس از ویرایش دستی (اندازه/وزن/رنگ/tracking). */
+function styleWithEdit(baseStyle, edit) {
+  if (!edit) return baseStyle;
+  const next = { ...baseStyle };
+  if (edit.fontSize !== undefined) next.size = Number(edit.fontSize);
+  if (edit.weight !== undefined) next.font = fontForWeight(edit.weight, baseStyle.font);
+  if (edit.color !== undefined) {
+    next.cssColor = edit.color;
+    next.color = edit.color;
+  }
+  if (edit.tracking !== undefined) next.tracking = Number(edit.tracking);
+  return next;
+}
+
+/**
+ * گرهٔ متنی را با ویرایش دستی بازمی‌سازد.
+ * اگر متن عوض شده باشد، لایه به یک خط جدید با همان باند (پوشای همهٔ خطوط) و
+ * همان استایل تبدیل می‌شود؛ در غیر این صورت فقط استایل ران‌ها ویرایش می‌شود.
+ */
+export function nodeWithEdit(node, edit) {
+  if (!edit || !node || !node.text || !node.text.lines || !node.text.lines.length) return node;
+  const text = node.text;
+  const lines = text.lines;
+
+  if (typeof edit.text === 'string') {
+    const firstRun = (lines[0].runs && lines[0].runs[0]) || null;
+    const baseStyle = (firstRun && firstRun.style) || {};
+    const style = styleWithEdit(baseStyle, edit);
+    const left = Math.min(...lines.map((l) => l.left));
+    const right = Math.max(...lines.map((l) => l.right));
+    const top = Math.min(...lines.map((l) => l.top));
+    const bottom = Math.max(...lines.map((l) => l.bottom));
+    const line = {
+      index: 0,
+      text: edit.text,
+      left,
+      right,
+      top,
+      bottom,
+      width: right - left,
+      height: bottom - top,
+      runs: [{ text: edit.text, style }]
+    };
+    return {
+      ...node,
+      editAlign: edit.align,
+      text: { ...text, raw: edit.text, paragraphs: [edit.text], lines: [line] }
+    };
+  }
+
+  return {
+    ...node,
+    editAlign: edit.align,
+    text: {
+      ...text,
+      lines: lines.map((line) => ({
+        ...line,
+        runs: (line.runs && line.runs.length
+          ? line.runs
+          : [{ text: line.text, style: {} }]
+        ).map((run) => ({ ...run, style: styleWithEdit(run.style || {}, edit) }))
+      }))
+    }
+  };
+}
+
 const RTL_RE = /[\u0600-\u06FF\u0750-\u077F\u200c]/;
 
 export function isRtlText(text) {
@@ -302,7 +390,7 @@ function styleForRun(run) {
  * یک خط متن را به یک یا چند div (به‌ازای هر ران استایل) تبدیل می‌کند و
  * مختصات را طوری می‌چیند که جوهر متن روی باند PSD بیفتد.
  */
-function layoutLine(line, k, warnings, path, layerInfo) {
+function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs = '') {
   const runs = (line.runs && line.runs.length
     ? line.runs
     : [{ text: line.text, style: { font: 'IRANSansX-Regular', size: 45, cssColor: '#000000', tracking: 0 } }]
@@ -378,9 +466,17 @@ function layoutLine(line, k, warnings, path, layerInfo) {
   const bandWidth = line.right - line.left;
   const spaceCount = (line.text.match(/ /g) || []).length;
   const delta = bandWidth - advancePx;
-  const wordSpacingPx = spaceCount > 0 && Math.abs(delta) > 0.5 ? delta / spaceCount : 0;
+  const alignOverride = (layerInfo && layerInfo.align) || null;
+  const wordSpacingPx =
+    !alignOverride && spaceCount > 0 && Math.abs(delta) > 0.5 ? delta / spaceCount : 0;
   let leftPx;
-  if (wordSpacingPx) {
+  if (alignOverride === 'center') {
+    leftPx = (line.left + line.right) / 2 - advancePx / 2;
+  } else if (alignOverride === 'right') {
+    leftPx = line.right - advancePx;
+  } else if (alignOverride === 'left') {
+    leftPx = line.left;
+  } else if (wordSpacingPx) {
     leftPx = line.left;
   } else if (anchor.mode === 'center') {
     // پاراگراف وسط‌چین: مرکز باند جوهر PSD
@@ -409,11 +505,12 @@ function layoutLine(line, k, warnings, path, layerInfo) {
     `color:${style.color}`,
     letterSpacing ? `letter-spacing:${(letterSpacing * k).toFixed(3)}pt` : '',
     wordSpacingPx ? `word-spacing:${(wordSpacingPx * k).toFixed(3)}pt` : '',
-    `direction:${style.rtl ? 'rtl' : 'ltr'}`
+    `direction:${style.rtl ? 'rtl' : 'ltr'}`,
+    extraCss
   ]
     .filter(Boolean)
     .join(';');
-  return `<div class="psd-text" style="${css}">${inner}</div>`;
+  return `<div class="psd-text"${dataAttrs} style="${css}">${inner}</div>`;
 }
 
 function layerLayoutInfo(node) {
@@ -434,11 +531,16 @@ function layerLayoutInfo(node) {
   };
 }
 
-function renderTextField(node, k, warnings) {
+function renderTextField(node, k, warnings, edit = null) {
   const text = node.text;
   if (!text || !text.lines || !text.lines.length) return '';
   const info = layerLayoutInfo(node);
-  return text.lines.map((line) => layoutLine(line, k, warnings, node.path, info)).join('');
+  if (node.editAlign) info.align = node.editAlign;
+  const extraCss = editTransformCss(edit, k);
+  const attrs = ` data-layer-id="${node.id || ''}" data-kind="text" data-path="${escapeHtml(node.path || '')}"`;
+  return text.lines
+    .map((line) => layoutLine(line, k, warnings, node.path, info, extraCss, attrs))
+    .join('');
 }
 
 /**
@@ -473,20 +575,28 @@ export function renderTemplatePage(template, options = {}) {
   const graphics = [];
   const texts = [];
 
+  // ویرایش‌های دستی این صفحه (پنل «ویرایش چیدمان»): روی شناسهٔ لایه می‌نشینند
+  const edits = options.edits && options.edits.layers ? options.edits.layers : {};
+
   for (const item of flatten(template.layers)) {
     const { node } = item;
     if (node.kind === 'group') continue;
     if (node.id && hideIds.has(node.id)) continue;
+    const edit = (node.id && edits[node.id]) || null;
+    if (edit && edit.hidden) continue;
     const decision = decide(node, item);
     const visible = decision === undefined ? item.psdVisible : Boolean(decision);
     if (!visible) continue;
 
     if (node.kind === 'type') {
-      const replaced = override(node, item);
+      const edited = edit ? nodeWithEdit(node, edit) : node;
+      // متن دستی کاربر بر مقدار فرم اولویت دارد (بازنشانی لایه آن را برمی‌گرداند)
+      const manual = edit && typeof edit.text === 'string' ? edit.text : undefined;
+      const replaced = manual !== undefined ? manual : override(edited, item);
       if (replaced !== undefined && replaced !== null) {
-        texts.push(renderTextOverride(node, replaced, k, warnings));
+        texts.push(renderTextOverride(edited, replaced, k, warnings, edit));
       } else {
-        texts.push(renderTextField(node, k, warnings));
+        texts.push(renderTextField(edited, k, warnings, edit));
       }
       continue;
     }
@@ -494,20 +604,29 @@ export function renderTemplatePage(template, options = {}) {
     const [x0, y0, x1, y1] = node.bbox;
     if (x1 <= x0 || y1 <= y0) continue;
     const asset = item.node.asset || null;
-    const src = asset
-      ? `${base.replace(/\/$/, '')}/${template.id}/${asset}`
-      : layerAssetUrl(base, template.id, `o${String(node.order || 0).padStart(3, '0')}.png`);
+    const replacedSrc = edit && edit.image ? edit.image : null;
+    const src = replacedSrc
+      ? replacedSrc
+      : asset
+        ? `${base.replace(/\/$/, '')}/${template.id}/${asset}`
+        : layerAssetUrl(base, template.id, `o${String(node.order || 0).padStart(3, '0')}.png`);
+    const opacity = edit && edit.opacity !== undefined ? Number(edit.opacity) : node.opacity;
     const style = [
       `left:${px(x0, k)}`,
       `top:${px(y0, k)}`,
       `width:${px(x1 - x0, k)}`,
       `height:${px(y1 - y0, k)}`,
-      node.opacity !== undefined && node.opacity < 1 ? `opacity:${node.opacity}` : '',
-      node.blendMode === 'MULTIPLY' ? 'mix-blend-mode:multiply' : ''
+      opacity !== undefined && opacity < 1 ? `opacity:${opacity}` : '',
+      node.blendMode === 'MULTIPLY' ? 'mix-blend-mode:multiply' : '',
+      replacedSrc ? `object-fit:${(edit && edit.fit) || 'contain'};background:#fff` : '',
+      editTransformCss(edit, k)
     ]
       .filter(Boolean)
       .join(';');
-    graphics.push(`<img class="psd-layer" src="${src}" style="${style}" alt="" />`);
+    graphics.push(
+      `<img class="psd-layer" data-layer-id="${node.id || ''}" data-kind="image"` +
+        ` data-path="${escapeHtml(node.path || '')}" src="${src}" style="${style}" alt="" />`
+    );
   }
 
   return `<div class="psd-page" data-template="${template.id}" style="width:${widthPt}pt;height:${heightPt}pt">
@@ -527,7 +646,7 @@ export function renderTemplatePage(template, options = {}) {
  * باند پهن‌تر باشد، فونت به‌قدر لازم کوچک می‌شود تا روی برچسب/گرافیک همسایه
  * نیفتد. کوچک‌شدن در warnings گزارش می‌شود.
  */
-export function renderTextOverride(node, value, k, warnings) {
+export function renderTextOverride(node, value, k, warnings, edit = null) {
   const text = node.text;
   const line = (text.lines && text.lines[0]) || null;
   if (!line) return '';
@@ -545,7 +664,9 @@ export function renderTextOverride(node, value, k, warnings) {
   const MIN_SCALE = 0.55;
   const SINGLE_OK = 0.8; // زیر این نسبت، یک‌سطری خوانا نیست ⇒ دو سطر
   let lines = 1;
-  if (advance > bandWidth * 1.005) {
+  // اگر کاربر خودش اندازهٔ فونت را تعیین کرده، همان حاکم است و ما کوچکش نمی‌کنیم.
+  const explicitSize = Boolean(edit && edit.fontSize !== undefined);
+  if (!explicitSize && advance > bandWidth * 1.005) {
     const scaleSingle = bandWidth / advance;
     if (scaleSingle >= SINGLE_OK) {
       sizePx *= scaleSingle;
@@ -592,7 +713,11 @@ export function renderTextOverride(node, value, k, warnings) {
     lines > 1
       ? (line.top + line.bottom) / 2 - (lines * lineHeight) / 2 + BASELINE_BIAS_PX * sizePx * 0.5
       : baseline - baselineFromTop;
-  const leftPx = lines > 1 || style.rtl ? line.right - (lines > 1 ? bandWidth : advance) : line.left;
+  const alignOverride = node.editAlign || null;
+  let leftPx = lines > 1 || style.rtl ? line.right - (lines > 1 ? bandWidth : advance) : line.left;
+  if (alignOverride === 'center') leftPx = (line.left + line.right) / 2 - (lines > 1 ? bandWidth / 2 : advance / 2);
+  else if (alignOverride === 'left') leftPx = line.left;
+  else if (alignOverride === 'right') leftPx = line.right - (lines > 1 ? bandWidth : advance);
 
   const letterSpacing = (style.tracking / 1000) * sizePx;
   const css = [
@@ -608,11 +733,13 @@ export function renderTextOverride(node, value, k, warnings) {
     lines > 1 ? 'white-space:normal' : '',
     lines > 1 ? `text-align:${style.rtl ? 'right' : 'left'}` : '',
     lines > 1 ? `max-height:${px(lines * lineHeight, k)}` : '',
-    lines > 1 ? 'overflow:hidden' : ''
+    lines > 1 ? 'overflow:hidden' : '',
+    editTransformCss(edit, k)
   ]
     .filter(Boolean)
     .join(';');
-  const attrs = lines > 1 ? ` data-lines="${lines}" data-maxh="${px(lines * lineHeight, k)}"` : '';
+  const wrapAttrs = lines > 1 ? ` data-lines="${lines}" data-maxh="${px(lines * lineHeight, k)}"` : '';
+  const attrs = `${wrapAttrs} data-layer-id="${node.id || ''}" data-kind="text" data-path="${escapeHtml(node.path || '')}"`;
   return `<div class="psd-text"${attrs} style="${css}">${content}</div>`;
 }
 

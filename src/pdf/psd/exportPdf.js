@@ -40,10 +40,17 @@ export function invoiceToPsdData(invoice) {
   };
 }
 
+/* مسیر دارایی‌ها بر پایهٔ خودِ ماژول (نه آدرس صفحه) تا از هر مسیری کار کند —
+   هم در برنامه، هم در ویرایشگر و هم در iframe چاپ. */
+export const ASSET_ROOT = new URL('../../../assets/', import.meta.url).pathname.replace(/\/$/, '');
+export const LAYERS_BASE = `${ASSET_ROOT}/psd/layers`;
+export const FONTS_BASE = `${ASSET_ROOT}/fonts`;
+export const TEMPLATES_BASE = `${ASSET_ROOT}/psd/templates`;
+
 async function loadTemplates(ids) {
   const templates = {};
   for (const id of ids) {
-    const res = await fetch(`./assets/psd/templates/${id}.json`);
+    const res = await fetch(`${TEMPLATES_BASE}/${id}.json`);
     if (!res.ok) throw new Error(`قالب ${id} بارگذاری نشد (${res.status})`);
     templates[id] = await res.json();
   }
@@ -54,31 +61,34 @@ async function loadTemplates(ids) {
  * HTML کامل سند (هم‌شکل با خروجی CLI). فونت‌ها به‌صورت base64 تزریق می‌شوند تا
  * سند به فونت نصب‌شده روی سیستم کاربر وابسته نباشد.
  */
-export async function buildInvoiceHtml(invoice, { include, onProgress = () => {} } = {}) {
+export async function buildInvoiceHtml(invoice, { include, edits, onProgress = () => {} } = {}) {
   onProgress(10, 'بارگذاری قالب‌های PSD');
   const data = invoiceToPsdData(invoice);
+  // ویرایش دستی چیدمان: پارامتر صریح > ذخیره‌شده در خودِ پیش‌فاکتور
+  const layoutEdits = edits !== undefined ? edits : invoice?.layoutEdits || null;
   const templateIds = include && include.length ? include : ['0', '1', '2', '3', '4', '5', '6', '7', '10'];
 
   const templates = await loadTemplates(templateIds);
   onProgress(45, 'آماده‌سازی فونت و لایه‌ها');
-  const fontsCss = await fontFacesFromBase('./assets/fonts');
+  const fontsCss = await fontFacesFromBase(FONTS_BASE);
 
   onProgress(65, 'ساخت صفحات');
   const doc = buildDocument({
     templates,
     data,
-    layersBase: './assets/psd/layers',
+    layersBase: LAYERS_BASE,
     fontsCss,
     include: [...templateIds, 'plan', 'end'],
-    title: 'پیش‌فاکتور کاماک'
+    title: 'پیش‌فاکتور کاماک',
+    edits: layoutEdits
   });
   onProgress(90, 'چیدمان متن و لایه‌ها');
   return { html: doc.html, reports: doc.reports, warnings: doc.warnings };
 }
 
 /** چاپ سند در iframe پنهان (بدون تب جدید، بدون کتابخانهٔ اضافه). */
-export async function printInvoicePdf(invoice, { onProgress = () => {} } = {}) {
-  const { html, reports, warnings } = await buildInvoiceHtml(invoice, { onProgress });
+export async function printInvoicePdf(invoice, { onProgress = () => {}, edits } = {}) {
+  const { html, reports, warnings } = await buildInvoiceHtml(invoice, { onProgress, edits });
   const frame = document.createElement('iframe');
   frame.setAttribute('aria-hidden', 'true');
   frame.style.cssText =
