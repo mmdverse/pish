@@ -58,6 +58,28 @@ async function loadTemplates(ids) {
 }
 
 /**
+ * ترتیب صفحه‌های سند.
+ *
+ * قالب‌های PSD به ترتیب طراحی، بعد «نقشه» و بعد «درباره ما» و در آخر «پایانی» —
+ * یعنی نقشه بلافاصله **بالای درباره ما** می‌نشیند (نمونهٔ تأییدشدهٔ کارفرما:
+ * نقشه صفحهٔ ۹، درباره ما ۱۰، پایانی ۱۱).
+ */
+export const DOC_ORDER = ['0', '1', '2', '3', '4', '5', '6', '7', 'plan', '10', 'end'];
+
+export function pageOrder(include) {
+  const requested = include && include.length ? [...include] : ['0', '1', '2', '3', '4', '5', '6', '7', '10'];
+  const rank = (key) => {
+    const index = DOC_ORDER.indexOf(String(key));
+    return index === -1 ? DOC_ORDER.length : index;
+  };
+  const list = requested.filter((key) => key !== 'plan' && key !== 'end').sort((a, b) => rank(a) - rank(b));
+  const aboutIndex = list.indexOf('10');
+  list.splice(aboutIndex === -1 ? list.length : aboutIndex, 0, 'plan');
+  list.push('end');
+  return list;
+}
+
+/**
  * HTML کامل سند (هم‌شکل با خروجی CLI). فونت‌ها به‌صورت base64 تزریق می‌شوند تا
  * سند به فونت نصب‌شده روی سیستم کاربر وابسته نباشد.
  */
@@ -67,6 +89,7 @@ export async function buildInvoiceHtml(invoice, { include, edits, onProgress = (
   // ویرایش دستی چیدمان: پارامتر صریح > ذخیره‌شده در خودِ پیش‌فاکتور
   const layoutEdits = edits !== undefined ? edits : invoice?.layoutEdits || null;
   const templateIds = include && include.length ? include : ['0', '1', '2', '3', '4', '5', '6', '7', '10'];
+  const pageList = pageOrder(templateIds);
 
   const templates = await loadTemplates(templateIds);
   onProgress(45, 'آماده‌سازی فونت و لایه‌ها');
@@ -78,7 +101,7 @@ export async function buildInvoiceHtml(invoice, { include, edits, onProgress = (
     data,
     layersBase: LAYERS_BASE,
     fontsCss,
-    include: [...templateIds, 'plan', 'end'],
+    include: pageList,
     title: 'پیش‌فاکتور کاماک',
     edits: layoutEdits
   });

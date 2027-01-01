@@ -74,6 +74,30 @@ def main() -> int:
             check(info["layerRows"] > 5, "فهرست لایه‌ها خالی است")
             check(info["chips"] == info["pages"], "چیپ صفحات با تعداد صفحات نمی‌خواند")
 
+            # ── ۱b) کلیک روی لایه نباید صفحه را بپراند ──
+            scroll_before = page.evaluate(
+                "() => document.querySelector('#pf-editor iframe').contentWindow.scrollY"
+            )
+            page.evaluate(
+                """() => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  const el = d.querySelector('[data-layer-id="L10"]');
+                  const r = el.getBoundingClientRect();
+                  ['pointerdown', 'pointerup'].forEach((type) =>
+                    el.dispatchEvent(new PointerEvent(type, {
+                      bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, button: 0,
+                      clientX: r.left + r.width / 2, clientY: r.top + r.height / 2
+                    }))
+                  );
+                }"""
+            )
+            page.wait_for_timeout(600)
+            scroll_after = page.evaluate(
+                "() => document.querySelector('#pf-editor iframe').contentWindow.scrollY"
+            )
+            notes["scrollJump"] = round(scroll_after - scroll_before, 1)
+            check(abs(scroll_after - scroll_before) < 2, f"انتخاب لایه صفحه را پراند ({scroll_after - scroll_before}px)")
+
             # ── ۲) انتخاب لایه + جابه‌جایی با کلید ──
             row = page.query_selector('#pf-editor .pf-layer:has-text("آقــــــای")')
             if row is None:
@@ -124,27 +148,33 @@ def main() -> int:
             )
             adjacency = page.evaluate(
                 """() => {
-                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  const frame = document.querySelector('#pf-editor iframe');
+                  const d = frame.contentDocument;
                   const t = d.querySelector('#pf-overlay .pf-tool');
                   const b = d.querySelector('#pf-overlay .pf-box');
                   if (!t || !b) return null;
                   const tr = t.getBoundingClientRect();
                   const br = b.getBoundingClientRect();
-                  const gapX = Math.max(0, Math.max(tr.left - br.right, br.left - tr.right));
-                  const gapY = Math.max(0, Math.max(tr.top - br.bottom, br.top - tr.bottom));
-                  const overlapping = !(tr.right < br.left || tr.left > br.right || tr.bottom < br.top || tr.top > br.bottom);
+                  const overlaps = !(tr.right <= br.left || tr.left >= br.right || tr.bottom <= br.top || tr.top >= br.bottom);
+                  const verticalDelta = Math.abs((tr.top + tr.bottom) / 2 - (br.top + br.bottom) / 2);
                   return {
-                    gap: Math.round(Math.min(overlapping ? 0 : gapX, overlapping ? 0 : gapY)),
-                    beside: Math.abs((tr.top + tr.bottom) / 2 - (br.top + br.bottom) / 2) < 60,
-                    overlapping
+                    w: Math.round(tr.width),
+                    h: Math.round(tr.height),
+                    overlaps,
+                    verticalDelta: Math.round(verticalDelta),
+                    inViewport: tr.top >= 0 && tr.bottom <= frame.clientHeight && tr.left >= 0 && tr.right <= frame.clientWidth,
+                    cards: d.querySelectorAll('#pf-overlay .pf-tool .pf-grp').length
                   };
                 }"""
             )
             notes["toolbarPlacement"] = adjacency
             check(bool(adjacency), "کادر لایه یا نوار ابزار پیدا نشد")
             if adjacency:
-                check(adjacency["gap"] <= 24, f"نوار ابزار به لایه چسبیده نیست (فاصله {adjacency['gap']}px)")
-                check(adjacency["beside"], "نوار ابزار هم‌ارتفاع لایه نیست (کنار لایه نمی‌نشیند)")
+                check(not adjacency["overlaps"], "نوار ابزار روی خود لایهٔ انتخاب‌شده افتاده")
+                check(adjacency["verticalDelta"] <= 40, f"نوار ابزار هم‌ارتفاع لایه نیست ({adjacency['verticalDelta']}px)")
+                check(adjacency["inViewport"], "نوار ابزار بیرون از کادر دید است")
+                check(adjacency["cards"] == 0, "نوار ابزار کارت‌های تودرتوی اضافه دارد")
+                check(adjacency["h"] <= 90, f"نوار ابزار بلند است ({adjacency['h']}px)")
             notes["toolbar"] = tool
             check(bool(tool), "نوار ابزار کنار لایهٔ انتخاب‌شده ظاهر نشد")
             if tool:
@@ -414,6 +444,29 @@ def main() -> int:
             )
             notes["app"] = {"pages": app_pages}
             check(app_pages >= 10, f"ویرایشگر از دکمهٔ برنامه باز نشد ({app_pages} صفحه)")
+
+            # ── ۷) با نقشهٔ آپلودی: نقشه باید بالای «درباره ما» بیفتد ──
+            app.click('#pf-editor [data-act="close"]')
+            app.wait_for_timeout(800)
+            plan_source = Path(__file__).resolve().parents[1] / "engine" / "out" / "plan-fixture.png"
+            from PIL import Image  # noqa: PLC0415
+
+            Image.new("RGB", (600, 800), (235, 235, 235)).save(plan_source)
+            app.set_input_files('input[data-upload="planImage"]', str(plan_source))
+            app.wait_for_timeout(1500)
+            app.click("#btn-export-pdf")
+            app.wait_for_selector("#pf-editor", timeout=120000)
+            app.wait_for_timeout(4000)
+            order = app.evaluate(
+                """() => [...document.querySelectorAll('#pf-editor .pf-chip')].map((c) => c.textContent.trim())"""
+            )
+            notes["orderWithPlan"] = order
+            joined = [item.split(".")[1].strip() if "." in item else item for item in order]
+            check(len(order) == 11, f"با نقشه باید ۱۱ صفحه باشیم ({len(order)})")
+            if len(order) == 11:
+                check("نقشه" in joined[-3], f"نقشه بالای درباره ما نیست: {joined[-3:]}")
+                check("درباره ما" in joined[-2], f"درباره ما باید صفحهٔ ۱۰ باشد: {joined[-2:]}")
+                check("پایانی" in joined[-1], f"پایانی باید آخرین صفحه باشد: {joined[-1]}")
             app.close()
             browser.close()
     finally:
