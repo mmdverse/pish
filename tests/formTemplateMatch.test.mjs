@@ -132,6 +132,16 @@ test('قالب ۲ — سیم بکسل ۱۲ (PSD فقط ۸ و ۱۰ دارد)', ()
   assert.match(text, /قطر ۱۲mm/);
 });
 
+test('قالب ۲ — ردیف «کرپی‌ها» خالی نمی‌ماند و سایز از قطر بکسل می‌آید', () => {
+  for (const [rope, expected] of [[8, 'سایز ۸ آبکاری شده'], [10, 'سایز ۱۰ آبکاری شده'], [12, 'سایز ۱۲ آبکاری شده']]) {
+    const { map } = visibleTexts(2, { ropeDiameter: rope });
+    assert.equal((map.get('کرپی‌ها') || []).join(' '), 'کرپی‌ها');
+    const value = [...map.entries()].find(([name]) => name.startsWith('سایز'));
+    assert.ok(value, `ردیف کرپی برای قطر ${rope} خالی ماند`);
+    assert.equal(value[1].join(' '), expected);
+  }
+});
+
 /* ─────────────── قالب ۳ — درب‌ها و تراول کابل ─────────────── */
 
 test('قالب ۳ — عرض/ارتفاع/لته/فینیش درب از فرم', () => {

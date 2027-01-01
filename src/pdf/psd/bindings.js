@@ -441,6 +441,17 @@ export const TEMPLATE_BINDINGS = {
       },
       { group: ['فلکه هرزگرد'], select: () => ['سخاوت'] },
       {
+        // ردیف «کرپی‌ها» تا v275 هیچ قاعده‌ای نداشت و در همهٔ PDFها **خالی**
+        // می‌ماند؛ سایز کرپی همان قطر سیم بکسل است.
+        group: ['کرپی ها'],
+        select: (d, group) => {
+          const pick = nearestChild(group.children, d.ropeDiameter || 10);
+          return [pick ? pick.name : 'سایز ۱۰ آبکاری شده'];
+        },
+        text: (d, leaf) => [`سایز ${toFaDigits(d.ropeDiameter || 10)} آبکاری شده`],
+        textMode: 'always'
+      },
+      {
         group: ['سیم بکسل'],
         select: (d, group) => {
           const pick = nearestChild(group.children, d.ropeDiameter || 10);
