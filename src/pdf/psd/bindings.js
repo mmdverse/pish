@@ -349,7 +349,14 @@ export const TEMPLATE_BINDINGS = {
         textMode: 'always'
       },
       { group: ['متغیر ها'], select: (d) => [String(d.counterweightPos || 'پشت')] },
-      { group: ['متغیر ها'], select: (d) => [cabinStyleText(d)] },
+      {
+        // ?v=277 — «نوع استعلام» هم مثل صفحهٔ کابین، مدل کابینِ خودِ فرم را
+        // می‌نویسد (نه برچسب «سوپر لاکچری/اکونومی»).
+        group: ['متغیر ها'],
+        select: (d) => [cabinStyleText(d)],
+        text: (d) => [String(d.cabinStyle || 'Economy')],
+        textMode: 'always'
+      },
       { group: ['متغیر ها'], select: () => ['طبق ابعاد صفحه ۸'] },
       { group: ['متغیر ها'], select: () => ['۱ دستگاه'] }
     ],
@@ -568,21 +575,29 @@ export const TEMPLATE_BINDINGS = {
   6: {
     variants: [
       {
+        // ?v=277 — تصمیم کارفرما: ردیف ارتفاع کابین «همان چیزی که در فرم است».
+        // جای ردیف از نزدیک‌ترین گزینهٔ PSD گرفته می‌شود و متن، مقدار فرم.
         group: ['ارتفاع کابین'],
-        select: (d) => {
-          const h = normalizeDigits(String(d.cabinHeight || ''));
-          const match = h.match(/\d{2,3}/);
-          if (!match) return ['ارتفاع بلند ۲۱۰cm'];
-          const value = Number(match[0]);
-          return [`ارتفاع بلند ${toFaDigits(value)}cm`];
-        }
+        select: (d, group) => {
+          const pick = nearestChild(group.children, numericOf(d.cabinHeight) || 210);
+          return [pick ? pick.name : '210'];
+        },
+        text: (d) => [String(d.cabinHeight || 'ارتفاع استاندارد')],
+        textMode: 'always'
       },
       {
         group: ['تزِینات کابین'],
         select: (d) => [String(d.cabinLightLine || 'بدون لاین').includes('لاین') ? 'مطابق عکس بالا با لاین نوری' : 'مطابق عکس بالا بدون لاین نوری']
       },
       { group: ['بدنه کابین'], select: (d) => [String(d.cabinBody || 'گالوانیزه').includes('گالوانیزه') ? 'گالوانیزه' : 'رنگ کوره'] },
-      { group: ['مدل کابین'], select: (d) => [String(d.cabinStyle || '').toLowerCase().includes('advance') ? 'ادونس Advance' : 'اکونومی Economy'] }
+      {
+        // ?v=277 — تصمیم کارفرما: «مدل کابین» عیناً همان چیزی است که در فرم
+        // انتخاب شده (Advance Camac / Economy)، نه برچسب طرح.
+        group: ['مدل کابین'],
+        select: (d) => [String(d.cabinStyle || '').toLowerCase().includes('advance') ? 'ادونس Advance' : 'اکونومی Economy'],
+        text: (d) => [String(d.cabinStyle || 'Economy')],
+        textMode: 'always'
+      }
     ],
     fields: []
   },

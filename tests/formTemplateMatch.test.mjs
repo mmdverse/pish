@@ -174,3 +174,28 @@ test('قالب ۳ — MKS همان متن طرح را نگه می‌دارد', (
   const lines = visibleTexts(3, { travelCableBrand: 'MKS' }).map.get('MKS');
   assert.match(lines.join(' '), /مارک تجاری MKS ساخت ترکیه/);
 });
+
+/* ─────────────── v277 — تصمیم‌های کارفرما ─────────────── */
+
+test('قالب ۶ — «مدل کابین» عیناً همان مقدار فرم است', () => {
+  for (const style of ['Advance Camac', 'Economy']) {
+    const { map } = visibleTexts(6, { cabinStyle: style });
+    const values = [...map.values()].flat();
+    assert.ok(values.includes(style), `مدل «${style}» چاپ نشد (${values.join(' | ')})`);
+    assert.ok(!values.some((v) => v.includes('ادونس') || v.includes('اکونومی')), 'برچسب طرح باید کنار برود');
+  }
+});
+
+test('قالب ۶ — «ارتفاع کابین» عیناً همان مقدار فرم است', () => {
+  for (const height of ['ارتفاع استاندارد', 'ارتفاع بلند']) {
+    const { map } = visibleTexts(6, { cabinHeight: height });
+    const values = [...map.values()].flat();
+    assert.ok(values.includes(height), `ارتفاع «${height}» چاپ نشد (${values.join(' | ')})`);
+  }
+});
+
+test('قالب ۱ — ردیف «نوع استعلام» هم مدل کابینِ فرم را می‌نویسد', () => {
+  const values = [...visibleTexts(1, { cabinStyle: 'Advance Camac' }).map.values()].flat();
+  assert.ok(values.includes('Advance Camac'));
+  assert.ok(!values.includes('سوپر لاکچری'));
+});
