@@ -369,6 +369,40 @@ def rendered_pdf_with_edits(tmp_path_factory, data: dict) -> Path:
     return out
 
 
+@pytest.fixture(scope="module")
+def rendered_pdf_with_duplicate(tmp_path_factory, data: dict) -> Path:
+    """یک «کپی لایه» از مقدار تاریخ در صفحهٔ ۱ (با متن و جابه‌جایی مخصوص خودش)."""
+    from camak_pdf import render  # noqa: PLC0415
+
+    out = tmp_path_factory.mktemp("dup") / "dup.pdf"
+    edits = {
+        "version": 1,
+        "pages": {
+            "0": {
+                "layers": {
+                    "L8~1": {"src": "L8", "dy": 300, "text": "کپی دستی تاریخ", "weight": 900},
+                }
+            }
+        },
+    }
+    render.render_pdf(list(TEMPLATE_IDS), data, out, edits=edits)
+    return out
+
+
+def test_layout_edits_duplicate_layer_appears_once_more(rendered_pdf: Path, rendered_pdf_with_duplicate: Path):
+    """کپی لایه باید در PDF همان‌جا رندر شود که در ویرایشگر دیده می‌شود."""
+    import pymupdf  # noqa: PLC0415
+
+    with pymupdf.open(rendered_pdf) as a, pymupdf.open(rendered_pdf_with_duplicate) as b:
+        assert b.page_count == a.page_count, "کپی لایه نباید صفحه اضافه کند"
+        base, edited = a[0].get_text(), b[0].get_text()
+
+    assert "کپی" in edited and "دستی" in edited, "متن کپی در PDF نیامد"
+    assert "کپی" not in base, "کپی نباید در نسخهٔ بدون ویرایش باشد"
+    # مقدار اصلی فرم هم سر جای خودش می‌ماند (کپی، جایگزین نیست)
+    assert len(edited) > len(base), "کپی باید متن را اضافه کند، نه جایگزین آن شود"
+
+
 def _span_y(pdf_path: Path, needle: str) -> float | None:
     import pymupdf  # noqa: PLC0415
 

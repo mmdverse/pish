@@ -24,7 +24,8 @@
  *           lineHeight: 1.35,
  *           scale: 1.2,            // برای لایه‌های تصویری
  *           image: "data:image/…", // تصویر جایگزین لایه
- *           fit: "contain" | "cover"
+ *           fit: "contain" | "cover",
+ *           src: "L10"             // «کپی از لایهٔ L10» (نسخهٔ اضافه‌شده)
  *         }
  *       }
  *     }
@@ -39,6 +40,7 @@ export const EDIT_VERSION = 1;
 
 /** کلیدهایی که در یک ویرایش لایه مجازند (بقیه نادیده گرفته می‌شوند). */
 export const LAYER_KEYS = [
+  'src',
   'dx',
   'dy',
   'hidden',
@@ -81,6 +83,12 @@ export function normalizeLayerEdit(raw) {
     }
     if (key === 'text') {
       out.text = String(value);
+      continue;
+    }
+    if (key === 'src') {
+      // «کپی لایه»: شناسهٔ لایهٔ مبدأ که این نسخه از آن ساخته شده است
+      const src = String(value).trim();
+      if (/^[A-Za-z0-9_~.-]{1,40}$/.test(src)) out.src = src;
       continue;
     }
     if (key === 'color') {
@@ -182,6 +190,11 @@ export function withLayerEdit(edits, pageId, layerId, patch, { merge = true } = 
   else delete layers[layerKey];
   if (!Object.keys(layers).length) delete next.pages[pageKey];
   return next;
+}
+
+/** حذف کامل یک «کپی لایه» از patch (لایهٔ اصلی با reset سر جایش می‌آید). */
+export function withLayerDelete(edits, pageId, layerId) {
+  return withLayerReset(edits, pageId, layerId);
 }
 
 export function withLayerReset(edits, pageId, layerId) {

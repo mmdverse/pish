@@ -629,7 +629,7 @@ export function renderTemplatePage(template, options = {}) {
     );
   }
 
-  return `<div class="psd-page" data-template="${template.id}" style="width:${widthPt}pt;height:${heightPt}pt">
+  return `<div class="psd-page" data-template="${template.id}" data-design-width="${template.document.widthPx}" style="width:${widthPt}pt;height:${heightPt}pt">
     <div class="psd-canvas" style="left:${offsetX.toFixed(3)}pt;top:${offsetY.toFixed(3)}pt;width:${canvasW.toFixed(3)}pt;height:${canvasH.toFixed(3)}pt">
     ${graphics.join('\n')}
     ${overlays.join('\n')}
@@ -844,6 +844,93 @@ export function avoidCollisions(root = document, warnings = null) {
     }
   }
   return fixes;
+}
+
+/**
+ * ?v=269 — «کپی لایه» (Duplicate).
+ *
+ * یک نسخهٔ اضافه از یک لایهٔ موجود، به‌صورت نمایشی (DOM) ساخته می‌شود نه با تغییر
+ * قالب: کارت لایه در patch با کلید `src` (شناسهٔ لایهٔ مبدأ) ذخیره می‌شود و
+ * ویرایش‌های بعدی همان کپی هم روی همان کلید می‌نشیند. این تابع در هر سه مسیر
+ * (ویرایشگر، چاپ مرورگر و موتور CLI) صدا زده می‌شود، پس خروجی PDF هم دقیقاً
+ * همان چیزی است که در ویرایشگر دیده می‌شود.
+ *
+ * @param {Document|Element} root
+ * @param {object} edits patch
+ * @returns {number} تعداد کپی‌های ساخته‌شده
+ */
+export function applyLayerDuplicates(root, edits) {
+  const scope = root && root.querySelectorAll ? root : (typeof document !== "undefined" ? document : null);
+  if (!scope || !edits || !edits.pages) return 0;
+  const pages = edits.pages || {};
+  let made = 0;
+
+  // ریشه می‌تواند خودِ یک صفحه باشد (ویرایشگر هر صفحه را جدا دوباره می‌سازد)
+  const pageList = [...scope.querySelectorAll(".psd-page[data-template]")];
+  if (scope.matches && scope.matches(".psd-page[data-template]")) pageList.unshift(scope);
+
+  for (const pageEl of pageList) {
+    const pageId = pageEl.dataset.template;
+    const entry = pages[pageId];
+    const layers = entry && entry.layers ? entry.layers : null;
+    if (!layers) continue;
+    const widthPt = parseFloat(pageEl.style.width) || 0;
+    const designWidth = Number(pageEl.dataset.designWidth) || 0;
+    const k = widthPt && designWidth ? widthPt / designWidth : 72 / DEFAULT_DPI;
+
+    for (const [id, edit] of Object.entries(layers)) {
+      if (!edit || !edit.src) continue;
+      if (pageEl.querySelector(`[data-layer-id="${String(id).replace(/"/g, "")}"]`)) continue;
+      const sources = [...pageEl.querySelectorAll(`[data-layer-id="${String(edit.src).replace(/"/g, "")}"]`)];
+      if (!sources.length) continue;
+
+      const keep = edit.text === undefined ? sources.length : 1;
+      sources.slice(0, keep).forEach((source, index) => {
+        const clone = source.cloneNode(true);
+        clone.dataset.layerId = id;
+        clone.dataset.dupOf = edit.src;
+        clone.removeAttribute("id");
+        if (edit.hidden) {
+          source.after(clone);
+          clone.remove();
+          return;
+        }
+        if (index === 0 && typeof edit.text === "string") {
+          clone.textContent = edit.text;
+          if (edit.fontSize !== undefined) clone.dataset.fixedSize = "1";
+        }
+        applyEditToElement(clone, edit, k);
+        source.after(clone);
+        made += 1;
+      });
+    }
+  }
+  return made;
+}
+
+/** استایل‌های ویرایش را روی یک عنصر رندرشده اعمال می‌کند (برای کپی‌ها). */
+function applyEditToElement(el, edit, k) {
+  if (!el || !edit) return;
+  if (edit.color) el.style.color = edit.color;
+  if (edit.weight !== undefined) el.style.fontFamily = `"${fontForWeight(edit.weight, FONT_STACK)}", sans-serif`;
+  if (edit.fontSize !== undefined) el.style.fontSize = `${(Number(edit.fontSize) * k).toFixed(3)}pt`;
+  if (edit.tracking !== undefined) el.style.letterSpacing = `${(Number(edit.tracking) / 1000).toFixed(4)}em`;
+  if (edit.align) el.style.textAlign = edit.align;
+  if (edit.opacity !== undefined) el.style.opacity = String(edit.opacity);
+  const dx = Number(edit.dx) || 0;
+  const dy = Number(edit.dy) || 0;
+  const scale = Number(edit.scale) || 1;
+  const parts = [];
+  if (dx || dy) parts.push(`translate(${(dx * k).toFixed(3)}pt, ${(dy * k).toFixed(3)}pt)`);
+  if (scale !== 1) parts.push(`scale(${scale.toFixed(4)})`);
+  if (parts.length) {
+    el.style.transform = parts.join(" ");
+    el.style.transformOrigin = "center center";
+  }
+  if (edit.image) {
+    el.setAttribute("src", edit.image);
+    if (edit.fit) el.style.objectFit = edit.fit;
+  }
 }
 
 /** CSS مشترک صفحه‌ها + فونت‌ها. */

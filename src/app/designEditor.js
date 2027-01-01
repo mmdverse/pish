@@ -22,11 +22,12 @@ import {
   ASSET_ROOT
 } from '../pdf/psd/exportPdf.js';
 import { buildDocument } from '../pdf/psd/document.js';
-import { fitWrappedText, avoidCollisions, WEIGHT_FILES } from '../pdf/psd/renderer.js';
+import { fitWrappedText, avoidCollisions, applyLayerDuplicates, WEIGHT_FILES } from '../pdf/psd/renderer.js';
 import {
   normalizeEdits,
   withLayerEdit,
   withLayerReset,
+  withLayerDelete,
   withPageReset,
   withAllReset,
   editsForPage,
@@ -450,6 +451,7 @@ export async function openDesignEditor(options = {}) {
     );
     try {
       fitWrappedText(d, doc.warnings || []);
+      applyLayerDuplicates(d, edits);
       avoidCollisions(d, doc.warnings || []);
     } catch (error) {
       /* بی‌صدا */
@@ -785,8 +787,15 @@ export async function openDesignEditor(options = {}) {
     const template = templates[pageId];
     if (!template) return;
     const flat = walkLayers(template.layers);
-    const found = flat.find((item) => item.node.id === layerId);
-    if (!found) return;
+    let found = flat.find((item) => item.node.id === layerId);
+    if (!found) {
+      // کپی لایه: شناسه در درخت قالب نیست، از روی `src` به لایهٔ مبدأ می‌رسیم
+      const dupEdit = layerEdit(edits, pageId, layerId);
+      const source = dupEdit && dupEdit.src ? flat.find((item) => item.node.id === dupEdit.src) : null;
+      if (!source) return;
+      const node = { ...source.node, id: layerId, name: `کپیِ ${source.node.name || dupEdit.src}` };
+      found = { node, depth: 0 };
+    }
     if (currentPage !== pageId) {
       currentPage = pageId;
       renderPages();
@@ -877,6 +886,7 @@ export async function openDesignEditor(options = {}) {
     oldEl.replaceWith(newEl);
     try {
       fitWrappedText(newEl, []);
+      applyLayerDuplicates(newEl, edits);
       avoidCollisions(newEl, []);
     } catch (error) {
       /* بی‌صدا */
@@ -1248,6 +1258,30 @@ export async function openDesignEditor(options = {}) {
       layersBox.appendChild(el('div', { class: 'pf-empty' }, 'لایه‌ای با این نام پیدا نشد.'));
       return;
     }
+    // نسخه‌های «کپی لایه» هم مثل بقیه در فهرست دیده می‌شوند (بالای فهرست)
+    for (const [dupId, dupEdit] of Object.entries(pageLayerEdits)) {
+      if (!dupEdit || !dupEdit.src) continue;
+      const source = flat.find((item) => item.node.id === dupEdit.src);
+      const name = `کپیِ ${source ? source.node.name || dupEdit.src : dupEdit.src}`;
+      const row = el('div', {
+        class: 'pf-layer pf-dup',
+        'data-selected': selection && selection.layerId === dupId && selection.pageId === currentPage ? '1' : '0',
+        'data-hidden': dupEdit.hidden ? '1' : '0'
+      });
+      const eye = el('button', { class: 'pf-eye', 'data-on': dupEdit.hidden ? '0' : '1', title: dupEdit.hidden ? 'نمایش' : 'پنهان' });
+      eye.textContent = dupEdit.hidden ? '○' : '◉';
+      eye.onclick = (event) => {
+        event.stopPropagation();
+        commit(currentPage, dupId, { hidden: dupEdit.hidden ? null : true }, dupEdit.hidden ? 'کپی نمایان شد.' : 'کپی پنهان شد.');
+      };
+      row.appendChild(eye);
+      row.appendChild(el('div', { class: 'pf-thumb pf-type-thumb' }, '⧉'));
+      row.appendChild(el('div', { class: 'pf-lname', title: dupId, text: name }));
+      row.appendChild(el('span', { class: 'pf-dot', title: 'نسخهٔ کپی' }));
+      row.onclick = () => selectLayer(currentPage, dupId);
+      layersBox.appendChild(row);
+    }
+
     for (const { node, depth } of rows) {
       const isGroup = node.kind === 'group' || (node.children && node.children.length);
       const edit = node.id ? pageLayerEdits[node.id] : null;
@@ -1316,6 +1350,55 @@ export async function openDesignEditor(options = {}) {
     if (force || window.innerWidth <= 900) panel.dataset.open = '1';
   }
 
+  function nextDupId(pageId, layerId) {
+    const layers = editsForPage(edits, pageId).layers;
+    for (let i = 1; i < 200; i += 1) {
+      const id = `${layerId}~${i}`;
+      if (!layers[id]) return id;
+    }
+    return `${layerId}~${Date.now() % 1000}`;
+  }
+
+  /** یک نسخهٔ دیگر از لایهٔ انتخاب‌شده (کمی پایین‌تر، تا دیده شود). */
+  function duplicateLayer() {
+    if (!selection) return;
+    const { pageId, layerId, node, kind } = selection;
+    const source = (layerEdit(edits, pageId, layerId) || {}).src || layerId;
+    const srcNode = kind === 'type' ? defaultFontSize(node) : 64;
+    const id = nextDupId(pageId, source);
+    const before = JSON.stringify(edits);
+    edits = withLayerEdit(edits, pageId, id, {
+      src: source,
+      dx: 0,
+      dy: Math.round(Math.max(24, srcNode * 1.4))
+    });
+    if (JSON.stringify(edits) === before) return;
+    pushHistory();
+    rerenderPage(pageId, { keepSelection: true });
+    renderPages();
+    selectLayer(pageId, id);
+    toast('یک نسخهٔ کپی ساخته شد؛ حالا آزادانه جابه‌جا/ویرایشش کنید.');
+  }
+
+  /** حذف: برای کپی = حذف کامل، برای لایهٔ اصلی = پنهان‌کردن (واگردپذیر). */
+  function deleteLayer() {
+    if (!selection) return;
+    const { pageId, layerId } = selection;
+    const edit = layerEdit(edits, pageId, layerId) || {};
+    if (edit.src) {
+      const before = JSON.stringify(edits);
+      edits = withLayerDelete(edits, pageId, layerId);
+      if (JSON.stringify(edits) === before) return;
+      pushHistory();
+      rerenderPage(pageId);
+      renderPages(); renderLayers(); renderProps();
+      toast('کپی حذف شد (واگرد: Ctrl+Z).');
+      return;
+    }
+    commit(pageId, layerId, { hidden: true }, 'لایه پنهان شد (واگرد: Ctrl+Z).');
+    clearSelection();
+  }
+
   function pickImage() {
     if (!selection) return;
     const input = document.createElement('input');
@@ -1370,6 +1453,21 @@ export async function openDesignEditor(options = {}) {
       toast('لایه به حالت اولیه برگشت.');
     };
     head.appendChild(resetBtn);
+
+    const dupNote = Boolean(edit.src);
+    if (!dupNote) {
+      const dupBtn = el('button', { text: 'کپی لایه', 'data-act': 'duplicate', title: 'یک نسخهٔ دیگر از همین لایه بساز' });
+      dupBtn.onclick = duplicateLayer;
+      head.appendChild(dupBtn);
+    }
+    const delBtn = el('button', {
+      text: dupNote ? 'حذف کپی' : 'پنهان‌کردن',
+      'data-act': 'delete',
+      class: 'pf-danger',
+      title: dupNote ? 'این نسخهٔ کپی حذف شود' : 'لایه پنهان شود (با واگرد برمی‌گردد)'
+    });
+    delBtn.onclick = deleteLayer;
+    head.appendChild(delBtn);
     props.appendChild(head);
 
     const field = (label, control, hint) => {
@@ -1383,7 +1481,16 @@ export async function openDesignEditor(options = {}) {
     if (kind === 'type') {
       const textarea = el('textarea', { 'data-field': 'text' });
       textarea.value = edit.text !== undefined ? edit.text : (layerElements(pageId, layerId)[0]?.textContent || '');
-      textarea.onchange = () => commit(pageId, layerId, { text: textarea.value }, 'متن تغییر کرد.');
+      // نوشتن = دیدن فوری نتیجه روی بوم؛ هر توقف کوتاه یک قدم واگرد می‌شود
+      let textTimer = null;
+      textarea.oninput = () => {
+        clearTimeout(textTimer);
+        textTimer = setTimeout(() => commit(pageId, layerId, { text: textarea.value }), 450);
+      };
+      textarea.onchange = () => {
+        clearTimeout(textTimer);
+        commit(pageId, layerId, { text: textarea.value }, 'متن تغییر کرد.');
+      };
       props.appendChild(field('متن', textarea));
 
       const weight = el('select');

@@ -10,6 +10,7 @@ import {
   layerEdit,
   withLayerEdit,
   withLayerReset,
+  withLayerDelete,
   withPageReset,
   withAllReset,
   mergeEdits,
@@ -121,6 +122,23 @@ test('توصیف لایه برای نشان‌دادن در پنل', () => {
   assert.match(text, /متن دستی/);
   assert.match(text, /استایل/);
   assert.match(text, /جابه‌جا/);
+});
+
+test('کپی لایه: src نگه داشته می‌شود و با ویرایش‌های دیگر ذخیره می‌ماند', () => {
+  const base = withLayerEdit(emptyEdits(), '0', 'L8~1', { src: 'L8', dy: 98 });
+  assert.deepEqual(layerEdit(base, '0', 'L8~1'), { src: 'L8', dy: 98 });
+
+  const renamed = withLayerEdit(base, '0', 'L8~1', { text: 'متن کپی', weight: 700 });
+  assert.equal(layerEdit(renamed, '0', 'L8~1').src, 'L8');
+  assert.equal(layerEdit(renamed, '0', 'L8~1').text, 'متن کپی');
+
+  // مقدار نامعتبر برای src نادیده گرفته می‌شود (بدون کرش)
+  assert.equal(normalizeLayerEdit({ src: 'a b/c' }), null);
+  assert.equal(normalizeLayerEdit({ src: 'L8~2' }).src, 'L8~2');
+
+  // حذف کپی = پاک‌شدن کامل کارت لایه
+  assert.equal(layerEdit(withLayerDelete(renamed, '0', 'L8~1'), '0', 'L8~1'), null);
+  assert.equal(editCount(withLayerDelete(renamed, '0', 'L8~1')), 0);
 });
 
 test('ویرایش تصویر فقط آدرس‌های مجاز را می‌پذیرد', () => {

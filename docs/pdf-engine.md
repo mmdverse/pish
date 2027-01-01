@@ -241,8 +241,8 @@ node --test tests/                           # آزمون‌های برنامه 
 ## ۹) وضعیت آزمون‌ها
 
 ```
-python3 -m pytest engine/tests -q      →  32 passed
-node --test tests/                     →  67 passed
+python3 -m pytest engine/tests -q      →  33 passed
+node --test tests/                     →  68 passed
 python3 engine/test_editor.py          →  OK (نوار شناور، اسکرول بی‌خطر، لمس، PDF)
 python3 engine/test_browser_export.py  →  OK (۱۰ صفحه بدون نقشه، فونت loaded، بدون خطا)
 python3 engine/overlap_check.py        →  ۰ هم‌پوشانی در ۹ قالب

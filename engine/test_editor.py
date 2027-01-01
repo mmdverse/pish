@@ -7,6 +7,7 @@
   ۲) انتخاب لایه با کلیک + نوار ابزار شناور کنارش (بزرگ/کوچک + چهار جهت)،
   ۲b) اسکرول و سوایپ سریع هیچ لایه‌ای را جابه‌جا نمی‌کند؛ نگه‌داشتن و کشیدن جابه‌جا می‌کند،
   ۳) جابه‌جایی با کلید، تعویض وزن فونت و پنهان‌کردن لایه در patch ثبت می‌شود،
+  ۳b) «کپی لایه» می‌سازد، متنش مستقل عوض می‌شود، حذف و واگردش کار می‌کند،
   ۳) واگرد/ازنو همان patch را برمی‌گرداند،
   ۴) «PDF» از دل ویرایشگر سندی با همان تعداد صفحه و بدون خطا می‌سازد،
   ۵) در خود برنامه (index.html) دکمهٔ «ویرایش چیدمان» ویرایشگر را باز می‌کند.
@@ -254,6 +255,98 @@ def main() -> int:
                 "تغییر وزن فونت در patch نیامد",
             )
 
+            # ── ۳b) کپی لایه: یک نسخهٔ اضافه، ویرایش‌پذیر و حذف‌شدنی ──
+            page.evaluate(
+                """() => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  const el = d.querySelector('[data-layer-id="L10"]');
+                  const r = el.getBoundingClientRect();
+                  for (const type of ['pointerdown', 'pointerup']) {
+                    el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, button: 0, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+                  }
+                }"""
+            )
+            page.wait_for_timeout(500)
+            texts_before = page.evaluate(
+                "() => document.querySelector('#pf-editor iframe').contentDocument.querySelectorAll('.psd-text').length"
+            )
+            rows_before = page.evaluate("() => document.querySelectorAll('#pf-editor .pf-layer').length")
+            page.click('#pf-editor [data-act="duplicate"]')
+            page.wait_for_timeout(1200)
+            texts_after = page.evaluate(
+                "() => document.querySelector('#pf-editor iframe').contentDocument.querySelectorAll('.psd-text').length"
+            )
+            rows_after = page.evaluate("() => document.querySelectorAll('#pf-editor .pf-layer').length")
+            dup_els = page.evaluate(
+                """() => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  return [...d.querySelectorAll('[data-dup-of]')].map((el) => el.dataset.layerId);
+                }"""
+            )
+            notes["duplicate"] = {"texts": [texts_before, texts_after], "rows": [rows_before, rows_after], "els": dup_els}
+            check(texts_after == texts_before + 1, "کپی لایه روی بوم اضافه نشد")
+            check(rows_after == rows_before + 1, "ردیف کپی در فهرست لایه‌ها نیامد")
+            check(bool(dup_els), "عنصر کپی در بوم نشانه‌گذاری نشد")
+
+            dup_edit = page.evaluate(
+                """() => {
+                  const e = window.__editor.getEdits();
+                  for (const page of Object.values(e.pages || {})) {
+                    for (const [id, edit] of Object.entries(page.layers || {})) {
+                      if (edit && edit.src) return { id, ...edit };
+                    }
+                  }
+                  return null;
+                }"""
+            )
+            check(bool(dup_edit) and dup_edit.get("src") == "L10", f"کپی در patch با src ثبت نشد: {dup_edit}")
+
+            # متن کپی را عوض کن — کپی باید مستقل از لایهٔ اصلی باشد
+            page.evaluate(
+                """() => {
+                  const t = document.querySelector('#pf-editor [data-field="text"]');
+                  if (!t) return;
+                  t.value = 'متن کپی آزمون';
+                  t.dispatchEvent(new Event('change', { bubbles: true }));
+                }"""
+            )
+            page.wait_for_timeout(900)
+            copy_texts = page.evaluate(
+                """() => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  return [...d.querySelectorAll('[data-dup-of]')].map((el) => el.textContent.trim());
+                }"""
+            )
+            original = page.evaluate(
+                """() => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  return d.querySelector('[data-layer-id="L10"]:not([data-dup-of])')?.textContent.trim() || '';
+                }"""
+            )
+            notes["duplicateText"] = {"copy": copy_texts, "original": original}
+            check(copy_texts == ["متن کپی آزمون"], f"متن کپی عوض نشد: {copy_texts}")
+            check(original != "متن کپی آزمون", "متن لایهٔ اصلی هم عوض شد (کپی باید مستقل باشد)")
+
+            # حذف کپی
+            page.click('#pf-editor [data-act="delete"]')
+            page.wait_for_timeout(900)
+            rows_deleted = page.evaluate("() => document.querySelectorAll('#pf-editor .pf-layer').length")
+            dup_gone = page.evaluate(
+                "() => document.querySelector('#pf-editor iframe').contentDocument.querySelectorAll('[data-dup-of]').length"
+            )
+            notes["duplicateDelete"] = {"rows": rows_deleted, "dups": dup_gone}
+            check(rows_deleted == rows_before, "حذف کپی ردیف فهرست را برنگرداند")
+            check(dup_gone == 0, "کپی پس از حذف هنوز روی بوم است")
+
+            # واگرد حذف
+            page.click('#pf-editor [data-act="undo"]')
+            page.wait_for_timeout(900)
+            dup_back = page.evaluate(
+                "() => document.querySelector('#pf-editor iframe').contentDocument.querySelectorAll('[data-dup-of]').length"
+            )
+            notes["duplicateUndo"] = {"dups": dup_back}
+            check(dup_back == 1, "واگرد کپی حذف‌شده را برنگرداند")
+
             # ── ۴) پنهان‌کردن با چشمِ لایه (کل لایه از DOM برود) ──
             before_texts = page.evaluate(
                 "() => document.querySelector('#pf-editor iframe').contentDocument.querySelectorAll('.psd-text').length"
@@ -309,7 +402,7 @@ def main() -> int:
     if failures:
         print("\n".join(f"✗ {item}" for item in failures))
         return 1
-    print("OK — ویرایشگر چیدمان سالم است (نوار شناور، اسکرول بی‌خطر، لمس، واگرد، ذخیره، PDF، دکمهٔ برنامه).")
+    print("OK — ویرایشگر چیدمان سالم است (نوار شناور، اسکرول بی‌خطر، لمس، کپی لایه، واگرد، ذخیره، PDF، دکمهٔ برنامه).")
     return 0
 
 

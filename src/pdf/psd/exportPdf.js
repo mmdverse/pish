@@ -9,7 +9,7 @@
  */
 
 import { buildDocument } from './document.js';
-import { fitWrappedText, avoidCollisions } from './renderer.js';
+import { fitWrappedText, avoidCollisions, applyLayerDuplicates } from './renderer.js';
 import { fontFacesFromBase } from './renderer.js';
 
 const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
@@ -117,6 +117,7 @@ export async function printInvoicePdf(invoice, { onProgress = () => {}, edits } 
   try {
     const frameDoc = frame.contentDocument || frame.contentWindow.document;
     fitWrappedText(frameDoc, warnings);
+    applyLayerDuplicates(frameDoc, edits);
     avoidCollisions(frameDoc, warnings);
   } catch (err) {
     console.warn('چیدمان نهایی متن ناموفق بود:', err);

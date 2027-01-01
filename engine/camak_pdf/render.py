@@ -64,7 +64,7 @@ def page_size(template: dict[str, Any], dpi: int = DEFAULT_DPI) -> tuple[float, 
 
 PAGE_JS = r"""
 import {{ buildDocument }} from '/src/pdf/psd/document.js';
-import {{ fitWrappedText, avoidCollisions }} from '/src/pdf/psd/renderer.js';
+import {{ fitWrappedText, avoidCollisions, applyLayerDuplicates }} from '/src/pdf/psd/renderer.js';
 import {{ fontFacesFromBase, WEIGHT_FILES }} from '/src/pdf/psd/renderer.js';
 
 const fontsCss = await fontFacesFromBase('/assets/fonts');
@@ -107,6 +107,7 @@ await document.fonts.ready;
 await Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => {{ img.onload = r; img.onerror = r; }}))));
 
 fitWrappedText(document, doc.warnings);
+applyLayerDuplicates(document, {edits_json});
 avoidCollisions(document, doc.warnings);
 
 window.__render = {{
