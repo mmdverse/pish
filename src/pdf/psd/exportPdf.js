@@ -10,7 +10,7 @@
 
 import { buildDocument } from './document.js';
 import { fitWrappedText, avoidCollisions, applyLayerDuplicates } from './renderer.js';
-import { fontFacesFromBase } from './renderer.js';
+import { fontFacesFromBase, preloadFonts } from './renderer.js';
 
 const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
 
@@ -94,6 +94,13 @@ export async function buildInvoiceHtml(invoice, { include, edits, onProgress = (
   const templates = await loadTemplates(templateIds);
   onProgress(45, 'آماده‌سازی فونت و لایه‌ها');
   const fontsCss = await fontFacesFromBase(FONTS_BASE);
+  // فونت‌ها باید پیش از اندازه‌گیری عرض خطوط لود شوند، وگرنه چیدمان پیش‌نمایش
+  // با فونت جانشین محاسبه می‌شود (و در PDF درست است).
+  try {
+    await preloadFonts(fontsCss);
+  } catch (error) {
+    /* بی‌صدا */
+  }
 
   onProgress(65, 'ساخت صفحات');
   const doc = buildDocument({

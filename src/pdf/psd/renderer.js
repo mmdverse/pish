@@ -391,6 +391,46 @@ function styleForRun(run) {
  * مختصات را طوری می‌چیند که جوهر متن روی باند PSD بیفتد.
  */
 /**
+ * فونت‌های سند را در همین صفحه بارگذاری می‌کند تا «اندازه‌گیری عرض متن» با
+ * فونت جانشین انجام نشود.
+ *
+ * چرا لازم است؟ عرض هر خط با یک span نامرئی اندازه‌گیری می‌شود (measureAdvanceDom).
+ * اگر فونت هنوز لود نشده باشد، مرورگر با فونت سیستم اندازه می‌گیرد؛ نتیجه در
+ * پیش‌نمایش ویرایشگر کمی پهن‌تر از PDF می‌شود و متن با letter-spacing منفی
+ * «چسبیده» به نظر می‌رسد. پس قبل از ساخت صفحات، فونت‌ها را لود می‌کنیم.
+ */
+let fontsPreloaded = null;
+export async function preloadFonts(fontsCss = '') {
+  if (fontsPreloaded) return fontsPreloaded;
+  fontsPreloaded = (async () => {
+    if (typeof document === 'undefined') return;
+    if (fontsCss && !document.getElementById('pf-fonts-preload')) {
+      const style = document.createElement('style');
+      style.id = 'pf-fonts-preload';
+      style.textContent = fontsCss;
+      document.head.appendChild(style);
+    }
+    const host = document.createElement('div');
+    host.setAttribute('aria-hidden', 'true');
+    host.style.cssText = 'position:absolute;left:-99999px;top:0;visibility:hidden;white-space:pre';
+    for (const item of WEIGHT_FILES) {
+      const span = document.createElement('span');
+      span.style.cssText = `font-family:"${FONT_STACK}";font-weight:${item.weight};font-size:20pt;`;
+      span.textContent = 'آزمون فونت ۱۲۳ ABC';
+      host.appendChild(span);
+    }
+    document.body.appendChild(host);
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    } catch (error) {
+      /* بی‌صدا */
+    }
+    host.remove();
+  })();
+  return fontsPreloaded;
+}
+
+/**
  * خطوطی که در PSD دو ستون‌اند با «فاصله‌های بلند» (سه فاصله یا بیشتر / tab)
  * از هم جدا شده‌اند. جدا کردنشان از هم لازم است، وگرنه با کشیدن فاصله‌ها
  * (word-spacing) هر خط به اندازهٔ خودش پهن می‌شود و ستون‌ها هم‌تراز نمی‌مانند.
@@ -480,7 +520,7 @@ function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs
         if (index === 0) {
           const maxWidth = columns.right - columns.left - gutter;
           if (width > maxWidth) {
-            extraLetter = (maxWidth - width) / chars;
+            extraLetter = Math.max(-0.12 * sizePx, (maxWidth - width) / chars);
             width = maxWidth;
           }
         } else if (index === count - 1) {
@@ -556,10 +596,11 @@ function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs
   let extraLetterPx = 0;
   if (!alignOverride && Math.abs(delta) > 0.5) {
     const maxWordTotal = 0.5 * sizePx * spaceCount;
-    const wordTotal = Math.max(-maxWordTotal, Math.min(maxWordTotal, delta));
+    const minWordTotal = -0.25 * sizePx * spaceCount; // فاصلهٔ کلمات هرگز بیشتر از این جمع نمی‌شود
+    const wordTotal = Math.max(minWordTotal, Math.min(maxWordTotal, delta));
     if (spaceCount) wordSpacingPx = wordTotal / spaceCount;
     const rest = delta - wordTotal;
-    extraLetterPx = Math.max(-0.5 * sizePx, Math.min(0.9 * sizePx, rest / charGaps));
+    extraLetterPx = Math.max(-0.08 * sizePx, Math.min(0.9 * sizePx, rest / charGaps));
   }
   let leftPx;
   if (alignOverride === 'center') {
