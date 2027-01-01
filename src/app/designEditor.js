@@ -21,7 +21,7 @@ import {
   TEMPLATES_BASE,
   ASSET_ROOT
 } from '../pdf/psd/exportPdf.js';
-import { buildDocument } from '../pdf/psd/document.js';
+import { buildDocument, UPLOAD_SLOTS, hiddenByUpload } from '../pdf/psd/document.js';
 import { fitWrappedText, avoidCollisions, applyLayerDuplicates, WEIGHT_FILES } from '../pdf/psd/renderer.js';
 import {
   normalizeEdits,
@@ -1304,6 +1304,10 @@ export async function openDesignEditor(options = {}) {
     }
     const flat = walkLayers(template.layers);
     const pageLayerEdits = editsForPage(edits, currentPage).layers;
+    // بدون عکس شستی/کابین، عکس‌های طراحی داخل کادر عکس پنهان‌اند (کادر خالی است)
+    const slotCfg = UPLOAD_SLOTS[currentPage];
+    const hasUpload = Boolean(slotCfg && (currentPage === '5' ? data.panelImage : data.cabinImage));
+    const slotHidden = slotCfg && !hasUpload ? hiddenByUpload(template, slotCfg.slot) : new Set();
     const term = search.trim();
     const rows = flat.filter(({ node }) => !term || `${node.name || ''} ${node.path || ''}`.includes(term));
     if (!rows.length) {
@@ -1338,7 +1342,9 @@ export async function openDesignEditor(options = {}) {
       const isGroup = node.kind === 'group' || (node.children && node.children.length);
       const edit = node.id ? pageLayerEdits[node.id] : null;
       const ids = isGroup ? leafIdsOf(node) : [node.id];
-      const hidden = Boolean(edit && edit.hidden);
+      const baseHidden = !isGroup && slotHidden.has(node.id);
+      const shownForce = Boolean(edit && edit.shown);
+      const hidden = Boolean(edit && edit.hidden) || (baseHidden && !shownForce);
       const row = el('div', {
         class: `pf-layer${isGroup ? ' pf-group' : ''}`,
         'data-selected': selection && selection.layerId === node.id && selection.pageId === currentPage ? '1' : '0',
@@ -1360,6 +1366,10 @@ export async function openDesignEditor(options = {}) {
             rerenderPage(currentPage, { keepSelection: true });
             renderPages(); renderLayers();
           }
+        } else if (baseHidden && !shownForce) {
+          commit(currentPage, node.id, { shown: true }, 'عکس طراحی نمایش داده شد.');
+        } else if (shownForce) {
+          commit(currentPage, node.id, { shown: null, hidden: true }, 'کادر عکس دوباره خالی شد.');
         } else if (hidden) {
           commit(currentPage, node.id, { hidden: null }, 'لایه نمایان شد.');
         } else {

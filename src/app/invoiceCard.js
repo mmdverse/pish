@@ -74,7 +74,6 @@ export const INVOICE_CARD_TEMPLATE = `
     <div data-role="live-summary"></div>
     <button data-role="btn-save-invoice" class="btn btn-primary">ذخیره پیش‌فاکتور در بایگانی</button>
     <button data-role="btn-export-pdf" class="btn btn-secondary">دریافت PDF (با ویرایش چیدمان)</button>
-    <button data-role="btn-edit-layout" class="btn btn-outline">ویرایش چیدمان بدون چاپ</button>
     <button data-role="btn-export-excel" class="btn btn-secondary">دانلود اکسل پیش‌فاکتور</button>
     <div data-role="pdf-progress" style="font-size:0.8rem;color:#facc15;margin-top:0.5rem;text-align:center;"></div>
   </aside>

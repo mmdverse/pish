@@ -626,8 +626,11 @@ export function renderTemplatePage(template, options = {}) {
   for (const item of flatten(template.layers)) {
     const { node } = item;
     if (node.kind === 'group') continue;
-    if (node.id && hideIds.has(node.id)) continue;
     const edit = (node.id && edits[node.id]) || null;
+    // لایه‌ای که به‌خاطر «بی‌عکس بودن» پیش‌فرض پنهان شده، با «نمایش» یا با
+    // گذاشتن عکس دستی برمی‌گردد؛ پنهان‌کردن دستیِ کاربر همیشه اولویت دارد.
+    const forceShown = Boolean(edit && (edit.shown || edit.image));
+    if (node.id && hideIds.has(node.id) && !forceShown) continue;
     if (edit && edit.hidden) continue;
     const decision = decide(node, item);
     const visible = decision === undefined ? item.psdVisible : Boolean(decision);

@@ -403,6 +403,73 @@ def test_layout_edits_duplicate_layer_appears_once_more(rendered_pdf: Path, rend
     assert len(edited) > len(base), "کپی باید متن را اضافه کند، نه جایگزین آن شود"
 
 
+def _slot_images(template_id: str, payload: dict) -> dict:
+    """شمارش عکس‌های داخل «کادر عکس» همان صفحه در DOM واقعیِ رندر."""
+    from playwright.sync_api import sync_playwright  # noqa: PLC0415
+
+    from camak_pdf import render  # noqa: PLC0415
+
+    server, port = render.serve(ROOT)
+    try:
+        staging = ENGINE / "out" / ".stage" / f"slot-{template_id}.html"
+        render.build_html([template_id], payload, out_path=staging)
+        url = f"http://127.0.0.1:{port}/engine/out/.stage/slot-{template_id}.html"
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            page = browser.new_page(viewport={"width": 1200, "height": 1600})
+            page.goto(url, wait_until="networkidle")
+            page.wait_for_function("() => window.__render !== undefined", timeout=120000)
+            result = page.evaluate(
+                """(tid) => {
+                  const pg = document.querySelector(`.psd-page[data-template="${tid}"]`);
+                  if (!pg) return null;
+                  const slot = {5: [598, 467, 1753, 2424], 6: [612, 554, 1824, 2376]}[tid];
+                  const pr = pg.getBoundingClientRect();
+                  const k = pr.width / Number(pg.dataset.designWidth);
+                  const [x0, y0, x1, y1] = [
+                    pr.left + slot[0] * k, pr.top + slot[1] * k,
+                    pr.left + slot[2] * k, pr.top + slot[3] * k
+                  ];
+                  const pageArea = pr.width * pr.height;
+                  const slotArea = Math.max(1, (x1 - x0) * (y1 - y0));
+                  // «داخل کادر» یعنی دست‌کم ۶۰٪ خودش (یا کادر) هم‌پوشان باشد —
+                  // پس‌زمینه و گرافیک لبه، که فقط گوشه‌شان به کادر می‌خورد، حساب نمی‌شود
+                  const inside = (el) => {
+                    const r = el.getBoundingClientRect();
+                    if (r.width * r.height > pageArea * 0.85) return false;
+                    const ix = Math.max(0, Math.min(r.right, x1) - Math.max(r.left, x0));
+                    const iy = Math.max(0, Math.min(r.bottom, y1) - Math.max(r.top, y0));
+                    const inter = ix * iy;
+                    return inter / Math.min(r.width * r.height, slotArea) >= 0.6;
+                  };
+                  return {
+                    design: [...pg.querySelectorAll("img.psd-layer")].filter(inside).length,
+                    uploads: [...pg.querySelectorAll("img.psd-upload")].filter(inside).length
+                  };
+                }""",
+                template_id,
+            )
+            browser.close()
+            return result or {"design": -1, "uploads": -1}
+    finally:
+        server.shutdown()
+
+
+@pytest.mark.parametrize("template_id", ["5", "6"])
+def test_photo_slot_is_empty_without_upload(template_id: str, data: dict):
+    """بی‌عکس، عکس‌های طراحی داخل کادر نباید روی هم بریزند؛ کادر خالی می‌ماند."""
+    counts = _slot_images(template_id, data)
+    assert counts["design"] == 0, f"قالب {template_id}: بی‌عکس {counts['design']} عکس طراحی در کادر است"
+    assert counts["uploads"] == 0
+
+    with_photo = dict(data)
+    with_photo["panelImage"] = "data:image/png;base64,AAA"
+    with_photo["cabinImage"] = "data:image/png;base64,AAA"
+    counts = _slot_images(template_id, with_photo)
+    assert counts["design"] == 0, f"قالب {template_id}: عکس طراحی روی عکس آپلودی مانده"
+    assert counts["uploads"] == 1, f"قالب {template_id}: عکس آپلودی در کادر نیامد"
+
+
 def _span_box(pdf_path: Path, needle: str) -> list[float] | None:
     import pymupdf  # noqa: PLC0415
 

@@ -52,8 +52,8 @@ def main(argv: list[str]) -> int:
 
         # ویرایشگر چیدمان روی نسخهٔ منتشرشده (دکمهٔ واقعی برنامه)
         page.goto(f"{base}/index.html", wait_until="networkidle")
-        page.wait_for_selector("#btn-edit-layout", timeout=60000)
-        page.click("#btn-edit-layout")
+        page.wait_for_selector("#btn-export-pdf", timeout=60000)
+        page.click("#btn-export-pdf")
         page.wait_for_selector("#pf-editor", timeout=120000)
         page.wait_for_timeout(5000)
         editor = page.evaluate(

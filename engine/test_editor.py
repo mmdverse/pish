@@ -405,8 +405,8 @@ def main() -> int:
             app = browser.new_page(viewport={"width": 1400, "height": 900})
             app.on("pageerror", lambda exc: errors.append(f"app:{exc}"))
             app.goto(f"{base}/index.html", wait_until="networkidle")
-            app.wait_for_selector("#btn-edit-layout", timeout=60000)
-            app.click("#btn-edit-layout")
+            app.wait_for_selector("#btn-export-pdf", timeout=60000)
+            app.click("#btn-export-pdf")
             app.wait_for_selector("#pf-editor", timeout=120000)
             app.wait_for_timeout(3000)
             app_pages = app.evaluate(

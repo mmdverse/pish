@@ -57,7 +57,7 @@ function overlapRatio(a, b) {
 /**
  * لایه‌های تصویری‌ای که زیر کادر آپلود می‌افتند (تا جای عکس آپلودی خالی شود).
  */
-function hiddenByUpload(template, slot) {
+export function hiddenByUpload(template, slot) {
   const hidden = new Set();
   const walk = (nodes) => {
     for (const node of nodes) {
@@ -108,6 +108,8 @@ export function buildDocument(opts) {
     ...(data.cabinImage ? { 6: data.cabinImage } : {})
   };
 
+  const slotHidden = {};
+
   for (const key of include) {
     if (key === 'plan') {
       if (data.planImage) pages.push(imagePage(data.planImage, templates['6'], 'plan'));
@@ -130,9 +132,15 @@ export function buildDocument(opts) {
     let hideIds = null;
     const slotConfig = UPLOAD_SLOTS[template.id];
     const upload = !opts.designState ? uploads[template.id] : null;
+    if (slotConfig && !opts.designState) {
+      const [x0, y0, x1, y1] = slotConfig.slot;
+      // کادر عکس همیشه خالی است تا وقتی عکسی گذاشته شود:
+      // بی‌عکس ⇒ عکس‌های طراحیِ داخل کادر نمایش داده نمی‌شوند و کادر خالی می‌ماند
+      hideIds = hiddenByUpload(template, slotConfig.slot);
+      slotHidden[template.id] = [...hideIds];
+    }
     if (slotConfig && upload) {
       const [x0, y0, x1, y1] = slotConfig.slot;
-      hideIds = hiddenByUpload(template, slotConfig.slot);
       overlays.push(
         `<img class="psd-upload" src="${upload}" alt="" style="left:${(x0 * (72 / dpi)).toFixed(3)}pt;` +
           `top:${(y0 * (72 / dpi)).toFixed(3)}pt;width:${((x1 - x0) * (72 / dpi)).toFixed(3)}pt;` +
@@ -170,7 +178,7 @@ ${pages.join('\n')}
 </body>
 </html>`;
 
-  return { html, warnings, reports, pages };
+  return { html, warnings, reports, pages, slotHidden };
 }
 
 export { FONT_STACK };

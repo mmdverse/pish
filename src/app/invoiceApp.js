@@ -3404,9 +3404,6 @@ export function createInvoiceApp(options = {}) {
     }
   }
 
-  const editLayoutBtn = roleEl('btn-edit-layout');
-  if (editLayoutBtn) editLayoutBtn.onclick = () => openLayoutEditor();
-
   /* ?v=268 — «دانلود PDF» اول ویرایش چیدمان را باز می‌کند (خواستهٔ کارفرما):
      در همان صفحه چیدمان را می‌بیند/اصلاح می‌کند و بعد PDF را می‌گیرد.
      اگر ویرایشگر به هر دلیلی باز نشود، همان مسیر قبلی (چاپ مستقیم) اجرا می‌شود. */

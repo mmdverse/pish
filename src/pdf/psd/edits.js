@@ -25,7 +25,8 @@
  *           scale: 1.2,            // برای لایه‌های تصویری
  *           image: "data:image/…", // تصویر جایگزین لایه
  *           fit: "contain" | "cover",
- *           src: "L10"             // «کپی از لایهٔ L10» (نسخهٔ اضافه‌شده)
+ *           src: "L10",            // «کپی از لایهٔ L10» (نسخهٔ اضافه‌شده)
+ *           shown: true            // نمایش اجباری (لایه‌ای که بی‌عکس پیش‌فرض پنهان است)
  *         }
  *       }
  *     }
@@ -41,6 +42,7 @@ export const EDIT_VERSION = 1;
 /** کلیدهایی که در یک ویرایش لایه مجازند (بقیه نادیده گرفته می‌شوند). */
 export const LAYER_KEYS = [
   'src',
+  'shown',
   'dx',
   'dy',
   'hidden',
@@ -79,6 +81,10 @@ export function normalizeLayerEdit(raw) {
     if (value === null || value === undefined) continue;
     if (key === 'hidden') {
       if (value) out.hidden = true;
+      continue;
+    }
+    if (key === 'shown') {
+      if (value) out.shown = true;
       continue;
     }
     if (key === 'text') {
