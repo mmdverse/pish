@@ -390,6 +390,41 @@ function styleForRun(run) {
  * یک خط متن را به یک یا چند div (به‌ازای هر ران استایل) تبدیل می‌کند و
  * مختصات را طوری می‌چیند که جوهر متن روی باند PSD بیفتد.
  */
+/**
+ * خطوطی که در PSD دو ستون‌اند با «فاصله‌های بلند» (سه فاصله یا بیشتر / tab)
+ * از هم جدا شده‌اند. جدا کردنشان از هم لازم است، وگرنه با کشیدن فاصله‌ها
+ * (word-spacing) هر خط به اندازهٔ خودش پهن می‌شود و ستون‌ها هم‌تراز نمی‌مانند.
+ */
+function splitColumnSegments(raw) {
+  return String(raw || '')
+    .split(/(?: {3,}|\t+)/)
+    .map((part) => part.trim())
+    .filter((part) => part.length);
+}
+
+const medianOf = (values) => {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+};
+
+
+function textDivCss(leftPx, topPx, sizePx, lineHeight, style, k, wordSpacingPx, extraLetterPx = 0) {
+  const letterSpacing = (style.tracking / 1000) * sizePx + extraLetterPx;
+  return [
+    `left:${px(leftPx, k)}`,
+    `top:${px(topPx, k)}`,
+    `font-size:${(sizePx * k).toFixed(3)}pt`,
+    `line-height:${(lineHeight * k).toFixed(3)}pt`,
+    `font-weight:${style.weight}`,
+    `color:${style.color}`,
+    letterSpacing ? `letter-spacing:${(letterSpacing * k).toFixed(3)}pt` : '',
+    wordSpacingPx ? `word-spacing:${(wordSpacingPx * k).toFixed(3)}pt` : '',
+    `direction:${style.rtl ? 'rtl' : 'ltr'}`
+  ]
+    .filter(Boolean)
+    .join(';');
+}
+
 function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs = '') {
   const runs = (line.runs && line.runs.length
     ? line.runs
@@ -425,6 +460,52 @@ function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs
   const baselineFromTop =
     (lineHeight - (fontMetrics.fontAscent + fontMetrics.fontDescent)) / 2 + fontMetrics.fontAscent;
   const topPx = baseline - baselineFromTop;
+
+  // ── خط دو‌ستونی (فاصله‌های بلند در PSD): هر ستون با لنگر افقی خودش ──
+  // ستون‌های سطرهای مختلف با کشیدن فاصله‌ها هم‌تراز نمی‌شوند؛ پس هر ستون جدا
+  // رندر می‌شود: ستون راست روی لبهٔ راستِ PSD و ستون چپ روی لبهٔ راستِ خودش.
+  const segments = splitColumnSegments(line.text || '');
+  const columns = layerInfo && layerInfo.columns;
+  if (segments.length >= 2 && columns) {
+    const count = segments.length;
+    return segments
+      .map((segment, index) => {
+        const chars = Math.max(1, [...segment].length - 1);
+        let width = measureAdvanceDom(escapeHtml(segment), style, sizePx, k);
+        // ستون راست باید پیش از «شکاف امن» تمام شود تا به ستون چپ نچسبد؛
+        // ستون چپ هم نباید از لبهٔ چپ باند بیرون بزند. اختلاف عرض (فونت ما در
+        // برابر فونت PSD) با letter-spacing خیلی کم جبران می‌شود.
+        const gutter = 1.15 * sizePx;
+        let extraLetter = 0;
+        if (index === 0) {
+          const maxWidth = columns.right - columns.left - gutter;
+          if (width > maxWidth) {
+            extraLetter = (maxWidth - width) / chars;
+            width = maxWidth;
+          }
+        } else if (index === count - 1) {
+          const minLeft = line.left - (count === 2 ? 0 : 0);
+          if (columns.left - width < minLeft) {
+            extraLetter = (width - (columns.left - minLeft)) / chars;
+            width = columns.left - minLeft;
+          }
+        }
+        // ستون اول روی لبهٔ راستِ PSD، ستون آخر روی لبهٔ راستِ خودش، و ستون‌های
+        // میانی (به‌ندرت) به‌طور یکنواخت بین این دو تقسیم می‌شوند.
+        const spanCols = columns.left - columns.right;
+        const segLeft =
+          index === 0
+            ? columns.right - width
+            : index === count - 1
+              ? columns.left - width
+              : columns.left + (index / count) * spanCols - width;
+        const css = [textDivCss(segLeft, topPx, sizePx, lineHeight, style, k, 0, extraLetter), extraCss]
+          .filter(Boolean)
+          .join(';');
+        return `<div class="psd-text"${dataAttrs} data-col="${index}" style="${css}">${escapeHtml(segment)}</div>`;
+      })
+      .join('');
+  }
 
   // ── افقی: لنگَر افقی از PSD یا از باند جوهر ──
   const inner = runs
@@ -465,10 +546,21 @@ function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs
   //    می‌کنیم تا عرض خط دقیقاً روی باند جوهر خودِ PSD بیفتد.
   const bandWidth = line.right - line.left;
   const spaceCount = (line.text.match(/ /g) || []).length;
+  const charGaps = Math.max(1, [...String(line.text).trim()].length - 1);
   const delta = bandWidth - advancePx;
   const alignOverride = (layerInfo && layerInfo.align) || null;
-  const wordSpacingPx =
-    !alignOverride && spaceCount > 0 && Math.abs(delta) > 0.5 ? delta / spaceCount : 0;
+  // اختلاف عرض خطِ ما با باند جوهر PSD اول با فاصلهٔ بین کلمات (تا سقف
+  // نصفِ اندازهٔ فونت) و بقیه‌اش با فاصلهٔ حروف جبران می‌شود؛ اگر همه‌اش روی
+  // فاصلهٔ کلمات بریزد، جمله‌های دو‌کلمه‌ای مثل «درباره ما» شکافی زشت می‌گیرند.
+  let wordSpacingPx = 0;
+  let extraLetterPx = 0;
+  if (!alignOverride && Math.abs(delta) > 0.5) {
+    const maxWordTotal = 0.5 * sizePx * spaceCount;
+    const wordTotal = Math.max(-maxWordTotal, Math.min(maxWordTotal, delta));
+    if (spaceCount) wordSpacingPx = wordTotal / spaceCount;
+    const rest = delta - wordTotal;
+    extraLetterPx = Math.max(-0.5 * sizePx, Math.min(0.9 * sizePx, rest / charGaps));
+  }
   let leftPx;
   if (alignOverride === 'center') {
     leftPx = (line.left + line.right) / 2 - advancePx / 2;
@@ -476,7 +568,7 @@ function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs
     leftPx = line.right - advancePx;
   } else if (alignOverride === 'left') {
     leftPx = line.left;
-  } else if (wordSpacingPx) {
+  } else if (wordSpacingPx || extraLetterPx) {
     leftPx = line.left;
   } else if (anchor.mode === 'center') {
     // پاراگراف وسط‌چین: مرکز باند جوهر PSD
@@ -495,19 +587,7 @@ function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs
     }
   }
 
-  const letterSpacing = (style.tracking / 1000) * sizePx;
-  const css = [
-    `left:${px(leftPx, k)}`,
-    `top:${px(topPx, k)}`,
-    `font-size:${(sizePx * k).toFixed(3)}pt`,
-    `line-height:${(lineHeight * k).toFixed(3)}pt`,
-    `font-weight:${style.weight}`,
-    `color:${style.color}`,
-    letterSpacing ? `letter-spacing:${(letterSpacing * k).toFixed(3)}pt` : '',
-    wordSpacingPx ? `word-spacing:${(wordSpacingPx * k).toFixed(3)}pt` : '',
-    `direction:${style.rtl ? 'rtl' : 'ltr'}`,
-    extraCss
-  ]
+  const css = [textDivCss(leftPx, topPx, sizePx, lineHeight, style, k, wordSpacingPx, extraLetterPx), extraCss]
     .filter(Boolean)
     .join(';');
   return `<div class="psd-text"${dataAttrs} style="${css}">${inner}</div>`;
@@ -535,6 +615,25 @@ function renderTextField(node, k, warnings, edit = null) {
   const text = node.text;
   if (!text || !text.lines || !text.lines.length) return '';
   const info = layerLayoutInfo(node);
+
+  // ── خطوط دو‌ستونی: لبهٔ راست هر ستون را از خودِ باندهای PSD دربیاور ──
+  // ستون راست روی «راست‌ترین لبه» و ستون چپ روی «راست‌ترین لبهٔ متن چپ» می‌نشیند؛
+  // میانهٔ این دو در همهٔ خطوط، ستون‌ها را کاملاً هم‌تراز می‌کند.
+  const rights = [];
+  const leftEdges = [];
+  for (const line of text.lines) {
+    const segments = splitColumnSegments(line.text || '');
+    if (segments.length < 2) continue;
+    const runStyle = (line.runs && line.runs[0] && line.runs[0].style) || {};
+    const style = styleForRun({ ...runStyle, text: line.text });
+    const size = style.size || 45;
+    const lastWidth = measureAdvanceDom(escapeHtml(segments[segments.length - 1]), style, size, k);
+    rights.push(line.right);
+    leftEdges.push(line.left + lastWidth);
+  }
+  if (rights.length >= 2) {
+    info.columns = { right: medianOf(rights), left: medianOf(leftEdges) };
+  }
   if (node.editAlign) info.align = node.editAlign;
   const extraCss = editTransformCss(edit, k);
   const attrs = ` data-layer-id="${node.id || ''}" data-kind="text" data-path="${escapeHtml(node.path || '')}"`;

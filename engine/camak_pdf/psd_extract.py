@@ -271,6 +271,37 @@ def _alpha_lines(layer: Layer) -> tuple[list[TextLine], tuple[float, float, floa
 
     x0_layer, y0_layer = layer.left, layer.top
     splits = _split_text_lines(layer)
+
+    # ── باندهای نویزی حذف می‌شوند ──
+    # اگر تعداد باندهای جوهر از تعداد خطوط متن بیشتر باشد، یکی از «باندها» فقط
+    # چند پیکسل پراکنده است (لکه/نقطه/دنبالهٔ یک حرف). اگر کنار گذاشته نشود،
+    # شماره‌گذاری یک واحد جلو می‌رود و متن هر خط روی باند خط بعدی می‌نشیند
+    # (همان به‌هم‌ریختگیِ صفحهٔ «درباره ما»).
+    def _band_ink_stats(band: tuple[int, int]) -> tuple[int, int]:
+        r0, r1 = band
+        seg = ink[r0:r1]
+        cols = np.where(seg.any(axis=0))[0]
+        span = int(cols[-1] - cols[0] + 1) if cols.size else 0
+        return int(seg.sum()), span
+
+    extra_bands = len(bands) - len(splits)
+    if extra_bands > 0 and bands:
+        band_stats = [_band_ink_stats(b) for b in bands]
+        inks_sorted = sorted(st[0] for st in band_stats)
+        median_ink = inks_sorted[len(inks_sorted) // 2] if inks_sorted else 0
+        dropped: set[int] = set()
+        for idx_band in sorted(range(len(bands)), key=lambda i: band_stats[i][0]):
+            if extra_bands - len(dropped) <= 0:
+                break
+            ink_count, _span = band_stats[idx_band]
+            if ink_count <= max(1.0, 0.25 * median_ink):
+                dropped.add(idx_band)
+        if dropped:
+            bands = [b for i, b in enumerate(bands) if i not in dropped]
+            warnings.append(
+                f"{len(dropped)} باند جوهری نویزی (جوهر ناچیز) کنار گذاشته شد تا خطوط هم‌شمار شوند."
+            )
+
     lines: list[TextLine] = []
     if len(splits) != len(bands):
         warnings.append(
