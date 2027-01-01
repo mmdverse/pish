@@ -102,6 +102,20 @@ function resolveTargets(entries, pattern) {
   return { matches: suffix, mode: suffix.length ? 'suffix' : 'none' };
 }
 
+/** برگ‌های متنی یک گره (خودِ گره اگر برگ باشد). */
+function textLeavesOf(node) {
+  const out = [];
+  const walk = (n) => {
+    if (!n.children || !n.children.length) {
+      if (n.text && n.text.lines && n.text.lines.length) out.push(n);
+      return;
+    }
+    for (const child of n.children) walk(child);
+  };
+  walk(node);
+  return out;
+}
+
 export function buildPlan(template, binding = {}, data = {}) {
   const visibility = new Map();
   const text = new Map();
@@ -110,6 +124,7 @@ export function buildPlan(template, binding = {}, data = {}) {
     appliedRules: [],
     unmatchedRules: [],
     appliedFields: [],
+    appliedTexts: [],
     missingFields: [],
     unresolvedVariants: [],
     counts: { groups: 0, textLayers: 0, graphics: 0, shown: 0, hidden: 0 }
@@ -152,6 +167,59 @@ export function buildPlan(template, binding = {}, data = {}) {
             layer: pick.name,
             match: mode
           });
+          // ?v=276 — فرود به داخل گزینهٔ انتخاب‌شده (مثل «موتور / بلولایت / ۱۰ نفره»)
+          let target = pick;
+          let descended = false;
+          if (rule.descend) {
+            let cursor = pick;
+            let wantedDesc;
+            try {
+              wantedDesc = rule.descend(data, pick, groupEntry.path);
+            } catch (error) {
+              wantedDesc = undefined;
+            }
+            const chain = Array.isArray(wantedDesc) ? wantedDesc : [wantedDesc];
+            for (const step of chain) {
+              if (step === undefined || step === null || !cursor.children || !cursor.children.length) break;
+              const next =
+                cursor.children.find((c) => normalizeToken(c.name) === normalizeToken(step)) ||
+                bestChild(cursor.children, step);
+              if (!next) break;
+              const own = controlled.get(cursor.id) || new Set();
+              own.add(next.id);
+              controlled.set(cursor.id, own);
+              report.appliedRules.push({
+                group: groupEntry.key,
+                value: String(step),
+                layer: next.name,
+                match: 'descend'
+              });
+              cursor = next;
+              descended = true;
+            }
+            target = cursor;
+          }
+          // ?v=276 — متن گزینه هم می‌تواند از فرم بیاید (وقتی مقدار فرم در PSD
+          // نیست یا متن PSD چند مقدار را با هم می‌گوید). متن می‌تواند «سطر‌به‌سطر»
+          // باشد تا چیدمان چندسطری PSD حفظ شود.
+          if (rule.text) {
+            const exactText = normalizeToken(target.name) === normalizeToken(want);
+            const apply = rule.textMode === 'always' || !exactText || descended;
+            if (apply) {
+              for (const leaf of textLeavesOf(target)) {
+                let value;
+                try {
+                  value = rule.text(data, leaf, { group, picked: target, leaf });
+                } catch (error) {
+                  report.unresolvedVariants.push({ path: leaf.path, error: String(error) });
+                  continue;
+                }
+                if (value === undefined || value === null || value === '') continue;
+                text.set(leaf.id, Array.isArray(value) ? value.map(String) : String(value));
+                report.appliedTexts.push({ path: leaf.path, value: String(Array.isArray(value) ? value.join(' / ') : value) });
+              }
+            }
+          }
         } else if (rule.ifPresent) {
           report.skippedRules = report.skippedRules || [];
           report.skippedRules.push({ path: groupEntry.key, value: String(want), reason: 'در این واریانت وجود ندارد' });

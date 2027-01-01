@@ -592,9 +592,10 @@ function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs
   // اختلاف عرض خطِ ما با باند جوهر PSD اول با فاصلهٔ بین کلمات (تا سقف
   // نصفِ اندازهٔ فونت) و بقیه‌اش با فاصلهٔ حروف جبران می‌شود؛ اگر همه‌اش روی
   // فاصلهٔ کلمات بریزد، جمله‌های دو‌کلمه‌ای مثل «درباره ما» شکافی زشت می‌گیرند.
+  const noStretch = Boolean(layerInfo && layerInfo.noStretch);
   let wordSpacingPx = 0;
   let extraLetterPx = 0;
-  if (!alignOverride && Math.abs(delta) > 0.5) {
+  if (!noStretch && !alignOverride && Math.abs(delta) > 0.5) {
     const maxWordTotal = 0.5 * sizePx * spaceCount;
     const minWordTotal = -0.25 * sizePx * spaceCount; // فاصلهٔ کلمات هرگز بیشتر از این جمع نمی‌شود
     const wordTotal = Math.max(minWordTotal, Math.min(maxWordTotal, delta));
@@ -603,7 +604,15 @@ function layoutLine(line, k, warnings, path, layerInfo, extraCss = '', dataAttrs
     extraLetterPx = Math.max(-0.08 * sizePx, Math.min(0.9 * sizePx, rest / charGaps));
   }
   let leftPx;
-  if (alignOverride === 'center') {
+  const anchorEdge = (layerInfo && layerInfo.anchorEdge) || null;
+  if (noStretch && anchorEdge && anchorEdge.side === 'left' && Number.isFinite(anchorEdge.left)) {
+    // ستونِ چپ‌چینِ طراحی: همهٔ مقدارها از همان لبهٔ چپ شروع می‌شوند.
+    leftPx = anchorEdge.side === 'left' ? anchorEdge.left : line.left;
+  } else if (noStretch && anchorEdge && anchorEdge.side === 'right' && Number.isFinite(anchorEdge.right)) {
+    leftPx = style.rtl ? anchorEdge.right - advancePx : line.left;
+  } else if (noStretch) {
+    leftPx = style.rtl ? line.right - advancePx : line.left;
+  } else if (alignOverride === 'center') {
     leftPx = (line.left + line.right) / 2 - advancePx / 2;
   } else if (alignOverride === 'right') {
     leftPx = line.right - advancePx;
@@ -652,10 +661,33 @@ function layerLayoutInfo(node) {
   };
 }
 
-function renderTextField(node, k, warnings, edit = null) {
+function renderTextField(node, k, warnings, edit = null, replaceLines = null, replaceAnchor = null, forcedNoStretch = false) {
   const text = node.text;
   if (!text || !text.lines || !text.lines.length) return '';
+  // ?v=276 — جای‌گذاری «سطر‌به‌سطر»: متن فرم روی همان باند‌های PSD می‌نشیند تا
+  // ردیف‌های چندسطری (مثل «سیم بکسل» یا «تراول کابل») چیدمان خود را از دست ندهند.
+  if (Array.isArray(replaceLines) && replaceLines.length) {
+    const lines = text.lines.map((line, index) => {
+      if (replaceLines[index] === undefined || replaceLines[index] === null) return line;
+      const runs = (line.runs && line.runs.length ? line.runs : [{}]).map((run, runIndex) => ({
+        ...run,
+        text: runIndex === 0 ? String(replaceLines[index]) : ''
+      }));
+      return { ...line, text: String(replaceLines[index]), runs };
+    });
+    const changed =
+      replaceLines.filter((value, index) => value !== undefined && String(value) !== String((text.lines[index] || {}).text || ''))
+        .length > 0;
+    return renderTextField({ ...node, text: { ...text, lines } }, k, warnings, edit, null, replaceAnchor, changed);
+  }
   const info = layerLayoutInfo(node);
+  // ?v=276 — خطی که متنش از فرم می‌آید نباید به عرض باند PSD «کشیده» شود
+  // (وگرنه «سه درب» با شکاف زشت بین دو کلمه چاپ می‌شود). لبهٔ لنگر از خود طرح.
+  const changedLines = forcedNoStretch;
+  if (changedLines) {
+    info.noStretch = true;
+    info.anchorEdge = replaceAnchor || null;
+  }
 
   // ── خطوط دو‌ستونی: لبهٔ راست هر ستون را از خودِ باندهای PSD دربیاور ──
   // ستون راست روی «راست‌ترین لبه» و ستون چپ روی «راست‌ترین لبهٔ متن چپ» می‌نشیند؛
@@ -781,7 +813,10 @@ export function renderTemplatePage(template, options = {}) {
       // متن دستی کاربر بر مقدار فرم اولویت دارد (بازنشانی لایه آن را برمی‌گرداند)
       const manual = edit && typeof edit.text === 'string' ? edit.text : undefined;
       const replaced = manual !== undefined ? manual : override(edited, item);
-      if (replaced !== undefined && replaced !== null) {
+      if (Array.isArray(replaced) && replaced.length) {
+        // متن سطر‌به‌سطر (از قالب) — همان چیدمان چندسطری PSD حفظ می‌شود.
+        texts.push(renderTextField(edited, k, warnings, edit, replaced, anchors.get(edited.id) || null));
+      } else if (replaced !== undefined && replaced !== null) {
         texts.push(renderTextOverride(edited, replaced, k, warnings, edit, anchors.get(edited.id) || null));
       } else {
         texts.push(renderTextField(edited, k, warnings, edit));
