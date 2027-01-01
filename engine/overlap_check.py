@@ -72,8 +72,20 @@ def check(template_id: str, data: dict) -> dict:
         server.shutdown()
 
 
-def main(ids: list[str]) -> int:
-    data = json.loads((HERE / "data" / "sample_invoice.json").read_text(encoding="utf-8"))
+def main(args: list[str]) -> int:
+    """آرگومان‌ها: شناسهٔ قالب‌ها و/یا `--data path/to/invoice.json`."""
+    ids: list[str] = []
+    data_path = HERE / "data" / "sample_invoice.json"
+    it = iter(args)
+    for arg in it:
+        if arg == "--data":
+            data_path = Path(next(it)).expanduser()
+        else:
+            ids.append(arg)
+    if not ids:
+        ids = IDS
+    data = json.loads(data_path.read_text(encoding="utf-8"))
+    print(f"دادهٔ آزمون: {data_path.name}")
     total = 0
     for template_id in ids:
         result = check(template_id, data)
@@ -87,4 +99,4 @@ def main(ids: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:] or IDS))
+    raise SystemExit(main(sys.argv[1:]))

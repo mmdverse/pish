@@ -661,43 +661,28 @@ export function renderTextOverride(node, value, k, warnings, edit = null) {
 
   let sizePx = Number(run.style.size) || 45;
   let advance = measureAdvanceDom(content, style, sizePx, k);
-  const MIN_SCALE = 0.55;
-  const SINGLE_OK = 0.8; // زیر این نسبت، یک‌سطری خوانا نیست ⇒ دو سطر
-  let lines = 1;
+  // ?v=268 — یک سطر، همیشه. (شکستن به دو سطر باعث می‌شد سطر دوم روی ردیف
+  // بعدی بیفتد؛ خروجی چاپی باید بی‌هم‌پوشانی باشد.) اگر مقدار از ستون پهن‌تر
+  // بود، فونت تا جایی که لازم است کوچک می‌شود.
+  const MIN_SCALE = 0.42;
+  const lines = 1;
   // اگر کاربر خودش اندازهٔ فونت را تعیین کرده، همان حاکم است و ما کوچکش نمی‌کنیم.
   const explicitSize = Boolean(edit && edit.fontSize !== undefined);
   if (!explicitSize && advance > bandWidth * 1.005) {
-    const scaleSingle = bandWidth / advance;
-    if (scaleSingle >= SINGLE_OK) {
-      sizePx *= scaleSingle;
-      advance = measureAdvanceDom(content, style, sizePx, k);
+    const scale = Math.max(MIN_SCALE, bandWidth / advance);
+    sizePx *= scale;
+    advance = measureAdvanceDom(content, style, sizePx, k);
+    warnings.push({
+      path: node.path,
+      message: `مقدار جایگزین از عرض طرح پهن‌تر بود؛ فونت تا ${(scale * 100).toFixed(0)}٪ کوچک شد.`,
+      value: String(value).slice(0, 40)
+    });
+    if (advance > bandWidth * 1.02) {
       warnings.push({
         path: node.path,
-        message: `مقدار جایگزین از عرض طرح پهن‌تر بود؛ فونت تا ${(scaleSingle * 100).toFixed(0)}٪ کوچک شد.`,
+        message: 'مقدار جایگزین حتی در کوچک‌ترین اندازهٔ مجاز هم از ستون پهن‌تر است.',
         value: String(value).slice(0, 40)
       });
-    } else {
-      // دو سطر: کل عرض طراحی (۲×باند) را در اختیار می‌گیریم و به‌جای ریزکردن
-      // بی‌رویهٔ فونت، متن را می‌شکنیم تا از ستون طراحی بیرون نزند.
-      const scale = Math.max(MIN_SCALE, Math.min(1, (bandWidth * 2) / advance));
-      sizePx *= scale;
-      advance = measureAdvanceDom(content, style, sizePx, k);
-      lines = advance > bandWidth * 1.02 ? 2 : 1;
-      warnings.push({
-        path: node.path,
-        message:
-          lines > 1
-            ? `مقدار جایگزین در یک سطر جا نمی‌شد؛ در دو سطر و با فونت ${(scale * 100).toFixed(0)}٪ چیده شد.`
-            : `مقدار جایگزین از عرض طرح پهن‌تر بود؛ فونت تا ${(scale * 100).toFixed(0)}٪ کوچک شد.`,
-        value: String(value).slice(0, 40)
-      });
-      if (lines > 1 && advance > bandWidth * 2 * 1.02) {
-        warnings.push({
-          path: node.path,
-          message: 'مقدار جایگزین حتی در دو سطر هم از ستون طراحی پهن‌تر است و بریده می‌شود.',
-          value: String(value).slice(0, 40)
-        });
-      }
     }
   }
 
@@ -739,7 +724,9 @@ export function renderTextOverride(node, value, k, warnings, edit = null) {
     .filter(Boolean)
     .join(';');
   const wrapAttrs = lines > 1 ? ` data-lines="${lines}" data-maxh="${px(lines * lineHeight, k)}"` : '';
-  const attrs = `${wrapAttrs} data-layer-id="${node.id || ''}" data-kind="text" data-path="${escapeHtml(node.path || '')}"`;
+  const attrs =
+    `${wrapAttrs} data-layer-id="${node.id || ''}" data-kind="text" data-path="${escapeHtml(node.path || '')}"` +
+    (edit && edit.fontSize !== undefined ? ' data-fixed-size="1"' : '');
   return `<div class="psd-text"${attrs} style="${css}">${content}</div>`;
 }
 
@@ -770,6 +757,93 @@ export function fitWrappedText(root = document, warnings = null) {
       });
     }
   });
+}
+
+/**
+ * ?v=268 — نگهبان نهایی هم‌پوشانی متن.
+ *
+ * چرا لازم است؟ هر خط روی «باند جوهر» خودش در PSD می‌نشیند، ولی اگر دادهٔ کاربر
+ * متنی بلندتر از ستون بدهد، همان خط می‌تواند روی خط همسایه بیفتد. این تابع پس از
+ * چیدمان واقعی (فونت و تصاویر آماده) همهٔ جفت‌های متن را می‌سنجد و متنی را که
+ * روی بقیه افتاده، پله‌پله کوچک می‌کند تا کادرها از هم جدا شوند — بدون تغییر
+ * مکان عمدی کاربر (لایه‌هایی که اندازه‌شان دستی تعیین شده، دست‌نخورده می‌مانند و
+ * فقط گزارش می‌شوند).
+ *
+ * خروجی: تعداد اصلاح‌ها (برای گزارش/آزمون).
+ */
+export function avoidCollisions(root = document, warnings = null) {
+  const scope = root && root.querySelectorAll ? root : document;
+  const PAGES = [...scope.querySelectorAll('.psd-page')];
+  const RATIO = 0.22; // بیش از این نسبت از کادر کوچک‌تر، هم‌پوشانی حساب می‌شود
+  const MIN_FACTOR = 0.55;
+  const MAX_ROUNDS = 10;
+  let fixes = 0;
+
+  for (const page of PAGES) {
+    const items = [...page.querySelectorAll('.psd-text')]
+      .filter((el) => (el.textContent || '').trim().length > 0)
+      .map((el) => {
+        const size = parseFloat(el.style.fontSize) || parseFloat(getComputedStyle(el).fontSize) || 12;
+        return { el, size, base: size, fixed: el.dataset.fixedSize === '1', warned: false };
+      });
+    if (items.length < 2) continue;
+
+    for (let round = 0; round < MAX_ROUNDS; round += 1) {
+      let changed = false;
+      for (let i = 0; i < items.length; i += 1) {
+        for (let j = i + 1; j < items.length; j += 1) {
+          const a = items[i];
+          const b = items[j];
+          const ra = a.el.getBoundingClientRect();
+          const rb = b.el.getBoundingClientRect();
+          const ix = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+          const iy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+          if (ix <= 1 || iy <= 1) continue;
+          const minArea = Math.min(ra.width * ra.height, rb.width * rb.height) || 1;
+          if ((ix * iy) / minArea < RATIO) continue;
+
+          // قربانی: آن که بعدتر رسم شده (رویِ دیگری) و اندازه‌اش دستی نیست
+          const victim = b.fixed && !a.fixed ? a : !b.fixed && a.fixed ? b : b;
+          if (victim.fixed) {
+            if (!victim.warned && warnings) {
+              victim.warned = true;
+              warnings.push({
+                path: page.dataset.template,
+                message: 'این لایه با اندازهٔ دستی روی لایهٔ دیگری افتاده است؛ چیدمان را در ویرایشگر بررسی کنید.',
+                text: (victim.el.textContent || '').slice(0, 40)
+              });
+            }
+            continue;
+          }
+          const next = victim.size * 0.92;
+          if (next < victim.base * MIN_FACTOR) continue;
+          const widthBefore = victim.el.getBoundingClientRect().width;
+          const dir = getComputedStyle(victim.el).direction;
+          victim.size = next;
+          victim.el.style.fontSize = `${next.toFixed(3)}pt`;
+          victim.el.style.lineHeight = `${(next * 1.2).toFixed(3)}pt`;
+          const widthAfter = victim.el.getBoundingClientRect().width;
+          if (dir === 'rtl' && widthAfter < widthBefore) {
+            // راست‌چین بماند: لبهٔ راست سر جایش، از سمت چپ جمع شود
+            const shift = (victim.el.style.marginLeft ? parseFloat(victim.el.style.marginLeft) : 0) + (widthBefore - widthAfter);
+            victim.el.style.marginLeft = `${shift.toFixed(2)}px`;
+          }
+          changed = true;
+          fixes += 1;
+          if (!victim.warned && warnings) {
+            victim.warned = true;
+            warnings.push({
+              path: page.dataset.template,
+              message: 'برای جلوگیری از هم‌پوشانی، اندازهٔ این متن کمی کوچک شد.',
+              text: (victim.el.textContent || '').slice(0, 40)
+            });
+          }
+        }
+      }
+      if (!changed) break;
+    }
+  }
+  return fixes;
 }
 
 /** CSS مشترک صفحه‌ها + فونت‌ها. */

@@ -1,18 +1,17 @@
 /**
- * ویرایشگر چیدمان پیش‌فاکتور — «مینی‌فوتوشاپ» برای قالب‌های PSD
+ * ویرایشگر چیدمان پیش‌فاکتور — نسخهٔ ۲۶۸
  *
- * چرا این ماژول؟ کارفرما قبلاً پیش‌فاکتورها را در فتوشاپ می‌زد: لایه‌ها را
- * می‌دید، متن را جابه‌جا می‌کرد، اندازه و فونت عوض می‌کرد. اینجا همان حس با
- * سه تفاوت مهم ساخته می‌شود:
- *   ۱) پایه‌اش همان سند خودکارِ فرم است؛ لایه‌ها از قبل با دادهٔ واقعی پر شده‌اند،
- *   ۲) خروجی همچنان **PDF متنی و وکتور** است (نه اسکرین‌شات)،
- *   ۳) هر ویرایش یک patch کوچک روی شناسهٔ لایه است و کنار خود پیش‌فاکتور
- *      ذخیره می‌شود (نه روی قالب اصلی).
- *
- * ساختار: پنل لایه‌ها (راست) + بوم در iframe (وسط) + پنل ویژگی‌ها (چپ).
- * بوم در iframe است تا استایل‌های برنامه روی سند چاپی اثر نگذارد؛ همان
- * HTML‌ای که به چاپ می‌رود، اینجا هم نمایش داده می‌شود ⇒ آنچه می‌بینید همان
- * چیزی است که چاپ می‌شود.
+ * فلسفهٔ طراحی (بازنویسی‌شده پس از بازخورد کارفرما):
+ *  • هیچ «گوشهٔ کشیدنی» نیست؛ هر لایه که انتخاب شود، یک **نوار ابزار شناور**
+ *    کنار خودش می‌گیرد: دکمه‌های − و + برای اندازه و چهار فلش برای جابه‌جایی
+ *    (با نگه‌داشتن دکمه، سریع‌تر حرکت می‌کند) — همان چیزی که کارفرما می‌خواهد.
+ *  • پنل لایه‌ها مثل فتوشاپ است (چشم، تصویر کوچک، نام لایه) ولی ساده‌تر:
+ *    لایه‌های انتخاب‌شده با یک نوار زرد مشخص می‌شوند.
+ *  • کشیدن با ماوس هم کار می‌کند، ولی روی موبایل فقط با **نگه‌داشتن** لایه
+ *    (long-press) شروع می‌شود؛ وگرنه اسکرول صفحه به‌راحتی انجام می‌شود
+ *    (باگ «با اسکرول لایه‌ها جابه‌جا می‌شوند» از همین‌جا رفع شد).
+ *  • خروجی PDF همان مسیر قبلی است؛ ویرایش‌ها یک patch کوچک روی شناسهٔ لایه‌اند
+ *    و کنار خود پیش‌فاکتور ذخیره می‌شوند.
  */
 
 import {
@@ -23,7 +22,7 @@ import {
   ASSET_ROOT
 } from '../pdf/psd/exportPdf.js';
 import { buildDocument } from '../pdf/psd/document.js';
-import { fitWrappedText, WEIGHT_FILES } from '../pdf/psd/renderer.js';
+import { fitWrappedText, avoidCollisions, WEIGHT_FILES } from '../pdf/psd/renderer.js';
 import {
   normalizeEdits,
   withLayerEdit,
@@ -54,18 +53,25 @@ const PAGE_TITLES = {
 };
 
 const WEIGHT_LABELS = {
-  100: 'نازک (Thin)',
-  200: 'فوق‌نازک (UltraLight)',
-  300: 'سبک (Light)',
-  400: 'معمولی (Regular)',
-  500: 'متوسط (Medium)',
-  600: 'نیمه‌ضخیم (DemiBold)',
-  700: 'ضخیم (Bold)',
-  800: 'فوق‌ضخیم (ExtraBold)',
-  900: 'سیاه (Black)'
+  100: 'نازک',
+  200: 'فوق‌نازک',
+  300: 'سبک',
+  400: 'معمولی',
+  500: 'متوسط',
+  600: 'نیمه‌ضخیم',
+  700: 'ضخیم',
+  800: 'فوق‌ضخیم',
+  900: 'سیاه'
 };
 
-/* ─────────────────────────── استایل رابط (خارج از iframe) ─────────────────────────── */
+/** گام‌های تغییر اندازه و جابه‌جایی (پیکسل سند PSD). */
+const SIZE_STEP = 4;
+const MOVE_STEP = 4;
+const REPEAT_DELAY = 380;
+const REPEAT_EVERY = 90;
+const LONG_PRESS_MS = 260;
+
+/* ─────────────────────────── CSS رابط (خارج از iframe) ─────────────────────────── */
 
 const EDITOR_CSS = `
 #pf-editor, #pf-editor * { box-sizing: border-box; }
@@ -77,62 +83,66 @@ const EDITOR_CSS = `
   direction: rtl; overscroll-behavior: contain;
 }
 #pf-editor .pf-top {
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  padding: 8px 12px; background: #232323; border-bottom: 1px solid #3a3a3a;
-  min-height: 52px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 10px; background: #232323; border-bottom: 1px solid #3a3a3a;
 }
-#pf-editor .pf-title { font-weight: 700; font-size: 14px; color: #facc15; white-space: nowrap }
+#pf-editor .pf-title { font-weight: 700; font-size: 13px; color: #facc15; white-space: nowrap }
 #pf-editor .pf-title small { color: #9a9a9a; font-weight: 400; font-size: 11px; margin-inline-start: 6px }
 #pf-editor .pf-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-inline-start: auto }
 #pf-editor button {
   font: inherit; font-size: 12px; color: #e8e8e8; background: #333; border: 1px solid #4a4a4a;
-  border-radius: 6px; padding: 6px 10px; cursor: pointer; line-height: 1; white-space: nowrap;
+  border-radius: 8px; padding: 8px 11px; cursor: pointer; line-height: 1; white-space: nowrap;
+  min-height: 34px;
 }
 #pf-editor button:hover { background: #3f3f3f }
 #pf-editor button:disabled { opacity: .4; cursor: default }
-#pf-editor button.pf-primary { background: #facc15; border-color: #facc15; color: #1b1b1b; font-weight: 700 }
+#pf-editor button.pf-primary {
+  background: #facc15; border-color: #facc15; color: #1b1b1b; font-weight: 800; font-size: 13px;
+  padding: 10px 16px; box-shadow: 0 2px 10px rgba(250,204,21,.25);
+}
 #pf-editor button.pf-primary:hover { background: #ffd84d }
 #pf-editor button.pf-ghost { background: transparent }
 #pf-editor button.pf-on { background: #facc15; color: #1b1b1b; border-color: #facc15; font-weight: 700 }
-#pf-editor .pf-sep { width: 1px; height: 20px; background: #3f3f3f }
-#pf-editor .pf-zoom { min-width: 48px; text-align: center; color: #bbb; font-size: 12px }
+#pf-editor .pf-sep { width: 1px; height: 22px; background: #3f3f3f }
+#pf-editor .pf-zoom { min-width: 46px; text-align: center; color: #bbb; font-size: 12px }
 
-#pf-editor .pf-body { flex: 1; display: flex; min-height: 0 }
-#pf-editor .pf-side { width: 268px; background: #232323; display: flex; flex-direction: column; min-height: 0 }
+#pf-editor .pf-body { flex: 1; display: flex; min-height: 0; position: relative }
+#pf-editor .pf-side { width: 262px; background: #232323; display: flex; flex-direction: column; min-height: 0 }
 #pf-editor .pf-right { border-inline-start: 1px solid #3a3a3a }
-#pf-editor .pf-left { border-inline-end: 1px solid #3a3a3a; width: 288px }
+#pf-editor .pf-left { border-inline-end: 1px solid #3a3a3a; width: 276px }
 #pf-editor .pf-side-head {
-  padding: 8px 10px; font-size: 12px; font-weight: 700; color: #cfcfcf;
+  padding: 10px; font-size: 12px; font-weight: 700; color: #cfcfcf;
   border-bottom: 1px solid #3a3a3a; display: flex; align-items: center; gap: 6px;
   justify-content: space-between; background: #262626;
 }
 #pf-editor .pf-pages { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-bottom: 1px solid #333 }
 #pf-editor .pf-chip {
-  font-size: 11px; padding: 4px 7px; border-radius: 5px; background: #2f2f2f;
-  border: 1px solid #3d3d3d; cursor: pointer; color: #ccc;
+  font-size: 11px; padding: 5px 8px; border-radius: 6px; background: #2f2f2f;
+  border: 1px solid #3d3d3d; cursor: pointer; color: #ccc; min-height: 26px;
 }
 #pf-editor .pf-chip[data-active="1"] { background: #facc15; border-color: #facc15; color: #1b1b1b; font-weight: 700 }
 #pf-editor .pf-chip[data-dirty="1"]::after { content: "•"; margin-inline-start: 3px; color: #f87171 }
 #pf-editor .pf-chip[data-active="1"][data-dirty="1"]::after { color: #7c2d12 }
 
 #pf-editor .pf-search {
-  margin: 8px; padding: 6px 8px; border-radius: 6px; border: 1px solid #3d3d3d;
+  margin: 8px; padding: 8px; border-radius: 8px; border: 1px solid #3d3d3d;
   background: #1e1e1e; color: #eee; font: inherit; font-size: 12px;
 }
 #pf-editor .pf-layers { flex: 1; overflow: auto; padding-bottom: 12px }
 #pf-editor .pf-layer {
-  display: flex; align-items: center; gap: 6px; padding: 4px 8px; cursor: pointer;
-  border-bottom: 1px solid #2a2a2a; user-select: none;
+  display: flex; align-items: center; gap: 7px; padding: 6px 8px; cursor: pointer;
+  border-bottom: 1px solid #2a2a2a; user-select: none; min-height: 38px;
 }
 #pf-editor .pf-layer:hover { background: #2e2e2e }
 #pf-editor .pf-layer[data-selected="1"] { background: #3b3b1f; box-shadow: inset 2px 0 0 #facc15 }
 #pf-editor .pf-eye {
-  width: 18px; height: 18px; flex: 0 0 18px; border-radius: 4px; border: 1px solid #4a4a4a;
-  background: #303030; display: grid; place-items: center; font-size: 10px; color: #8a8a8a;
+  width: 26px; height: 26px; flex: 0 0 26px; border-radius: 6px; border: 1px solid #4a4a4a;
+  background: #303030; display: grid; place-items: center; font-size: 12px; color: #8a8a8a;
+  min-height: 26px; padding: 0;
 }
 #pf-editor .pf-eye[data-on="1"] { color: #facc15; border-color: #6b5b12 }
 #pf-editor .pf-thumb {
-  width: 22px; height: 22px; flex: 0 0 22px; border-radius: 3px; background: #fff;
+  width: 24px; height: 24px; flex: 0 0 24px; border-radius: 4px; background: #fff;
   object-fit: contain; border: 1px solid #444;
 }
 #pf-editor .pf-thumb.pf-type-thumb { display: grid; place-items: center; background: #3a3a3a; color: #facc15; font-weight: 700; font-size: 12px }
@@ -140,16 +150,10 @@ const EDITOR_CSS = `
 #pf-editor .pf-layer[data-hidden="1"] .pf-lname { color: #777; text-decoration: line-through }
 #pf-editor .pf-dot { width: 6px; height: 6px; border-radius: 50%; background: #f87171; flex: 0 0 6px }
 #pf-editor .pf-group { background: #262626; font-weight: 700; color: #b9b9b9 }
-#pf-editor .pf-empty { padding: 16px 12px; color: #888; font-size: 12px; line-height: 1.7 }
+#pf-editor .pf-empty { padding: 16px 12px; color: #888; font-size: 12px; line-height: 1.9 }
 
 #pf-editor .pf-stage { flex: 1; min-width: 0; position: relative; background: #171717 }
 #pf-editor .pf-stage iframe { width: 100%; height: 100%; border: 0; display: block; background: #2f2f2f }
-#pf-editor .pf-hint {
-  position: absolute; inset-inline-start: 12px; bottom: 12px; max-width: 60%;
-  background: rgba(0,0,0,.72); color: #e8e8e8; border: 1px solid #3d3d3d;
-  border-radius: 8px; padding: 7px 10px; font-size: 11.5px; line-height: 1.7; pointer-events: none;
-}
-#pf-editor .pf-hint b { color: #facc15 }
 
 #pf-editor .pf-props { flex: 1; overflow: auto; padding: 10px }
 #pf-editor .pf-field { margin-bottom: 10px }
@@ -157,27 +161,28 @@ const EDITOR_CSS = `
 #pf-editor .pf-field input[type="text"], #pf-editor .pf-field input[type="number"],
 #pf-editor .pf-field select, #pf-editor .pf-field textarea {
   width: 100%; background: #1e1e1e; border: 1px solid #3d3d3d; color: #eee;
-  border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 12px;
+  border-radius: 8px; padding: 8px; font: inherit; font-size: 12px;
 }
-#pf-editor .pf-field textarea { min-height: 56px; resize: vertical }
-#pf-editor .pf-field input[type="color"] { width: 44px; height: 30px; padding: 0; border: 1px solid #3d3d3d; border-radius: 6px; background: #1e1e1e }
+#pf-editor .pf-field textarea { min-height: 60px; resize: vertical }
+#pf-editor .pf-field input[type="color"] { width: 46px; height: 34px; padding: 0; border: 1px solid #3d3d3d; border-radius: 8px; background: #1e1e1e }
 #pf-editor .pf-row { display: flex; gap: 8px; align-items: center }
 #pf-editor .pf-row > * { flex: 1; min-width: 0 }
 #pf-editor .pf-row.pf-fixed > button { flex: 0 0 auto }
 #pf-editor .pf-row.pf-fixed > input { flex: 1 1 auto; width: auto; min-width: 48px }
-#pf-editor .pf-props input, #pf-editor .pf-props select, #pf-editor .pf-props textarea { max-width: 100% }
 #pf-editor .pf-seg { display: flex; gap: 4px }
-#pf-editor .pf-seg button { flex: 1; padding: 6px 0; font-size: 11px }
+#pf-editor .pf-seg button { flex: 1; padding: 8px 0; font-size: 12px }
 #pf-editor .pf-props-head {
   font-size: 12px; font-weight: 700; color: #facc15; margin: 2px 0 10px;
   display: flex; align-items: center; gap: 6px; justify-content: space-between;
 }
-#pf-editor .pf-props-head button { font-size: 11px; padding: 4px 8px; background: #3a3a3a }
+#pf-editor .pf-props-head button { font-size: 11px; padding: 6px 8px; background: #3a3a3a }
 #pf-editor .pf-path { font-size: 10.5px; color: #7d7d7d; margin-top: 2px; word-break: break-all }
-#pf-editor .pf-note { font-size: 11px; color: #8a8a8a; line-height: 1.7 }
+#pf-editor .pf-note { font-size: 11.5px; color: #8a8a8a; line-height: 1.9 }
+#pf-editor .pf-advanced { margin-top: 6px; border-top: 1px dashed #3a3a3a; padding-top: 8px }
+#pf-editor .pf-advanced summary { cursor: pointer; font-size: 11.5px; color: #9a9a9a; margin-bottom: 8px }
 #pf-editor .pf-status {
-  padding: 6px 12px; background: #232323; border-top: 1px solid #3a3a3a;
-  font-size: 11.5px; color: #9a9a9a; display: flex; gap: 12px; align-items: center; min-height: 30px;
+  padding: 8px 12px; background: #232323; border-top: 1px solid #3a3a3a;
+  font-size: 11.5px; color: #9a9a9a; display: flex; gap: 12px; align-items: center;
 }
 #pf-editor .pf-status .pf-ok { color: #86efac }
 #pf-editor .pf-status .pf-warn { color: #fca5a5 }
@@ -186,48 +191,81 @@ const EDITOR_CSS = `
 @media (max-width: 900px) {
   #pf-editor .pf-mobile-tools { display: flex; gap: 6px }
   #pf-editor .pf-side {
-    position: absolute; top: 94px; bottom: 30px; width: min(88vw, 320px); z-index: 5;
-    box-shadow: 0 10px 40px rgba(0,0,0,.6); display: none;
+    position: absolute; top: 0; bottom: 0; width: min(90vw, 330px); z-index: 5;
+    box-shadow: 0 10px 40px rgba(0,0,0,.7); display: none;
   }
   #pf-editor .pf-side[data-open="1"] { display: flex }
-  #pf-editor .pf-right { inset-inline-start: 0 }
-  #pf-editor .pf-left { inset-inline-end: 0; width: min(88vw, 330px) }
-  #pf-editor .pf-body { position: relative }
-  #pf-editor .pf-hint { display: none }
-  #pf-editor .pf-title { font-size: 12px }
+  #pf-editor .pf-right { inset-inline-start: 0; border: 0 }
+  #pf-editor .pf-left { inset-inline-end: 0; border: 0; width: min(92vw, 340px) }
+  #pf-editor .pf-title small { display: none }
+  #pf-editor .pf-top { gap: 5px; padding: 6px 8px }
+  #pf-editor button { padding: 8px 9px; font-size: 11.5px }
+  #pf-editor button.pf-primary { padding: 10px 13px; font-size: 12.5px }
 }
 `;
 
-/* ─────────────────────────── استایل درون iframe ─────────────────────────── */
+/* ─────────────────────────── CSS درون iframe ─────────────────────────── */
 
 const FRAME_CSS = `
 html, body { background: #2f2f2f !important; }
-body { padding: 20px 0 40px; position: relative; }
+body { padding: 18px 0 60px; position: relative; }
 .psd-page {
-  margin: 0 auto 22px !important;
+  margin: 0 auto 20px !important;
   box-shadow: 0 10px 34px rgba(0,0,0,.55);
   cursor: default;
 }
-.psd-page.pf-active-page { outline: 2px solid rgba(250,204,21,.55); outline-offset: 2px }
-[data-layer-id] { cursor: move; }
+.psd-page.pf-active-page { outline: 2px solid rgba(250,204,21,.5); outline-offset: 2px }
+[data-layer-id] { cursor: pointer; touch-action: pan-y; }
 #pf-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 99999; }
-#pf-overlay .pf-box { position: absolute; border: 1.5px solid #facc15; pointer-events: none; }
-#pf-overlay .pf-box[data-center="1"] { border-style: dashed }
+#pf-overlay .pf-box { position: absolute; border: 2px solid #facc15; pointer-events: none; border-radius: 2px }
 #pf-overlay .pf-tag {
-  position: absolute; top: -20px; inset-inline-end: 0; background: #facc15; color: #1b1b1b;
-  font: 700 10.5px/18px IRANSansX, Tahoma, sans-serif; padding: 0 6px; border-radius: 3px;
-  white-space: nowrap; direction: rtl;
+  position: absolute; top: -22px; inset-inline-end: 0; background: #facc15; color: #1b1b1b;
+  font: 700 11px/19px IRANSansX, Tahoma, sans-serif; padding: 0 7px; border-radius: 4px;
+  white-space: nowrap; direction: rtl; max-width: 320px; overflow: hidden; text-overflow: ellipsis;
 }
-#pf-overlay .pf-handle {
-  position: absolute; width: 11px; height: 11px; margin: -6px; background: #fff;
-  border: 1.5px solid #facc15; border-radius: 2px; pointer-events: auto; cursor: nwse-resize;
+#pf-overlay .pf-hover { position: absolute; border: 1px dashed rgba(250,204,21,.7); pointer-events: none; border-radius: 2px }
+
+/* نوار ابزار شناور کنار لایهٔ انتخاب‌شده */
+#pf-overlay .pf-tool {
+  position: absolute; pointer-events: auto; display: flex; align-items: center; gap: 6px;
+  flex-wrap: wrap; width: max-content; max-width: 92vw;
+  background: #1f1f1f; border: 1px solid #4a4a4a; border-radius: 12px; padding: 6px;
+  box-shadow: 0 8px 26px rgba(0,0,0,.6); direction: rtl; font-family: IRANSansX, Tahoma, sans-serif;
+  transform: translateZ(0);
 }
-#pf-overlay .pf-handle[data-h="n"], #pf-overlay .pf-handle[data-h="s"] { cursor: ns-resize }
-#pf-overlay .pf-handle[data-h="e"], #pf-overlay .pf-handle[data-h="w"] { cursor: ew-resize }
-#pf-overlay .pf-hover { position: absolute; border: 1px dashed rgba(250,204,21,.75); pointer-events: none }
-#pf-overlay .pf-guide { position: absolute; background: #38bdf8; opacity: .9 }
-#pf-overlay .pf-guide.pf-v { width: 1px; top: 0; bottom: 0 }
-#pf-overlay .pf-guide.pf-h { height: 1px; left: 0; right: 0 }
+#pf-overlay .pf-tool button {
+  min-width: 36px; height: 36px; padding: 0 9px; border-radius: 9px; border: 1px solid #4a4a4a;
+  background: #333; color: #f2f2f2; font-size: 16px; font-weight: 700; cursor: pointer;
+  display: grid; place-items: center; line-height: 1; user-select: none; -webkit-user-select: none;
+  touch-action: manipulation;
+}
+#pf-overlay .pf-tool button:hover { background: #414141 }
+#pf-overlay .pf-tool { font-size: 12px }
+#pf-overlay .pf-tool button.pf-accent { background: #facc15; border-color: #facc15; color: #1b1b1b }
+#pf-overlay .pf-tool button.pf-danger { color: #fca5a5 }
+#pf-overlay .pf-tool .pf-grp { display: flex; align-items: center; gap: 4px; background: #2a2a2a; border-radius: 10px; padding: 3px }
+#pf-overlay .pf-tool .pf-val {
+  min-width: 44px; text-align: center; font-size: 12px; color: #facc15; font-weight: 700;
+  font-variant-numeric: tabular-nums; direction: ltr;
+}
+#pf-overlay .pf-tool .pf-arrows button { min-width: 36px; padding: 0; font-size: 14px }
+#pf-overlay .pf-tool .pf-sep { width: 1px; height: 30px; background: #3f3f3f }
+#pf-overlay .pf-tool .pf-label { font-size: 10.5px; color: #8a8a8a; padding: 0 4px }
+#pf-overlay .pf-palette {
+  position: absolute; pointer-events: auto; background: #1f1f1f; border: 1px solid #4a4a4a;
+  border-radius: 10px; padding: 8px; display: flex; gap: 6px; box-shadow: 0 8px 26px rgba(0,0,0,.6);
+}
+#pf-overlay .pf-palette button {
+  width: 32px; height: 32px; border-radius: 7px; border: 2px solid #4a4a4a; cursor: pointer; padding: 0;
+}
+#pf-overlay .pf-palette input { width: 38px; height: 32px; border-radius: 7px; border: 2px solid #4a4a4a; background: #222; padding: 0 }
+#pf-overlay .pf-toast {
+  position: fixed; inset-inline: 0; bottom: 14px; margin: 0 auto; width: max-content; max-width: 90%;
+  background: rgba(0,0,0,.82); color: #f5f5f5; border: 1px solid #4a4a4a; border-radius: 10px;
+  padding: 8px 14px; font: 12px/1.7 IRANSansX, Tahoma, sans-serif; direction: rtl; pointer-events: none;
+  opacity: 0; transition: opacity .18s ease;
+}
+#pf-overlay .pf-toast[data-show="1"] { opacity: 1 }
 `;
 
 /* ─────────────────────────── ابزارهای کوچک ─────────────────────────── */
@@ -244,11 +282,10 @@ function el(tag, attrs = {}, html = '') {
   return node;
 }
 
-const faNum = (value) => String(value ?? '').replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+const faNum = (value) => String(Math.round(Number(value) || 0)).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 
 function walkLayers(nodes, depth = 0, out = []) {
-  // در فتوشاپ بالاترین لایه اول فهرست می‌شود؛ در JSON برعکس (از پایین) ذخیره شده.
-  const list = [...(nodes || [])].reverse();
+  const list = [...(nodes || [])].reverse(); // مثل فتوشاپ: بالاترین لایه اول
   for (const node of list) {
     out.push({ node, depth });
     if (node.children && node.children.length) walkLayers(node.children, depth + 1, out);
@@ -266,21 +303,40 @@ function leafIdsOf(node, out = []) {
   return out;
 }
 
+const isTextNode = (node) => node && node.kind === 'type';
+const defaultFontSize = (node) => {
+  const line = node && node.text && node.text.lines && node.text.lines[0];
+  const run = line && line.runs && line.runs[0];
+  return Number(run && run.style && run.style.size) || 45;
+};
+const defaultWeight = (node) => {
+  const line = node && node.text && node.text.lines && node.text.lines[0];
+  const run = line && line.runs && line.runs[0];
+  const font = (run && run.style && run.style.font) || '';
+  const table = { Thin: 100, UltraLight: 200, Light: 300, Regular: 400, Medium: 500, DemiBold: 600, Bold: 700, ExtraBold: 800, Black: 900 };
+  const match = Object.keys(table).find((key) => font.includes(key));
+  return match ? table[match] : 700;
+};
+const defaultColor = (node) => {
+  const line = node && node.text && node.text.lines && node.text.lines[0];
+  const run = line && line.runs && line.runs[0];
+  const value = (run && run.style && run.style.cssColor) || '#000000';
+  return /^#[0-9a-f]{6}$/i.test(value) ? value : '#000000';
+};
+const defaultTracking = (node) => {
+  const line = node && node.text && node.text.lines && node.text.lines[0];
+  const run = line && line.runs && line.runs[0];
+  return Number(run && run.style && run.style.tracking) || 0;
+};
+
 /* ─────────────────────────── ویرایشگر ─────────────────────────── */
 
-/**
- * @param {object} options
- *   invoice   پیش‌فاکتور (شکل ورودی printInvoicePdf)
- *   edits     ویرایش‌های موجود (پیش‌فرض: invoice.layoutEdits)
- *   onSave    (edits) => void      ذخیرهٔ patch در خود پیش‌فاکتور
- *   onPrint   (edits) => Promise   چاپ PDF با ویرایش‌های جاری
- *   onClose   () => void
- */
 export async function openDesignEditor(options = {}) {
   const invoice = options.invoice || {};
   const onSave = options.onSave || (() => {});
   const onPrint = options.onPrint || null;
   const onClose = options.onClose || (() => {});
+  const intent = options.intent || 'edit'; // 'edit' | 'print'
 
   let edits = normalizeEdits(options.edits !== undefined ? options.edits : invoice.layoutEdits || {});
   const history = [cloneEdits(edits)];
@@ -293,66 +349,57 @@ export async function openDesignEditor(options = {}) {
     if (res.ok) templates[id] = await res.json();
   }
 
-  /* ── وضعیت رابط ── */
+  /* ── وضعیت ── */
   let pageIds = [];
   let currentPage = null;
-  let selection = null; // { pageId, layerId, kind, node }
+  let selection = null;
   let zoom = 0;
   let zoomMode = 'fit';
-  let busy = false;
   let search = '';
+  let drag = null;
+  let pointer = null;
+  let repeatTimer = null;
+  let toolbarOpen = false;
 
-  /* ── DOM رابط ── */
+  /* ── DOM ── */
   const style = el('style', {}, EDITOR_CSS);
   const root = el('div', { id: 'pf-editor', dir: 'rtl' });
-  root.appendChild(
-    el(
-      'div',
-      { class: 'pf-top' },
-      `<div class="pf-title">ویرایشگر چیدمان<small>پیش‌فاکتور — خروجی PDF</small></div>
-       <div class="pf-actions">
-         <button data-act="undo" title="واگرد (Ctrl+Z)">↶ واگرد</button>
-         <button data-act="redo" title="ازنو (Ctrl+Shift+Z)">↷ ازنو</button>
-         <span class="pf-sep"></span>
-         <button data-act="zoom-out" title="کوچک‌نمایی">−</button>
-         <span class="pf-zoom" data-role="zoom">…</span>
-         <button data-act="zoom-in" title="بزرگ‌نمایی">+</button>
-         <button data-act="zoom-fit">جا دادن</button>
-         <span class="pf-sep"></span>
-         <button data-act="reset-page" title="بازگرداندن این صفحه به چیدمان خودکار">بازنشانی صفحه</button>
-         <button data-act="reset-all" title="حذف همهٔ ویرایش‌ها">پاک‌کردن همه</button>
-         <span class="pf-sep"></span>
-         <button data-act="save" class="pf-primary">ذخیره</button>
-         ${onPrint ? '<button data-act="print" class="pf-primary">PDF</button>' : ''}
-         <button data-act="close" class="pf-ghost">بستن</button>
-         <div class="pf-mobile-tools">
-           <button data-act="toggle-layers">لایه‌ها</button>
-           <button data-act="toggle-props">تنظیمات</button>
-         </div>
-       </div>`
-    )
-  );
-  root.appendChild(
-    el(
-      'div',
-      { class: 'pf-body' },
-      `<aside class="pf-side pf-right" data-role="layers-panel" data-open="0">
-         <div class="pf-side-head"><span>لایه‌ها</span><span data-role="page-name"></span></div>
-         <div class="pf-pages" data-role="pages"></div>
-         <input class="pf-search" data-role="search" placeholder="جستجوی لایه…" />
-         <div class="pf-layers" data-role="layers"></div>
-       </aside>
-       <main class="pf-stage" data-role="stage">
-         <iframe data-role="frame" title="پیش‌نمایش چیدمان"></iframe>
-         <div class="pf-hint" data-role="hint"></div>
-       </main>
-       <aside class="pf-side pf-left" data-role="props-panel" data-open="0">
-         <div class="pf-side-head"><span>تنظیمات</span></div>
-         <div class="pf-props" data-role="props"></div>
-       </aside>`
-    )
-  );
-  root.appendChild(el('div', { class: 'pf-status', 'data-role': 'status' }));
+  root.innerHTML = `
+    <div class="pf-top">
+      <div class="pf-title">ویرایش چیدمان<small>پیش‌فاکتور — ${intent === 'print' ? 'قبل از دانلود PDF' : 'ویرایش'}</small></div>
+      <div class="pf-actions">
+        <button data-act="undo" title="واگرد (Ctrl+Z)">↶</button>
+        <button data-act="redo" title="ازنو (Ctrl+Shift+Z)">↷</button>
+        <span class="pf-sep"></span>
+        <button data-act="zoom-out" title="کوچک‌نمایی">−</button>
+        <span class="pf-zoom" data-role="zoom">…</span>
+        <button data-act="zoom-in" title="بزرگ‌نمایی">+</button>
+        <button data-act="zoom-fit" title="کل صفحه">جا دادن</button>
+        <span class="pf-sep"></span>
+        <button data-act="toggle-layers" class="pf-mobile-tools">لایه‌ها</button>
+        <button data-act="toggle-props" class="pf-mobile-tools">تنظیمات</button>
+        <button data-act="save" title="ذخیرهٔ ویرایش‌ها در همین پیش‌فاکتور">ذخیره</button>
+        ${onPrint ? '<button data-act="print" class="pf-primary">⬇ دانلود PDF</button>' : ''}
+        <button data-act="close" class="pf-ghost">بازگشت</button>
+      </div>
+    </div>
+    <div class="pf-body">
+      <aside class="pf-side pf-right" data-role="layers-panel" data-open="0">
+        <div class="pf-side-head"><span>لایه‌ها</span><span data-role="page-name"></span></div>
+        <div class="pf-pages" data-role="pages"></div>
+        <input class="pf-search" data-role="search" placeholder="جستجوی لایه…" />
+        <div class="pf-layers" data-role="layers"></div>
+      </aside>
+      <main class="pf-stage">
+        <iframe data-role="frame" title="پیش‌نمایش چیدمان"></iframe>
+      </main>
+      <aside class="pf-side pf-left" data-role="props-panel" data-open="0">
+        <div class="pf-side-head"><span>تنظیمات لایه</span><span data-role="props-page"></span></div>
+        <div class="pf-props" data-role="props"></div>
+      </aside>
+    </div>
+    <div class="pf-status" data-role="status"></div>
+  `;
   document.head.appendChild(style);
   document.body.appendChild(root);
 
@@ -368,8 +415,8 @@ export async function openDesignEditor(options = {}) {
     statusBar.innerHTML = `<span class="${kind === 'ok' ? 'pf-ok' : kind === 'warn' ? 'pf-warn' : ''}">${message}</span>`;
   }
 
-  /* ── iframe: نوشتن سند ── */
-  status('در حال ساخت صفحات از قالب‌های PSD…');
+  /* ── ساخت سند ── */
+  status('در حال ساخت صفحات…');
   let doc;
   try {
     doc = await buildInvoiceHtml(invoice, { edits });
@@ -381,29 +428,40 @@ export async function openDesignEditor(options = {}) {
   const html = doc.html.replace('</head>', `<style>${FRAME_CSS}</style></head>`);
 
   await new Promise((resolve) => {
-    if (frame.dataset.loaded === '1') return resolve();
     frame.addEventListener('load', () => resolve(), { once: true });
     frame.srcdoc = html;
   });
 
   const fdoc = () => frame.contentDocument || frame.contentWindow.document;
+  const pageElOf = (pageId) => fdoc().querySelector(`.psd-page[data-template="${pageId}"]`);
   let overlay = null;
   let hoverBox = null;
+  let overlayKey = null;
+  let toastEl = null;
+  let toastTimer = null;
 
   async function waitReady() {
     const d = fdoc();
     if (d.fonts && d.fonts.ready) await d.fonts.ready;
     await Promise.all(
-      [...d.images].map((img) => (img.complete ? null : new Promise((r) => {
-        img.onload = r;
-        img.onerror = r;
-      })))
+      [...d.images].map((img) =>
+        img.complete ? null : new Promise((r) => { img.onload = r; img.onerror = r; })
+      )
     );
     try {
       fitWrappedText(d, doc.warnings || []);
+      avoidCollisions(d, doc.warnings || []);
     } catch (error) {
       /* بی‌صدا */
     }
+  }
+
+  function toast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.dataset.show = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.dataset.show = '0'; }, 1600);
   }
 
   function setupFrameChrome() {
@@ -417,6 +475,9 @@ export async function openDesignEditor(options = {}) {
       hoverBox.className = 'pf-hover';
       hoverBox.style.display = 'none';
       overlay.appendChild(hoverBox);
+      toastEl = d.createElement('div');
+      toastEl.className = 'pf-toast';
+      overlay.appendChild(toastEl);
     }
     applyZoom();
     bindFrameEvents();
@@ -425,61 +486,33 @@ export async function openDesignEditor(options = {}) {
   }
 
   /* ── زوم ── */
-  function frameInnerWidth() {
-    const d = fdoc();
-    const page = d.querySelector('.psd-page');
-    if (!page) return 800;
-    // عرض کاغذ در پیکسل CSS بدون زوم
-    const base = page.getBoundingClientRect().width / (zoom || 1);
-    return base || 800;
-  }
-
   function applyZoom() {
     const d = fdoc();
     const pages = [...d.querySelectorAll('.psd-page')];
     if (!pages.length) return;
-    const stageWidth = Math.max(240, frame.clientWidth - 48);
-    const stageHeight = Math.max(240, frame.clientHeight - 64);
+    const stageWidth = Math.max(240, frame.clientWidth - 40);
+    const stageHeight = Math.max(240, frame.clientHeight - 50);
     const first = pages[0].getBoundingClientRect();
     const baseWidth = first.width / (zoom || 1) || 700;
     const baseHeight = first.height / (zoom || 1) || 990;
-    if (zoomMode === 'fit') {
-      // مثل «Fit on screen» فتوشاپ: کل یک صفحه دیده شود
-      zoom = Math.max(0.12, Math.min(stageWidth / baseWidth, stageHeight / baseHeight));
+    if (zoomMode === 'fit' || !zoom) {
+      zoom = Math.max(0.14, Math.min(stageWidth / baseWidth, stageHeight / baseHeight));
     }
-    pages.forEach((page) => {
-      page.style.zoom = zoom;
-    });
-    zoomLabel.textContent = `${faNum(Math.round((zoom || 1) * 100))}٪`;
+    pages.forEach((page) => { page.style.zoom = zoom; });
+    zoomLabel.textContent = `${faNum((zoom || 1) * 100)}٪`;
     updateOverlay();
   }
+
+  const pageElActive = () => pageElOf(currentPage);
 
   function markActivePage() {
     const d = fdoc();
     d.querySelectorAll('.psd-page').forEach((page) => {
       page.classList.toggle('pf-active-page', page.dataset.template === currentPage);
     });
-    const pageEl = pageElOf(currentPage);
-    if (pageEl && zoomMode === 'fit') {
-      // اطمینان از اینکه صفحهٔ فعال دیده می‌شود (فقط وقتی صفحه عوض شده)
-      const rect = pageEl.getBoundingClientRect();
-      const frameRect = frame.getBoundingClientRect();
-      const viewTop = rect.top - frameRect.top;
-      if (viewTop < -40 || viewTop > frameRect.height * 0.6) {
-        frame.contentWindow.scrollTo({ top: pageEl.offsetTop - 12, behavior: 'smooth' });
-      }
-    }
   }
 
-  const pageElOf = (pageId) => fdoc().querySelector(`.psd-page[data-template="${pageId}"]`);
-
-  /**
-   * پیمایش به یک عنصر درون iframe.
-   * از getBoundingClientRect استفاده می‌کنیم (نه offsetTop) چون صفحات با CSS
-   * `zoom` مقیاس می‌شوند و offsetTop با زوم هم‌خوان نیست.
-   * topMargin = null ⇒ عنصر در وسط کادر دیده می‌شود.
-   */
-  function scrollToElement(target, topMargin = 12) {
+  function scrollToElement(target, topMargin = 14) {
     if (!target) return;
     const win = frame.contentWindow;
     const frameRect = frame.getBoundingClientRect();
@@ -488,9 +521,7 @@ export async function openDesignEditor(options = {}) {
       topMargin === null
         ? rect.top - frameRect.top - (frameRect.height - rect.height) / 2
         : rect.top - frameRect.top - topMargin;
-    if (Math.abs(delta) > 2) {
-      win.scrollBy({ top: delta, behavior: 'auto' });
-    }
+    if (Math.abs(delta) > 2) win.scrollBy({ top: delta, behavior: 'auto' });
   }
 
   function layerElements(pageId, layerId) {
@@ -499,7 +530,7 @@ export async function openDesignEditor(options = {}) {
     return [...pageEl.querySelectorAll(`[data-layer-id="${layerId}"]`)];
   }
 
-  function unionRect(elements) {
+  function rectInBody(elements) {
     if (!elements.length) return null;
     const bodyRect = fdoc().body.getBoundingClientRect();
     let left = Infinity;
@@ -513,79 +544,241 @@ export async function openDesignEditor(options = {}) {
       right = Math.max(right, r.right);
       bottom = Math.max(bottom, r.bottom);
     }
-    return {
-      left: left - bodyRect.left,
-      top: top - bodyRect.top,
-      width: right - left,
-      height: bottom - top
-    };
+    return { left: left - bodyRect.left, top: top - bodyRect.top, width: right - left, height: bottom - top };
   }
 
-  /** همان unionRect اما در دستگاه viewport (برای ریاضیات درگ/ریسایز). */
-  function unionRectClient(elements) {
-    if (!elements.length) return null;
-    let left = Infinity;
-    let top = Infinity;
-    let right = -Infinity;
-    let bottom = -Infinity;
-    for (const element of elements) {
-      const r = element.getBoundingClientRect();
-      left = Math.min(left, r.left);
-      top = Math.min(top, r.top);
-      right = Math.max(right, r.right);
-      bottom = Math.max(bottom, r.bottom);
-    }
-    return { left, top, width: right - left, height: bottom - top };
-  }
-
-  /** پیکسل CSS درون iframe به ازای یک پیکسل سند PSD (با زوم جاری). */
   function cssPerDesign(pageId) {
     const template = templates[pageId];
     const pageEl = pageElOf(pageId);
     if (!template || !pageEl) return 1;
-    const canvas = pageEl.querySelector('.psd-canvas');
-    const width = (canvas || pageEl).getBoundingClientRect().width;
-    return width / template.document.widthPx || 1;
+    const canvas = pageEl.querySelector('.psd-canvas') || pageEl;
+    return canvas.getBoundingClientRect().width / template.document.widthPx || 1;
   }
 
-  /* ── انتخاب و کادر ── */
+  /* ── انتخاب + نوار ابزار شناور ── */
+  function clearOverlay() {
+    overlayKey = null;
+    if (!overlay) return;
+    overlay.querySelectorAll('.pf-box, .pf-tool, .pf-palette').forEach((node) => node.remove());
+  }
+
+  /**
+   * کادر + نوار شناور. اگر همان لایه هنوز انتخاب است، فقط جای کادر/نوار و عدد اندازه
+   * به‌روز می‌شود — نوار از نو ساخته نمی‌شود تا دکمه‌ای که کاربر نگه داشته از زیر انگشتش نپرد.
+   */
   function updateOverlay() {
     if (!overlay) return;
-    overlay.querySelectorAll('.pf-box').forEach((box) => box.remove());
-    if (!selection) return;
-    const elements = layerElements(selection.pageId, selection.layerId);
-    const rect = unionRect(elements);
-    if (!rect) return;
-    const box = fdoc().createElement('div');
-    box.className = 'pf-box';
-    box.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
-    const label = fdoc().createElement('div');
-    label.className = 'pf-tag';
-    label.textContent = `${selection.node.name} — ${faNum(Math.round(rect.width))}×${faNum(Math.round(rect.height))}`;
-    box.appendChild(label);
-    if (selection.kind === 'type') {
-      const canScale = ['nw', 'ne', 'sw', 'se'];
-      for (const dir of canScale) {
-        const handle = fdoc().createElement('div');
-        handle.className = 'pf-handle';
-        handle.dataset.h = dir;
-        const posX = dir.includes('w') ? 0 : 100;
-        const posY = dir.includes('n') ? 0 : 100;
-        handle.style.cssText = `left:${posX}%;top:${posY}%`;
-        handle.addEventListener('pointerdown', (event) => startResize(event, dir));
-        box.appendChild(handle);
-      }
-    } else {
-      for (const dir of ['nw', 'ne', 'sw', 'se']) {
-        const handle = fdoc().createElement('div');
-        handle.className = 'pf-handle';
-        handle.dataset.h = dir;
-        handle.style.cssText = `left:${dir.includes('w') ? 0 : 100}%;top:${dir.includes('n') ? 0 : 100}%`;
-        handle.addEventListener('pointerdown', (event) => startResize(event, dir));
-        box.appendChild(handle);
-      }
+    if (!selection) {
+      clearOverlay();
+      return;
     }
-    overlay.appendChild(box);
+    const rect = rectInBody(layerElements(selection.pageId, selection.layerId));
+    if (!rect) {
+      clearOverlay();
+      return;
+    }
+    const key = `${selection.pageId}:${selection.layerId}:${selection.kind}`;
+    const box = overlay.querySelector('.pf-box');
+    const tool = overlay.querySelector('.pf-tool');
+    if (overlayKey === key && box) {
+      box.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
+      const tag = box.querySelector('.pf-tag');
+      if (tag) tag.textContent = selection.node.name || selection.layerId;
+      if (selection.kind === 'group') {
+        if (tool) tool.remove();
+        return;
+      }
+      if (tool) {
+        const value = tool.querySelector('.pf-val');
+        if (value) value.textContent = toolbarValueText();
+        placeToolbar(tool, rect);
+        return;
+      }
+      overlay.appendChild(buildToolbar(rect));
+      return;
+    }
+    clearOverlay();
+    overlayKey = key;
+    const freshBox = fdoc().createElement('div');
+    freshBox.className = 'pf-box';
+    freshBox.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
+    const tag = fdoc().createElement('div');
+    tag.className = 'pf-tag';
+    tag.textContent = selection.node.name || selection.layerId;
+    freshBox.appendChild(tag);
+    overlay.appendChild(freshBox);
+
+    if (selection.kind === 'group') return;
+    overlay.appendChild(buildToolbar(rect));
+  }
+
+  function toolbarValueText() {
+    if (!selection) return '';
+    const edit = layerEdit(edits, selection.pageId, selection.layerId) || {};
+    if (selection.kind === 'type') {
+      const size = Number(edit.fontSize !== undefined ? edit.fontSize : defaultFontSize(selection.node));
+      return `${faNum(size)}`;
+    }
+    const scale = Number(edit.scale !== undefined ? edit.scale : 1);
+    return `${faNum(scale * 100)}٪`;
+  }
+
+  function buildToolbar(rect) {
+    const d = fdoc();
+    const tool = d.createElement('div');
+    tool.className = 'pf-tool';
+    const isText = selection.kind === 'type';
+
+    const sizeGroup = d.createElement('div');
+    sizeGroup.className = 'pf-grp';
+    const minus = d.createElement('button');
+    minus.textContent = '−';
+    minus.title = isText ? 'کوچک‌تر کردن متن' : 'کوچک‌تر کردن تصویر';
+    minus.dataset.act = 'size';
+    minus.dataset.dir = 'down';
+    const value = d.createElement('span');
+    value.className = 'pf-val';
+    value.textContent = toolbarValueText();
+    value.title = isText ? 'اندازه (پیکسل سند)' : 'مقیاس';
+    const plus = d.createElement('button');
+    plus.textContent = '+';
+    plus.classList.add('pf-accent');
+    plus.title = isText ? 'بزرگ‌تر کردن متن' : 'بزرگ‌تر کردن تصویر';
+    plus.dataset.act = 'size';
+    plus.dataset.dir = 'up';
+    minus.addEventListener('pointerdown', (event) => repeatStart(event, () => stepSize(-1)));
+    plus.addEventListener('pointerdown', (event) => repeatStart(event, () => stepSize(+1)));
+    sizeGroup.append(minus, value, plus);
+    tool.appendChild(sizeGroup);
+
+    const arrows = d.createElement('div');
+    arrows.className = 'pf-grp pf-arrows';
+    for (const [dir, label, title] of [
+      ['right', '▶', 'جابه‌جایی به راست'],
+      ['left', '◀', 'جابه‌جایی به چپ'],
+      ['up', '▲', 'جابه‌جایی به بالا'],
+      ['down', '▼', 'جابه‌جایی به پایین']
+    ]) {
+      const button = d.createElement('button');
+      button.className = `pf-${dir}`;
+      button.dataset.act = 'move';
+      button.dataset.dir = dir;
+      button.textContent = label;
+      button.title = `${title} (نگه‌داشتن = حرکت پیوسته)`;
+      button.addEventListener('pointerdown', (event) => repeatStart(event, () => stepMove(dir)));
+      arrows.appendChild(button);
+    }
+    tool.appendChild(arrows);
+
+    const sep = d.createElement('div');
+    sep.className = 'pf-sep';
+    tool.appendChild(sep);
+
+    if (isText) {
+      const textBtn = d.createElement('button');
+      textBtn.textContent = 'متن';
+      textBtn.title = 'ویرایش متن';
+      textBtn.addEventListener('click', () => {
+        openProps(true);
+        const field = props.querySelector('[data-field="text"]');
+        if (field) { field.focus(); field.select(); }
+      });
+      tool.appendChild(textBtn);
+
+      const colorBtn = d.createElement('button');
+      colorBtn.textContent = 'رنگ';
+      colorBtn.title = 'رنگ متن';
+      colorBtn.addEventListener('click', () => openPalette(rect));
+      tool.appendChild(colorBtn);
+    }
+
+    const hideBtn = d.createElement('button');
+    hideBtn.textContent = 'پنهان';
+    hideBtn.className = 'pf-danger';
+    hideBtn.title = 'پنهان‌کردن این لایه';
+    hideBtn.addEventListener('click', () => {
+      commit(selection.pageId, selection.layerId, { hidden: true }, 'لایه پنهان شد (واگرد: Ctrl+Z).');
+      clearSelection();
+    });
+    tool.appendChild(hideBtn);
+
+    const resetBtn = d.createElement('button');
+    resetBtn.textContent = 'برگشت';
+    resetBtn.title = 'برگشت این لایه به حالت اولیه';
+    resetBtn.addEventListener('click', () => {
+      const before = JSON.stringify(edits);
+      edits = withLayerReset(edits, selection.pageId, selection.layerId);
+      if (JSON.stringify(edits) === before) { toast('این لایه تغییری ندارد.'); return; }
+      pushHistory();
+      rerenderPage(selection.pageId, { keepSelection: true });
+      renderPages();
+      renderLayers();
+      renderProps();
+      toast('لایه به حالت اولیه برگشت.');
+    });
+    tool.appendChild(resetBtn);
+
+    overlay.appendChild(tool);
+    placeToolbar(tool, rect);
+    return tool;
+  }
+
+  /** نوار را زیر لایه می‌گذارد و اگر جا نبود بالای آن (عرض پس از چیده‌شدن سنجیده می‌شود). */
+  function placeToolbar(tool, rect) {
+    if (!tool || !rect) return;
+    const already = tool.style.visibility !== '' && tool.style.visibility !== 'hidden';
+    if (!already) {
+      tool.style.left = '0px';
+      tool.style.top = '-9999px';
+      tool.style.visibility = 'hidden';
+    }
+    const toolWidth = Math.min(tool.getBoundingClientRect().width || 340, fdoc().body.clientWidth - 16);
+    const toolHeight = tool.getBoundingClientRect().height || 52;
+    const bodyWidth = fdoc().body.clientWidth;
+    let left = rect.left + rect.width / 2 - toolWidth / 2;
+    left = Math.max(8, Math.min(Math.max(8, bodyWidth - toolWidth - 8), left));
+    let top = rect.top + rect.height + 12;
+    const pageEl = pageElActive();
+    const pageBottom = pageEl
+      ? pageEl.getBoundingClientRect().bottom - fdoc().body.getBoundingClientRect().top
+      : Infinity;
+    if (pageEl && top + toolHeight > pageBottom - 4) top = rect.top - toolHeight - 12;
+    if (top < 4) top = rect.top + rect.height + 12;
+    tool.style.left = `${left}px`;
+    tool.style.top = `${top}px`;
+    tool.style.visibility = 'visible';
+  }
+
+  function openPalette(rect) {
+    if (!overlay) return;
+    overlay.querySelectorAll('.pf-palette').forEach((node) => node.remove());
+    const d = fdoc();
+    const palette = d.createElement('div');
+    palette.className = 'pf-palette';
+    const colors = ['#000000', '#1f2937', '#b91c1c', '#b45309', '#15803d', '#1d4ed8'];
+    for (const color of colors) {
+      const button = d.createElement('button');
+      button.style.background = color;
+      button.title = color;
+      button.addEventListener('click', () => {
+        commit(selection.pageId, selection.layerId, { color }, 'رنگ متن تغییر کرد.');
+        palette.remove();
+        renderProps();
+      });
+      palette.appendChild(button);
+    }
+    const custom = d.createElement('input');
+    custom.type = 'color';
+    const edit = layerEdit(edits, selection.pageId, selection.layerId) || {};
+    custom.value = edit.color || defaultColor(selection.node);
+    custom.addEventListener('change', () => {
+      commit(selection.pageId, selection.layerId, { color: custom.value }, 'رنگ متن تغییر کرد.');
+      renderProps();
+    });
+    palette.appendChild(custom);
+    palette.style.left = `${Math.max(8, rect.left)}px`;
+    palette.style.top = `${rect.top + rect.height + 74}px`;
+    overlay.appendChild(palette);
   }
 
   function selectLayer(pageId, layerId) {
@@ -605,17 +798,14 @@ export async function openDesignEditor(options = {}) {
     renderProps();
     updateOverlay();
     const el0 = layerElements(pageId, layerId)[0];
-    if (el0) {
-      scrollToElement(el0, null);
-      updateOverlay();
-    }
+    if (el0) scrollToElement(el0, null);
   }
 
   function clearSelection() {
     selection = null;
     renderLayers();
     renderProps();
-    updateOverlay();
+    clearOverlay();
   }
 
   /* ── تاریخچه ── */
@@ -632,9 +822,8 @@ export async function openDesignEditor(options = {}) {
     historyIndex -= 1;
     edits = cloneEdits(history[historyIndex]);
     rerenderPage(currentPage, { keepSelection: true });
-    renderPages();
-    renderUndo();
-    status('واگرد انجام شد.');
+    renderPages(); renderUndo(); renderProps();
+    toast('واگرد شد.');
   }
 
   function redo() {
@@ -642,9 +831,8 @@ export async function openDesignEditor(options = {}) {
     historyIndex += 1;
     edits = cloneEdits(history[historyIndex]);
     rerenderPage(currentPage, { keepSelection: true });
-    renderPages();
-    renderUndo();
-    status('ازنو انجام شد.');
+    renderPages(); renderUndo(); renderProps();
+    toast('ازنو شد.');
   }
 
   function renderUndo() {
@@ -652,17 +840,18 @@ export async function openDesignEditor(options = {}) {
     root.querySelector('[data-act="redo"]').disabled = historyIndex >= history.length - 1;
   }
 
-  /* ── ویرایش و رندر دوباره ── */
+  /* ── تغییر و رندر دوباره ── */
   function commit(pageId, layerId, patch, message) {
     const before = JSON.stringify(edits);
     edits = withLayerEdit(edits, pageId, layerId, patch);
-    if (JSON.stringify(edits) === before) return;
+    if (JSON.stringify(edits) === before) return false;
     pushHistory();
     rerenderPage(pageId, { keepSelection: true });
     renderPages();
     renderLayers();
-    if (message) status(message);
+    if (message && toast) toast(message);
     if (typeof options.onChange === 'function') options.onChange(edits);
+    return true;
   }
 
   function rerenderPage(pageId, { keepSelection = false } = {}) {
@@ -680,218 +869,150 @@ export async function openDesignEditor(options = {}) {
       staticEndPage: `${ASSET_ROOT}/templates/page_end.png`,
       warnOnly: true
     });
-    const newHtml = result.pages[0];
     const tmp = fdoc().createElement('div');
-    tmp.innerHTML = newHtml;
+    tmp.innerHTML = result.pages[0];
     const newEl = tmp.firstElementChild;
     newEl.style.zoom = zoom || 1;
+    newEl.classList.toggle('pf-active-page', pageId === currentPage);
     oldEl.replaceWith(newEl);
     try {
       fitWrappedText(newEl, []);
+      avoidCollisions(newEl, []);
     } catch (error) {
       /* بی‌صدا */
     }
-    if (keepSelection && selection) updateOverlay();
-    else updateOverlay();
+    if (!keepSelection) clearSelection();
+    updateOverlay();
   }
 
-  /* ── درگ جابه‌جایی ── */
-  let drag = null;
-
-  function startDrag(event, pageId, layerId) {
-    const elements = layerElements(pageId, layerId);
-    if (!elements.length) return;
-    const edit = layerEdit(edits, pageId, layerId) || {};
-    drag = {
-      kind: 'move',
-      pageId,
-      layerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      baseDx: Number(edit.dx) || 0,
-      baseDy: Number(edit.dy) || 0,
-      scale: cssPerDesign(pageId),
-      elements,
-      moved: false,
-      alt: event.altKey
-    };
-    elements.forEach((element) => {
-      element.style.willChange = 'translate';
-    });
-    event.preventDefault();
-  }
-
-  function startResize(event, dir) {
+  /* ── گام‌های اندازه و جابه‌جایی (همان دکمه‌های نوار شناور) ── */
+  function stepSize(direction) {
     if (!selection) return;
-    const edit = layerEdit(edits, selection.pageId, selection.layerId) || {};
-    const elements = layerElements(selection.pageId, selection.layerId);
-    const rect = unionRectClient(elements);
-    if (!rect) return;
-    const baseSize =
-      selection.kind === 'type'
-        ? Number(edit.fontSize) || defaultFontSize(selection.node)
-        : Number(edit.scale) || 1;
-    drag = {
-      kind: selection.kind === 'type' ? 'fontSize' : 'scale',
-      dir,
-      pageId: selection.pageId,
-      layerId: selection.layerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      startW: Math.max(6, rect.width),
-      startH: Math.max(6, rect.height),
-      baseSize,
-      elements,
-      moved: false,
-      liveValue: null
-    };
+    const { pageId, layerId, node, kind } = selection;
+    const edit = layerEdit(edits, pageId, layerId) || {};
+    if (kind === 'type') {
+      const current = Number(edit.fontSize !== undefined ? edit.fontSize : defaultFontSize(node));
+      const next = Math.max(6, Math.min(600, current + direction * SIZE_STEP));
+      commit(pageId, layerId, { fontSize: next }, `اندازه: ${faNum(next)}`);
+    } else {
+      const current = Number(edit.scale !== undefined ? edit.scale : 1);
+      const next = Math.max(0.1, Math.min(6, current + direction * 0.05));
+      commit(pageId, layerId, { scale: Math.round(next * 100) / 100 }, `مقیاس: ${faNum(next * 100)}٪`);
+    }
+  }
+
+  function stepMove(direction) {
+    if (!selection) return;
+    const { pageId, layerId } = selection;
+    const edit = layerEdit(edits, pageId, layerId) || {};
+    const patch = { dx: Number(edit.dx) || 0, dy: Number(edit.dy) || 0 };
+    if (direction === 'up') patch.dy -= MOVE_STEP;
+    if (direction === 'down') patch.dy += MOVE_STEP;
+    if (direction === 'left') patch.dx -= MOVE_STEP;
+    if (direction === 'right') patch.dx += MOVE_STEP;
+    commit(pageId, layerId, patch, `جابه‌جایی (${faNum(patch.dx)} ، ${faNum(patch.dy)})`);
+  }
+
+  /** نگه‌داشتن دکمه = تکرار سریع. */
+  function repeatStart(event, action) {
     event.preventDefault();
     event.stopPropagation();
-  }
-
-  /** نسبت تغییر اندازه از حرکت دستگیره (بدون جهش‌های مثلثاتی). */
-  function resizeRatio(event) {
-    const dx = event.clientX - drag.startX;
-    const dy = event.clientY - drag.startY;
-    const signX = drag.dir.includes('w') ? -1 : 1;
-    const signY = drag.dir.includes('n') ? -1 : 1;
-    const ratios = [];
-    if (drag.dir.length === 2) {
-      ratios.push((drag.startW + signX * dx * 2) / drag.startW);
-      ratios.push((drag.startH + signY * dy * 2) / drag.startH);
-    } else if (drag.dir === 'e' || drag.dir === 'w') {
-      ratios.push((drag.startW + signX * dx * 2) / drag.startW);
-    } else {
-      ratios.push((drag.startH + signY * dy * 2) / drag.startH);
-    }
-    const ratio = Math.max(...ratios);
-    return Math.min(8, Math.max(0.05, ratio));
-  }
-
-  function defaultFontSize(node) {
-    const line = node && node.text && node.text.lines && node.text.lines[0];
-    const run = line && line.runs && line.runs[0];
-    return Number(run && run.style && run.style.size) || 45;
-  }
-
-  function onPointerMove(event) {
-    lastPointer = { x: event.clientX, y: event.clientY };
-    if (!drag) {
-      // پیش‌نمایش لایه زیر نشانگر
-      const d = fdoc();
-      const target = event.target && event.target.closest ? event.target.closest('[data-layer-id]') : null;
-      if (hoverBox) {
-        if (target && (!selection || target.dataset.layerId !== selection.layerId)) {
-          const rect = unionRect(layerElements(target.closest('.psd-page').dataset.template, target.dataset.layerId));
-          if (rect) {
-            hoverBox.style.display = 'block';
-            hoverBox.style.cssText += `;left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
-          }
-        } else {
-          hoverBox.style.display = 'none';
-        }
+    action();
+    clearTimeout(repeatTimer);
+    let interval = null;
+    repeatTimer = setTimeout(() => {
+      interval = setInterval(action, REPEAT_EVERY);
+      repeatTimer = interval;
+    }, REPEAT_DELAY);
+    const frameDoc = fdoc();
+    const frameWin = frameDoc.defaultView;
+    const hostDoc = root.ownerDocument || document;
+    const stop = () => {
+      clearTimeout(repeatTimer);
+      if (interval) clearInterval(interval);
+      repeatTimer = null;
+      interval = null;
+      frameDoc.removeEventListener('pointerup', stop);
+      frameDoc.removeEventListener('pointercancel', stop);
+      frameDoc.removeEventListener('pointerleave', stop);
+      if (frameWin) {
+        frameWin.removeEventListener('pointerup', stop);
+        frameWin.removeEventListener('blur', stop);
       }
-      return;
+      hostDoc.removeEventListener('pointerup', stop, true);
+      hostDoc.removeEventListener('pointercancel', stop, true);
+      if (hostWin) hostWin.removeEventListener('blur', stop);
+    };
+    const hostWin = hostDoc.defaultView;
+    frameDoc.addEventListener('pointerup', stop);
+    frameDoc.addEventListener('pointercancel', stop);
+    frameDoc.addEventListener('pointerleave', stop);
+    if (frameWin) {
+      frameWin.addEventListener('pointerup', stop);
+      frameWin.addEventListener('blur', stop);
     }
-
-    const dxCss = event.clientX - drag.startX;
-    const dyCss = event.clientY - drag.startY;
-    if (Math.abs(dxCss) + Math.abs(dyCss) > 2) drag.moved = true;
-
-    if (drag.kind === 'move') {
-      drag.elements.forEach((element) => {
-        element.style.translate = `${dxCss}px ${dyCss}px`;
-      });
-      updateOverlayAfterLiveMove(dxCss, dyCss);
-      return;
-    }
-
-    if (drag.kind === 'fontSize' || drag.kind === 'scale') {
-      if (!drag.elements.length) return;
-      const ratio = resizeRatio(event);
-      const value = drag.baseSize * ratio;
-      drag.liveValue = value;
-      drag.elements.forEach((element) => {
-        if (drag.kind === 'fontSize') {
-          const current = parseFloat(fdoc().defaultView.getComputedStyle(element).fontSize) || 12;
-          element.style.fontSize = `${current}px`;
-          element.style.scale = `${ratio}`;
-        } else {
-          element.style.scale = `${ratio}`;
-        }
-      });
-      status(
-        drag.kind === 'fontSize'
-          ? `اندازهٔ فونت: ${faNum(Math.round(value))} px (سند)`
-          : `مقیاس: ${faNum(Math.round(value * 100))}٪`
-      );
-      return;
-    }
+    hostDoc.addEventListener('pointerup', stop, true);
+    hostDoc.addEventListener('pointercancel', stop, true);
+    if (hostWin) hostWin.addEventListener('blur', stop);
   }
 
-  function updateOverlayAfterLiveMove(dxCss, dyCss) {
-    if (!overlay || !selection) return;
-    const box = overlay.querySelector('.pf-box');
-    if (!box) return;
-    box.style.translate = `${dxCss}px ${dyCss}px`;
+  /* ── درگ با ماوس / نگه‌داشتن با انگشت ── */
+  function beginDrag(event, startX, startY) {
+    if (!selection) return;
+    const elements = layerElements(selection.pageId, selection.layerId);
+    if (!elements.length) return;
+    const edit = layerEdit(edits, selection.pageId, selection.layerId) || {};
+    drag = {
+      pageId: selection.pageId,
+      layerId: selection.layerId,
+      startX,
+      startY,
+      baseDx: Number(edit.dx) || 0,
+      baseDy: Number(edit.dy) || 0,
+      scale: cssPerDesign(selection.pageId),
+      elements,
+      moved: false,
+      x: startX,
+      y: startY
+    };
+    toast('برای جابه‌جایی بکشید');
   }
 
-  function onPointerUp(event) {
+  function cancelDrag() {
     if (!drag) return;
-    if (event && typeof event.clientX === 'number') {
-      lastPointer = { x: event.clientX, y: event.clientY };
-    }
+    drag.elements.forEach((element) => {
+      element.style.translate = '';
+    });
+    drag = null;
+    updateOverlay();
+  }
+
+  function finishDrag(commitIt = true) {
+    if (!drag) return;
     const current = drag;
     drag = null;
-    current.elements.forEach((element) => {
-      element.style.translate = '';
-      element.style.scale = '';
-      element.style.willChange = '';
-    });
-    if (!current.moved) {
+    current.elements.forEach((element) => { element.style.translate = ''; });
+    if (!commitIt || !current.moved) {
       updateOverlay();
       return;
     }
-    const dxCss = 0;
-    if (current.kind === 'move') {
-      const rawDx = (lastPointer ? lastPointer.x : 0) - current.startX;
-      const rawDy = (lastPointer ? lastPointer.y : 0) - current.startY;
-      const snapped = maybeSnap(current, rawDx / current.scale, rawDy / current.scale);
-      commit(
-        current.pageId,
-        current.layerId,
-        {
-          dx: Math.round(current.baseDx + snapped.dx),
-          dy: Math.round(current.baseDy + snapped.dy)
-        },
-        `جابه‌جایی: ${faNum(Math.round(snapped.dx))} در ${faNum(Math.round(snapped.dy))} پیکسل سند`
-      );
-      return;
-    }
-    if (current.kind === 'fontSize') {
-      const value = Math.round((current.liveValue || current.baseSize) * 10) / 10;
-      commit(current.pageId, current.layerId, { fontSize: value }, `اندازهٔ فونت: ${faNum(value)}`);
-      return;
-    }
-    if (current.kind === 'scale') {
-      const value = Math.round((current.liveValue || current.baseSize) * 100) / 100;
-      commit(current.pageId, current.layerId, { scale: value }, `مقیاس: ${faNum(Math.round(value * 100))}٪`);
-    }
+    const dx = Math.round(current.baseDx + (current.x - current.startX) / current.scale);
+    const dy = Math.round(current.baseDy + (current.y - current.startY) / current.scale);
+    commit(current.pageId, current.layerId, { dx, dy }, `جابه‌جایی: ${faNum(dx)} ، ${faNum(dy)}`);
   }
 
-  let lastPointer = null;
-
-  /** چسبیدن به لبهٔ مرکز صفحه و لبهٔ لایه‌های همسایه (۵ پیکسل سند). */
-  function maybeSnap(current, dx, dy) {
-    const template = templates[current.pageId];
-    if (!template || current.alt) return { dx, dy };
-    const tolerance = 6;
-    const [x0, y0, x1, y1] = current.node ? current.node.bbox || current.node.bbox : [0, 0, 0, 0];
-    const width = template.document.widthPx;
-    const center = width / 2;
-    const boxCenter = (x0 + x1) / 2 + dx;
-    if (Math.abs(boxCenter - center) < tolerance) dx += center - boxCenter;
-    return { dx, dy };
+  function onDragMove(x, y) {
+    if (!drag) return;
+    const dxCss = x - drag.startX;
+    const dyCss = y - drag.startY;
+    if (Math.abs(dxCss) + Math.abs(dyCss) > 3) drag.moved = true;
+    drag.x = x;
+    drag.y = y;
+    drag.elements.forEach((element) => {
+      element.style.translate = `${dxCss}px ${dyCss}px`;
+    });
+    const box = overlay && overlay.querySelector('.pf-box');
+    if (box) box.style.translate = `${dxCss}px ${dyCss}px`;
   }
 
   /* ── رویدادهای iframe ── */
@@ -900,51 +1021,151 @@ export async function openDesignEditor(options = {}) {
     if (d.__pfBound) return;
     d.__pfBound = true;
 
+    const hitLayer = (target) => (target && target.closest ? target.closest('[data-layer-id]') : null);
+
+    /* ماوس */
     d.addEventListener('pointerdown', (event) => {
-      const hit = event.target && event.target.closest ? event.target.closest('[data-layer-id]') : null;
-      if (!hit) {
-        clearSelection();
-        return;
-      }
+      if (event.pointerType === 'touch') return; // مسیر لمسی جداگانه
+      const hit = hitLayer(event.target);
+      if (!hit) { clearSelection(); return; }
       const pageEl = hit.closest('.psd-page');
       const pageId = pageEl.dataset.template;
       const layerId = hit.dataset.layerId;
-      if (!selection || selection.layerId !== layerId || selection.pageId !== pageId) {
-        selectLayer(pageId, layerId);
-      }
-      startDrag(event, pageId, layerId);
+      if (!selection || selection.layerId !== layerId || selection.pageId !== pageId) selectLayer(pageId, layerId);
+      pointer = { startX: event.clientX, startY: event.clientY, armed: true };
+      event.preventDefault();
     });
 
-    d.addEventListener('pointermove', onPointerMove);
-    d.addEventListener('pointerup', onPointerUp);
-    d.addEventListener('pointercancel', onPointerUp);
-    d.addEventListener(
-      'dblclick',
-      (event) => {
-        if (!selection) return;
-        if (selection.kind === 'type') {
-          const field = props.querySelector('[data-field="text"]');
-          if (field) {
-            field.focus();
-            field.select();
-            status('متن لایه را در پنل تنظیمات ویرایش کنید.');
+    d.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      if (drag) { onDragMove(event.clientX, event.clientY); return; }
+      if (pointer && pointer.armed) {
+        const dist = Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY);
+        if (dist > 5) {
+          pointer.armed = false;
+          beginDrag(event, pointer.startX, pointer.startY);
+        }
+        return;
+      }
+      // پیش‌نمایش لایهٔ زیر نشانگر
+      const hit = hitLayer(event.target);
+      if (hoverBox) {
+        if (hit && (!selection || hit.dataset.layerId !== selection.layerId)) {
+          const rect = rectInBody(layerElements(hit.closest('.psd-page').dataset.template, hit.dataset.layerId));
+          if (rect) {
+            hoverBox.style.display = 'block';
+            hoverBox.style.cssText += `;left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
           }
         } else {
-          const input = document.createElement('input');
-          input.type = 'file';
-          input.accept = 'image/*';
-          input.onchange = () => {
-            const file = input.files && input.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => commit(selection.pageId, selection.layerId, { image: String(reader.result) }, 'تصویر لایه عوض شد.');
-            reader.readAsDataURL(file);
-          };
-          input.click();
+          hoverBox.style.display = 'none';
         }
-      },
-      true
-    );
+      }
+    });
+
+    d.addEventListener('pointerup', () => {
+      pointer = null;
+      if (drag) finishDrag(true);
+    });
+    d.addEventListener('pointercancel', () => {
+      pointer = null;
+      finishDrag(false);
+    });
+
+    // اگر ماوس/انگشت بیرون از بوم رها شود، درگ نباید آویزان بماند
+    const hostDoc = root.ownerDocument || document;
+    if (!hostDoc.__pfDragBound) {
+      hostDoc.__pfDragBound = true;
+      hostDoc.addEventListener('pointerup', () => {
+        if (!drag) return;
+        pointer = null;
+        finishDrag(true);
+      }, true);
+      hostDoc.addEventListener('pointercancel', () => {
+        if (!drag) return;
+        cancelDrag();
+        pointer = null;
+      }, true);
+      const win = d.defaultView;
+      if (win) {
+        win.addEventListener('blur', () => {
+          if (drag) cancelDrag();
+          pointer = null;
+        });
+      }
+    }
+
+    /* لمس: نگه‌داشتن = جابه‌جایی، کشیدن سریع = اسکرول */
+    let touch = null;
+    d.addEventListener('touchstart', (event) => {
+      if (event.touches.length !== 1) return;
+      const hit = hitLayer(event.target);
+      if (!hit) return;
+      const t = event.touches[0];
+      const pageEl = hit.closest('.psd-page');
+      touch = {
+        pageId: pageEl.dataset.template,
+        layerId: hit.dataset.layerId,
+        startX: t.clientX,
+        startY: t.clientY,
+        x: t.clientX,
+        y: t.clientY,
+        dragging: false,
+        timer: null
+      };
+      if (!selection || selection.layerId !== touch.layerId) selectLayer(touch.pageId, touch.layerId);
+      touch.timer = setTimeout(() => {
+        if (!touch) return;
+        touch.dragging = true;
+        beginDrag(event, touch.startX, touch.startY);
+        if (navigator.vibrate) navigator.vibrate(12);
+      }, LONG_PRESS_MS);
+    }, { passive: true });
+
+    d.addEventListener('touchmove', (event) => {
+      if (!touch) return;
+      const t = event.touches[0];
+      touch.x = t.clientX;
+      touch.y = t.clientY;
+      if (!touch.dragging) {
+        const dist = Math.hypot(t.clientX - touch.startX, t.clientY - touch.startY);
+        if (dist > 10) {
+          // کاربر دارد صفحه را اسکرول می‌کند؛ لایه دست نمی‌خورد
+          clearTimeout(touch.timer);
+          touch = null;
+        }
+        return;
+      }
+      event.preventDefault();
+      onDragMove(t.clientX, t.clientY);
+    }, { passive: false });
+
+    const endTouch = () => {
+      if (!touch) return;
+      clearTimeout(touch.timer);
+      const wasDragging = touch.dragging;
+      touch = null;
+      if (wasDragging) finishDrag(true);
+      else updateOverlay();
+    };
+    d.addEventListener('touchend', endTouch);
+    d.addEventListener('touchcancel', () => {
+      if (!touch) return;
+      clearTimeout(touch.timer);
+      const wasDragging = touch.dragging;
+      touch = null;
+      if (wasDragging) finishDrag(false);
+    });
+
+    d.addEventListener('dblclick', (event) => {
+      if (!selection) return;
+      if (selection.kind === 'type') {
+        openProps(true);
+        const field = props.querySelector('[data-field="text"]');
+        if (field) { field.focus(); field.select(); }
+      } else {
+        pickImage();
+      }
+    });
 
     d.addEventListener('wheel', (event) => {
       if (!event.ctrlKey) return;
@@ -955,27 +1176,30 @@ export async function openDesignEditor(options = {}) {
     }, { passive: false });
 
     d.addEventListener('keydown', onKeyDown);
-    frame.contentWindow.addEventListener('scroll', () => updateOverlay(), { passive: true });
+    // اسکرول هیچ‌وقت نباید لایه را جابه‌جا کند
+    frame.contentWindow.addEventListener('scroll', () => {
+      if (drag) cancelDrag();
+      if (overlay) updateOverlay();
+    }, { passive: true });
   }
 
   function onKeyDown(event) {
     const tag = (event.target && event.target.tagName) || '';
     if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
-    const step = event.shiftKey ? 10 : 1;
-    if (event.key === 'Escape') {
-      clearSelection();
-      return;
-    }
+    if (event.key === 'Escape') { clearSelection(); return; }
     if (!selection) return;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
       event.preventDefault();
-      const edit = layerEdit(edits, selection.pageId, selection.layerId) || {};
+      const dir = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' }[event.key];
+      const { pageId, layerId } = selection;
+      const edit = layerEdit(edits, pageId, layerId) || {};
+      const step = event.shiftKey ? 10 : 1;
       const patch = { dx: Number(edit.dx) || 0, dy: Number(edit.dy) || 0 };
-      if (event.key === 'ArrowUp') patch.dy -= step;
-      if (event.key === 'ArrowDown') patch.dy += step;
-      if (event.key === 'ArrowLeft') patch.dx -= step;
-      if (event.key === 'ArrowRight') patch.dx += step;
-      commit(selection.pageId, selection.layerId, patch, 'جابه‌جایی با کلید جهت.');
+      if (dir === 'up') patch.dy -= step;
+      if (dir === 'down') patch.dy += step;
+      if (dir === 'left') patch.dx -= step;
+      if (dir === 'right') patch.dx += step;
+      commit(pageId, layerId, patch, 'جابه‌جایی با کلید.');
       return;
     }
     if (event.key === 'Delete' || event.key === 'Backspace') {
@@ -994,19 +1218,15 @@ export async function openDesignEditor(options = {}) {
         class: 'pf-chip',
         'data-active': pageId === currentPage ? '1' : '0',
         'data-dirty': dirty.has(pageId) ? '1' : '0',
-        title: PAGE_TITLES[pageId] || pageId
+        title: PAGE_TITLES[pageId] || pageId,
+        text: `${faNum(index + 1)}. ${PAGE_TITLES[pageId] || pageId}`
       });
-      chip.textContent = `${faNum(index + 1)}. ${PAGE_TITLES[pageId] || pageId}`;
       chip.onclick = () => {
         currentPage = pageId;
         selection = null;
-        renderPages();
-        renderLayers();
-        renderProps();
-        markActivePage();
-        const target = pageElOf(pageId);
-        scrollToElement(target, 12);
-        updateOverlay();
+        renderPages(); renderLayers(); renderProps(); markActivePage();
+        scrollToElement(pageElOf(pageId), 14);
+        clearOverlay();
       };
       pagesBox.appendChild(chip);
     });
@@ -1017,25 +1237,17 @@ export async function openDesignEditor(options = {}) {
     const template = templates[currentPage];
     layersBox.innerHTML = '';
     if (!template) {
-      layersBox.appendChild(
-        el('div', { class: 'pf-empty' }, 'این صفحه تصویر ثابت است و لایهٔ قابل ویرایش ندارد. برای عکس‌های آپلودی، از خود فرم پیش‌فاکتور استفاده کنید.')
-      );
+      layersBox.appendChild(el('div', { class: 'pf-empty' }, 'این صفحه تصویر ثابت است و لایهٔ قابل ویرایش ندارد.'));
       return;
     }
     const flat = walkLayers(template.layers);
     const pageLayerEdits = editsForPage(edits, currentPage).layers;
     const term = search.trim();
-
-    const rows = flat.filter(({ node }) => {
-      if (!term) return true;
-      return String(node.name || '').includes(term) || String(node.path || '').includes(term);
-    });
-
+    const rows = flat.filter(({ node }) => !term || `${node.name || ''} ${node.path || ''}`.includes(term));
     if (!rows.length) {
       layersBox.appendChild(el('div', { class: 'pf-empty' }, 'لایه‌ای با این نام پیدا نشد.'));
       return;
     }
-
     for (const { node, depth } of rows) {
       const isGroup = node.kind === 'group' || (node.children && node.children.length);
       const edit = node.id ? pageLayerEdits[node.id] : null;
@@ -1045,31 +1257,24 @@ export async function openDesignEditor(options = {}) {
         class: `pf-layer${isGroup ? ' pf-group' : ''}`,
         'data-selected': selection && selection.layerId === node.id && selection.pageId === currentPage ? '1' : '0',
         'data-hidden': hidden ? '1' : '0',
-        style: `padding-inline-start:${8 + depth * 12}px`
+        style: `padding-inline-start:${8 + depth * 11}px`
       });
 
-      const eye = el('button', {
-        class: 'pf-eye',
-        'data-on': hidden ? '0' : '1',
-        title: hidden ? 'نمایش لایه' : 'پنهان‌کردن لایه'
-      });
+      const eye = el('button', { class: 'pf-eye', 'data-on': hidden ? '0' : '1', title: hidden ? 'نمایش' : 'پنهان' });
       eye.textContent = hidden ? '○' : '◉';
       eye.onclick = (event) => {
         event.stopPropagation();
         if (isGroup) {
-          // گروه: همهٔ برگ‌ها با هم
-          const value = !hidden;
           let next = edits;
-          for (const id of ids) next = withLayerEdit(next, currentPage, id, { hidden: value });
+          for (const id of ids) next = withLayerEdit(next, currentPage, id, { hidden: !hidden });
           const before = JSON.stringify(edits);
           edits = next;
           if (JSON.stringify(edits) !== before) {
             pushHistory();
             rerenderPage(currentPage, { keepSelection: true });
-            renderPages();
-            renderLayers();
+            renderPages(); renderLayers();
           }
-        } else if (edit && edit.hidden) {
+        } else if (hidden) {
           commit(currentPage, node.id, { hidden: null }, 'لایه نمایان شد.');
         } else {
           commit(currentPage, node.id, { hidden: true }, 'لایه پنهان شد.');
@@ -1077,30 +1282,26 @@ export async function openDesignEditor(options = {}) {
       };
       row.appendChild(eye);
 
-      if (node.kind === 'type') {
+      if (isTextNode(node)) {
         row.appendChild(el('div', { class: 'pf-thumb pf-type-thumb' }, 'T'));
       } else if (node.asset || node.order) {
-        const img = el('img', {
+        row.appendChild(el('img', {
           class: 'pf-thumb',
           src: `${LAYERS_BASE}/${currentPage}/${node.asset || `o${String(node.order || 0).padStart(3, '0')}.png`}`,
           alt: '',
           loading: 'lazy'
-        });
-        row.appendChild(img);
+        }));
       } else {
         row.appendChild(el('div', { class: 'pf-thumb pf-type-thumb' }, '▣'));
       }
 
-      row.appendChild(el('div', { class: 'pf-lname', title: node.path || node.name }, node.name || node.id));
+      row.appendChild(el('div', { class: 'pf-lname', title: node.path || node.name, text: node.name || node.id }));
       if (edit) row.appendChild(el('span', { class: 'pf-dot', title: 'ویرایش‌شده' }));
 
       row.onclick = () => {
         if (isGroup) {
-          currentPage = currentPage;
           selection = { pageId: currentPage, layerId: node.id, node, kind: 'group' };
-          renderLayers();
-          renderProps();
-          if (overlay) overlay.querySelectorAll('.pf-box').forEach((b) => b.remove());
+          renderLayers(); renderProps(); updateOverlay();
           return;
         }
         selectLayer(currentPage, node.id);
@@ -1109,30 +1310,48 @@ export async function openDesignEditor(options = {}) {
     }
   }
 
-  /* ── پنل ویژگی‌ها ── */
+  /* ── پنل تنظیمات ── */
+  function openProps(force) {
+    const panel = $('props-panel');
+    if (force || window.innerWidth <= 900) panel.dataset.open = '1';
+  }
+
+  function pickImage() {
+    if (!selection) return;
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => commit(selection.pageId, selection.layerId, { image: String(reader.result), fit: 'contain' }, 'تصویر لایه عوض شد.');
+      reader.readAsDataURL(file);
+    };
+    input.click();
+  }
+
   function renderProps() {
     props.innerHTML = '';
-    if (!selection) {
+    $('props-page').textContent = PAGE_TITLES[currentPage] || '';
+
+    if (!selection || selection.kind === 'group') {
       props.appendChild(
         el(
           'div',
           {},
-          `<div class="pf-props-head">راهنما</div>
+          `<div class="pf-props-head">چطور کار می‌کند؟</div>
            <div class="pf-note">
-             • روی هر متن یا تصویر در بوم کلیک کنید تا انتخاب شود.<br/>
-             • با کشیدن، جابه‌جا می‌شود؛ کلیدهای جهت برای تنظیم دقیق (Shift = ۱۰).<br/>
-             • گوشه‌های کادر: تغییر اندازه (متن = اندازهٔ فونت، تصویر = مقیاس).<br/>
-             • دوبار کلیک: ویرایش متن / تعویض تصویر.<br/>
-             • Ctrl+Z واگرد، Ctrl+Shift+Z ازنو، Delete = پنهان‌کردن لایه.<br/>
-             • چرخ ماوس با Ctrl: زوم.
-           </div>`
+             ۱) روی هر متن یا عکس در صفحه کلیک کنید.<br/>
+             ۲) کنار همان لایه، دکمه‌های <b>−</b> و <b>+</b> برای اندازه و چهار فلش برای
+             جابه‌جایی ظاهر می‌شود.<br/>
+             ۳) برای متن: دکمهٔ ✎ متن را عوض می‌کند، 🎨 رنگ.<br/>
+             ۴) دکمهٔ 👁 لایه را پنهان می‌کند و ↺ آن را به حالت اولیه برمی‌گرداند.<br/>
+             ۵) وقتی راضی بودید، «دانلود PDF» را بزنید.
+           </div>
+           ${selection ? '<div class="pf-note" style="margin-top:10px">این یک گروه است؛ یکی از لایه‌های داخلش را از فهرست راست انتخاب کنید.</div>' : ''}`
         )
       );
-      const pageInfo = el('div', { class: 'pf-note', style: 'margin-top:12px' });
-      pageInfo.textContent = `صفحهٔ «${PAGE_TITLES[currentPage] || currentPage}» — ${faNum(
-        Object.keys(editsForPage(edits, currentPage).layers).length
-      )} لایهٔ ویرایش‌شده.`;
-      props.appendChild(pageInfo);
       return;
     }
 
@@ -1140,21 +1359,18 @@ export async function openDesignEditor(options = {}) {
     const edit = layerEdit(edits, pageId, layerId) || {};
     const head = el('div', { class: 'pf-props-head' });
     head.appendChild(el('span', { text: node.name || layerId }));
-    const resetBtn = el('button', { text: 'بازنشانی لایه' });
+    const resetBtn = el('button', { text: 'برگشت به اولیه' });
     resetBtn.onclick = () => {
       const before = JSON.stringify(edits);
       edits = withLayerReset(edits, pageId, layerId);
       if (JSON.stringify(edits) === before) return;
       pushHistory();
       rerenderPage(pageId, { keepSelection: true });
-      renderPages();
-      renderLayers();
-      renderProps();
-      status('لایه به چیدمان اصلی برگشت.');
+      renderPages(); renderLayers(); renderProps();
+      toast('لایه به حالت اولیه برگشت.');
     };
     head.appendChild(resetBtn);
     props.appendChild(head);
-    if (node.path) props.appendChild(el('div', { class: 'pf-path', text: node.path }));
 
     const field = (label, control, hint) => {
       const wrap = el('div', { class: 'pf-field' });
@@ -1164,194 +1380,97 @@ export async function openDesignEditor(options = {}) {
       return wrap;
     };
 
-    const numberField = (label, key, { step = 1, min, max, value, suffix = '' }) => {
-      const input = el('input', { type: 'number', step, value: value ?? 0 });
-      if (min !== undefined) input.min = min;
-      if (max !== undefined) input.max = max;
-      input.onchange = () => {
-        const num = Number(input.value);
-        if (!Number.isFinite(num)) return;
-        commit(pageId, layerId, { [key]: num }, `${label}: ${faNum(num)}${suffix}`);
-      };
-      return field(label, (() => {
-        const row = el('div', { class: 'pf-row pf-fixed' });
-        row.appendChild(input);
-        const quick = el('button', { text: 'اصلی' });
-        quick.title = 'بازگشت به مقدار طرح';
-        quick.onclick = () => {
-          commit(pageId, layerId, { [key]: null });
-          renderProps();
-        };
-        row.appendChild(quick);
-        return row;
-      })());
-    };
-
     if (kind === 'type') {
       const textarea = el('textarea', { 'data-field': 'text' });
       textarea.value = edit.text !== undefined ? edit.text : (layerElements(pageId, layerId)[0]?.textContent || '');
-      textarea.onchange = () => commit(pageId, layerId, { text: textarea.value }, 'متن لایه تغییر کرد.');
-      props.appendChild(field('متن', textarea, 'تغییر متن، مقدار فرم را برای همین پیش‌فاکتور بازنویسی می‌کند.'));
+      textarea.onchange = () => commit(pageId, layerId, { text: textarea.value }, 'متن تغییر کرد.');
+      props.appendChild(field('متن', textarea));
 
       const weight = el('select');
       const currentWeight = Number(edit.weight || defaultWeight(node));
       for (const file of WEIGHT_FILES) {
         const option = el('option', { value: file.weight });
-        option.textContent = WEIGHT_LABELS[file.weight] || String(file.weight);
+        option.textContent = `${WEIGHT_LABELS[file.weight] || file.weight} (${file.weight})`;
         if (file.weight === currentWeight) option.selected = true;
         weight.appendChild(option);
       }
-      weight.onchange = () => commit(pageId, layerId, { weight: Number(weight.value) }, 'وزن فونت تغییر کرد.');
-      props.appendChild(field('فونت (وزن IRANSansX)', weight));
-
-      const size = el('input', { type: 'number', step: 1, min: 4, max: 600 });
-      size.value = Math.round(Number(edit.fontSize || defaultFontSize(node)));
-      size.onchange = () => commit(pageId, layerId, { fontSize: Number(size.value) }, `اندازهٔ فونت: ${faNum(size.value)}`);
-      props.appendChild(field('اندازه (پیکسل سند)', size));
+      weight.onchange = () => commit(pageId, layerId, { weight: Number(weight.value) }, 'فونت تغییر کرد.');
+      props.appendChild(field('ضخامت فونت', weight));
 
       const colorRow = el('div', { class: 'pf-row' });
       const color = el('input', { type: 'color' });
       color.value = edit.color || defaultColor(node);
-      color.onchange = () => commit(pageId, layerId, { color: color.value }, 'رنگ متن تغییر کرد.');
+      color.onchange = () => commit(pageId, layerId, { color: color.value }, 'رنگ تغییر کرد.');
       colorRow.appendChild(color);
-      const white = el('button', { text: 'مشکی' });
-      white.onclick = () => commit(pageId, layerId, { color: '#000000' }, 'رنگ سیاه شد.');
-      colorRow.appendChild(white);
+      const black = el('button', { text: 'مشکی' });
+      black.onclick = () => commit(pageId, layerId, { color: '#000000' }, 'رنگ مشکی شد.');
+      colorRow.appendChild(black);
       props.appendChild(field('رنگ', colorRow));
 
       const alignRow = el('div', { class: 'pf-seg' });
       for (const [value, label] of [['right', 'راست'], ['center', 'وسط'], ['left', 'چپ']]) {
         const button = el('button', { text: label, class: edit.align === value ? 'pf-on' : '' });
-        button.onclick = () => {
-          commit(pageId, layerId, { align: value }, `تراز: ${label}`);
-          renderProps();
-        };
+        button.onclick = () => { commit(pageId, layerId, { align: value }, `تراز: ${label}`); renderProps(); };
         alignRow.appendChild(button);
       }
-      props.appendChild(field('تراز افقی', alignRow));
+      props.appendChild(field('تراز', alignRow));
 
+      const advanced = el('details', { class: 'pf-advanced' });
+      advanced.appendChild(el('summary', { text: 'تنظیمات دقیق‌تر' }));
+      const size = el('input', { type: 'number', step: 1, min: 4, max: 600 });
+      size.value = Math.round(Number(edit.fontSize !== undefined ? edit.fontSize : defaultFontSize(node)));
+      size.onchange = () => commit(pageId, layerId, { fontSize: Number(size.value) }, 'اندازه تغییر کرد.');
+      advanced.appendChild(field('اندازه (پیکسل سند)', size));
       const tracking = el('input', { type: 'number', step: 5, min: -200, max: 1000 });
       tracking.value = Math.round(Number(edit.tracking !== undefined ? edit.tracking : defaultTracking(node)));
       tracking.onchange = () => commit(pageId, layerId, { tracking: Number(tracking.value) }, 'فاصلهٔ حروف تغییر کرد.');
-      props.appendChild(field('فاصلهٔ حروف (هزارم em)', tracking, 'عددی مثل ۵۰ حروف را بازتر می‌کند؛ منفی جمع‌تر.'));
-    }
-
-    if (kind === 'group') {
-      props.appendChild(
-        el(
-          'div',
-          { class: 'pf-note', style: 'margin-top:8px' },
-          'این یک گروه است؛ برای جابه‌جایی یا ویرایش، یکی از لایه‌های داخل آن را از فهرست انتخاب کنید. با چشمِ گروه می‌توانید همهٔ لایه‌هایش را با هم پنهان/نمایان کنید.'
-        )
-      );
-      return;
-    }
-
-    if (kind !== 'type') {
+      advanced.appendChild(field('فاصلهٔ حروف', tracking));
+      props.appendChild(advanced);
+    } else {
+      const replaceBtn = el('button', { text: 'انتخاب عکس جدید…', class: 'pf-primary' });
+      replaceBtn.onclick = pickImage;
+      props.appendChild(field('تصویر این لایه', replaceBtn));
+      if (edit.image) {
+        const revert = el('button', { text: 'برگشت به عکس طراحی' });
+        revert.onclick = () => { commit(pageId, layerId, { image: null }); renderProps(); };
+        props.appendChild(revert);
+      }
+      const advanced = el('details', { class: 'pf-advanced' });
+      advanced.appendChild(el('summary', { text: 'تنظیمات دقیق‌تر' }));
+      const scale = el('input', { type: 'number', step: 0.05, min: 0.05, max: 6 });
+      scale.value = edit.scale !== undefined ? edit.scale : 1;
+      scale.onchange = () => commit(pageId, layerId, { scale: Number(scale.value) }, 'مقیاس تغییر کرد.');
+      advanced.appendChild(field('مقیاس', scale));
       const opacity = el('input', { type: 'number', step: 0.05, min: 0, max: 1 });
       opacity.value = edit.opacity !== undefined ? edit.opacity : 1;
       opacity.onchange = () => commit(pageId, layerId, { opacity: Number(opacity.value) }, 'شفافیت تغییر کرد.');
-      props.appendChild(field('شفافیت (۰ تا ۱)', opacity));
-
-      const scale = el('input', { type: 'number', step: 0.05, min: 0.05, max: 6 });
-      scale.value = edit.scale !== undefined ? edit.scale : 1;
-      scale.onchange = () => commit(pageId, layerId, { scale: Number(scale.value) }, 'مقیاس تصویر تغییر کرد.');
-      props.appendChild(field('مقیاس', scale));
-
-      const fileInput = el('input', { type: 'file', accept: 'image/*', style: 'display:none' });
-      const replaceBtn = el('button', { text: 'تعویض تصویر لایه…', class: 'pf-primary' });
-      replaceBtn.onclick = () => fileInput.click();
-      fileInput.onchange = () => {
-        const file = fileInput.files && fileInput.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => commit(pageId, layerId, { image: String(reader.result), fit: 'contain' }, 'تصویر لایه عوض شد.');
-        reader.readAsDataURL(file);
-      };
-      props.appendChild(field('تصویر لایه', replaceBtn));
-      props.appendChild(fileInput);
-      if (edit.image) {
-        const revert = el('button', { text: 'بازگشت به تصویر طرح' });
-        revert.onclick = () => {
-          commit(pageId, layerId, { image: null });
-          renderProps();
-        };
-        props.appendChild(revert);
-      }
+      advanced.appendChild(field('شفافیت (۰ تا ۱)', opacity));
+      props.appendChild(advanced);
     }
 
-    // جابه‌جایی عددی برای هر دو نوع
-    props.appendChild(numberField('جابه‌جایی افقی (پیکسل سند)', 'dx', { value: Math.round(Number(edit.dx) || 0) }));
-    props.appendChild(numberField('جابه‌جایی عمودی (پیکسل سند)', 'dy', { value: Math.round(Number(edit.dy) || 0) }));
-  }
-
-  function defaultWeight(node) {
-    const line = node && node.text && node.text.lines && node.text.lines[0];
-    const run = line && line.runs && line.runs[0];
-    const font = run && run.style && run.style.font;
-    return 700;
-  }
-
-  function defaultColor(node) {
-    const line = node && node.text && node.text.lines && node.text.lines[0];
-    const run = line && line.runs && line.runs[0];
-    const value = (run && run.style && run.style.cssColor) || '#000000';
-    return /^#[0-9a-f]{6}$/i.test(value) ? value : '#000000';
-  }
-
-  function defaultTracking(node) {
-    const line = node && node.text && node.text.lines && node.text.lines[0];
-    const run = line && line.runs && line.runs[0];
-    return Number(run && run.style && run.style.tracking) || 0;
+    const advanced = el('details', { class: 'pf-advanced' });
+    advanced.appendChild(el('summary', { text: 'جابه‌جایی دقیق (پیکسل)' }));
+    for (const [key, label] of [['dx', 'افقی'], ['dy', 'عمودی']]) {
+      const input = el('input', { type: 'number', step: 1, value: Math.round(Number(edit[key]) || 0) });
+      input.onchange = () => commit(pageId, layerId, { [key]: Number(input.value) }, `${label}: ${faNum(input.value)}`);
+      advanced.appendChild(field(label, input));
+    }
+    props.appendChild(advanced);
   }
 
   /* ── دکمه‌های نوار بالا ── */
   root.querySelector('[data-act="undo"]').onclick = undo;
   root.querySelector('[data-act="redo"]').onclick = redo;
-  root.querySelector('[data-act="zoom-in"]').onclick = () => {
-    zoomMode = 'manual';
-    zoom = Math.min(2.5, (zoom || 1) * 1.12);
-    applyZoom();
+  root.querySelector('[data-act="zoom-in"]').onclick = () => { zoomMode = 'manual'; zoom = Math.min(2.5, (zoom || 1) * 1.12); applyZoom(); };
+  root.querySelector('[data-act="zoom-out"]').onclick = () => { zoomMode = 'manual'; zoom = Math.max(0.14, (zoom || 1) / 1.12); applyZoom(); };
+  root.querySelector('[data-act="zoom-fit"]').onclick = () => { zoomMode = 'fit'; zoom = 0; applyZoom(); };
+  root.querySelector('[data-act="toggle-layers"]').onclick = () => {
+    const panel = $('layers-panel');
+    panel.dataset.open = panel.dataset.open === '1' ? '0' : '1';
   };
-  root.querySelector('[data-act="zoom-out"]').onclick = () => {
-    zoomMode = 'manual';
-    zoom = Math.max(0.15, (zoom || 1) / 1.12);
-    applyZoom();
-  };
-  root.querySelector('[data-act="zoom-fit"]').onclick = () => {
-    zoomMode = 'fit';
-    zoom = 0;
-    applyZoom();
-  };
-  root.querySelector('[data-act="reset-page"]').onclick = () => {
-    if (!templates[currentPage]) {
-      status('این صفحهٔ تصویری ویرایش لایه‌ای ندارد.', 'warn');
-      return;
-    }
-    if (!confirm(`همهٔ ویرایش‌های صفحهٔ «${PAGE_TITLES[currentPage]}» برداشته شود؟`)) return;
-    edits = withPageReset(edits, currentPage);
-    pushHistory();
-    rerenderPage(currentPage);
-    renderPages();
-    renderLayers();
-    renderProps();
-    updateOverlay();
-    status('صفحه به چیدمان خودکار برگشت.', 'ok');
-  };
-  root.querySelector('[data-act="reset-all"]').onclick = () => {
-    if (!hasEdits(edits)) {
-      status('هیچ ویرایشی وجود ندارد.');
-      return;
-    }
-    if (!confirm('همهٔ ویرایش‌های این پیش‌فاکتور حذف شود؟')) return;
-    edits = withAllReset();
-    pushHistory();
-    pageIds.forEach((id) => templates[id] && rerenderPage(id));
-    renderPages();
-    renderLayers();
-    renderProps();
-    updateOverlay();
-    status('همهٔ ویرایش‌ها پاک شد.', 'ok');
+  root.querySelector('[data-act="toggle-props"]').onclick = () => {
+    const panel = $('props-panel');
+    panel.dataset.open = panel.dataset.open === '1' ? '0' : '1';
   };
   root.querySelector('[data-act="save"]').onclick = () => {
     onSave(cloneEdits(edits));
@@ -1361,56 +1480,65 @@ export async function openDesignEditor(options = {}) {
   if (printBtn) {
     printBtn.onclick = async () => {
       onSave(cloneEdits(edits));
-      status('در حال ساخت PDF با ویرایش‌های جاری…');
+      status('در حال ساخت PDF…');
       try {
         await onPrint(cloneEdits(edits));
-        status('پنجرهٔ چاپ باز شد.', 'ok');
+        status('پنجرهٔ چاپ باز شد: «Save as PDF» را بزنید.', 'ok');
       } catch (error) {
         status(`ساخت PDF ناموفق بود: ${error.message}`, 'warn');
       }
     };
   }
   root.querySelector('[data-act="close"]').onclick = () => close();
-  root.querySelector('[data-act="toggle-layers"]').onclick = () => {
-    const panel = $('layers-panel');
-    panel.dataset.open = panel.dataset.open === '1' ? '0' : '1';
+  $('search').oninput = (event) => { search = event.target.value; renderLayers(); };
+
+  // دکمه‌های بازنشانی در نوار بالا (در منوی «…»)
+  const resetPageBtn = el('button', { text: 'بازنشانی این صفحه', title: 'همهٔ ویرایش‌های این صفحه برداشته شود' });
+  resetPageBtn.onclick = () => {
+    if (!templates[currentPage]) { status('این صفحهٔ تصویری لایه ندارد.', 'warn'); return; }
+    if (!confirm(`همهٔ تغییرات صفحهٔ «${PAGE_TITLES[currentPage]}» برداشته شود؟`)) return;
+    edits = withPageReset(edits, currentPage);
+    pushHistory();
+    rerenderPage(currentPage);
+    renderPages(); renderLayers(); renderProps(); clearOverlay();
+    toast('صفحه به حالت اولیه برگشت.');
   };
-  root.querySelector('[data-act="toggle-props"]').onclick = () => {
-    const panel = $('props-panel');
-    panel.dataset.open = panel.dataset.open === '1' ? '0' : '1';
+  const resetAllBtn = el('button', { text: 'پاک‌کردن همهٔ تغییرات' });
+  resetAllBtn.onclick = () => {
+    if (!hasEdits(edits)) { status('تغییری وجود ندارد.'); return; }
+    if (!confirm('همهٔ تغییرات این پیش‌فاکتور حذف شود؟')) return;
+    edits = withAllReset();
+    pushHistory();
+    pageIds.forEach((id) => templates[id] && rerenderPage(id));
+    renderPages(); renderLayers(); renderProps(); clearOverlay();
+    toast('همهٔ تغییرات پاک شد.');
   };
-  $('search').oninput = (event) => {
-    search = event.target.value;
-    renderLayers();
-  };
+  const propsPanel = $('props-panel');
+  const extraBar = el('div', { class: 'pf-row', style: 'padding:8px;gap:6px;border-top:1px solid #3a3a3a' });
+  extraBar.append(resetPageBtn, resetAllBtn);
+  propsPanel.insertBefore(extraBar, props);
 
   function globalKey(event) {
     if (!root.isConnected) return;
     const tag = (event.target && event.target.tagName) || '';
     if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
-    // کلیدهای لایه وقتی فوکوس روی پنل‌هاست هم کار کنند (نه فقط داخل iframe)
-    if (
-      ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Delete', 'Backspace'].includes(event.key)
-    ) {
-      onKeyDown(event);
-    }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
       event.preventDefault();
-      if (event.shiftKey) redo();
-      else undo();
+      if (event.shiftKey) redo(); else undo();
+      return;
     }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
       event.preventDefault();
       onSave(cloneEdits(edits));
       status('ذخیره شد.', 'ok');
+      return;
     }
-    if (event.key === 'Escape' && !selection) close();
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Delete', 'Backspace', 'Escape'].includes(event.key)) {
+      onKeyDown(event);
+    }
   }
   document.addEventListener('keydown', globalKey);
-  const onResize = () => {
-    if (zoomMode === 'fit') applyZoom();
-    else updateOverlay();
-  };
+  const onResize = () => { if (zoomMode === 'fit') applyZoom(); else updateOverlay(); };
   window.addEventListener('resize', onResize);
 
   function close() {
@@ -1428,17 +1556,20 @@ export async function openDesignEditor(options = {}) {
   renderLayers();
   renderProps();
   renderUndo();
+  // اگر موتور برای جلوگیری از هم‌پوشانی متنی را کمی کوچک کرده، صادقانه بگوییم
+  const overlapFixes = (doc.warnings || []).filter(
+    (w) => w && typeof w === 'object' && String(w.message || '').includes('هم‌پوشانی')
+  ).length;
+  if (overlapFixes) toast(`${faNum(overlapFixes)} متن برای جلوگیری از هم‌پوشانی کمی کوچک شد.`);
+
   const total = editCount(edits);
   status(
     total
-      ? `${faNum(total)} ویرایش ذخیره‌شده در این پیش‌فاکتور بازیابی شد.`
-      : 'همه‌چیز با دادهٔ فرم پر شده است. هر لایه را می‌توانید جابه‌جا یا ویرایش کنید.'
+      ? `${faNum(total)} تغییر ذخیره‌شده بازیابی شد.`
+      : intent === 'print'
+        ? 'اگر چیدمان را تغییر نمی‌دهید، مستقیم «دانلود PDF» را بزنید.'
+        : 'روی هر لایه بزنید تا دکمه‌های اندازه و جابه‌جایی کنارش ظاهر شود.'
   );
-  const hint = $('hint');
-  if (hint) {
-    hint.innerHTML =
-      '<b>کلیک</b> انتخاب · <b>کشیدن</b> جابه‌جایی · <b>گوشه‌ها</b> اندازه · <b>کلید جهت</b> دقیق · <b>Ctrl+Z</b> واگرد';
-  }
 
   return {
     root,
@@ -1446,10 +1577,7 @@ export async function openDesignEditor(options = {}) {
     setEdits: (value) => {
       edits = normalizeEdits(value);
       pageIds.forEach((id) => templates[id] && rerenderPage(id));
-      renderPages();
-      renderLayers();
-      renderProps();
-      updateOverlay();
+      renderPages(); renderLayers(); renderProps(); updateOverlay();
     },
     select: (pageId, layerId) => selectLayer(pageId, layerId),
     close

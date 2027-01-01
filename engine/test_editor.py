@@ -4,7 +4,9 @@
 
 می‌سنجد:
   ۱) ویرایشگر باز می‌شود و همهٔ صفحات/لایه‌ها را نشان می‌دهد،
-  ۲) انتخاب لایه، جابه‌جایی با کلید، تعویض وزن فونت و پنهان‌کردن لایه در patch ثبت می‌شود،
+  ۲) انتخاب لایه با کلیک + نوار ابزار شناور کنارش (بزرگ/کوچک + چهار جهت)،
+  ۲b) اسکرول و سوایپ سریع هیچ لایه‌ای را جابه‌جا نمی‌کند؛ نگه‌داشتن و کشیدن جابه‌جا می‌کند،
+  ۳) جابه‌جایی با کلید، تعویض وزن فونت و پنهان‌کردن لایه در patch ثبت می‌شود،
   ۳) واگرد/ازنو همان patch را برمی‌گرداند،
   ۴) «PDF» از دل ویرایشگر سندی با همان تعداد صفحه و بدون خطا می‌سازد،
   ۵) در خود برنامه (index.html) دکمهٔ «ویرایش چیدمان» ویرایشگر را باز می‌کند.
@@ -89,6 +91,158 @@ def main() -> int:
                 f"جابه‌جایی با کلید ثبت نشد: {edits}",
             )
 
+            # ── ۲b) نوار ابزار شناور کنار لایهٔ انتخاب‌شده ──
+            clicked = page.evaluate(
+                """() => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  const el = d.querySelector('[data-layer-id="L10"]');
+                  if (!el) return false;
+                  const r = el.getBoundingClientRect();
+                  el.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+                  el.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+                  return true;
+                }"""
+            )
+            page.wait_for_timeout(600)
+            check(bool(clicked), "لایهٔ L10 روی بوم پیدا نشد")
+            tool = page.evaluate(
+                """() => {
+                  const frame = document.querySelector('#pf-editor iframe');
+                  const t = frame.contentDocument.querySelector('#pf-overlay .pf-tool');
+                  if (!t) return null;
+                  const b = t.getBoundingClientRect();
+                  const arrow = [...t.querySelectorAll('[data-act="move"]')].length;
+                  return {
+                    w: Math.round(b.width), h: Math.round(b.height),
+                    arrows: arrow,
+                    hasPlus: !!t.querySelector('[data-act="size"][data-dir="up"]'),
+                    hasMinus: !!t.querySelector('[data-act="size"][data-dir="down"]'),
+                    viewport: frame.contentWindow.innerWidth
+                  };
+                }"""
+            )
+            notes["toolbar"] = tool
+            check(bool(tool), "نوار ابزار کنار لایهٔ انتخاب‌شده ظاهر نشد")
+            if tool:
+                check(tool["arrows"] == 4, f"چهار دکمهٔ جهت روی نوار نیست ({tool['arrows']})")
+                check(tool["hasPlus"] and tool["hasMinus"], "دکمه‌های بزرگ/کوچک روی نوار نیست")
+                check(tool["h"] <= 120, f"نوار ابزار بلند است و لایه را می‌پوشاند ({tool['h']}px)")
+                check(tool["w"] <= tool["viewport"] - 8, f"نوار ابزار از عرض صفحه بیرون است ({tool['w']})")
+
+            # ── ۲c) دکمهٔ بزرگ‌کردن و جهت‌ها همان عدد انتظاری را می‌دهند ──
+            base_state = page.evaluate(
+                """() => {
+                  const e = window.__editor.getEdits();
+                  return (e.pages?.["0"]?.layers?.L10) || {};
+                }"""
+            )
+            page.evaluate(
+                """() => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  const press = (el) => {
+                    for (const type of ['pointerdown', 'pointerup']) {
+                      el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, button: 0 }));
+                    }
+                  };
+                  const tool = d.querySelector('#pf-overlay .pf-tool');
+                  window.__toolBefore = tool;
+                  press(tool.querySelector('[data-act="size"][data-dir="up"]'));
+                  for (let i = 0; i < 3; i++) {
+                    const right = d.querySelector('#pf-overlay [data-act="move"][data-dir="right"]');
+                    if (!right) break;
+                    press(right);
+                  }
+                }"""
+            )
+            page.wait_for_timeout(600)
+            after_state = page.evaluate(
+                """() => {
+                  const e = window.__editor.getEdits();
+                  return (e.pages?.["0"]?.layers?.L10) || {};
+                }"""
+            )
+            notes["toolbarEffect"] = {**base_state, "→": after_state}
+            same_tool = page.evaluate(
+                "() => !!(window.__toolBefore && window.__toolBefore.isConnected &&"
+                " window.__toolBefore === document.querySelector('#pf-editor iframe').contentDocument.querySelector('#pf-overlay .pf-tool'))"
+            )
+            check(same_tool, "نوار ابزار پس از هر تغییر از نو ساخته شد (دکمه نباید از زیر انگشت بپرد)")
+            check(
+                (after_state.get("fontSize") or 0) > (base_state.get("fontSize") or 0),
+                f"دکمهٔ بزرگ‌کردن اندازه را تغییر نداد: {after_state}",
+            )
+            check(after_state.get("dx") == (base_state.get("dx") or 0) + 12, f"سه بار «راست» ۱۲px جابه‌جا نکرد: {after_state}")
+
+            # ── ۲d) اسکرول و سوایپ نباید لایه را جابه‌جا کند ──
+            guard_before = page.evaluate("() => JSON.stringify(window.__editor.getEdits())")
+            box = page.evaluate(
+                """() => {
+                  const frame = document.querySelector('#pf-editor iframe');
+                  const r = frame.contentDocument.querySelector('[data-layer-id="L10"]').getBoundingClientRect();
+                  const f = frame.getBoundingClientRect();
+                  return { x: f.left + r.left + r.width / 2, y: f.top + r.top + r.height / 2 };
+                }"""
+            )
+            page.mouse.move(box["x"], box["y"])
+            page.mouse.wheel(0, 800)
+            page.wait_for_timeout(500)
+            page.mouse.wheel(0, -800)
+            page.wait_for_timeout(500)
+            leftovers = page.evaluate(
+                """() => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  return [...d.querySelectorAll('[data-layer-id]')].filter((el) => el.style.translate).length;
+                }"""
+            )
+            check(page.evaluate("() => JSON.stringify(window.__editor.getEdits())") == guard_before, "اسکرول لایه‌ها را جابه‌جا کرد")
+            check(leftovers == 0, f"پس از اسکرول {leftovers} لایه جابه‌جاشده مانده")
+
+            page.evaluate(
+                """async () => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  const el = d.querySelector('[data-layer-id="L10"]');
+                  const r = el.getBoundingClientRect();
+                  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+                  const mk = (type, cx, cy) => {
+                    const t = new Touch({ identifier: 1, target: el, clientX: cx, clientY: cy });
+                    el.dispatchEvent(new TouchEvent(type, {
+                      bubbles: true, cancelable: true,
+                      touches: type === 'touchend' ? [] : [t],
+                      targetTouches: type === 'touchend' ? [] : [t],
+                      changedTouches: [t]
+                    }));
+                  };
+                  window.__mkTouch = mk; window.__tp = { x, y };
+                  mk('touchstart', x, y);
+                  await new Promise((res) => setTimeout(res, 30));
+                  mk('touchmove', x, y - 70);
+                  mk('touchmove', x, y - 140);
+                  mk('touchend', x, y - 140);
+                }"""
+            )
+            page.wait_for_timeout(600)
+            check(page.evaluate("() => JSON.stringify(window.__editor.getEdits())") == guard_before, "سوایپ سریع (اسکرول) لایه را جابه‌جا کرد")
+
+            page.evaluate(
+                """async () => {
+                  const mk = window.__mkTouch, { x, y } = window.__tp;
+                  mk('touchstart', x, y);
+                  await new Promise((res) => setTimeout(res, 400));
+                  mk('touchmove', x + 32, y + 24);
+                  await new Promise((res) => setTimeout(res, 60));
+                  mk('touchend', x + 32, y + 24);
+                }"""
+            )
+            page.wait_for_timeout(700)
+            long_press = page.evaluate(
+                """() => {
+                  const e = window.__editor.getEdits();
+                  return (e.pages?.["0"]?.layers?.L10) || {};
+                }"""
+            )
+            notes["longPress"] = long_press
+            check((long_press.get("dy") or 0) > (after_state.get("dy") or 0), "نگه‌داشتن و کشیدن لایه را جابه‌جا نکرد")
+
             # ── ۳) وزن فونت از پنل ──
             select = page.query_selector("#pf-editor .pf-props select")
             if select:
@@ -155,7 +309,7 @@ def main() -> int:
     if failures:
         print("\n".join(f"✗ {item}" for item in failures))
         return 1
-    print("OK — ویرایشگر چیدمان سالم است (باز شدن، ویرایش، واگرد، ذخیره، PDF، دکمهٔ برنامه).")
+    print("OK — ویرایشگر چیدمان سالم است (نوار شناور، اسکرول بی‌خطر، لمس، واگرد، ذخیره، PDF، دکمهٔ برنامه).")
     return 0
 
 

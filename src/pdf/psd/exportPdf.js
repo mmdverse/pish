@@ -9,7 +9,7 @@
  */
 
 import { buildDocument } from './document.js';
-import { fitWrappedText } from './renderer.js';
+import { fitWrappedText, avoidCollisions } from './renderer.js';
 import { fontFacesFromBase } from './renderer.js';
 
 const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
@@ -115,9 +115,11 @@ export async function printInvoicePdf(invoice, { onProgress = () => {}, edits } 
 
   // متن‌های دو‌سطری پس از چیدمان واقعی دوباره تنظیم می‌شوند (بدون بریدگی).
   try {
-    fitWrappedText(frame.contentDocument || frame.contentWindow.document, warnings);
+    const frameDoc = frame.contentDocument || frame.contentWindow.document;
+    fitWrappedText(frameDoc, warnings);
+    avoidCollisions(frameDoc, warnings);
   } catch (err) {
-    console.warn('fitWrappedText failed', err);
+    console.warn('چیدمان نهایی متن ناموفق بود:', err);
   }
 
   onProgress(100, 'آمادهٔ چاپ');

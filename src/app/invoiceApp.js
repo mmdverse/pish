@@ -3363,7 +3363,7 @@ export function createInvoiceApp(options = {}) {
   };
 
   /* ?v=267 — بازکردن «ویرایشگر چیدمان» (مینی‌فتوشاپ روی همان سند چاپی). */
-  async function openLayoutEditor(invoiceOverride = null, persist = null) {
+  async function openLayoutEditor(invoiceOverride = null, persist = null, { intent = 'edit' } = {}) {
     const prog = roleEl('pdf-progress');
     const invoice =
       invoiceOverride || {
@@ -3384,6 +3384,7 @@ export function createInvoiceApp(options = {}) {
       };
       await openDesignEditor({
         invoice,
+        intent,
         edits: invoice.layoutEdits || normalizeEdits({}),
         onSave: save,
         onClose: save,
@@ -3406,7 +3407,20 @@ export function createInvoiceApp(options = {}) {
   const editLayoutBtn = roleEl('btn-edit-layout');
   if (editLayoutBtn) editLayoutBtn.onclick = () => openLayoutEditor();
 
+  /* ?v=268 — «دانلود PDF» اول ویرایش چیدمان را باز می‌کند (خواستهٔ کارفرما):
+     در همان صفحه چیدمان را می‌بیند/اصلاح می‌کند و بعد PDF را می‌گیرد.
+     اگر ویرایشگر به هر دلیلی باز نشود، همان مسیر قبلی (چاپ مستقیم) اجرا می‌شود. */
   roleEl('btn-export-pdf').onclick = async () => {
+    try {
+      await openLayoutEditor(null, null, { intent: 'print' });
+      return;
+    } catch (error) {
+      console.warn('ویرایشگر باز نشد؛ چاپ مستقیم:', error);
+    }
+    await directPrint();
+  };
+
+  async function directPrint() {
     const prog = roleEl('pdf-progress');
     prog.textContent = 'در حال ساخت صفحات از قالب‌های PSD...';
     await exportInvoicePDF({
@@ -3420,7 +3434,7 @@ export function createInvoiceApp(options = {}) {
       prog.textContent = `${label || 'در حال آماده‌سازی'}${pct ? ` — ${pct}%` : ''}`;
     });
     prog.textContent = 'پنجرهٔ چاپ باز شد: «Save as PDF» را بزنید (متن قابل انتخاب و فونت جاسازی‌شده).';
-  };
+  }
 
   function syncUiRatesFromSettings() {
     const rates = settings.rates || {};
