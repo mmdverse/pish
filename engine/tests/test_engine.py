@@ -403,6 +403,33 @@ def test_layout_edits_duplicate_layer_appears_once_more(rendered_pdf: Path, rend
     assert len(edited) > len(base), "کپی باید متن را اضافه کند، نه جایگزین آن شود"
 
 
+def _span_box(pdf_path: Path, needle: str) -> list[float] | None:
+    import pymupdf  # noqa: PLC0415
+
+    with pymupdf.open(pdf_path) as doc:
+        for block in doc[0].get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                for span in line.get("spans", []):
+                    if needle in span["text"]:
+                        return list(span["bbox"])
+    return None
+
+
+def test_cover_values_start_on_one_vertical_line(rendered_pdf: Path):
+    """نام مشتری، نام پروژه و تاریخ باید از یک خط عمودی شروع شوند (صفحهٔ مشخصات)."""
+    name = _span_box(rendered_pdf, "شاکری")
+    project = _span_box(rendered_pdf, "الغدیر")
+    date = _span_box(rendered_pdf, "آذر")
+    assert name and project and date, "مقدارهای صفحهٔ اول در PDF پیدا نشدند"
+
+    lefts = [round(name[0], 1), round(project[0], 1), round(date[0], 1)]
+    assert max(lefts) - min(lefts) <= 1.5, f"ستون عمودی صفحهٔ اول به‌هم است: {lefts}"
+
+    # برچسب‌ها هم باید یک ستون جدا و هم‌راستا بسازند
+    labels = [b for b in (_span_box(rendered_pdf, "تـــاریخ"), _span_box(rendered_pdf, "پــــروژه")) if b]
+    assert labels and abs(labels[0][0] - labels[1][0]) <= 1.5, "برچسب‌های صفحهٔ اول هم‌تراز نیستند"
+
+
 def _span_y(pdf_path: Path, needle: str) -> float | None:
     import pymupdf  # noqa: PLC0415
 

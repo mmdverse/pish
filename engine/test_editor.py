@@ -122,6 +122,29 @@ def main() -> int:
                   };
                 }"""
             )
+            adjacency = page.evaluate(
+                """() => {
+                  const d = document.querySelector('#pf-editor iframe').contentDocument;
+                  const t = d.querySelector('#pf-overlay .pf-tool');
+                  const b = d.querySelector('#pf-overlay .pf-box');
+                  if (!t || !b) return null;
+                  const tr = t.getBoundingClientRect();
+                  const br = b.getBoundingClientRect();
+                  const gapX = Math.max(0, Math.max(tr.left - br.right, br.left - tr.right));
+                  const gapY = Math.max(0, Math.max(tr.top - br.bottom, br.top - tr.bottom));
+                  const overlapping = !(tr.right < br.left || tr.left > br.right || tr.bottom < br.top || tr.top > br.bottom);
+                  return {
+                    gap: Math.round(Math.min(overlapping ? 0 : gapX, overlapping ? 0 : gapY)),
+                    beside: Math.abs((tr.top + tr.bottom) / 2 - (br.top + br.bottom) / 2) < 60,
+                    overlapping
+                  };
+                }"""
+            )
+            notes["toolbarPlacement"] = adjacency
+            check(bool(adjacency), "کادر لایه یا نوار ابزار پیدا نشد")
+            if adjacency:
+                check(adjacency["gap"] <= 24, f"نوار ابزار به لایه چسبیده نیست (فاصله {adjacency['gap']}px)")
+                check(adjacency["beside"], "نوار ابزار هم‌ارتفاع لایه نیست (کنار لایه نمی‌نشیند)")
             notes["toolbar"] = tool
             check(bool(tool), "نوار ابزار کنار لایهٔ انتخاب‌شده ظاهر نشد")
             if tool:

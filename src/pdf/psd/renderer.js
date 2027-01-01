@@ -554,6 +554,49 @@ function renderTextField(node, k, warnings, edit = null) {
  *   override    تابع (node) => string|undefined برای جایگزینی متن یک لایه
  *   pageClass   کلاس اضافی
  */
+/**
+ * ?v=270 — «لنگرِ متن» هر لایهٔ متنی را از خود طراحی PSD حدس می‌زند.
+ *
+ * چرا؟ در PSD هر لایه یک باند جوهر مطلق دارد؛ وقتی مقدار فرم جای متن طراحی
+ * می‌نشیند و طولش فرق دارد، باید از یک سمت رشد کند. اگر همهٔ مقدارهای یک ستون
+ * (نام، پروژه، تاریخ) در طرح لبهٔ چپشان روی هم افتاده باشد، یعنی طراح آن‌ها را
+ * چپ‌چین گذاشته و مقدار جدید هم باید از چپ رشد کند — وگرنه هر مقدار به اندازهٔ
+ * خودش از راست می‌نشیند و ستونِ عمودی به‌هم می‌ریزد.
+ *
+ * قاعده: لبه‌ای که با لبهٔ لایه‌های دیگر همان صفحه هم‌پوشان است، لنگر است.
+ */
+const ANCHOR_TOL = 14; // پیکسل سند
+
+function inferTextAnchors(template) {
+  const bands = [];
+  for (const { node } of flatten(template.layers)) {
+    if (node.kind !== 'type' || !node.id) continue;
+    const line = node.text && node.text.lines && node.text.lines[0];
+    if (!line) continue;
+    bands.push({ id: node.id, left: Number(line.left) || 0, right: Number(line.right) || 0 });
+  }
+  const median = (values) => {
+    const sorted = [...values].sort((a, b) => a - b);
+    return sorted[Math.floor(sorted.length / 2)];
+  };
+  const anchors = new Map();
+  for (const band of bands) {
+    const leftCluster = bands.filter((o) => Math.abs(o.left - band.left) <= ANCHOR_TOL).map((o) => o.left);
+    const rightCluster = bands.filter((o) => Math.abs(o.right - band.right) <= ANCHOR_TOL).map((o) => o.right);
+    const leftNear = leftCluster.length - 1;
+    const rightNear = rightCluster.length - 1;
+    // لنگرِ انتخاب‌شده روی «میانهٔ خوشه» می‌نشیند تا همهٔ هم‌ستون‌ها یک خط شوند.
+    if (leftNear > rightNear) {
+      anchors.set(band.id, { side: 'left', left: median(leftCluster), right: band.right });
+    } else if (rightNear > leftNear) {
+      anchors.set(band.id, { side: 'right', left: band.left, right: median(rightCluster) });
+    } else {
+      anchors.set(band.id, { side: null, left: band.left, right: band.right });
+    }
+  }
+  return anchors;
+}
+
 export function renderTemplatePage(template, options = {}) {
   const dpi = options.dpi || DEFAULT_DPI;
   const page = options.page || PAGE_PT;
@@ -577,6 +620,8 @@ export function renderTemplatePage(template, options = {}) {
 
   // ویرایش‌های دستی این صفحه (پنل «ویرایش چیدمان»): روی شناسهٔ لایه می‌نشینند
   const edits = options.edits && options.edits.layers ? options.edits.layers : {};
+  // لنگر متن (چپ/راست) از خود طراحی — تا ستون‌های عمودی به‌هم نریزند
+  const anchors = inferTextAnchors(template);
 
   for (const item of flatten(template.layers)) {
     const { node } = item;
@@ -594,7 +639,7 @@ export function renderTemplatePage(template, options = {}) {
       const manual = edit && typeof edit.text === 'string' ? edit.text : undefined;
       const replaced = manual !== undefined ? manual : override(edited, item);
       if (replaced !== undefined && replaced !== null) {
-        texts.push(renderTextOverride(edited, replaced, k, warnings, edit));
+        texts.push(renderTextOverride(edited, replaced, k, warnings, edit, anchors.get(edited.id) || null));
       } else {
         texts.push(renderTextField(edited, k, warnings, edit));
       }
@@ -646,7 +691,7 @@ export function renderTemplatePage(template, options = {}) {
  * باند پهن‌تر باشد، فونت به‌قدر لازم کوچک می‌شود تا روی برچسب/گرافیک همسایه
  * نیفتد. کوچک‌شدن در warnings گزارش می‌شود.
  */
-export function renderTextOverride(node, value, k, warnings, edit = null) {
+export function renderTextOverride(node, value, k, warnings, edit = null, anchor = null) {
   const text = node.text;
   const line = (text.lines && text.lines[0]) || null;
   if (!line) return '';
@@ -699,7 +744,12 @@ export function renderTextOverride(node, value, k, warnings, edit = null) {
       ? (line.top + line.bottom) / 2 - (lines * lineHeight) / 2 + BASELINE_BIAS_PX * sizePx * 0.5
       : baseline - baselineFromTop;
   const alignOverride = node.editAlign || null;
-  let leftPx = lines > 1 || style.rtl ? line.right - (lines > 1 ? bandWidth : advance) : line.left;
+  const anchorLeft = anchor && Number.isFinite(anchor.left) ? anchor.left : line.left;
+  const anchorRight = anchor && Number.isFinite(anchor.right) ? anchor.right : line.right;
+  let leftPx;
+  if (lines > 1) leftPx = anchorRight - bandWidth;
+  else if (style.rtl && anchor && anchor.side === 'left') leftPx = anchorLeft; // ستونِ چپ‌چینِ طراحی
+  else leftPx = style.rtl ? anchorRight - advance : line.left;
   if (alignOverride === 'center') leftPx = (line.left + line.right) / 2 - (lines > 1 ? bandWidth / 2 : advance / 2);
   else if (alignOverride === 'left') leftPx = line.left;
   else if (alignOverride === 'right') leftPx = line.right - (lines > 1 ? bandWidth : advance);

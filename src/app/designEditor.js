@@ -228,8 +228,9 @@ body { padding: 18px 0 60px; position: relative; }
 
 /* نوار ابزار شناور کنار لایهٔ انتخاب‌شده */
 #pf-overlay .pf-tool {
-  position: absolute; pointer-events: auto; display: flex; align-items: center; gap: 6px;
-  flex-wrap: wrap; width: max-content; max-width: 92vw;
+  position: absolute; pointer-events: auto; display: flex; flex-direction: column;
+  align-items: stretch; gap: 4px;
+  width: max-content; max-width: 92vw;
   background: #1f1f1f; border: 1px solid #4a4a4a; border-radius: 12px; padding: 6px;
   box-shadow: 0 8px 26px rgba(0,0,0,.6); direction: rtl; font-family: IRANSansX, Tahoma, sans-serif;
   transform: translateZ(0);
@@ -242,6 +243,7 @@ body { padding: 18px 0 60px; position: relative; }
 }
 #pf-overlay .pf-tool button:hover { background: #414141 }
 #pf-overlay .pf-tool { font-size: 12px }
+#pf-overlay .pf-tool .pf-row { display: flex; align-items: center; gap: 5px }
 #pf-overlay .pf-tool button.pf-accent { background: #facc15; border-color: #facc15; color: #1b1b1b }
 #pf-overlay .pf-tool button.pf-danger { color: #fca5a5 }
 #pf-overlay .pf-tool .pf-grp { display: flex; align-items: center; gap: 4px; background: #2a2a2a; border-radius: 10px; padding: 3px }
@@ -252,6 +254,10 @@ body { padding: 18px 0 60px; position: relative; }
 #pf-overlay .pf-tool .pf-arrows button { min-width: 36px; padding: 0; font-size: 14px }
 #pf-overlay .pf-tool .pf-sep { width: 1px; height: 30px; background: #3f3f3f }
 #pf-overlay .pf-tool .pf-label { font-size: 10.5px; color: #8a8a8a; padding: 0 4px }
+#pf-overlay .pf-tool.pf-compact { flex-direction: column; align-items: stretch; gap: 4px; max-width: 46vw }
+#pf-overlay .pf-tool.pf-compact .pf-grp { justify-content: space-between }
+#pf-overlay .pf-tool.pf-compact .pf-sep { width: 100%; height: 1px }
+#pf-overlay .pf-tool.pf-compact button { height: 34px; min-width: 32px }
 #pf-overlay .pf-palette {
   position: absolute; pointer-events: auto; background: #1f1f1f; border: 1px solid #4a4a4a;
   border-radius: 10px; padding: 8px; display: flex; gap: 6px; box-shadow: 0 8px 26px rgba(0,0,0,.6);
@@ -629,7 +635,14 @@ export async function openDesignEditor(options = {}) {
     const d = fdoc();
     const tool = d.createElement('div');
     tool.className = 'pf-tool';
+    if (fdoc().body.clientWidth < 620) tool.classList.add('pf-compact');
     const isText = selection.kind === 'type';
+
+    const rowA = d.createElement('div');
+    rowA.className = 'pf-row';
+    const rowB = d.createElement('div');
+    rowB.className = 'pf-row';
+    rowB.className = 'pf-row pf-row-tools';
 
     const sizeGroup = d.createElement('div');
     sizeGroup.className = 'pf-grp';
@@ -651,7 +664,7 @@ export async function openDesignEditor(options = {}) {
     minus.addEventListener('pointerdown', (event) => repeatStart(event, () => stepSize(-1)));
     plus.addEventListener('pointerdown', (event) => repeatStart(event, () => stepSize(+1)));
     sizeGroup.append(minus, value, plus);
-    tool.appendChild(sizeGroup);
+    rowA.appendChild(sizeGroup);
 
     const arrows = d.createElement('div');
     arrows.className = 'pf-grp pf-arrows';
@@ -670,11 +683,11 @@ export async function openDesignEditor(options = {}) {
       button.addEventListener('pointerdown', (event) => repeatStart(event, () => stepMove(dir)));
       arrows.appendChild(button);
     }
-    tool.appendChild(arrows);
+    rowA.appendChild(arrows);
 
     const sep = d.createElement('div');
     sep.className = 'pf-sep';
-    tool.appendChild(sep);
+    rowA.appendChild(sep);
 
     if (isText) {
       const textBtn = d.createElement('button');
@@ -685,13 +698,13 @@ export async function openDesignEditor(options = {}) {
         const field = props.querySelector('[data-field="text"]');
         if (field) { field.focus(); field.select(); }
       });
-      tool.appendChild(textBtn);
+      rowB.appendChild(textBtn);
 
       const colorBtn = d.createElement('button');
       colorBtn.textContent = 'رنگ';
       colorBtn.title = 'رنگ متن';
       colorBtn.addEventListener('click', () => openPalette(rect));
-      tool.appendChild(colorBtn);
+      rowB.appendChild(colorBtn);
     }
 
     const hideBtn = d.createElement('button');
@@ -702,7 +715,7 @@ export async function openDesignEditor(options = {}) {
       commit(selection.pageId, selection.layerId, { hidden: true }, 'لایه پنهان شد (واگرد: Ctrl+Z).');
       clearSelection();
     });
-    tool.appendChild(hideBtn);
+    rowB.appendChild(hideBtn);
 
     const resetBtn = d.createElement('button');
     resetBtn.textContent = 'برگشت';
@@ -718,36 +731,75 @@ export async function openDesignEditor(options = {}) {
       renderProps();
       toast('لایه به حالت اولیه برگشت.');
     });
-    tool.appendChild(resetBtn);
+    rowB.appendChild(resetBtn);
+
+    tool.appendChild(rowA);
+    if (rowB.childElementCount) tool.appendChild(rowB);
 
     overlay.appendChild(tool);
     placeToolbar(tool, rect);
     return tool;
   }
 
-  /** نوار را زیر لایه می‌گذارد و اگر جا نبود بالای آن (عرض پس از چیده‌شدن سنجیده می‌شود). */
+  /**
+   * نوار را **کنار خود لایه** می‌گذارد (چپ یا راستش، هم‌ارتفاع با مرکز لایه).
+   * هرگز بیرون کادر صفحه یا زیر صفحه نمی‌رود؛ اگر کنارِ لایه جا نبود، بالای
+   * همان لایه (و در نهایت پایینش) ولی داخل صفحه می‌نشیند.
+   */
   function placeToolbar(tool, rect) {
     if (!tool || !rect) return;
-    const already = tool.style.visibility !== '' && tool.style.visibility !== 'hidden';
-    if (!already) {
-      tool.style.left = '0px';
-      tool.style.top = '-9999px';
-      tool.style.visibility = 'hidden';
-    }
-    const toolWidth = Math.min(tool.getBoundingClientRect().width || 340, fdoc().body.clientWidth - 16);
-    const toolHeight = tool.getBoundingClientRect().height || 52;
-    const bodyWidth = fdoc().body.clientWidth;
-    let left = rect.left + rect.width / 2 - toolWidth / 2;
-    left = Math.max(8, Math.min(Math.max(8, bodyWidth - toolWidth - 8), left));
-    let top = rect.top + rect.height + 12;
+    const body = fdoc().body;
+    const bodyWidth = body.clientWidth;
+    const bodyHeight = body.clientHeight;
+    const bodyRect = body.getBoundingClientRect();
     const pageEl = pageElActive();
-    const pageBottom = pageEl
-      ? pageEl.getBoundingClientRect().bottom - fdoc().body.getBoundingClientRect().top
-      : Infinity;
-    if (pageEl && top + toolHeight > pageBottom - 4) top = rect.top - toolHeight - 12;
-    if (top < 4) top = rect.top + rect.height + 12;
-    tool.style.left = `${left}px`;
-    tool.style.top = `${top}px`;
+
+    // کادر مجاز: کل بومِ ویرایشگر (حاشیهٔ تیرهٔ کنار صفحه هم مجاز است،
+    // چون نوار باید کنار خود لایه بماند و روی طرح نیفتد)
+    let leftBound = 8;
+    let topBound = 8;
+    let rightBound = Math.max(bodyWidth, 200) - 8;
+    let bottomBound = Math.max(bodyHeight, 200) - 8;
+    const pageLeft = pageEl ? pageEl.getBoundingClientRect().left - bodyRect.left : leftBound;
+    const pageRight = pageEl ? pageEl.getBoundingClientRect().right - bodyRect.left : rightBound;
+    if (rightBound - leftBound < 80 || bottomBound - topBound < 60) return;
+
+    // اندازه‌گیری بیرون از دید (تا پرش دیده نشود)
+    tool.style.left = '0px';
+    tool.style.top = '0px';
+    tool.style.visibility = 'hidden';
+    const w = Math.min(tool.getBoundingClientRect().width || 320, rightBound - leftBound);
+    const h = Math.min(tool.getBoundingClientRect().height || 52, bottomBound - topBound);
+    const gap = 8;
+    const clamp = (value, min, max) => Math.max(min, Math.min(Math.max(min, max), value));
+
+    const spaceLeft = rect.left - leftBound;
+    const spaceRight = rightBound - (rect.left + rect.width);
+    // اگر لایه داخل صفحه است، سمت بیرونِ صفحه هم فضای رایگان است
+    const outsideLeft = Math.max(0, pageLeft - leftBound);
+    const outsideRight = Math.max(0, rightBound - pageRight);
+    const fitsLeft = spaceLeft >= w + gap;
+    const fitsRight = spaceRight >= w + gap;
+    let left;
+    let top;
+
+    if (fitsLeft || fitsRight) {
+      // ۱) کنار لایه، هم‌ارتفاع با مرکزِ آن — سمتی که جای بیشتری دارد
+      left = fitsLeft && (!fitsRight || spaceLeft + outsideLeft >= spaceRight + outsideRight)
+        ? rect.left - w - gap
+        : rect.left + rect.width + gap;
+      left = clamp(left, leftBound, rightBound - w);
+      top = clamp(rect.top + rect.height / 2 - h / 2, topBound, bottomBound - h);
+    } else {
+      // ۲) صفحهٔ باریک: بالای لایه، اگر نشد پایینش — همیشه داخل صفحه
+      top = rect.top - h - gap;
+      if (top < topBound) top = rect.top + rect.height + gap;
+      top = clamp(top, topBound, bottomBound - h);
+      left = clamp(rect.left + rect.width / 2 - w / 2, leftBound, rightBound - w);
+    }
+
+    tool.style.left = `${Math.round(left)}px`;
+    tool.style.top = `${Math.round(top)}px`;
     tool.style.visibility = 'visible';
   }
 
