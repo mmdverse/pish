@@ -106,6 +106,52 @@ function periodText(data) {
   return `${month} ${year}`.trim();
 }
 
+
+/* ── تابلوی فرمان: برند + UPS + درایو (همه از فرم) ──
+ *
+ * چرا تابع جدا؟ قبلاً انتخاب با `String(d.ups).includes('دارد')` انجام می‌شد و
+ * «ندارد» هم «دارد» را در خود دارد ⇒ صفحهٔ مشخصات همیشه «با UPS» چاپ می‌کرد.
+ * برند «آرکل ترکیه» هم با نام گروه PSD («آرکل با UPS») یکی نمی‌شد.
+ */
+function controllerBrandKey(data) {
+  const brand = normalizeToken(data.controllerBrand || 'آریان');
+  if (brand.includes('آرکل')) return 'آرکل';
+  if (brand.includes('پار')) return 'پار';
+  return 'آریان';
+}
+
+function controllerHasUps(data) {
+  const ups = normalizeToken(data.ups || 'ندارد');
+  if (ups.includes('ندارد') || ups.includes('بدون')) return false;
+  return ups.includes('دارد');
+}
+
+function controllerDriveKey(data) {
+  const drive = normalizeToken(data.drive || 'HPmont');
+  if (drive.includes('sbt')) return 'SBT';
+  if (drive.includes('hpplus') || drive.includes('hp plus')) return 'HpPlus';
+  if (drive.includes('advance') || drive.includes('آریس') || drive.includes('آرپک') || drive.includes('ارپک')) return 'Advance';
+  if (drive.includes('monarch')) return 'آرکل مونارک';
+  if (drive.includes('arcode')) return 'آرکل آرکد';
+  if (drive.includes('arcube')) return 'آرکل آرکیوب';
+  return 'HPmont';
+}
+
+const ARIAN_DRIVES = ['SBT', 'HPmont', 'HpPlus', 'Advance'];
+const ARKEL_DRIVES = ['آرکل مونارک', 'آرکل آرکد', 'آرکل آرکیوب'];
+
+/** درایوِ آریان؛ اگر فرم درایوی بدهد که متنش در PSD نیست، HPmont (پیش‌فرض آریان). */
+function arianDrive(data) {
+  const want = normalizeToken(controllerDriveKey(data));
+  return ARIAN_DRIVES.find((name) => normalizeToken(name) === want) || 'HPmont';
+}
+
+/** درایوِ آرکل (Monarch / Arcode / Arcube)؛ پیش‌فرض Monarch. */
+function arkelDrive(data) {
+  const want = normalizeToken(controllerDriveKey(data));
+  return ARKEL_DRIVES.find((name) => normalizeToken(name) === want) || 'آرکل مونارک';
+}
+
 /* ─────────────────────────── قالب‌ها ─────────────────────────── */
 
 export const TEMPLATE_BINDINGS = {
@@ -196,13 +242,19 @@ export const TEMPLATE_BINDINGS = {
       {
         group: ['تابلو فرمان'],
         select: (d) => {
-          const brand = String(d.controllerBrand || 'آریان');
-          const ups = String(d.ups || 'ندارد').includes('دارد') ? 'با UPS' : 'بدون UPS';
-          return [`${brand} ${ups}`];
+          const brand = controllerBrandKey(d);
+          // از آرکل در PSD فقط نسخهٔ «با UPS» ساخته شده (این تابلو همیشه باتری دارد).
+          if (brand === 'آرکل') return ['آرکل با UPS'];
+          return [`${brand} ${controllerHasUps(d) ? 'با UPS' : 'بدون UPS'}`];
         }
       },
-      // درایو فقط در واریانت‌هایی هست که برچسب درایو دارند؛ در بقیه چیزی برای انتخاب نیست.
-      { group: ['تابلو فرمان', '*'], ifPresent: true, select: (d) => [String(d.drive || 'HPmont')] }
+      // درایو فقط در واریانت‌هایی هست که برچسب درایو دارند.
+      { group: ['تابلو فرمان', 'آریان با UPS'], ifPresent: true, select: (d) => [arianDrive(d)] },
+      { group: ['تابلو فرمان', 'آریان بدون UPS'], ifPresent: true, select: (d) => [arianDrive(d)] },
+      { group: ['تابلو فرمان', 'آرکل با UPS'], ifPresent: true, select: (d) => [arkelDrive(d)] },
+      // پار یک متن تک‌گزینه‌ای داخل هر واریانت دارد (نام فرزند = نام گروه).
+      { group: ['تابلو فرمان', 'پار با UPS'], ifPresent: true, select: () => ['پار با UPS'] },
+      { group: ['تابلو فرمان', 'پار بدون UPS'], ifPresent: true, select: () => ['پار بدون UPS'] }
     ]
   },
 
